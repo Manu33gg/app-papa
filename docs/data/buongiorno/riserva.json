@@ -1,0 +1,1358 @@
+{
+ "autore": "Claude (testi di riserva)",
+ "nota": "Usati solo quando nessuna AI risponde via API. Tutti originali.",
+ "mattina": [
+  {
+   "tipo": "poesia",
+   "titolo": "Piano piano",
+   "testo": "Il giorno apre gli occhi\nsenza fretta, come noi.\nLasciamogli il tempo\ndi diventare bello.",
+   "stile": "sereno",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌅",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Il primo sorso",
+   "testo": "Il primo sorso del mattino ha un potere segreto: rimette in fila i pensieri. Che oggi stiano tutti dalla tua parte.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "☕",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Pagina bianca",
+   "testo": "Ogni mattina ci consegna una pagina bianca. Non serve scriverci un romanzo: basta una riga gentile.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "📖",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Lunedì",
+   "testo": "Il lunedì non è cattivo: è solo un venerdì che deve ancora fare un po’ di strada. Buon cammino!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "lunedì",
+   "emoji": "🚶",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Venerdì",
+   "testo": "Venerdì è il giorno in cui anche la sveglia suona con un po’ più di simpatia. Ultimo sforzo, poi si respira!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "venerdì",
+   "emoji": "🎉",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Domenica lenta",
+   "testo": "Domenica senza orologio,\nil pane ancora caldo,\nle voci di casa\nche non hanno fretta.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "domenica",
+   "emoji": "🥐",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Roma si sveglia",
+   "testo": "Anche Roma ci mette un po’ a svegliarsi: prima i tetti, poi le cupole, poi i motorini. Prenditela comoda anche tu.",
+   "stile": "romano",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🏛️",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "La gentilezza",
+   "testo": "La gentilezza del mattino è contagiosa: un sorriso al bar, un grazie in più. Oggi proviamo a farla girare.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "😊",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Brina",
+   "testo": "Sui vetri c’è la brina,\nnel cuore un po’ di sole.\nCopriti bene fuori:\ndentro resta caldo.",
+   "stile": "affettuoso",
+   "stagione": "inverno",
+   "giorno": "tutti",
+   "emoji": "❄️",
+   "palette": [
+    "#F7D9C4",
+    "#E8A87C",
+    "#41658A",
+    "#FFF8F0"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Primavera alla finestra",
+   "testo": "La primavera bussa piano alla finestra: apri, lascia entrare un po’ d’aria nuova e qualche buona idea.",
+   "stile": "poetico",
+   "stagione": "primavera",
+   "giorno": "tutti",
+   "emoji": "🌸",
+   "palette": [
+    "#FFD6E0",
+    "#F4A261",
+    "#2A9D8F",
+    "#FFFBF2"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Mattine d'estate",
+   "testo": "Le mattine d’estate hanno il profumo delle cose possibili. Goditi il fresco finché dura!",
+   "stile": "sereno",
+   "stagione": "estate",
+   "giorno": "tutti",
+   "emoji": "☀️",
+   "palette": [
+    "#FFE29A",
+    "#FF9F68",
+    "#1D7874",
+    "#FFFDF5"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Foglie",
+   "testo": "Cadono le foglie,\nrestano i rami forti.\nAnche noi, d’autunno,\nimpariamo a tenere il buono.",
+   "stile": "poetico",
+   "stagione": "autunno",
+   "giorno": "tutti",
+   "emoji": "🍂",
+   "palette": [
+    "#F6C28B",
+    "#D1793F",
+    "#5C4033",
+    "#FFF6EA"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Giornate qualunque",
+   "testo": "Le giornate memorabili raramente si annunciano: arrivano travestite da giornate qualunque. Tieni gli occhi aperti.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "✨",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Il letto",
+   "testo": "Il letto stamattina ha provato a trattenermi con argomenti molto convincenti. Ho resistito: buongiorno!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🛏️",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Un pensiero per te",
+   "testo": "Prima di correre via, un pensiero tutto per te: ti voglio bene, oggi come ieri, e domani ancora di più.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "❤️",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Grazie",
+   "testo": "Grazie, Signore, per questo nuovo giorno: dammi occhi per vedere il bello e mani pronte ad aiutare.",
+   "stile": "religioso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🙏",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "La moka",
+   "testo": "Borbotta la moka,\nsi sveglia la casa,\ne ogni cosa riprende\nil suo posto nel mondo.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "☕",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Passo dopo passo",
+   "testo": "Non serve fare tutto oggi. Basta fare bene la prossima cosa, e poi quella dopo. Buona giornata, un passo alla volta.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "👣",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Il seme",
+   "testo": "Chi semina un buongiorno raccoglie sorrisi tutto il giorno. Questo è il mio seme per te.",
+   "stile": "affettuoso",
+   "stagione": "primavera",
+   "giorno": "tutti",
+   "emoji": "🌱",
+   "palette": [
+    "#FFD6E0",
+    "#F4A261",
+    "#2A9D8F",
+    "#FFFBF2"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Daje",
+   "testo": "Daje, che oggi è una bella giornata. E se non lo è ancora, ce la facciamo diventare noi. Buongiorno!",
+   "stile": "romano",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "💪",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Il sole non chiede",
+   "testo": "Il sole non chiede se te lo meriti: sorge e basta. Facciamo lo stesso con la nostra gentilezza.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌞",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Pioggia buona",
+   "testo": "Se oggi piove, pazienza:\nla terra ringrazia,\ne noi teniamo aperti\nl’ombrello e il buonumore.",
+   "stile": "sereno",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "☔",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Nebbia",
+   "testo": "Anche con la nebbia la strada c’è: si va piano, si accendono le luci e si arriva lo stesso.",
+   "stile": "saggio",
+   "stagione": "autunno",
+   "giorno": "tutti",
+   "emoji": "🌫️",
+   "palette": [
+    "#F6C28B",
+    "#D1793F",
+    "#5C4033",
+    "#FFF6EA"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Cielo nuovo",
+   "testo": "Il cielo di stamattina non l’ha mai visto nessuno prima: è nuovo di zecca, come la giornata che ti aspetta.",
+   "stile": "poetico",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌤️",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Ricominciare",
+   "testo": "Ogni mattina è la prova che si può sempre ricominciare, anche da un passo piccolo.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌄",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Il profumo del pane",
+   "testo": "C’è un fornaio sveglio da prima dell’alba perché qualcuno trovi il pane caldo. Il mondo è pieno di gente buona: oggi cerchiamola.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🍞",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Vento leggero",
+   "testo": "Vento leggero sui tetti,\nun rondone che passa:\nla giornata comincia\ncon la sua musica.",
+   "stile": "poetico",
+   "stagione": "primavera",
+   "giorno": "tutti",
+   "emoji": "🕊️",
+   "palette": [
+    "#FFD6E0",
+    "#F4A261",
+    "#2A9D8F",
+    "#FFFBF2"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Ricarica",
+   "testo": "Sto caricando l’energia del mattino: 10%... 40%... un caffè... 100%! Buongiorno a tutti!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🔋",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Un pezzetto di mare",
+   "testo": "Da qualche parte il mare sta luccicando proprio adesso. Portiamocene un pezzetto dentro, anche in città.",
+   "stile": "sereno",
+   "stagione": "estate",
+   "giorno": "tutti",
+   "emoji": "🌊",
+   "palette": [
+    "#FFE29A",
+    "#FF9F68",
+    "#1D7874",
+    "#FFFDF5"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "L'investimento",
+   "testo": "Un sorriso costa poco e rende tantissimo: è l’investimento più sicuro della giornata.",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "😊",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Castagne",
+   "testo": "Profumo di castagne\nagli angoli della strada:\nl’autunno ci prende per mano\ne ci riporta a casa.",
+   "stile": "affettuoso",
+   "stagione": "autunno",
+   "giorno": "tutti",
+   "emoji": "🌰",
+   "palette": [
+    "#F6C28B",
+    "#D1793F",
+    "#5C4033",
+    "#FFF6EA"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Buona domenica",
+   "testo": "Buona domenica: un giorno per ringraziare, stare insieme e lasciare che il cuore si riposi un po’.",
+   "stile": "religioso",
+   "stagione": "tutte",
+   "giorno": "domenica",
+   "emoji": "⛪",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "In due",
+   "testo": "Le giornate pesano meno quando si portano in due. Se ti serve una mano, la mia c’è.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🤝",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Tutta da scrivere",
+   "testo": "Oggi è una giornata ancora tutta da scrivere: il titolo mettilo tu, io ci aggiungo un sorriso.",
+   "stile": "poetico",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "✍️",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Calma",
+   "testo": "La calma è una forza silenziosa: oggi usala per le cose difficili e tieni l’allegria per quelle belle.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🍃",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Neve",
+   "testo": "Fiocchi lenti sui tetti,\nil mondo fa silenzio:\nascolta, anche l’inverno\nsa essere gentile.",
+   "stile": "poetico",
+   "stagione": "inverno",
+   "giorno": "tutti",
+   "emoji": "❄️",
+   "palette": [
+    "#F7D9C4",
+    "#E8A87C",
+    "#41658A",
+    "#FFF8F0"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Lunedì gentile",
+   "testo": "Trattiamo bene questo lunedì: in fondo non ha colpe, è solo arrivato per primo.",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "lunedì",
+   "emoji": "☕",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Ultimo giro",
+   "testo": "È venerdì: la settimana ci ha messo alla prova e l’abbiamo superata. Ultimo giro, poi riposo meritato!",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "venerdì",
+   "emoji": "🌟",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Er sole de Roma",
+   "testo": "Er sole de Roma nun chiede er permesso: entra dalle persiane e te dice che è ora. Bongiorno!",
+   "stile": "romano",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌞",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Le radici",
+   "testo": "Gli alberi più forti non fanno rumore: tengono salde le radici. Che oggi tu possa sentirti così, saldo e sereno.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌳",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Una cosa bella",
+   "testo": "Ti auguro una cosa bella e inaspettata: una telefonata, un profumo, un ricordo che fa sorridere.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🎁",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Persiane",
+   "testo": "Persiane socchiuse,\nun filo d’aria fresca:\nl’estate ci sveglia\ncon una carezza.",
+   "stile": "poetico",
+   "stagione": "estate",
+   "giorno": "tutti",
+   "emoji": "🌻",
+   "palette": [
+    "#FFE29A",
+    "#FF9F68",
+    "#1D7874",
+    "#FFFDF5"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Ottimismo",
+   "testo": "L’ottimismo non è pensare che andrà tutto bene: è sapere che, comunque vada, ce la caveremo insieme.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌈",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Previsioni",
+   "testo": "Previsioni per oggi: sorrisi in aumento e venti di simpatia da tutte le direzioni. Buongiorno!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌤️",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Un angelo accanto",
+   "testo": "Che un angelo buono cammini accanto a te oggi, e ti aiuti a trovare le parole giuste al momento giusto.",
+   "stile": "religioso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "😇",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ]
+  }
+ ],
+ "sera": [
+  {
+   "tipo": "poesia",
+   "titolo": "Si spengono le luci",
+   "testo": "Si spengono le luci\nuna finestra alla volta,\ne la città si addormenta\ncome una bambina stanca.",
+   "stile": "poetico",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌙",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Il giorno è fatto",
+   "testo": "Il giorno è fatto, con quello che è venuto bene e quello che no. Stanotte si posa tutto: domani si riparte leggeri.",
+   "stile": "sereno",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌜",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Il cuscino migliore",
+   "testo": "Il cuscino migliore è una coscienza tranquilla. E un po’ di stanchezza buona, quella delle cose fatte.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "💤",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Il pigiama",
+   "testo": "Il pigiama mi chiama con voce suadente. Non posso deluderlo: buonanotte a tutti!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🛌",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Il conto delle stelle",
+   "testo": "Lassù le stelle\ntengono il conto\ndi tutti i pensieri buoni\nche ci siamo mandati.",
+   "stile": "poetico",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "✨",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Ti penso",
+   "testo": "Prima di chiudere gli occhi, un pensiero va a te: che la notte ti porti riposo e i sogni più belli.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "❤️",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Preghiera della sera",
+   "testo": "Ti affido, Signore, le persone che amo: custodiscile stanotte e donaci un risveglio sereno.",
+   "stile": "religioso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🙏",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Roma di notte",
+   "testo": "Roma di notte si mette il vestito buono: fontane che cantano, cupole illuminate. E noi, piano piano, a nanna.",
+   "stile": "romano",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🏛️",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Lasciare andare",
+   "testo": "La sera è fatta per lasciare andare: le preoccupazioni sul comodino, il cuore sotto le coperte.",
+   "stile": "sereno",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🕯️",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Pazienza antica",
+   "testo": "La luna guarda i tetti\ncon pazienza antica:\nnon ha fretta di niente,\nimpariamo da lei.",
+   "stile": "poetico",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌕",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Domenica sera",
+   "testo": "Domenica sera: ultimo sguardo al fine settimana, primo pensiero gentile alla settimana nuova. Buonanotte, che domani si comincia.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "domenica",
+   "emoji": "🌙",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Sveglia in ferie",
+   "testo": "Venerdì sera: la sveglia di domani è ufficialmente in ferie. Dormite quanto vi pare!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "venerdì",
+   "emoji": "😴",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Da re",
+   "testo": "Fuori fa freddo, ma sotto la coperta si sta da re. Buonanotte al calduccio.",
+   "stile": "affettuoso",
+   "stagione": "inverno",
+   "giorno": "tutti",
+   "emoji": "🧣",
+   "palette": [
+    "#1B2440",
+    "#4E5D94",
+    "#E9C46A",
+    "#F1F2F6"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Grilli",
+   "testo": "Cantano i grilli\nnell’erba d’estate:\nla notte è un abbraccio\ndi stelle e di fresco.",
+   "stile": "poetico",
+   "stagione": "estate",
+   "giorno": "tutti",
+   "emoji": "🦗",
+   "palette": [
+    "#0F2742",
+    "#2F6690",
+    "#F9C74F",
+    "#EEF6FF"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Pioggia sui vetri",
+   "testo": "Non c’è ninna nanna più bella della pioggia sui vetri. Lasciati cullare: buonanotte.",
+   "stile": "sereno",
+   "stagione": "autunno",
+   "giorno": "tutti",
+   "emoji": "🌧️",
+   "palette": [
+    "#2A1E3F",
+    "#8E5572",
+    "#F2A65A",
+    "#FBF1EA"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Tre cose belle",
+   "testo": "Prima di dormire, conta tre cose belle di oggi. Vedrai che erano più di quante pensavi.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🙂",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Gelsomino",
+   "testo": "Sere di primavera,\nla luce che indugia,\nil gelsomino racconta\ncose che sa solo lui.",
+   "stile": "poetico",
+   "stagione": "primavera",
+   "giorno": "tutti",
+   "emoji": "🌼",
+   "palette": [
+    "#2B2350",
+    "#7B6BB0",
+    "#F7C59F",
+    "#F6F1FF"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Puntuale",
+   "testo": "Domani è un’altra occasione, e arriverà puntuale. Stanotte pensa solo a riposare.",
+   "stile": "sereno",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌌",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Sogno prenotato",
+   "testo": "Stanotte prenoto un sogno con vista mare, pranzo incluso e nessuna sveglia. Ve lo consiglio!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🏖️",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Bonanotte da Roma",
+   "testo": "Bonanotte da Roma: er Cupolone è acceso, i gatti fanno la ronda e noi annamo a dormì. A domani!",
+   "stile": "romano",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🐈",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Le stelle restano",
+   "testo": "Anche quando le nuvole coprono le stelle, le stelle restano. Buonanotte, e non perdere mai la fiducia.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "⭐",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Casa",
+   "testo": "La parola più bella della sera è casa: qualcuno che ti aspetta, una luce accesa, un posto tuo.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🏡",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Camino",
+   "testo": "Crepita il camino,\nsi accorciano i pensieri:\nl’inverno bussa fuori\ne noi gli diciamo «domani».",
+   "stile": "poetico",
+   "stagione": "inverno",
+   "giorno": "tutti",
+   "emoji": "🔥",
+   "palette": [
+    "#1B2440",
+    "#4E5D94",
+    "#E9C46A",
+    "#F1F2F6"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Le cose non viste",
+   "testo": "Oggi hai fatto tanto, anche le cose che nessuno ha visto. Io lo so, e ti dico grazie. Ora riposa.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "💛",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Silenzio",
+   "testo": "Il silenzio della notte rimette a posto le cose che il giorno ha messo in disordine.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌙",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Angelo custode",
+   "testo": "Angelo custode, veglia stanotte su chi amo e su chi è solo. Buonanotte a tutti.",
+   "stile": "religioso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "😇",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Profumo di tigli",
+   "testo": "Notte d’estate: finestre aperte, un filo di vento e il profumo dei tigli. Sogni d’oro.",
+   "stile": "sereno",
+   "stagione": "estate",
+   "giorno": "tutti",
+   "emoji": "🌙",
+   "palette": [
+    "#0F2742",
+    "#2F6690",
+    "#F9C74F",
+    "#EEF6FF"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Batterie",
+   "testo": "Stasera ricarichiamo le batterie: domani il lunedì ci trova pronti, e pure simpatici.",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "domenica",
+   "emoji": "🔋",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Un libro letto bene",
+   "testo": "Si chiude la giornata\ncome un libro letto bene:\nun segno all’ultima pagina\ne il resto domani.",
+   "stile": "poetico",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "📖",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Tisana",
+   "testo": "Una tisana calda, due chiacchiere, la luce bassa: certe sere non chiedono altro. Buonanotte.",
+   "stile": "sereno",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🍵",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Perdonare",
+   "testo": "Prima di dormire, perdona qualcosa: agli altri e anche a te. Si dorme molto più leggeri.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🕊️",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Sere d'autunno",
+   "testo": "Le sere d’autunno arrivano presto e ci invitano a stare vicini. Accettiamo l’invito: buonanotte.",
+   "stile": "affettuoso",
+   "stagione": "autunno",
+   "giorno": "tutti",
+   "emoji": "🍂",
+   "palette": [
+    "#2A1E3F",
+    "#8E5572",
+    "#F2A65A",
+    "#FBF1EA"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Ninna nanna",
+   "testo": "Dorme il quartiere,\ndormono le strade,\nveglia solo la luna\nche ci vuole bene.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌛",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Niente pecore",
+   "testo": "Stanotte non conto le pecore: conto i motivi per cui sono fortunato. Mi addormento prima!",
+   "stile": "spiritoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🐑",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Abbraccio da cuscino",
+   "testo": "Ti mando un abbraccio da mettere sotto il cuscino: dura tutta la notte e al mattino è ancora caldo.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🤗",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Il buio",
+   "testo": "Il buio non è un nemico: è solo il tempo che il cielo si prende per accendere le stelle.",
+   "stile": "poetico",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌌",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Si stacca la spina",
+   "testo": "Fine settimana in arrivo: stasera si stacca la spina e si accende il buonumore. Buonanotte!",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "venerdì",
+   "emoji": "🎶",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Nevica piano",
+   "testo": "Nevica piano\nsui lampioni accesi:\nil mondo domattina\nsarà tutto nuovo.",
+   "stile": "poetico",
+   "stagione": "inverno",
+   "giorno": "tutti",
+   "emoji": "🌨️",
+   "palette": [
+    "#1B2440",
+    "#4E5D94",
+    "#E9C46A",
+    "#F1F2F6"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Le barche",
+   "testo": "Da qualche parte il mare culla le barche: lasciati cullare anche tu. Buonanotte.",
+   "stile": "sereno",
+   "stagione": "estate",
+   "giorno": "tutti",
+   "emoji": "⛵",
+   "palette": [
+    "#0F2742",
+    "#2F6690",
+    "#F9C74F",
+    "#EEF6FF"
+   ]
+  },
+  {
+   "tipo": "pensiero",
+   "titolo": "Dormiamoci su",
+   "testo": "Le cose che stasera sembrano grandi, domattina hanno un’altra misura. Dormiamoci su.",
+   "stile": "saggio",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🌙",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Pace",
+   "testo": "Che la pace di questa notte entri nelle case e nei cuori, e domani ci trovi più buoni. Buonanotte.",
+   "stile": "religioso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🕯️",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "battuta",
+   "titolo": "Portata a casa",
+   "testo": "Pure oggi l’avemo portata a casa: domani se ne fa n’antra. Bonanotte!",
+   "stile": "romano",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "😄",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Finestra socchiusa",
+   "testo": "Le sere di primavera profumano di inizio: lasciamo la finestra socchiusa ai sogni. Buonanotte.",
+   "stile": "poetico",
+   "stagione": "primavera",
+   "giorno": "tutti",
+   "emoji": "🌸",
+   "palette": [
+    "#2B2350",
+    "#7B6BB0",
+    "#F7C59F",
+    "#F6F1FF"
+   ]
+  },
+  {
+   "tipo": "poesia",
+   "titolo": "Mille finestre",
+   "testo": "Mille finestre accese,\nmille storie diverse:\nstanotte, in ognuna,\nun po’ di pace.",
+   "stile": "sereno",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "🏙️",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  },
+  {
+   "tipo": "frase",
+   "titolo": "Grazie di esserci",
+   "testo": "Grazie di esserci, oggi come sempre. Buonanotte, e che il risveglio sia dolce.",
+   "stile": "affettuoso",
+   "stagione": "tutte",
+   "giorno": "tutti",
+   "emoji": "💫",
+   "palette": [
+    "#1B1F3B",
+    "#5C4D7D",
+    "#F2E9E4",
+    "#C9ADA7"
+   ]
+  }
+ ]
+}

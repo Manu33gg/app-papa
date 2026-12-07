@@ -1,0 +1,745 @@
+{
+ "id": "2026-12-06",
+ "numero": 1,
+ "preparato_alle": "2026-12-06T11:04:01+01:00",
+ "chiuso_alle": "2026-12-06T12:47:48+01:00",
+ "chiuso_t": 1796557668,
+ "foglio_sha256": "27efbb882408838e22ef26e05d9b700e7230c3df9d9e0350f413947ab9c5320f",
+ "ordine_raccolta": [
+  "claude",
+  "gpt",
+  "gemini",
+  "grok"
+ ],
+ "verbale": {
+  "leghe": {
+   "sp500": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto investito quasi per intero, ma tengo circa metà del peso abituale sui giganti tecnologici e do più spazio alle 500 aziende dell'indice prese in parti uguali, alla salute e a titoli solidi. Lascio circa il 2% in liquidità come margine.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SPY",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "È l'indice che devo battere: ne tengo una parte come base per non allontanarmi troppo.",
+       "nome": "State Street SPDR S&P 500 ETF Trust",
+       "stima": 2912.32,
+       "id": "2026-12-06/sp500/claude/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "RSP",
+       "modo": "quantita",
+       "valore": 17,
+       "motivo": "Sono le stesse 500 aziende dell'S&P 500 ma tutte con lo stesso peso, così dipendo meno da Nvidia, Microsoft e dagli altri colossi dell'intelligenza artificiale oggi sotto pressione.",
+       "nome": "Invesco S&P 500 Equal Weight ETF",
+       "stima": 3736.26,
+       "id": "2026-12-06/sp500/claude/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLV",
+       "modo": "quantita",
+       "valore": 7,
+       "motivo": "Il settore salute ha retto bene nelle ultime discese e non dipende dalla spesa per l'intelligenza artificiale.",
+       "nome": "State Street Health Care Select Sector SPDR ETF",
+       "stima": 1297.66,
+       "id": "2026-12-06/sp500/claude/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "BRK-B",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Berkshire Hathaway è solida, piena di liquidità e vicina ai massimi: fa da ancora quando il mercato balla.",
+       "nome": "Berkshire Hathaway Inc.",
+       "stima": 581.95,
+       "id": "2026-12-06/sp500/claude/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLC",
+       "modo": "quantita",
+       "valore": 6,
+       "motivo": "Comunicazioni (Alphabet, Meta, telefonia) è il settore che ha tenuto meglio nell'ultimo mese e mi copre se i grandi nomi rimbalzano.",
+       "nome": "State Street Communication Services Select Secto",
+       "stima": 648.18,
+       "id": "2026-12-06/sp500/claude/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLE",
+       "modo": "quantita",
+       "valore": 10,
+       "motivo": "Un po' di energia come protezione: se le tensioni nello Stretto di Hormuz fanno risalire il petrolio, queste aziende ne beneficiano.",
+       "nome": "State Street Energy Select Sector SPDR ETF",
+       "stima": 629.1,
+       "id": "2026-12-06/sp500/claude/6"
+      }
+     ],
+     "scartati": []
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Tengo una base sull'S&P 500 per non allontanarmi troppo dal mercato e aggiungo settori e aziende solide che stanno andando meglio dell'indice. Lascio un po' di liquidità per approfittare di eventuali ribassi.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SPY",
+       "modo": "importo",
+       "valore": 4000.0,
+       "motivo": "La base del conto: segue il mercato americano.",
+       "nome": "State Street SPDR S&P 500 ETF Trust",
+       "stima": 4000.0,
+       "id": "2026-12-06/sp500/grok/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLV",
+       "modo": "importo",
+       "valore": 1500.0,
+       "motivo": "La salute regge bene mentre la tecnologia scende.",
+       "nome": "State Street Health Care Select Sector SPDR ETF",
+       "stima": 1500.0,
+       "id": "2026-12-06/sp500/grok/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "BRK-B",
+       "modo": "importo",
+       "valore": 1200.0,
+       "motivo": "Azienda molto solida, vicina ai massimi e con tanta liquidità.",
+       "nome": "Berkshire Hathaway Inc.",
+       "stima": 1200.0,
+       "id": "2026-12-06/sp500/grok/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "V",
+       "modo": "importo",
+       "valore": 1000.0,
+       "motivo": "I pagamenti con carta crescono in modo costante.",
+       "nome": "Visa Inc.",
+       "stima": 1000.0,
+       "id": "2026-12-06/sp500/grok/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "GOOGL",
+       "modo": "importo",
+       "valore": 1000.0,
+       "motivo": "Dopo un forte calo il prezzo è più conveniente e il titolo ha ripreso a salire.",
+       "nome": "Alphabet Inc.",
+       "stima": 1000.0,
+       "id": "2026-12-06/sp500/grok/5"
+      }
+     ],
+     "scartati": [
+      {
+       "ordine": {
+        "azione": "compra",
+        "simbolo": "LLY",
+        "modo": "importo",
+        "valore": 1000.0
+       },
+       "motivo": "con 1000.00 USD non si compra nemmeno un titolo di LLY (costa circa 1424.07)"
+      }
+     ]
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Privilegio i settori difensivi e quelli che stanno mostrando maggiore forza rispetto all'S&P 500, evitando per ora la tecnologia più debole. Investo circa il 92% del capitale, conservando liquidità per eventuali opportunità e variazioni dei prezzi all'apertura.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "XLP",
+       "modo": "quantita",
+       "valore": 25,
+       "motivo": "I beni di consumo essenziali resistono alla debolezza generale del mercato, guadagnano il 9,5% negli ultimi tre mesi e sono praticamente sui massimi annuali.",
+       "nome": "State Street Consumer Staples Select Sector SPDR",
+       "stima": 2315.5,
+       "id": "2026-12-06/sp500/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLV",
+       "modo": "quantita",
+       "valore": 12,
+       "motivo": "La sanità guadagna l'8,1% negli ultimi tre mesi e offre una componente difensiva in un mercato incerto.",
+       "nome": "State Street Health Care Select Sector SPDR ETF",
+       "stima": 2224.56,
+       "id": "2026-12-06/sp500/gpt/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "BRK-B",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Berkshire Hathaway mostra una notevole forza relativa, con un rialzo del 15% negli ultimi tre mesi contro il calo del 5,5% dell'S&P 500.",
+       "nome": "Berkshire Hathaway Inc.",
+       "stima": 1745.85,
+       "id": "2026-12-06/sp500/gpt/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLI",
+       "modo": "quantita",
+       "valore": 10,
+       "motivo": "Il settore industriale guadagna il 3,1% nell'ultima settimana e permette di partecipare a un'eventuale ripresa economica.",
+       "nome": "State Street Industrial Select Sector SPDR ETF",
+       "stima": 1706.5,
+       "id": "2026-12-06/sp500/gpt/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLU",
+       "modo": "quantita",
+       "valore": 28,
+       "motivo": "Le società di servizi pubblici mostrano rendimenti positivi sia mensili sia trimestrali, sebbene i tassi elevati rappresentino un rischio.",
+       "nome": "State Street Utilities Select Sector SPDR ETF",
+       "stima": 1243.48,
+       "id": "2026-12-06/sp500/gpt/5"
+      }
+     ],
+     "scartati": []
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Costruire un nucleo centrale sull'S&P 500, affiancando il settore salute come difesa e sfruttando il calo per un ingresso su Apple.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SPY",
+       "modo": "importo",
+       "valore": 6000.0,
+       "motivo": "Esposizione principale al mercato americano per mantenere il passo dell'indice.",
+       "nome": "State Street SPDR S&P 500 ETF Trust",
+       "stima": 6000.0,
+       "id": "2026-12-06/sp500/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLV",
+       "modo": "importo",
+       "valore": 2000.0,
+       "motivo": "Titoli sanitari per dare stabilità al portafoglio in un momento turbolento.",
+       "nome": "State Street Health Care Select Sector SPDR ETF",
+       "stima": 2000.0,
+       "id": "2026-12-06/sp500/gemini/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "AAPL",
+       "modo": "importo",
+       "valore": 1000.0,
+       "motivo": "Acquisto di un'azienda solidissima a un prezzo scontato dai recenti ribassi.",
+       "nome": "Apple Inc.",
+       "stima": 1000.0,
+       "id": "2026-12-06/sp500/gemini/3"
+      }
+     ],
+     "scartati": [
+      {
+       "ordine": {},
+       "motivo": "nella risposta non c'è un blocco JSON leggibile"
+      }
+     ]
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SPY",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "Lo tengono 3 AI su 4: nei loro conti pesa in media il 32%.",
+       "nome": "State Street SPDR S&P 500 ETF Trust",
+       "stima": 2912.32,
+       "id": "2026-12-06/sp500/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLV",
+       "modo": "quantita",
+       "valore": 9,
+       "motivo": "Lo tengono 4 AI su 4: nei loro conti pesa in media il 18%.",
+       "nome": "State Street Health Care Select Sector SPDR ETF",
+       "stima": 1668.42,
+       "id": "2026-12-06/sp500/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "RSP",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 9%.",
+       "nome": "Invesco S&P 500 Equal Weight ETF",
+       "stima": 879.12,
+       "id": "2026-12-06/sp500/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "BRK-B",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tengono 3 AI su 4: nei loro conti pesa in media il 9%.",
+       "nome": "Berkshire Hathaway Inc.",
+       "stima": 1163.9,
+       "id": "2026-12-06/sp500/squadra/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLP",
+       "modo": "quantita",
+       "valore": 6,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 6%.",
+       "nome": "State Street Consumer Staples Select Sector SPDR",
+       "stima": 555.72,
+       "id": "2026-12-06/sp500/squadra/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 4%.",
+       "nome": "State Street Industrial Select Sector SPDR ETF",
+       "stima": 511.95,
+       "id": "2026-12-06/sp500/squadra/6"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLU",
+       "modo": "quantita",
+       "valore": 7,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 3%.",
+       "nome": "State Street Utilities Select Sector SPDR ETF",
+       "stima": 310.87,
+       "id": "2026-12-06/sp500/squadra/7"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "AAPL",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 2%.",
+       "nome": "Apple Inc.",
+       "stima": 345.87,
+       "id": "2026-12-06/sp500/squadra/8"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "GOOGL",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 2%.",
+       "nome": "Alphabet Inc.",
+       "stima": 285.39,
+       "id": "2026-12-06/sp500/squadra/9"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLC",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 2%.",
+       "nome": "State Street Communication Services Select Secto",
+       "stima": 108.03,
+       "id": "2026-12-06/sp500/squadra/10"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XLE",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 2%.",
+       "nome": "State Street Energy Select Sector SPDR ETF",
+       "stima": 125.82,
+       "id": "2026-12-06/sp500/squadra/11"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "TLT",
+       "modo": "importo",
+       "valore": 1790.33,
+       "motivo": "Lancio della monetina: compro.",
+       "nome": "iShares 20+ Year Treasury Bond ETF",
+       "stima": 1790.33,
+       "id": "2026-12-06/sp500/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo S&P 500 (ETF SPY) e reinvesto i dividendi.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SPY",
+       "modo": "percentuale",
+       "valore": 100,
+       "motivo": "Compro tutto il mercato e lo tengo: sono il metro di paragone.",
+       "nome": "State Street SPDR S&P 500 ETF Trust",
+       "stima": 10000.0,
+       "id": "2026-12-06/sp500/indice/1"
+      }
+     ],
+     "scartati": []
+    }
+   },
+   "world": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stessa linea in euro: una base sull'indice mondiale, poi America a pesi uguali, salute e un po' di Europa per dipendere meno dai colossi dell'intelligenza artificiale. Niente strumenti a leva: in una settimana così incerta possono fare danni in fretta.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.DE",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "È l'indice mondiale che devo battere: ne tengo circa un terzo come base.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 337.92,
+       "id": "2026-12-06/world/claude/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDEW.DE",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Le 500 grandi aziende americane con lo stesso peso ciascuna: America sì, ma con meno giganti tecnologici.",
+       "nome": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
+       "stima": 340.92,
+       "id": "2026-12-06/world/claude/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.DE",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Fondo mondiale sulla salute, un settore difensivo che ha tenuto meglio del mercato.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 126.28,
+       "id": "2026-12-06/world/claude/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Leonardo: la difesa europea è in ripresa da due settimane (lo segnala Money.it) e le spese militari restano in crescita.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 55.64,
+       "id": "2026-12-06/world/claude/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENI.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Piccola protezione nel caso il petrolio risalga per le tensioni nel Golfo.",
+       "nome": "Eni S.p.A.",
+       "stima": 49.58,
+       "id": "2026-12-06/world/claude/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "EXSA.DE",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Un po' di Europa in più: le borse europee dipendono meno dall'intelligenza artificiale e, secondo Reuters, sono in recupero da due settimane.",
+       "nome": "iShares STOXX Europe 600 UCITS ETF (DE) EUR (Dis",
+       "stima": 65.28,
+       "id": "2026-12-06/world/claude/6"
+      }
+     ],
+     "scartati": []
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Metto metà del conto sull'indice mondiale di riferimento e il resto su alcune aziende europee e italiane che si muovono meglio del mercato. Niente prodotti a leva al primo giro, perché la volatilità è alta.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.DE",
+       "modo": "importo",
+       "valore": 500.0,
+       "motivo": "La base del conto: segue tutte le borse del mondo.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 500.0,
+       "id": "2026-12-06/world/grok/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENEL.MI",
+       "modo": "importo",
+       "valore": 130.0,
+       "motivo": "Energia stabile, in salita e con un buon dividendo.",
+       "nome": "Enel SpA",
+       "stima": 130.0,
+       "id": "2026-12-06/world/grok/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "importo",
+       "valore": 120.0,
+       "motivo": "La difesa europea cresce: +12,7% nell'ultimo mese.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 120.0,
+       "id": "2026-12-06/world/grok/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "G.MI",
+       "modo": "importo",
+       "valore": 110.0,
+       "motivo": "Assicurazione solida che tiene bene nei momenti difficili.",
+       "nome": "Assicurazioni Generali S.p.A.",
+       "stima": 110.0,
+       "id": "2026-12-06/world/grok/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "EIMI.MI",
+       "modo": "importo",
+       "valore": 100.0,
+       "motivo": "I paesi emergenti stanno recuperando nell'ultimo mese.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 100.0,
+       "id": "2026-12-06/world/grok/5"
+      }
+     ],
+     "scartati": []
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Costruisco una base diversificata con VWCE e cerco di superarne il rendimento attraverso una selezione di titoli relativamente forti. Evito inizialmente la leva finanziaria e mantengo circa il 6% di liquidità prima dei costi, privilegiando la continuità dei risultati rispetto alle scommesse aggressive.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.DE",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "L'ETF mondiale costituisce la base del portafoglio, riducendo il rischio di allontanarsi eccessivamente dal mercato di riferimento.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 506.88,
+       "id": "2026-12-06/world/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENEL.MI",
+       "modo": "quantita",
+       "valore": 18,
+       "motivo": "Enel mostra una crescita dell'11,2% negli ultimi tre mesi e del 3,1% nell'ultima settimana, offrendo esposizione a un settore relativamente difensivo.",
+       "nome": "Enel SpA",
+       "stima": 179.17,
+       "id": "2026-12-06/world/gpt/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Leonardo presenta una forte accelerazione positiva, con un guadagno del 12,7% nell'ultimo mese e del 6,6% nell'ultima settimana.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 166.92,
+       "id": "2026-12-06/world/gpt/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "I mercati emergenti mostrano segnali di recupero con un rialzo mensile del 3,6%, ma mantengo una posizione contenuta perché la tendenza trimestrale rimane negativa.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 89.72,
+       "id": "2026-12-06/world/gpt/4"
+      }
+     ],
+     "scartati": []
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Puntare sull'azionario globale per la crescita a lungo termine, inserendo l'oro come classica copertura contro l'instabilità.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.DE",
+       "modo": "importo",
+       "valore": 700.0,
+       "motivo": "Fondo globale diversificato per l'esposizione azionaria mondiale di base.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 700.0,
+       "id": "2026-12-06/world/gemini/1"
+      }
+     ],
+     "scartati": [
+      {
+       "ordine": {},
+       "motivo": "nella risposta non c'è un blocco JSON leggibile"
+      },
+      {
+       "ordine": {
+        "azione": "compra",
+        "simbolo": "SGLD.MI",
+        "modo": "importo",
+        "valore": 250.0
+       },
+       "motivo": "con 250.00 EUR non si compra nemmeno un titolo di SGLD.MI (costa circa 332.83)"
+      }
+     ]
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.DE",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tengono 4 AI su 4: nei loro conti pesa in media il 51%.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 506.88,
+       "id": "2026-12-06/world/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tengono 3 AI su 4: nei loro conti pesa in media il 9%.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 111.28,
+       "id": "2026-12-06/world/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDEW.DE",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 9%.",
+       "nome": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
+       "stima": 113.64,
+       "id": "2026-12-06/world/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENEL.MI",
+       "modo": "quantita",
+       "valore": 8,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 8%.",
+       "nome": "Enel SpA",
+       "stima": 79.63,
+       "id": "2026-12-06/world/squadra/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 5%.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 44.86,
+       "id": "2026-12-06/world/squadra/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "G.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 3%.",
+       "nome": "Assicurazioni Generali S.p.A.",
+       "stima": 44.42,
+       "id": "2026-12-06/world/squadra/6"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "3USS.MI",
+       "modo": "importo",
+       "valore": 156.75,
+       "motivo": "Lancio della monetina: compro.",
+       "nome": "WisdomTree S&P 500 3x Daily Short",
+       "stima": 156.75,
+       "id": "2026-12-06/world/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.DE",
+       "modo": "percentuale",
+       "valore": 100,
+       "motivo": "Compro tutto il mercato e lo tengo: sono il metro di paragone.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 1000.0,
+       "id": "2026-12-06/world/indice/1"
+      }
+     ],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Venerdì Wall Street è scesa (S&P 500 -1,5%) trascinata dai grandi nomi dell'intelligenza artificiale: Nvidia ha perso quasi l'8% e, come riportano le agenzie, presenterà in ritardo il rendiconto trimestrale, mentre secondo il Wall Street Journal OpenAI incassa meno del previsto; salute, beni di largo consumo e Berkshire invece hanno tenuto. Questa settimana conta molto: mercoledì la banca centrale americana (Fed) dovrebbe alzare i tassi di un quarto di punto e Broadcom pubblica i conti, giovedì esce l'inflazione americana e nello Stretto di Hormuz, riferisce Al Jazeera, aumentano gli attacchi alle petroliere. Mi aspetto altri scossoni sui titoli tecnologici e una tenuta migliore del resto de",
+   "grok": "Settimana nervosa: la tecnologia e i chip sono scesi molto (NVIDIA -30% in un mese, Microsoft -19%), mentre salute, beni di consumo e pagamenti tengono vicino ai massimi. Con i tassi USA al 5% e la volatilità in salita mi aspetto ancora alti e bassi, con i settori difensivi più solidi della tecnologia.",
+   "gpt": "Secondo i dati del foglio del 4 dicembre, il mercato americano mostra segnali di debolezza, soprattutto nella tecnologia, con volatilità in aumento e rendimenti dei titoli di Stato decennali superiori al 5%. I beni di consumo essenziali, la sanità e alcuni titoli europei mostrano maggiore resistenza: mi aspetto un mercato ancora instabile, con possibili rimbalzi temporanei. Non ho utilizzato informazioni esterne al foglio e non sono un consulente finanziario.",
+   "gemini": "I mercati mostrano una forte volatilità, con il settore tecnologico in decisa correzione e un recente balzo dell'indice VIX. Mi aspetto il proseguimento di questa fase di incertezza, per cui preferisco posizioni ampie e inserimenti difensivi per attutire i colpi."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "e4851ec2d8844c7a73f3b89a168c0ce94e69b1d33de67a8b728974fba76e8ccd",
+    "sigillata_alle": "2026-12-06T11:46:23+01:00",
+    "fonte": "istanza separata di Claude (ha letto solo il suo foglio; sigillata prima di leggere le altre risposte)",
+    "modello": "Claude Fable 5.2"
+   },
+   "grok": {
+    "sha256": "da5b83c98268b1cf3530735d6dda3fd2f0cffbfda14e2ecf581f01acbc2c4384",
+    "sigillata_alle": "2026-12-06T12:32:03+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot «Arena» (foglio allegato come file; copiato il blocco JSON, senza la riga iniziale «Leggo il foglio di gara.»)",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "10842544aefd26d2c598f9d8d9ea9c8fc7f87b340ba83efd744f999a446b66b1",
+    "sigillata_alle": "2026-12-06T12:28:38+01:00",
+    "fonte": "app ChatGPT sul PC di Manu (foglio allegato come file, copiata con il tasto Copia)",
+    "modello": "ChatGPT (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "a70f96403de28ba700dfa614317ebcbd7deabd92272386704dfa9a2fe3ba6982",
+    "sigillata_alle": "2026-12-06T12:24:54+01:00",
+    "fonte": "app Gemini sul PC di Manu (foglio allegato come file)",
+    "modello": "Gemini 4 Neon (ragionamento alto)",
+    "bis_sha256": "32a947bec396ed613fc28faebcc5765ae502d494be20d2b11a8b840b19648047",
+    "bis_sigillata_alle": "2026-12-06T12:47:31+01:00"
+   }
+  },
+  "assenti": {},
+  "sha256": "e92b414029cf4d96af3ca508f50486c2fe406afabd43755010aeebd0324c73e9"
+ }
+}

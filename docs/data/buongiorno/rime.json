@@ -1,0 +1,1107 @@
+{
+ "versione": 2,
+ "nota": "Rime ferroviarie originali scritte da Claude per il Buongiorno di papà (primo lotto 6 dicembre 2026, secondo lotto 7 dicembre 2026). s = stagioni, m = meteo, g = giorni: se mancano, la rima vale sempre. speciali: giorni fissi (MM-GG) e feste mobili (pasqua, pasquetta, palme, carnevale, mamma, ora-legale, ora-solare).",
+ "mattina": [
+  {
+   "t": "Fischia il mattino in fondo al binario:\nè il tuo treno, non farlo aspettare.\nOggi non serve nessun orario,\nbasta la voglia di ricominciare."
+  },
+  {
+   "t": "Buongiorno! Il sole fa il capotreno\ne controlla che tutti abbiano un sorriso.\nChi non ce l'ha lo riceve in pieno:\nè compreso nel viaggio, senza preavviso."
+  },
+  {
+   "t": "Il caffè fuma come una locomotiva,\nla giornata è pronta sul primo binario.\nSali con calma: è una corsa festiva\nanche se è scritto «feriale» sull'orario."
+  },
+  {
+   "t": "Ogni giorno è un vagone da riempire:\nmettici un grazie, un abbraccio, un saluto.\nA sera vedrai, prima di dormire,\nche non è andato perso un minuto."
+  },
+  {
+   "t": "Parte adesso il diretto del buonumore:\nprima fermata, la tua colazione.\nNon serve biglietto, ci pensa il cuore\na farti scendere alla giusta stazione."
+  },
+  {
+   "t": "I binari lo sanno da cent'anni:\nsi arriva lontano andando insieme.\nBuon viaggio, oggi, senza affanni,\naccanto a chi ti vuole bene."
+  },
+  {
+   "t": "Buongiorno a chi parte e a chi resta,\na chi aspetta un treno e a chi lo guida.\nChe sia per tutti un giorno di festa\ne che il primo sole a tutti sorrida."
+  },
+  {
+   "t": "Nessun viaggio comincia in ritardo\nse parte dal cuore di buon mattino.\nApri la porta, alza lo sguardo:\nla prima fermata è un sorriso vicino."
+  },
+  {
+   "t": "Stanotte qualcuno ha girato lo scambio\ne oggi viaggi sul binario delle cose belle.\nNon chiedere perché: stasera, in cambio,\nti porti a casa un sacco di stelle."
+  },
+  {
+   "t": "Il capostazione ha alzato la paletta:\nvia libera a un giorno tutto da inventare.\nNon c'è coincidenza che vada stretta\na chi ha un buon motivo per andare."
+  },
+  {
+   "t": "Oggi viaggia in prima classe\nchi regala una parola gentile:\nnon paga pedaggio, non paga tasse\ne arriva in orario, con stile."
+  },
+  {
+   "t": "Lungo i binari il giorno si desta,\nsbadiglia un fischio e prende la via.\nBuongiorno a te: che sia una festa\ndi piccole cose e buona compagnia."
+  },
+  {
+   "t": "Un treno non chiede dove sei stato:\nti chiede soltanto dove vuoi andare.\nBuongiorno! Il passato è già passato,\noggi c'è un posto nuovo da guardare."
+  },
+  {
+   "t": "In testa al treno metti la salute,\nsubito dietro chi ti vuole bene,\npoi le tue cose, belle e ben tenute.\nIl resto lascialo a terra: non conviene."
+  },
+  {
+   "t": "C'è un treno che passa una volta sola\ne si chiama oggi: non farlo passare.\nSalici su con una parola\nbuona per te e una da regalare."
+  },
+  {
+   "t": "Non conta la classe, conta il viaggio;\nnon conta la fretta, ma chi hai accanto.\nBuongiorno! Ci vuole poco coraggio\nper fare di un giorno qualunque un incanto."
+  },
+  {
+   "t": "Il binario è dritto, il giorno è aperto,\nla valigia leggera: solo il necessario.\nBuongiorno! Parti, che il bello è certo,\ne stasera lo scrivi sul tuo diario."
+  },
+  {
+   "t": "Dicono che i treni portino lontano.\nIo dico che portano soprattutto vicino:\nda un abbraccio all'altro, di mano in mano.\nBuongiorno, e buon viaggio su ogni cammino."
+  },
+  {
+   "t": "Stamattina ho chiesto al capostazione\nun treno speciale tutto per te:\ncarico di calma, di buona intenzione,\ndi pane caldo e di un buon caffè."
+  },
+  {
+   "t": "Chi semina sorrisi alla partenza\nraccoglie amici a ogni stazione.\nBuongiorno! Fanne oggi l'esperienza:\nnon costa niente, ed è una buona azione."
+  },
+  {
+   "t": "Il fischio del treno dice una cosa sola:\n«Coraggio, si parte!». Ed è già mattina.\nBuongiorno a te: basta una parola\ngentile, e la strada si fa più vicina."
+  },
+  {
+   "t": "Piccola stazione, mondo grande:\nda qui si parte per ogni dove.\nBuongiorno! Fatti poche domande\ne segui il binario che più ti commuove."
+  },
+  {
+   "t": "La vita è un treno regionale:\nferma spesso, e meno male!\nA ogni fermata c'è un saluto,\nun volto caro, un minuto goduto."
+  },
+  {
+   "t": "Buongiorno! Controllo biglietti:\nhai con te un sorriso? Allora sei in regola.\nSe poi ne hai due, uno lo metti\nin tasca a chi oggi ha perso la bussola."
+  },
+  {
+   "t": "Il treno delle sei ha già fischiato;\nquello dei sogni non guarda l'orario:\naspetta chi ancora non è arrivato.\nBuongiorno, e buona fortuna sul tuo binario."
+  },
+  {
+   "t": "Un vagone di pazienza, uno di allegria,\nuno di pane e uno di poesia:\nè il treno merci della giornata.\nBuongiorno! La consegna è assicurata."
+  },
+  {
+   "t": "Guarda fuori: il mondo scorre piano,\nogni casa accende la sua luce.\nBuongiorno a chi è vicino e a chi è lontano:\nlo stesso sole a tutti conduce."
+  },
+  {
+   "t": "Oggi il passaggio a livello è aperto:\nla strada è libera, puoi passare.\nBuongiorno! Quel che ieri era incerto\nstamattina ha già voglia di andare."
+  },
+  {
+   "t": "Le rotaie sono due e vanno insieme:\nnon si toccano mai, non si lasciano mai.\nBuongiorno a chi cammina con chi gli vuol bene:\ncosì si arriva ovunque, lo sai."
+  },
+  {
+   "t": "Stazione di partenza: il letto.\nStazione d'arrivo: una bella giornata.\nIn mezzo c'è un caffè, te lo prometto,\ne una risata già prenotata."
+  },
+  {
+   "t": "Il sole timbra il cartellino\ne accende i binari uno alla volta.\nBuongiorno! Comincia dal vicino:\nun saluto, e la giornata è già svolta."
+  },
+  {
+   "t": "Anche il treno più lungo del mondo\nparte muovendosi di un metro soltanto.\nBuongiorno! Il primo passo fallo, intanto:\nil resto verrà, e verrà cantando."
+  },
+  {
+   "t": "Lunedì è la locomotiva:\nfa fatica, ma tira tutto il treno.\nUn bel respiro, un caffè, un evviva,\ne la settimana parte in un baleno.",
+   "g": [
+    "lunedì"
+   ]
+  },
+  {
+   "t": "Martedì: il treno ha preso il passo,\nla settimana fila sul binario.\nBuongiorno! Avanti senza chiasso,\nche chi va piano non sbaglia orario.",
+   "g": [
+    "martedì"
+   ]
+  },
+  {
+   "t": "Mercoledì, stazione di mezzo:\nmetà del viaggio è già alle spalle.\nBuongiorno! Un caffè, che non ha prezzo,\ne giù per la discesa, verso valle.",
+   "g": [
+    "mercoledì"
+   ]
+  },
+  {
+   "t": "Giovedì: si vede già in lontananza\nil cartello del fine settimana.\nBuongiorno! Ancora un po' di costanza\ne la fatica diventa lontana.",
+   "g": [
+    "giovedì"
+   ]
+  },
+  {
+   "t": "Venerdì: l'ultima salita,\npoi si scende piano verso il riposo.\nForza, che la settimana è finita\ne il sabato aspetta, già festoso.",
+   "g": [
+    "venerdì"
+   ]
+  },
+  {
+   "t": "Il sabato viaggia senza orario\ne si ferma dove gli pare e piace.\nFai come lui: scegli un binario\nche porti dritto a un giorno di pace.",
+   "g": [
+    "sabato"
+   ]
+  },
+  {
+   "t": "La domenica il treno va piano\ne saluta i campanili uno per uno.\nBuona festa a chi è lontano\ne a chi oggi ha vicino qualcuno.",
+   "g": [
+    "domenica"
+   ]
+  },
+  {
+   "t": "Domenica, binario del riposo:\nniente corse, niente coincidenze.\nSolo un pranzo lungo e festoso\ne due chiacchiere buone, senza urgenze.",
+   "g": [
+    "domenica"
+   ]
+  },
+  {
+   "t": "Cielo pulito, binari lucenti:\nil sole oggi viaggia in orario.\nBuongiorno a te e a tutti i presenti\nsu questo giorno straordinario.",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Con questo sole perfino un merci\nsembra un treno vestito a festa.\nAffacciati al giorno e non perderci\nnemmeno un raggio: alza la testa!",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Le nuvole oggi sono gallerie:\nsi entra, un attimo, e torna la luce.\nBuongiorno! Avanti per le tue vie,\nche ogni binario al sereno conduce.",
+   "m": [
+    "velato",
+    "nuvoloso"
+   ]
+  },
+  {
+   "t": "Cielo grigio? Il treno non ci bada:\nha dentro la sua luce e tira dritto.\nFai come lui lungo la tua strada:\nil sole di oggi ce l'hai tu, per diritto.",
+   "m": [
+    "nuvoloso",
+    "velato"
+   ]
+  },
+  {
+   "t": "Piove sui vetri, ma dentro al vagone\nc'è chi sorride e chi versa il caffè.\nLa pioggia fuori è solo una canzone:\nbuongiorno all'asciutto, buongiorno a te.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Le gocce sul finestrino fanno a gara\ne vince sempre quella che non t'aspetti.\nBuongiorno! La giornata resta chiara\nse porti l'ombrello e due bei progetti.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Lampi sui monti, il treno fila via:\nconosce la strada anche col temporale.\nBuongiorno! Tu resta in buona compagnia:\nil brutto tempo passa, il bene vale.",
+   "m": [
+    "temporale"
+   ]
+  },
+  {
+   "t": "Nebbia sui campi, binari d'ovatta:\nil treno rallenta ma sa dove andare.\nAnche oggi la strada è già fatta:\nun passo alla volta, senza dubitare.",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "Neve sui tetti e neve sui binari:\nil mondo stamattina va pianino.\nBuongiorno bianco, pensieri chiari\ne una tazza calda in mano, al mattino.",
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "Fa freddo fuori, ma la locomotiva\nha il fuoco acceso e scalda tutto il treno.\nTieni nel cuore una brace viva\ne l'inverno, vedrai, pesa di meno.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Brina sui prati, fiato di vapore:\nl'inverno viaggia in carrozza ristorante.\nBuongiorno con sciarpa e buonumore,\nche il freddo, se ridi, si fa distante.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Papaveri in fila lungo la scarpata\nsalutano il treno come una banda.\nBuongiorno! La primavera è arrivata\ne nessuna nuvola la rimanda.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Finestrino aperto, profumo di fiori:\nla primavera stamattina è salita a bordo.\nBuongiorno a te: metti via i malumori\ne tieni soltanto il più bel ricordo.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Che la giornata ti corra leggera\ncome un treno fra i campi di grano,\ncoi finestrini aperti fino a sera\ne chi vuoi bene seduto lì, per mano.",
+   "s": [
+    "primavera",
+    "estate"
+   ]
+  },
+  {
+   "t": "Il treno del mare parte presto,\ncon i secchielli e i cappelli di paglia.\nBuongiorno d'estate: tutto il resto\npuò aspettare all'ombra, e chi aspetta non sbaglia.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "I girasoli guardano il treno passare\ne lui rallenta per ricambiare.\nBuongiorno d'estate: fatti baciare\ndal sole, ma ricorda di bere e riposare.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Foglie rosse lungo la ferrovia:\nl'autunno ha steso il tappeto migliore.\nBuongiorno! Mettiti in viaggio, via,\nche ogni stagione ha il suo colore.",
+   "s": [
+    "autunno"
+   ]
+  },
+  {
+   "t": "L'autunno è un treno che va piano\ntra vigne d'oro e odore di mosto.\nBuongiorno a te: dammi la mano,\nc'è una castagna calda e c'è un posto.",
+   "s": [
+    "autunno"
+   ]
+  },
+  {
+   "t": "Sul tabellone stamattina è scritto:\n«Buona giornata, in perfetto orario».\nSali con calma, che ne hai diritto:\nil posto è tuo, sul primo binario."
+  },
+  {
+   "t": "Annuncio ai signori viaggiatori:\nil giorno nuovo è pronto alla partenza.\nLasciate a terra crucci e malumori\ne buon viaggio a tutti, con pazienza."
+  },
+  {
+   "t": "Chi guida un treno conosce un segreto:\nsi guarda avanti, e il resto vien da sé.\nBuongiorno! Parti con il cuore lieto:\nla strada buona è già davanti a te."
+  },
+  {
+   "t": "L'orologio in stazione non ha fretta:\nsegna soltanto l'ora di andare.\nBuongiorno! C'è qualcuno che ti aspetta\ne un caffè caldo da farti trovare."
+  },
+  {
+   "t": "Verde il segnale, libera la via:\nstamattina nessuno ti trattiene.\nBuongiorno! Porta un po' di allegria\na chi incontri, e ti torna tutto in bene."
+  },
+  {
+   "t": "Oggi si viaggia con sola andata:\nieri è partito, domani non ha fretta.\nBuongiorno! È tutta tua, questa giornata:\nfalla contenta, che se lo aspetta."
+  },
+  {
+   "t": "Sul treno del mattino c'è un posto in più:\ntienilo libero per chi ha bisogno.\nBuongiorno! Un gesto buono fallo tu:\na chi lo riceve sembra un sogno."
+  },
+  {
+   "t": "La valigia di oggi falla leggera:\nun grazie, un per favore, una risata.\nIl resto pesa, e prima di sera\nnon serve a niente: buona giornata!"
+  },
+  {
+   "t": "Dal finestrino il mondo sembra nuovo:\nstesse colline, ma un'aria più chiara.\nBuongiorno! Ogni volta mi commuovo:\nla luce del mattino è cosa rara."
+  },
+  {
+   "t": "Colazione in carrozza ristorante:\npane, caffè e una parola amica.\nBuongiorno! Il viaggio di oggi è importante,\ne chi parte allegro fa meno fatica."
+  },
+  {
+   "t": "Dice il capotreno, che se ne intende:\n«Ogni ritardo si può recuperare».\nBuongiorno! Se qualcosa ti sorprende,\nrespira: c'è tempo per arrivare."
+  },
+  {
+   "t": "Tra una fermata e l'altra c'è la strada:\nè quella, in fondo, il bello di partire.\nBuongiorno! Comunque oggi vada,\ngoditi il viaggio, non solo il finire."
+  },
+  {
+   "t": "Il vapore trasforma il nero carbone\nin nuvole bianche che vanno lontano.\nBuongiorno! Fai lo stesso, con decisione:\nogni cruccio si scioglie, piano piano."
+  },
+  {
+   "t": "Oggi è un diretto: ferma solo al bello,\nsalta le noie e i brutti pensieri.\nBuongiorno! Levati pure il cappello\ndavanti al sole: è più giovane di ieri."
+  },
+  {
+   "t": "Ogni casello ha un orto e una bandiera,\nun cane che abbaia, una mano che saluta.\nBuongiorno! Così sia la giornata intera:\nsemplice, piena, e ben voluta."
+  },
+  {
+   "t": "Scambio a sinistra o scambio a destra?\nStamattina scegli tu la direzione.\nBuongiorno! Apri bene la finestra:\nil giorno aspetta la tua decisione."
+  },
+  {
+   "t": "Chi viaggia insieme divide il panino\ne raddoppia il piacere del paesaggio.\nBuongiorno a chi ti siede vicino:\nè lui la parte più bella del viaggio."
+  },
+  {
+   "t": "La littorina sbuffa sulla salita\nma non si ferma: sa che dopo scende.\nBuongiorno! Vale lo stesso nella vita:\nchi tiene duro, poi, il fiato riprende."
+  },
+  {
+   "t": "Hanno aggiunto un vagone, stamattina:\nè quello delle belle sorprese.\nBuongiorno! Una è già lì vicina:\nha il tuo nome, e non bada a spese."
+  },
+  {
+   "t": "Il fuochista lo sa: per andare avanti\nil fuoco va tenuto sempre acceso.\nBuongiorno! Ai tuoi sogni più importanti\ndai un po' di legna: è tempo ben speso."
+  },
+  {
+   "t": "Il posto al finestrino è riservato\na chi conserva un po' di meraviglia.\nBuongiorno! Oggi è tuo: l'ho prenotato\nper te e per tutta la famiglia."
+  },
+  {
+   "t": "Due treni che s'incrociano in campagna\nsi salutano sempre con un fischio.\nBuongiorno! Saluta chi ti accompagna:\nun sorriso in più non è mai un rischio."
+  },
+  {
+   "t": "Il ferroviere tiene nel taschino\nun orologio e un fischietto d'ottone.\nBuongiorno! Tu tieni, ogni mattino,\nun po' di calma e una buona intenzione."
+  },
+  {
+   "t": "Coincidenza perfetta, guarda caso:\narriva il sole proprio al tuo risveglio.\nBuongiorno! Metti fuori dalla porta il naso:\nil giorno promette bene, anzi meglio."
+  },
+  {
+   "t": "Tra le traversine è spuntato un fiore:\nnon chiede permesso, non teme il treno.\nBuongiorno! Ci vuole poco, al cuore,\nper trovare spazio e crescere sereno."
+  },
+  {
+   "t": "Dice un vecchio capostazione:\n«I treni passano, i saluti restano».\nBuongiorno! È questa la lezione:\ni gesti buoni, quelli, non si arrestano."
+  },
+  {
+   "t": "È passato un merci lungo lungo:\nportava grano, legname e sale.\nBuongiorno! Anch'io stamattina aggiungo\nil mio vagone: un augurio speciale."
+  },
+  {
+   "t": "Prossima fermata: Buona Notizia;\npoi si prosegue per Serenità.\nIn coincidenza, treni per Letizia.\nBuongiorno! Il capolinea è Felicità."
+  },
+  {
+   "t": "Il treno non torna indietro a cercare\nun minuto perduto in stazione.\nBuongiorno! Anche tu lascialo andare:\nne hai mille nuovi, a disposizione."
+  },
+  {
+   "t": "Sul treno delle sette c'è di tutto:\nchi studia, chi sbadiglia, chi lavora.\nBuongiorno a tutti! Il giorno darà frutto\na chi lo prende piano, ora per ora."
+  },
+  {
+   "t": "Passa sul ponte il treno, e rimbomba;\nil fiume, sotto, gli batte le mani.\nBuongiorno! Oggi squilla la tromba\ndei giorni belli: non rimandarli a domani."
+  },
+  {
+   "t": "La stazione profuma di giornali,\ndi caffè, di partenze e di ritorni.\nBuongiorno! Anche i mattini più normali\nsono l'inizio dei migliori giorni."
+  },
+  {
+   "t": "Nessun treno si è mai tirato indietro\nper un po' di salita o un cielo scuro.\nBuongiorno! Avanti, metro dopo metro:\nchi va con calma arriva, e va sicuro."
+  },
+  {
+   "t": "Chi guida il primo treno del mattino\nvede l'alba prima di tutta la città.\nBuongiorno! Te ne porto un pezzettino:\ntienilo in tasca, ti scalderà."
+  },
+  {
+   "t": "A ogni fermata sale gente nuova\ne il viaggio prende un altro colore.\nBuongiorno! Oggi mettiti alla prova:\nsaluta per primo, e fallo di cuore."
+  },
+  {
+   "t": "Se ieri hai perso un treno, non pensarci:\nstamattina ne parte uno migliore.\nBuongiorno! Il bello è sempre il ritrovarci,\nun giorno dopo, con lo stesso cuore."
+  },
+  {
+   "t": "Tra il binario uno e il binario due\nc'è una panchina fatta per parlare.\nBuongiorno! Le giornate, anche le tue,\nmeritano una sosta per chiacchierare."
+  },
+  {
+   "t": "In terza classe, sulle panche di legno,\nsi divideva il pane e l'allegria.\nBuongiorno! Teniamoci quel segno:\nil poco basta, in buona compagnia."
+  },
+  {
+   "t": "Il Settebello aveva il belvedere:\nsi stava seduti davanti al macchinista.\nBuongiorno! Oggi mettiti a sedere\nin prima fila, e goditi la vista."
+  },
+  {
+   "t": "Corre la Freccia, il regionale saluta,\nil merci arranca, canta la littorina.\nBuongiorno! Ogni andatura è benvenuta:\nl'importante è partire, la mattina."
+  },
+  {
+   "t": "All'alba il cantoniere fa il suo giro:\ncontrolla la linea, bullone per bullone.\nBuongiorno! Nei grandi viaggi ammiro\nchi cura le piccole cose con passione."
+  },
+  {
+   "t": "Timbra il biglietto di questa mattina:\nvale fino a sera, su ogni tratta.\nBuongiorno! Vai dove il cuore ti inclina:\nuna giornata buona non si baratta."
+  },
+  {
+   "t": "Lunedì: si riattacca la locomotiva\ndopo due giorni fermi in rimessa.\nBuongiorno! Piano piano si ravviva,\ne la settimana mantiene la promessa.",
+   "g": [
+    "lunedì"
+   ]
+  },
+  {
+   "t": "Martedì non ha fama né bandiera,\nma tira il suo vagone senza storie.\nBuongiorno! È così la gente vera:\nlavora piano, e non cerca glorie.",
+   "g": [
+    "martedì"
+   ]
+  },
+  {
+   "t": "Mercoledì, a metà della salita:\nda qui si vede già l'altro versante.\nBuongiorno! La settimana è ben riuscita\nse la prendi col passo del viandante.",
+   "g": [
+    "mercoledì"
+   ]
+  },
+  {
+   "t": "Giovedì: tre stazioni sono fatte,\nne mancano due, le più leggere.\nBuongiorno! Un caffè, un goccio di latte,\ne si riparte: è quasi un piacere.",
+   "g": [
+    "giovedì"
+   ]
+  },
+  {
+   "t": "Venerdì il treno sente aria di festa\ne corre svelto, quasi senza peso.\nBuongiorno! Tieni duro, alza la testa:\ntra poco il riposo ti sarà reso.",
+   "g": [
+    "venerdì"
+   ]
+  },
+  {
+   "t": "Sabato: oggi il treno fa il turista,\nscende al mercato, si ferma al mare.\nBuongiorno! Fai anche tu la tua lista\ndi cose belle, e mettiti a girare.",
+   "g": [
+    "sabato"
+   ]
+  },
+  {
+   "t": "Domenica: rintocchi di campane,\nil treno passa piano, per rispetto.\nBuongiorno! Odore di ragù e di pane:\nè il giorno della tavola e dell'affetto.",
+   "g": [
+    "domenica"
+   ]
+  },
+  {
+   "t": "Sole sul muso della locomotiva:\nluccica tutta, sembra appena nata.\nBuongiorno! Con una luce così viva\nè già in orario la bella giornata.",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Cielo azzurro da un capo all'altro del viaggio:\nnemmeno una nuvola in sala d'attesa.\nBuongiorno! Il sole ti manda un messaggio:\n«Esci, che ti faccio una sorpresa».",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Giornata limpida: dal finestrino\nsi contano i monti uno per uno.\nBuongiorno! Il sereno è un buon vicino:\ntienilo accanto, e offrilo a qualcuno.",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Il sole e le nuvole, stamattina,\nsi danno il cambio come due macchinisti.\nBuongiorno! Chiunque guidi, si cammina:\ni giorni grigi non sono mai tristi.",
+   "m": [
+    "velato",
+    "nuvoloso"
+   ]
+  },
+  {
+   "t": "Cielo coperto? Il treno accende i fari\ne va, tranquillo, per la sua strada.\nBuongiorno! Tu accendi i pensieri più chiari:\nvedrai che il grigio, piano, si dirada.",
+   "m": [
+    "nuvoloso",
+    "velato"
+   ]
+  },
+  {
+   "t": "Le nuvole oggi fanno da tendina:\nil sole dorme ancora un pochino.\nBuongiorno lo stesso! La mattina\nè buona anche col cielo birichino.",
+   "m": [
+    "velato",
+    "nuvoloso"
+   ]
+  },
+  {
+   "t": "Piove sulla pensilina: che concerto!\nSuona il tamburo ogni goccia che cade.\nBuongiorno! Ascoltalo stando al coperto:\npoi torna il sole, e asciuga le strade.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "La pioggia stamattina lava i binari\ne li fa brillare come argento.\nBuongiorno! Tu prendi l'ombrello e impari\nche anche l'acqua ha il suo momento.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Piove, ma il capostazione ha un ombrello\ncosì grande che ci stanno tutti.\nBuongiorno! Stringiti: è il tempo più bello\nper stare vicini, e restare asciutti.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Il cielo oggi brontola e fa la voce grossa,\nma il treno di temporali ne ha visti tanti.\nBuongiorno! Aspetta che passi la scossa:\npoi l'aria è pulita, e si va avanti.",
+   "m": [
+    "temporale"
+   ]
+  },
+  {
+   "t": "Temporale in transito sul primo binario:\nrestare al coperto, per cortesia.\nBuongiorno! Un rovescio, nulla di straordinario:\ndieci minuti, e il sole lo manda via.",
+   "m": [
+    "temporale"
+   ]
+  },
+  {
+   "t": "Nebbia: la stazione è un acquerello\ne i fanali due lune sospese.\nBuongiorno! Anche così il mondo è bello:\nbasta andar piano, senza pretese.",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "Nella nebbia il treno fischia più spesso:\n«Ci sono, arrivo, state tranquilli».\nBuongiorno! Fai sapere anche tu, adesso,\nche ci sei: bastano due squilli.",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "La neve stanotte ha rifatto il letto\nai binari, con lenzuola leggere.\nBuongiorno! Sciarpa, guanti e un tè perfetto:\noggi anche il freddo si fa ben volere.",
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "Lo spazzaneve ha aperto la ferrovia\ne il primo treno passa tra due muri bianchi.\nBuongiorno! Con un po' di allegria\nanche nel freddo non si è mai stanchi.",
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "Finestrini appannati, mattino d'inverno:\nqualcuno col dito ha disegnato un cuore.\nBuongiorno! È il messaggio più moderno\ne il più antico: si chiama amore.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "L'alba d'inverno arriva piano piano,\nrosa e arancione dietro la stazione.\nBuongiorno! Con un caffè caldo in mano\nsi guarda meglio: è una benedizione.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Fuma il camino, fuma il treno,\nfuma la tazza che stringi tra le dita.\nBuongiorno d'inverno! È tutto più sereno\nquando c'è qualcosa di caldo nella vita.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Le rondini sui fili della ferrovia\nsembrano note su un pentagramma.\nBuongiorno! La primavera è una melodia,\ne oggi il concerto è in programma.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Il glicine ha preso la stazioncina\ne il capostazione lavora tra i fiori.\nBuongiorno! Profuma, questa mattina,\ndi buone notizie e di buoni umori.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Tra i ciliegi in fiore passa il treno\ne i petali gli volano dietro, a festa.\nBuongiorno! In primavera, più o meno,\nanche il cuore mette fuori la testa.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Prima che il sole scaldi la banchina\nparte il primo treno, quello buono.\nBuongiorno d'estate! L'aria di mattina\nè il regalo del giorno: te lo dono.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Passa il treno, e le cicale\nnon smettono un attimo di cantare.\nBuongiorno! Il caldo oggi sale:\nacqua, ombra, e poi lasciale fare.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Il treno d'estate profuma di mare,\ndi crema solare e di focaccia.\nBuongiorno! Oggi lasciati portare\ndove l'estate ti ride in faccia.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Il treno d'autunno attraversa le campagne\ntra vigne spoglie e fumo di camini.\nBuongiorno! Profumo di castagne:\nl'autunno fa contenti grandi e piccini.",
+   "s": [
+    "autunno"
+   ]
+  },
+  {
+   "t": "Foglie che ballano lungo il marciapiede,\nil vento d'autunno dirige l'orchestra.\nBuongiorno! Chi si ferma un attimo, vede\nche il mondo è uno spettacolo alla finestra.",
+   "s": [
+    "autunno"
+   ]
+  },
+  {
+   "t": "Si accorciano i giorni, si allunga la sera,\nsul treno riaccendono il riscaldamento.\nBuongiorno! L'autunno è una stagione sincera:\nti dà una coperta e il suo tempo lento.",
+   "s": [
+    "autunno"
+   ]
+  }
+ ],
+ "sera": [
+  {
+   "t": "Ultima fermata: il cuscino.\nScendi piano, lascia i pensieri sul treno\ne dormi sereno fino al mattino."
+  },
+  {
+   "t": "La notte sistema gli scambi in silenzio:\ndomani ogni treno trova la sua strada."
+  },
+  {
+   "t": "Il giorno rientra piano in deposito,\nspegne i fanali, chiude le porte.\nHai fatto tutto, e a buon proposito:\nadesso riposa, e sogna forte."
+  },
+  {
+   "t": "Stelle in fila come i lampioni\ndi una stazione che non chiude mai.\nBuonanotte: pensieri e preoccupazioni\nlasciali in sala d'attesa, e vai."
+  },
+  {
+   "t": "Il treno della notte non fa rumore:\npassa sui sogni in punta di ruote.\nBuonanotte a te, con tutto il cuore:\nche le tue ore scorrano quiete."
+  },
+  {
+   "t": "Vagone letto, coperta calda,\nla luna stasera fa il capotreno.\nBuonanotte: chi dorme non sbaglia,\ne il giorno che viene sarà più sereno."
+  },
+  {
+   "t": "Anche le locomotive, la sera,\nsi fermano a prendere fiato.\nFallo anche tu: la giornata intera\nti dice grazie per quel che hai dato."
+  },
+  {
+   "t": "Si spengono piano le luci in stazione,\nresta accesa soltanto la luna.\nBuonanotte a te e a ogni persona\nche oggi ti ha dato un po' di fortuna."
+  },
+  {
+   "t": "Il capotreno dei sogni è passato:\nha detto che il tuo posto è prenotato,\nfinestrino, lato cielo stellato.\nBuonanotte, viaggiatore fortunato."
+  },
+  {
+   "t": "Ultimo treno: destinazione riposo.\nNon serve valigia, non serve biglietto.\nSali così, col cuore generoso\ndi chi ha fatto il suo e va a letto."
+  },
+  {
+   "t": "Buonasera! Il giorno arriva in orario\nall'ultima stazione, quella di casa.\nPosa la borsa, chiudi il diario:\nla cena è calda e la pace è rimasta."
+  },
+  {
+   "t": "La sera è una sala d'attesa buona:\nsi sta seduti, si parla, si aspetta.\nBuonasera a te e a chi ti dona\nun po' del suo tempo, senza fretta."
+  },
+  {
+   "t": "Quando il treno entra in galleria\nnon si spaventa: sa che c'è l'uscita.\nBuonanotte! Anche il buio è una via\nche porta al mattino, e riparte la vita."
+  },
+  {
+   "t": "Il giorno ha fatto tutte le fermate:\nlavoro, pranzo, un saluto, un pensiero.\nAdesso scende, a luci abbassate.\nBuonanotte: sei stato un buon passeggero."
+  },
+  {
+   "t": "Conta i vagoni invece delle pecore:\nuno di pace, uno di allegria,\nuno di sogni per tutte le epoche...\nal quarto dormi già. E così sia."
+  },
+  {
+   "t": "Domani c'è un treno che ti aspetta\ne non parte senza di te.\nStanotte, perciò, non avere fretta:\ndormi, che il resto vien da sé."
+  },
+  {
+   "t": "Buonanotte a chi viaggia stanotte\ne a chi lo aspetta con la luce accesa.\nChe arrivi presto, che arrivi a casa\ne trovi un abbraccio dopo l'attesa."
+  },
+  {
+   "t": "Buonasera! Il tramonto è un treno rosso\nche attraversa piano tutto il cielo.\nFermati a guardarlo, se ti è concesso:\nè gratis, è puntuale, ed è sincero."
+  },
+  {
+   "t": "Chi ha voluto bene durante il giorno\nla sera ha il posto migliore del treno.\nBuonanotte a te: fai buon ritorno\nnel paese dei sogni, a cuore sereno."
+  },
+  {
+   "t": "Fine della corsa: si scende, è casa.\nIl giorno ringrazia i signori viaggiatori.\nBuonanotte! Che la notte sia una pausa\npiena soltanto dei sogni migliori."
+  },
+  {
+   "t": "Di notte i binari brillano appena\ne portano i sogni di paese in paese.\nUno si ferma da te, vale la pena:\nfallo salire, non ha pretese."
+  },
+  {
+   "t": "Buonasera! Com'è andato il viaggio?\nComunque sia, adesso sei arrivato.\nUn piatto caldo dà più coraggio\ndi mille discorsi: è dimostrato."
+  },
+  {
+   "t": "La luna stanotte fa il casellante:\nlascia passare soltanto i bei sogni.\nI brutti pensieri? Restano distanti.\nBuonanotte: è tutto quello di cui hai bisogno."
+  },
+  {
+   "t": "Stelle a migliaia sopra i binari:\nstanotte il cielo ha acceso tutte le luci.\nBuonanotte! Che i sogni siano chiari\ne che il mattino, piano, ti conduca.",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Piove sul tetto della stazione:\nmusica buona per chi va a dormire.\nBuonanotte: è una vecchia canzone\nche sa come fare i pensieri svanire.",
+   "m": [
+    "pioggia",
+    "temporale"
+   ]
+  },
+  {
+   "t": "Nebbia stasera, lampioni d'oro:\nla stazione sembra un quadro antico.\nBuonanotte! Il riposo è un tesoro,\ne te lo augura chi ti è amico.",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "Nevica piano sulla stazione\ne ogni rumore diventa lana.\nBuonanotte sotto il piumone:\nla neve ai sogni fa da campana.",
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "Dormono i treni nel deposito,\ndormono i binari sotto la brina.\nDormi anche tu, senza un proposito:\na tutto il resto pensa la mattina.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Sera di primavera, aria leggera:\nil treno ha i finestrini spalancati.\nBuonanotte! Domani, la giornata intera\nprofumerà di prati appena nati.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Notte d'estate, finestrino aperto,\ni grilli al posto del controllore.\nBuonanotte: il fresco è un regalo certo\nper chi ha dato al giorno il suo calore.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Sera d'autunno, odore di camino:\nil treno passa e porta via le foglie.\nBuonanotte! Resta lì vicino\na chi ti aspetta e a chi ti accoglie.",
+   "s": [
+    "autunno"
+   ]
+  },
+  {
+   "t": "Venerdì sera: capolinea!\nLa settimana scende e saluta.\nBuonasera a te: tira una linea\ne goditi la pace, che è dovuta.",
+   "g": [
+    "venerdì"
+   ]
+  },
+  {
+   "t": "Domenica sera, treno del ritorno:\nsi torna a casa con il cuore pieno.\nBuonanotte! Domani è un altro giorno\ne la settimana riparte col sereno.",
+   "g": [
+    "domenica"
+   ]
+  },
+  {
+   "t": "Il casellante chiude la giornata,\nabbassa la sbarra, spegne il fanale.\nBuonanotte: è stata ben viaggiata,\ne quel che resta può aspettare, non fa male."
+  },
+  {
+   "t": "Sul binario morto dormono i pensieri:\nlasciali lì, nessuno li porta via.\nDomattina li ritrovi più leggeri.\nBuonanotte, e sogni in buona compagnia."
+  },
+  {
+   "t": "Ogni sera il treno torna in stazione\ne trova sempre una luce accesa.\nChe sia così per te: un'emozione\npiccola e calda, alla fine dell'attesa."
+  },
+  {
+   "t": "Buonasera! Ha fischiato l'ultimo rapido:\nil giorno è passato, veloce com'è.\nAdesso rallenta, non essere rapido:\nla sera è un regionale, e ferma da te."
+  },
+  {
+   "t": "Le rotaie, la sera, sono due fili d'argento\nche cuciono il giorno alla notte.\nBuonanotte: riposa contento,\nché le cose buone le hai fatte."
+  },
+  {
+   "t": "Buonanotte a chi ha fatto tardi,\na chi ha corso, a chi ha aspettato.\nIl treno del sonno non fa riguardi:\npassa per tutti, ed è già arrivato."
+  },
+  {
+   "t": "Chiudi il giorno come una valigia:\ndentro le cose belle, fuori il resto.\nDomani si riparte, e che meraviglia\nscoprire che il mondo si è alzato presto."
+  },
+  {
+   "t": "Sera di vento, banchina deserta:\nil treno arriva lo stesso, puntuale.\nBuonanotte a te, sotto la coperta:\nfuori soffi pure, qui non fa male."
+  },
+  {
+   "t": "Buonasera! Stacca la locomotiva,\nmettila a riposo fino a domani.\nUna cena buona, una voce viva\ne le persone care, a portata di mani."
+  },
+  {
+   "t": "Il giorno saluta dal finestrino\ne si allontana piano, col suo fumo.\nBuonanotte: domani è già vicino\ne porta con sé un nuovo profumo."
+  },
+  {
+   "t": "Stasera il cielo è una grande stazione\ne ogni stella un treno che aspetta.\nScegline una, senza esitazione:\nti porta nei sogni, e non ha fretta.",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Sabato sera: treno della festa,\nsi ride, si canta, si fa un po' tardi.\nBuonasera! Stasera alza la testa:\ndomani si dorme, senza riguardi.",
+   "g": [
+    "sabato"
+   ]
+  },
+  {
+   "t": "Lunedì è andato: il primo vagone\ndella settimana è già in stazione.\nBuonanotte! Con questa soddisfazione\nil martedì parte con più ragione.",
+   "g": [
+    "lunedì"
+   ]
+  },
+  {
+   "t": "Sul tabellone, stasera, una riga appena:\n«Sogni d'oro: in orario, binario tre».\nBuonanotte! La giornata è stata piena:\nil treno del riposo aspetta solo te."
+  },
+  {
+   "t": "In stazione si accende il primo lampione\ne il giorno capisce che è ora di andare.\nBuonasera! Ti lascia una buona impressione\ne un cielo intero da guardare."
+  },
+  {
+   "t": "L'ultimo regionale porta a casa\nchi oggi ha lavorato fino a sera.\nBuonanotte! La fatica è già evasa:\nresta la pace, quella vera."
+  },
+  {
+   "t": "Il capostazione appende il berretto,\ndà un ultimo sguardo e chiude il cancello.\nBuonanotte! Il tuo giorno, anche se imperfetto,\nvisto da qui era proprio bello."
+  },
+  {
+   "t": "È passato l'ultimo treno, e in stazione\nresta il silenzio, largo come il cielo.\nBuonanotte! È il momento, l'occasione\ndi stendere sui pensieri un velo."
+  },
+  {
+   "t": "Cuccetta in alto oppure cuccetta in basso?\nSul treno dei sogni scegli tu.\nBuonanotte! Si parte passo passo\ne ci si sveglia un po' più su."
+  },
+  {
+   "t": "La notte ripara la linea della giornata:\nstringe i bulloni, raddrizza i pensieri.\nBuonanotte! Domani la trovi aggiustata,\ne i guai di oggi sembreranno di ieri."
+  },
+  {
+   "t": "Disco rosso alle preoccupazioni:\nstanotte di qui non passa nessuno.\nDisco verde ai sogni e alle canzoni.\nBuonanotte, e che ne arrivi più d'uno."
+  },
+  {
+   "t": "Il giorno ha timbrato il cartellino d'uscita\ne se ne va fischiettando verso casa.\nBuonasera! Com'è andata la partita?\nComunque sia, adesso è tabula rasa."
+  },
+  {
+   "t": "Buonanotte a chi stanotte fa il turno:\nmacchinisti, infermieri, panettieri.\nMentre noi viaggiamo sul notturno\ndei sogni, loro vegliano sui sentieri."
+  },
+  {
+   "t": "Una coperta, un libro, una lucina:\nè lo scompartimento più accogliente.\nBuonanotte! Si arriva domattina\nin una stazione sorridente."
+  },
+  {
+   "t": "Il treno rallenta quando entra in stazione;\ntu fai lo stesso, ora che il giorno cala.\nBuonasera! Meno fretta e più attenzione\na chi ti aspetta, in cucina o in sala."
+  },
+  {
+   "t": "Buonanotte ai treni sotto la tettoia,\nai fanali spenti, alle panchine vuote.\nBuonanotte a te: che la notte sia gioia\nleggera, e giri piano le sue ruote."
+  },
+  {
+   "t": "Cambio del turno in cielo: il sole smonta,\nla luna prende servizio e accende i fari.\nBuonasera! La giornata si racconta\nmeglio a tavola, tra i volti più cari."
+  },
+  {
+   "t": "Al deposito bagagli, stasera,\nlascia i pesi: li custodisce la luna.\nDomani la valigia è più leggera\ne dentro trovi solo la fortuna."
+  },
+  {
+   "t": "Anche se oggi il treno ha fatto tardi,\nl'importante è che sia arrivato.\nBuonanotte! Lascia stare i traguardi:\nconta il cammino, e chi ti ha accompagnato."
+  },
+  {
+   "t": "Tornano a casa i pendolari, a sera,\ncol giornale piegato sotto il braccio.\nBuonasera a chi ha dato la giornata intera:\nvi meritate la cena, e un abbraccio."
+  },
+  {
+   "t": "Di sera il fischio del treno è gentile:\nnon dice «parti», dice «bentornato».\nBuonasera! Togli le scarpe, cambia stile:\nil divano ti ha già perdonato."
+  },
+  {
+   "t": "Sul treno dei sogni non ci sono classi:\nsi viaggia tutti uguali, re e fornai.\nBuonanotte! Lascia a terra i sassi\nche avevi in tasca: non servono mai."
+  },
+  {
+   "t": "Metti in fila i vagoni della giornata:\nquello dei grazie, quello delle risa.\nSe una carrozza è un poco ammaccata,\ndomani si aggiusta: è cosa decisa."
+  },
+  {
+   "t": "Pantofole pronte sul primo binario,\ncoperta e divano in perfetto orario.\nBuonasera! Il viaggio più sereno,\na volte, si fa in salotto: senza treno."
+  },
+  {
+   "t": "Il tramonto è il fanale di coda del giorno:\nrosso, lento, scompare dietro il monte.\nBuonasera! Non è un addio, è un ritorno:\ndomani rispunta, sull'altro orizzonte."
+  },
+  {
+   "t": "Lungo la linea, in mezzo alla pianura,\nun casello tiene la luce accesa.\nBuonanotte! Dormi senza paura:\nla notte è buona, e la casa è difesa."
+  },
+  {
+   "t": "Posa l'orologio sul comodino:\nstanotte l'orario lo fanno le stelle.\nI sogni partono dal tuo cuscino\ne portano in giro le cose più belle."
+  },
+  {
+   "t": "Sbuffa la pentola come una vaporiera\ne tutta la casa sa di buono.\nBuonasera! È il treno della sera:\nferma a tavola, e la cena è il suo dono."
+  },
+  {
+   "t": "Chi dorme in treno si fida di chi guida\ne apre gli occhi a destinazione.\nBuonanotte! Anche tu, stanotte, affida\ni pensieri al sonno: sa la direzione."
+  },
+  {
+   "t": "Dal treno della sera si vedono i paesi\naccesi come piccoli presepi.\nBuonanotte a tutti loro, là sospesi\ntra una collina e un filo di siepi."
+  },
+  {
+   "t": "Di sera passa il treno dei ricordi\ne scarica un profumo, una canzone.\nBuonanotte! Tienili stretti: sono accordi\nche fanno bella ogni stagione."
+  },
+  {
+   "t": "La sveglia è già puntata sul domani,\nma stanotte comanda la coperta.\nBuonanotte! Riposa testa e mani:\nla porta dei sogni è già aperta."
+  },
+  {
+   "t": "Grazie, giornata, per ogni fermata:\nquelle allegre e quelle un po' in salita.\nBuonanotte! Adesso sei arrivata,\ne domani si riparte: è la vita."
+  },
+  {
+   "t": "Ultimo annuncio dall'altoparlante:\n«La giornata termina qui: si scende».\nBuonanotte! Anche se è stata pesante,\ndomani una luce nuova si accende."
+  },
+  {
+   "t": "Fischia lontano un treno nella sera:\nchissà chi porta, e dove, e da chi.\nBuonanotte a loro, e una preghiera\npiccola: che arrivino tutti lì."
+  },
+  {
+   "t": "Martedì sera: due vagoni sono a posto,\nla settimana ha preso il suo passo.\nBuonanotte! Niente di storto, niente di nascosto:\nsi dorme tranquilli, senza fracasso.",
+   "g": [
+    "martedì"
+   ]
+  },
+  {
+   "t": "Mercoledì sera: il più è passato,\nda domani il binario va in discesa.\nBuonanotte! Il sonno è meritato,\ne il fine settimana è già in attesa.",
+   "g": [
+    "mercoledì"
+   ]
+  },
+  {
+   "t": "Giovedì sera: ancora una fermata\ne poi si vede il cartello «riposo».\nBuonanotte! La fatica è quasi andata,\ne il venerdì di solito è generoso.",
+   "g": [
+    "giovedì"
+   ]
+  },
+  {
+   "t": "Venerdì sera: il treno della settimana\nentra in stazione e spegne i motori.\nBuonasera! La fatica è già lontana:\ndavanti hai due giorni, e sono i migliori.",
+   "g": [
+    "venerdì"
+   ]
+  },
+  {
+   "t": "Sabato sera, il treno dei racconti:\nsi sta a tavola a lungo, tra amici.\nBuonasera! Stasera non si fanno conti:\nsi contano soltanto i momenti felici.",
+   "g": [
+    "sabato"
+   ]
+  },
+  {
+   "t": "Domenica sera: si prepara la borsa,\nsi punta la sveglia, si stira il vestito.\nBuonanotte! Domani riparte la corsa,\nma il bello di oggi resta custodito.",
+   "g": [
+    "domenica"
+   ]
+  },
+  {
+   "t": "Le nuvole stasera hanno chiuso il sipario:\nle stelle provano dietro, in segreto.\nBuonanotte! Lo spettacolo è in orario\ndomani sera: stanotte, sonno quieto.",
+   "m": [
+    "nuvoloso",
+    "velato"
+   ]
+  },
+  {
+   "t": "Cielo coperto, stasera: la luna\nviaggia nascosta in un vagone chiuso.\nBuonanotte! Ci pensa lei, alla fortuna,\nanche se stanotte non mostra il muso.",
+   "m": [
+    "nuvoloso",
+    "velato"
+   ]
+  },
+  {
+   "t": "Piove, e sui vetri le luci della sera\nsi sciolgono in righe d'oro e d'argento.\nBuonanotte! Sotto una coperta leggera\nla pioggia è il più dolce accompagnamento.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Fuori piove e la notte ha il passo lento,\ndentro c'è luce e odore di minestra.\nBuonasera! È il più bel momento\nper stare a casa, e guardare alla finestra.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Brontola il cielo, stasera, in lontananza:\nè un treno merci carico di tuoni.\nBuonanotte! Tu resta nella stanza:\npassa da solo, e porta giorni buoni.",
+   "m": [
+    "temporale"
+   ]
+  },
+  {
+   "t": "La Via Lattea, stasera, è una ferrovia:\nmille fanali accesi in mezzo al blu.\nBuonanotte! Scegli un treno, e via:\nil macchinista dei sogni sei tu.",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Nebbia stasera: del treno che viene\nsi sente il fischio prima dei fanali.\nBuonanotte! Chi ti vuol bene\narriva sempre, anche senza segnali.",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "Con la neve il mondo abbassa la voce\ne il treno passa lento, ovattato.\nBuonanotte! Stanotte niente è veloce:\nè il tempo giusto per un sonno beato.",
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "Fuori gela, e la notte è lunga e nera;\ndentro, una stufa e un piatto che fuma.\nBuonasera d'inverno! È questa la vera\nricchezza: il caldo, e chi con te lo consuma.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Presto, d'inverno, la sera è già in stazione:\nviaggia sempre un poco in anticipo.\nBuonasera! È una buona occasione\nper stare insieme: ci sto, partecipo.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Il biancospino in fiore, sulla scarpata,\nsaluta il treno della sera che passa.\nBuonanotte! L'aria è profumata\ne ogni pensiero pesante si abbassa.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Le giornate si allungano: il tramonto\nadesso arriva col treno delle otto.\nBuonasera! Chi fa bene il conto\nsa che la luce è un terno al lotto.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Sera d'estate, panchina in stazione:\nun gelato, due chiacchiere, il fresco che arriva.\nBuonasera! È la più bella stagione\nper non fare niente: ogni sera è festiva.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Il notturno d'estate va verso il mare:\nchi ci dorme si sveglia con le onde.\nBuonanotte! Fatti anche tu cullare:\nil sonno ha spiagge lunghe e profonde.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Castagne sul fuoco, vetri appannati,\nil treno della sera è già lontano.\nBuonasera! D'autunno si è fortunati\ncon un camino, e una mano nella mano.",
+   "s": [
+    "autunno"
+   ]
+  },
+  {
+   "t": "Fa buio presto, l'aria sa di legna,\npassa il treno con la luce accesa.\nBuonanotte! L'autunno ce lo insegna:\nanche fermarsi è una bella impresa.",
+   "s": [
+    "autunno"
+   ]
+  }
+ ],
+ "speciali": {
+  "01-01": {
+   "mattina": "Buon anno! È partito adesso un treno\ncon dodici carrozze tutte da riempire.\nMettici il tuo tempo, il tuo sereno\ne le persone che ti fanno fiorire.",
+   "sera": "Primo giorno andato, e che bel viaggio!\nNe restano tanti, tutti da scoprire.\nBuonanotte: all'anno nuovo, coraggio;\na te, buon riposo prima di ripartire."
+  },
+  "01-06": {
+   "mattina": "La Befana quest'anno ha preso il treno:\nla scopa, dice, consuma troppo.\nBuongiorno! Che il tuo calzino sia pieno\ndi dolci, e di carbone neanche un tocco.",
+   "sera": "L'Epifania tutte le feste porta via:\nle carica stasera sull'ultimo treno.\nBuonanotte! Ci resta l'allegria\ndei giorni insieme, e un cuore più sereno."
+  },
+  "02-14": {
+   "mattina": "San Valentino: il treno degli innamorati\nha solo posti a due, vicini vicini.\nBuongiorno a chi si ama da anni, e ai fidanzati:\nun bacio vale più di cento cioccolatini.",
+   "sera": "San Valentino finisce, l'amore no:\nviaggia tutti i giorni, non solo stasera.\nBuonanotte a chi ama! Io lo so:\nè lui il treno che non teme frontiera."
+  },
+  "03-08": {
+   "mattina": "Otto marzo: un treno di mimose\nper tutte le donne, a ogni fermata.\nBuongiorno e grazie per le mille cose\nche fate belle in ogni giornata."
+  },
+  "03-19": {
+   "mattina": "Auguri ai papà, capotreni di casa,\nche tengono il tempo e portano i pesi.\nBuongiorno a voi: che la giornata\nvi renda gli abbracci che avete spesi.",
+   "sera": "Si chiude la festa di tutti i papà:\nmacchinisti di casa, senza divisa.\nBuonanotte a voi! Chi vi ha lo sa:\nsiete la rotaia più dritta e precisa."
+  },
+  "04-21": {
+   "mattina": "Buon compleanno, Roma: che età!\nQuasi tremila, e porti bene gli anni.\nBuongiorno da Termini e da tutta la città:\noggi si festeggia, senza affanni."
+  },
+  "04-25": {
+   "mattina": "È festa oggi, il venticinque aprile:\nbandiere al vento e primavera in fiore.\nBuongiorno! Che sia un giorno gentile,\ndi gite, di ricordi e di buon cuore."
+  },
+  "05-01": {
+   "mattina": "Primo maggio: festa di chi lavora,\ndi chi l'ha fatto e di chi lo farà.\nBuongiorno! Per un giorno, almeno un'ora,\nsi mette a riposo la velocità."
+  },
+  "06-02": {
+   "mattina": "Tre scie nel cielo: verde, bianco e rosso.\nÈ il due giugno, festa dell'Italia intera.\nBuongiorno! Oggi, a più non posso,\nsventoli allegra ogni bandiera."
+  },
+  "06-29": {
+   "mattina": "Oggi Roma festeggia i suoi patroni,\nPietro e Paolo, sotto il cupolone.\nBuongiorno ai romani di tutti i rioni:\noggi si fa festa, è tradizione!"
+  },
+  "08-10": {
+   "sera": "Notte di San Lorenzo: stelle cadenti\ncome scintille di una locomotiva.\nEsprimi un desiderio, a occhi attenti:\nil cielo, stanotte, è una festa viva."
+  },
+  "08-15": {
+   "mattina": "Ferragosto: l'orario dice «festivo»\ne perfino il treno va in vacanza.\nBuongiorno! Oggi l'unico obiettivo\nè stare bene, e in abbondanza.",
+   "sera": "Ferragosto finisce tra fuochi e anguria,\nil treno del ritorno sa di sale.\nBuonanotte! L'estate non ha furia:\nc'è ancora tempo, e il mare non fa male."
+  },
+  "10-02": {
+   "mattina": "Auguri ai nonni! Sono la stazione\ndove ogni nipote si ferma volentieri:\nc'è sempre un dolce, una storia, una lezione\ne il tempo lungo dei giorni di ieri."
+  },
+  "10-03": {
+   "mattina": "È il compleanno del treno italiano:\nNapoli–Portici, ottobre 1839.\nBuongiorno! Ne ha fatta di strada, pian piano,\ne ogni suo fischio ancora ci commuove."
+  },
+  "11-01": {
+   "mattina": "Ognissanti: festa di tutti i nomi,\ndi ogni santo, famoso o sconosciuto.\nBuongiorno! Auguri a chi ha mille soprannomi\ne a chiunque, oggi, meriti un saluto."
+  },
+  "11-02": {
+   "mattina": "Oggi il pensiero prende un treno lento\ne va a trovare chi non è più qui.\nUn fiore, una luce, un ricordo contento:\nchi abbiamo amato ci accompagna così."
+  },
+  "11-11": {
+   "mattina": "A San Martino ogni mosto è vino:\ncastagne al fuoco e botti da assaggiare.\nBuongiorno! E se spunta un solicino\nè la sua estate: lasciati scaldare."
+  },
+  "12-08": {
+   "mattina": "Otto dicembre: l'albero si accende,\nil treno del Natale già si attende.\nBuongiorno! La casa si veste di luci\ne ogni stanza profuma di dolci.",
+   "sera": "Stasera l'albero ha tutte le luci accese\ne sotto, in miniatura, gira un trenino.\nBuonanotte! Comincia il più bel mese:\nquello che fa tornare ognuno bambino."
+  },
+  "12-13": {
+   "mattina": "Santa Lucia: «il giorno più corto che ci sia»,\ne il treno accende i fari già al mattino.\nBuongiorno! Porta luce a chi è per via:\nbasta un sorriso, anche piccolino."
+  },
+  "12-24": {
+   "mattina": "Vigilia: il treno più atteso dell'anno\nè già partito e arriva stanotte.\nPorta gli abbracci di chi ci sta accanto\ne luci accese fino a mezzanotte.",
+   "sera": "È la notte più lunga da aspettare:\nil treno dei doni è quasi in stazione.\nBuonanotte ai bambini, e a chi sa restare\nbambino un po', con il cuore in emozione."
+  },
+  "12-25": {
+   "mattina": "Buon Natale! Stanotte un treno speciale\nha fatto fermata a ogni casa del mondo:\nha lasciato la pace, che non fa mai male,\ne un bene che viaggia, profondo profondo.",
+   "sera": "Natale finisce, ma resta in stazione\nil treno dei giorni passati insieme.\nBuonanotte, con tutta l'emozione\ndi chi ha vicino chi gli vuole bene."
+  },
+  "12-26": {
+   "mattina": "Santo Stefano: treno degli avanzi,\ndei parenti e delle tombolate.\nBuongiorno! Si va piano, senza slanci:\nsono le feste, vanno gustate.",
+   "sera": "Le feste rallentano, il treno pure:\navanzi buoni, giochi, un film sul divano.\nBuonanotte! Sono le sere più sicure:\nquelle in cui il tempo va per mano."
+  },
+  "12-31": {
+   "mattina": "Ultimo giorno: l'anno fa i bagagli\ne aspetta il treno di mezzanotte.\nSalutalo bene, con tutti i suoi sbagli:\nci ha portati fin qui, a questa notte.",
+   "sera": "Tra poco fischia il treno di mezzanotte:\nscende l'anno vecchio, sale quello nuovo.\nBuona fine e buon principio, stanotte:\nche l'anno che arriva sia un viaggio buono."
+  },
+  "carnevale": {
+   "mattina": "Martedì grasso: il treno si è mascherato,\nil capostazione ha il naso da pagliaccio.\nBuongiorno! Oggi ogni scherzo è perdonato:\ncoriandoli, frappe e un bell'abbraccio."
+  },
+  "mamma": {
+   "mattina": "Auguri, oggi, a tutte le mamme:\nil primo capotreno della vita.\nTengono accese, in casa, le fiamme\ndel bene, anche quando è in salita."
+  },
+  "ora-legale": {
+   "sera": "Stanotte torna l'ora legale: avanti\nle lancette, e addio a un'ora di cuscino.\nBuonanotte! In cambio, sere più brillanti\ne un tramonto che arriva più pianino."
+  },
+  "ora-solare": {
+   "sera": "Stanotte torna l'ora solare: indietro\nle lancette, e un'ora in più sotto il piumone.\nBuonanotte! La luna, dietro il vetro,\napprova, e spegne piano il suo lampione."
+  },
+  "palme": {
+   "mattina": "Domenica delle Palme: un rametto d'ulivo\nviaggia oggi su ogni treno, in segno di pace.\nBuongiorno! Che resti verde e vivo\nil bene tra noi: è quello che più piace."
+  },
+  "pasqua": {
+   "mattina": "Buona Pasqua! Suonano le campane\nlungo i binari, di paese in paese.\nIl treno oggi porta uova e pane\ne una speranza nuova, senza pretese.",
+   "sera": "La Pasqua si chiude con dolcezza:\ncolomba, cioccolato, uova aperte.\nBuonanotte! Rimane una carezza\ndi pace: è la più bella delle offerte."
+  },
+  "pasquetta": {
+   "mattina": "Pasquetta: treno per la campagna,\ncestino pronto e tovaglia a quadretti.\nBuongiorno! Oggi chi va non si lagna:\nsi mangia sull'erba, tra amici e progetti."
+  }
+ }
+}

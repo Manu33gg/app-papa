@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14201d">
+<title>Le app di papà</title>
+<link rel="icon" href="buongiorno/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#2a3b52 0%,#14201d 60%,#0d1412 100%);color:#fffaf0;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,5vw,56px) 18px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.2rem,7vw,3.6rem);margin:.2em 0 .1em;text-align:center}
+p.sotto{margin:0 0 clamp(24px,5vw,44px);font-size:1.15rem;opacity:.85;text-align:center}
+.griglia{display:grid;gap:20px;width:min(980px,100%);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+a.tile{display:flex;flex-direction:column;gap:12px;min-height:220px;padding:28px;border-radius:26px;text-decoration:none;color:inherit;position:relative;overflow:hidden;border:1px solid #ffffff22;transition:transform .2s ease}
+a.tile:focus-visible{outline:4px solid #f6d365;outline-offset:3px}
+a.tile:hover{transform:translateY(-3px)}
+.bg{background:linear-gradient(150deg,#f9d9a8 0%,#f2a27c 55%,#c9644f 100%);color:#2a1d17}
+.ar{background:linear-gradient(150deg,#1f2c27 0%,#14201d 60%,#0b1210 100%);color:#f2ffe0}
+.tile .icona{font-size:3rem;line-height:1}
+.tile strong{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2rem}
+.tile span{font-size:1.1rem;line-height:1.45}
+.tile em{margin-top:auto;font-style:normal;font-weight:700;font-size:1.1rem}
+.ar em{color:#d6ff6b}
+.tile .vivo{white-space:pre-line;align-self:flex-start;font-size:1.05rem;font-weight:650;line-height:1.35;padding:8px 12px;border-radius:12px;background:#ffffff59}
+.ar .vivo{background:#d6ff6b1c;color:#eaffc2}
+.bg.foto{background-size:cover;background-position:center 62%;color:#2a1d17}
+.bg.foto .vivo{background:#ffffffa6}
+footer{margin-top:auto;padding-top:36px;font-size:.95rem;opacity:.7;text-align:center;max-width:640px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){a.tile{transition:none}}
+</style>
+</head>
+<body>
+<h1>Le app di papà</h1>
+<p class="sotto">Scegli cosa aprire. Ogni giorno le prepara una squadra di intelligenze artificiali.</p>
+<div class="griglia">
+  <a class="tile bg" href="buongiorno/">
+    <div class="icona">☀️</div>
+    <strong>Buongiorno</strong>
+    <span>L'immagine del mattino e della sera, scritta e disegnata dalle AI in gara: santo del giorno, meteo e dediche per chi vuoi.</span>
+    <small class="vivo" id="vivoB" hidden></small>
+    <em>Apri il Buongiorno →</em>
+  </a>
+  <a class="tile ar" href="arena/">
+    <div class="icona">🏟️</div>
+    <strong>Arena AI</strong>
+    <span>Claude, Grok e le altre AI si sfidano in borsa con soldi finti: chi batte il mercato, mese dopo mese?</span>
+    <small class="vivo" id="vivoA" hidden></small>
+    <em>Apri l'Arena →</em>
+  </a>
+</div>
+<footer>L'Arena è una simulazione con soldi finti e non è consulenza finanziaria. Il Buongiorno non manda niente da solo: l'invio parte solo quando lo tocchi tu.</footer>
+<script src="config.js"></script>
+<script>
+// Riquadri con i dati del giorno (idea di Grok): santo, meteo e foto del Buongiorno; chi è in testa nell'Arena.
+(async()=>{
+ const cfg=window.APP_CONFIG||{},ls=k=>{try{return localStorage.getItem(k)||''}catch{return''}};
+ const pulisci=u=>(u||'').trim().replace(/\/+$/,'').replace(/\/(buongiorno|arena)$/,'');
+ const remotoB=(()=>{const u=pulisci(ls('buongiorno-dati')||cfg.datiBuongiorno);return u?(/\/data\/buongiorno$/.test(u)?u+'/':u+'/data/buongiorno/')+'oggi.json':''})();
+ const remotoA=(()=>{const u=pulisci(ls('arena-dati')||cfg.datiArena);return u?(/\/data\/arena$/.test(u)?u+'/arena.json':/arena\.json$/.test(u)?u:u+'/data/arena/arena.json'):''})();
+ async function leggi(urls){for(const u of [...new Set(urls.filter(Boolean))]){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j)return{j,u:r.url||u}}}catch{}}return{}}
+ const oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date());
+ const pct=n=>(n>0?'+':n<0?'−':'')+new Intl.NumberFormat('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1}).format(Math.abs(n))+'%';
+ const [b,a]=await Promise.all([leggi([remotoB,new URL('data/buongiorno/oggi.json',location.href).href]),leggi([remotoA,new URL('data/arena/arena.json',location.href).href])]);
+ if(b.j&&b.j.data===oggi){const d=b.j,m=d.meteo,g=m&&(d.momento==='sera'?m.domani:m.oggi),e=document.getElementById('vivoB');
+  const parti=[d.santo&&d.santo.principale,g&&(m.citta+(d.momento==='sera'?' domani ':' ')+g.min+'–'+g.max+' °C')].filter(Boolean);
+  if(parti.length){e.textContent=(d.momento==='sera'?'Stasera: ':'Oggi: ')+parti.join(' · ');e.hidden=false}
+  const v=(d.candidati||[]).find(c=>c.id===d.vincitore)||(d.candidati||[])[0];
+  if(v&&v.immagine){const src=new URL(v.immagine,b.u).href,img=new Image(),t=document.querySelector('.tile.bg');img.onload=()=>{t.style.backgroundImage='linear-gradient(160deg,rgba(255,241,216,.95) 0%,rgba(255,236,206,.8) 48%,rgba(255,226,190,.3) 100%),url("'+src+'")';t.classList.add('foto')};img.src=src}}
+ if(a.j&&Array.isArray(a.j.leghe)){const e=document.getElementById('vivoA');
+  if(a.j.in_attesa)e.textContent='La gara comincia con il primo giro serale';
+  else e.textContent=a.j.leghe.map(l=>{const t=(l.giocatori||[]).filter(x=>x.tipo!=='benchmark'&&x.attivo!==false).sort((x,y)=>(y.rendimento_pct||0)-(x.rendimento_pct||0))[0];return t?l.nome+': in testa '+t.nome+' '+pct(t.rendimento_pct||0):''}).filter(Boolean).join('\n');
+  if(a.j.esempio)e.textContent='';if(e.textContent)e.hidden=false}
+})();
+</script>
+</body>
+</html>

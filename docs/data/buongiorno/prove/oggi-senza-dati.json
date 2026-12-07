@@ -1,0 +1,95 @@
+{
+ "versione": 2,
+ "generato_il": "2026-12-06T05:06:01+01:00",
+ "data": "2026-12-06",
+ "momento": "mattina",
+ "saluto": "Buongiorno",
+ "etichetta_giorno": "Domenica 6 dicembre",
+ "santo": {
+  "principale": "San Nicola di Bari",
+  "altri": [
+   "Sant'Asella"
+  ],
+  "nomi": [
+   "Nicola",
+   "Nicoletta",
+   "Nicolò"
+  ],
+  "fonte": "calendario"
+ },
+ "ricorrenze": [
+  {
+   "nome": "Seconda domenica di Avvento",
+   "tipo": "religiosa"
+  }
+ ],
+ "meteo": null,
+ "luna": {
+  "fase": "Luna calante",
+  "illuminazione": 0.073,
+  "eta_giorni": 26.96,
+  "emoji": "🌘"
+ },
+ "stagione": "autunno",
+ "vincitore": "c1",
+ "candidati": [
+  {
+   "id": "c1",
+   "autore": "riserva",
+   "nome_autore": "Riserva di Claude",
+   "modello": "testi preparati",
+   "tipo": "rima",
+   "titolo": "Il binario dei sogni",
+   "testo": "Tra rotaie e primo sole parte il giorno piano piano,\nche ogni sogno trovi il suo binario e ti prenda per mano.",
+   "stile": "affettuoso",
+   "emoji": "😊",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ],
+   "immagine": null,
+   "punteggio": null,
+   "voti": null,
+   "commento": null
+  },
+  {
+   "id": "c2",
+   "autore": "riserva",
+   "nome_autore": "Riserva di Claude",
+   "modello": "testi preparati",
+   "tipo": "rima",
+   "titolo": "In carrozza",
+   "testo": "Il caffè fischia come un capotreno:\nsi parte! E chi sorride viaggia sereno.",
+   "stile": "spiritoso",
+   "emoji": "🌅",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ],
+   "immagine": null,
+   "punteggio": null,
+   "voti": null,
+   "commento": null
+  }
+ ],
+ "gara": {
+  "concorrenti": [],
+  "giudici": [],
+  "riassunto": ""
+ },
+ "costi_stimati_usd": 0,
+ "archivio": [
+  {
+   "data": "2026-12-06",
+   "momento": "mattina",
+   "file": "archivio/2026-12-06-mattina.json"
+  }
+ ],
+ "santo_domani": null,
+ "nato": null,
+ "tema": "treni"
+}

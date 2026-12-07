@@ -1,0 +1,82 @@
+{
+ "versione": 1,
+ "generato_il": "2026-12-06T05:06:01+01:00",
+ "data": "2026-12-06",
+ "momento": "mattina",
+ "saluto": "Buongiorno",
+ "etichetta_giorno": "Domenica 6 dicembre",
+ "santo": {
+  "principale": "San Nicola",
+  "altri": [],
+  "nomi": [
+   "Nicola",
+   "Nicoletta"
+  ],
+  "fonte": "calendario"
+ },
+ "ricorrenze": [
+  {
+   "nome": "Seconda domenica di Avvento",
+   "tipo": "religiosa"
+  }
+ ],
+ "meteo": null,
+ "luna": {
+  "fase": "Luna calante",
+  "illuminazione": 0.073,
+  "eta_giorni": 26.96,
+  "emoji": "🌘"
+ },
+ "stagione": "autunno",
+ "vincitore": "c1",
+ "candidati": [
+  {
+   "id": "c1",
+   "autore": "riserva",
+   "nome_autore": "Riserva di Claude",
+   "modello": "testi preparati",
+   "tipo": "pensiero",
+   "titolo": "La gentilezza",
+   "testo": "La gentilezza del mattino è contagiosa: un sorriso al bar, un grazie in più. Oggi proviamo a farla girare.",
+   "stile": "saggio",
+   "emoji": "😊",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ],
+   "immagine": "sfondi/mattina-03-caffe-davanzale.jpg",
+   "punteggio": null,
+   "voti": null,
+   "commento": null
+  },
+  {
+   "id": "c2",
+   "autore": "riserva",
+   "nome_autore": "Riserva di Claude",
+   "modello": "testi preparati",
+   "tipo": "poesia",
+   "titolo": "Piano piano",
+   "testo": "Il giorno apre gli occhi\nsenza fretta, come noi.\nLasciamogli il tempo\ndi diventare bello.",
+   "stile": "sereno",
+   "emoji": "🌅",
+   "palette": [
+    "#FFD8B1",
+    "#F28C6B",
+    "#3D405B",
+    "#FFF9F1"
+   ],
+   "immagine": "sfondi/mattina-04-mare-alba.jpg",
+   "punteggio": null,
+   "voti": null,
+   "commento": null
+  }
+ ],
+ "gara": {
+  "concorrenti": [],
+  "giudici": [],
+  "riassunto": ""
+ },
+ "costi_stimati_usd": 0
+}

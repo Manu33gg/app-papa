@@ -1,0 +1,834 @@
+{
+ "id": "2026-12-07",
+ "numero": 1,
+ "preparato_alle": "2026-12-07T11:31:25+01:00",
+ "chiuso_alle": "2026-12-07T12:03:44+01:00",
+ "chiuso_t": 1796641424,
+ "foglio_sha256": "a512e17c0e034f7d085b5332349fc04a800cdebfde534bc1bcb46567b7286005",
+ "ordine_raccolta": [
+  "claude",
+  "gpt",
+  "gemini",
+  "grok"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia10k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto quasi tutto investito in azioni di tutto il mondo, come l'indice da battere, ma con meno peso sui giganti tecnologici e più peso su sanità, aziende che pagano buoni dividendi, Europa e difesa, cioè le parti del mercato che in questi mesi tengono meglio. Un quarto del conto resta sul classico fondo mondiale, così non resto troppo indietro se i tecnologici rimbalzano.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 19,
+       "motivo": "È la base del conto: un fondo con le Borse dei Paesi sviluppati, per restare agganciato al mercato se i tecnologici rimbalzano.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 2463.54,
+       "id": "2026-12-07/italia10k/claude/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDEW.MI",
+       "modo": "quantita",
+       "valore": 21,
+       "motivo": "Le 500 grandi aziende americane tutte con lo stesso peso: Nvidia e gli altri giganti contano poco e il fondo è vicino ai massimi dell'anno.",
+       "nome": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
+       "stima": 2386.02,
+       "id": "2026-12-07/italia10k/claude/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "VHYL.MI",
+       "modo": "quantita",
+       "valore": 23,
+       "motivo": "Oltre 2.000 aziende di tutto il mondo che pagano dividendi alti (banche, farmaci, energia, consumi): reggono meglio quando la tecnologia scende.",
+       "nome": "Vanguard FTSE All-World High Dividend Yield UCIT",
+       "stima": 1943.04,
+       "id": "2026-12-07/italia10k/claude/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 19,
+       "motivo": "La sanità è il settore più forte degli ultimi tre mesi (+19,6%) ed è sui massimi: è il rifugio di chi esce dai tecnologici.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 1198.71,
+       "id": "2026-12-07/italia10k/claude/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "MEUD.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Le 600 maggiori aziende europee: poca tecnologia, prezzi vicini ai massimi e nessuna dipendenza dal dollaro.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 975.3,
+       "id": "2026-12-07/italia10k/claude/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 14,
+       "motivo": "La difesa è ripartita (+11,2% in un mese) con le tensioni in Medio Oriente e in Ucraina e le spese militari in aumento.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 753.62,
+       "id": "2026-12-07/italia10k/claude/6"
+      }
+     ],
+     "scartati": []
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Metà del conto va sull'indice mondiale, così non mi allontano troppo dal mercato. L'altra metà va su settori e aziende solide che oggi si muovono meglio dell'indice, lasciando un po' di liquidità per eventuali ribassi.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "importo",
+       "valore": 5000.0,
+       "motivo": "La base del conto: segue tutte le borse del mondo.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 5000.0,
+       "id": "2026-12-07/italia10k/grok/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.MI",
+       "modo": "importo",
+       "valore": 1500.0,
+       "motivo": "La salute è ai massimi dell'anno e regge bene quando la tecnologia scende.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 1500.0,
+       "id": "2026-12-07/italia10k/grok/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "importo",
+       "valore": 1200.0,
+       "motivo": "Aziende con conti solidi, più tranquille nei momenti difficili.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 1200.0,
+       "id": "2026-12-07/italia10k/grok/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "MEUD.MI",
+       "modo": "importo",
+       "valore": 1000.0,
+       "motivo": "L'Europa sta andando meglio dell'America ed è vicina ai massimi.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 1000.0,
+       "id": "2026-12-07/italia10k/grok/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENEL.MI",
+       "modo": "importo",
+       "valore": 600.0,
+       "motivo": "Energia stabile, in salita e con un buon dividendo.",
+       "nome": "Enel SpA",
+       "stima": 600.0,
+       "id": "2026-12-07/italia10k/grok/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "importo",
+       "valore": 500.0,
+       "motivo": "La difesa europea cresce: +15% nell'ultimo mese.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 500.0,
+       "id": "2026-12-07/italia10k/grok/6"
+      }
+     ],
+     "scartati": []
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Costruisco un portafoglio diversificato senza leva, privilegiando aziende di qualità e settori che stanno dimostrando maggiore forza rispetto a VWCE, senza inseguire eccessivamente i rialzi. Investo circa il 95% del capitale ai prezzi indicati, conservando il resto per eventuali opportunità e variazioni dei prezzi all'apertura.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "quantita",
+       "valore": 36,
+       "motivo": "Le aziende di qualità rappresentano una buona base del portafoglio e negli ultimi tre mesi hanno superato nettamente VWCE.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 2904.48,
+       "id": "2026-12-07/italia10k/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "MEUD.MI",
+       "modo": "quantita",
+       "valore": 6,
+       "motivo": "Il mercato europeo mostra maggiore solidità recente rispetto a quello americano.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 1950.6,
+       "id": "2026-12-07/italia10k/gpt/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 32,
+       "motivo": "La sanità combina caratteristiche difensive con una crescita del 19,6% negli ultimi tre mesi.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 2018.88,
+       "id": "2026-12-07/italia10k/gpt/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 20,
+       "motivo": "Il settore della difesa mostra una forte accelerazione nell'ultimo mese.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 1076.6,
+       "id": "2026-12-07/italia10k/gpt/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "TDIV.MI",
+       "modo": "quantita",
+       "valore": 20,
+       "motivo": "Le aziende selezionate per i dividendi diversificano il portafoglio e riducono la dipendenza dalla tecnologia.",
+       "nome": "VanEck Morningstar Developed Markets Dividend Le",
+       "stima": 1135.6,
+       "id": "2026-12-07/italia10k/gpt/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "quantita",
+       "valore": 8,
+       "motivo": "La sicurezza informatica mostra una forza eccezionale, ma limito l'investimento perché il recente rialzo aumenta il rischio di correzione.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 412.0,
+       "id": "2026-12-07/italia10k/gpt/6"
+      }
+     ],
+     "scartati": []
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Creazione di un portafoglio solido focalizzato sul mercato azionario globale, con un sovrappeso tattico sull'Europa per la sua forza relativa e un'esposizione all'oro come protezione contro la volatilità.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "importo",
+       "valore": 5000.0,
+       "motivo": "Fornisce un'ampia diversificazione globale e funge da nucleo stabile del portafoglio.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 5000.0,
+       "id": "2026-12-07/italia10k/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "MEUD.MI",
+       "modo": "importo",
+       "valore": 2000.0,
+       "motivo": "Aggiunge un sovrappeso strategico sulle azioni europee che stanno dimostrando maggiore solidità.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 2000.0,
+       "id": "2026-12-07/italia10k/gemini/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "CSSPX.MI",
+       "modo": "importo",
+       "valore": 1500.0,
+       "motivo": "Sfrutta il recente calo dell'S&P 500 per acquistare il mercato americano a prezzi più convenienti.",
+       "nome": "iShares Core S&P 500 UCITS ETF USD (Acc)",
+       "stima": 1500.0,
+       "id": "2026-12-07/italia10k/gemini/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SGLD.MI",
+       "modo": "importo",
+       "valore": 1500.0,
+       "motivo": "Inserisce una componente difensiva decorrelata per mitigare eventuali discese repentine dell'azionario.",
+       "nome": "Invesco Physical Gold ETC",
+       "stima": 1500.0,
+       "id": "2026-12-07/italia10k/gemini/4"
+      }
+     ],
+     "scartati": []
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 14,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 19%.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 1815.24,
+       "id": "2026-12-07/italia10k/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "MEUD.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Lo tengono 4 AI su 4: nei loro conti pesa in media il 15%.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 1625.5,
+       "id": "2026-12-07/italia10k/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "quantita",
+       "valore": 7,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 12%.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 1182.16,
+       "id": "2026-12-07/italia10k/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 19,
+       "motivo": "Lo tengono 3 AI su 4: nei loro conti pesa in media il 12%.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 1198.71,
+       "id": "2026-12-07/italia10k/squadra/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "quantita",
+       "valore": 13,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 10%.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 1048.84,
+       "id": "2026-12-07/italia10k/squadra/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDEW.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 6%.",
+       "nome": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
+       "stima": 568.1,
+       "id": "2026-12-07/italia10k/squadra/6"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "VHYL.MI",
+       "modo": "quantita",
+       "valore": 6,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 5%.",
+       "nome": "Vanguard FTSE All-World High Dividend Yield UCIT",
+       "stima": 506.88,
+       "id": "2026-12-07/italia10k/squadra/7"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 8,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 5%.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 430.64,
+       "id": "2026-12-07/italia10k/squadra/8"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SGLD.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 4%.",
+       "nome": "Invesco Physical Gold ETC",
+       "stima": 332.83,
+       "id": "2026-12-07/italia10k/squadra/9"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "TDIV.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 3%.",
+       "nome": "VanEck Morningstar Developed Markets Dividend Le",
+       "stima": 283.9,
+       "id": "2026-12-07/italia10k/squadra/10"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENEL.MI",
+       "modo": "quantita",
+       "valore": 15,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 2%.",
+       "nome": "Enel SpA",
+       "stima": 149.31,
+       "id": "2026-12-07/italia10k/squadra/11"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 1%.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 111.28,
+       "id": "2026-12-07/italia10k/squadra/12"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 1%.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 103.0,
+       "id": "2026-12-07/italia10k/squadra/13"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "importo",
+       "valore": 1531.7,
+       "motivo": "Lancio della monetina: compro.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 1531.7,
+       "id": "2026-12-07/italia10k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "percentuale",
+       "valore": 100,
+       "motivo": "Compro tutto il mercato e lo tengo: sono il metro di paragone.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 10000.0,
+       "id": "2026-12-07/italia10k/indice/1"
+      }
+     ],
+     "scartati": []
+    }
+   },
+   "italia1k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stessa idea del conto grande, in piccolo: azioni solide e ben distribuite, pochi giganti tecnologici e un'azione italiana tranquilla come Enel. Qui la leva è permessa ma per ora non la uso: con le banche centrali che decidono proprio in questi giorni il mercato può strappare da una parte o dall'altra, e in quei casi i prodotti a leva fanno perdere in fretta.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Base del conto: le Borse dei Paesi sviluppati in un solo fondo, per non staccarmi troppo dall'indice da battere.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 259.32,
+       "id": "2026-12-07/italia1k/claude/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDEW.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Aziende americane tutte con lo stesso peso: così dipendo poco da Nvidia e dagli altri colossi.",
+       "nome": "Xtrackers S&P 500 Equal Weight UCITS ETF 1C",
+       "stima": 227.24,
+       "id": "2026-12-07/italia1k/claude/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "VHYL.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Aziende di tutto il mondo con dividendi alti, più stabili nelle fasi nervose.",
+       "nome": "Vanguard FTSE All-World High Dividend Yield UCIT",
+       "stima": 253.44,
+       "id": "2026-12-07/italia1k/claude/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Sanità mondiale: il settore più forte degli ultimi mesi, sui massimi dell'anno.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 126.18,
+       "id": "2026-12-07/italia1k/claude/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Una piccola quota sulla difesa, tornata a salire nell'ultimo mese.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 53.83,
+       "id": "2026-12-07/italia1k/claude/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENEL.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Enel, grande azienda italiana dell'energia: titolo tranquillo, salito dell'11,8% in tre mesi, che fa da parte europea di questo conto.",
+       "nome": "Enel SpA",
+       "stima": 49.77,
+       "id": "2026-12-07/italia1k/claude/6"
+      }
+     ],
+     "scartati": []
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Metà del conto va sull'indice mondiale di riferimento e il resto su alcune aziende italiane e settori forti. Al primo giro non uso prodotti a leva, perché la volatilità è alta.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "importo",
+       "valore": 500.0,
+       "motivo": "La base del conto: segue tutte le borse del mondo.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 500.0,
+       "id": "2026-12-07/italia1k/grok/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.MI",
+       "modo": "importo",
+       "valore": 150.0,
+       "motivo": "La salute è il settore più forte degli ultimi tre mesi.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 150.0,
+       "id": "2026-12-07/italia1k/grok/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENEL.MI",
+       "modo": "importo",
+       "valore": 120.0,
+       "motivo": "Energia stabile, in salita e con un buon dividendo.",
+       "nome": "Enel SpA",
+       "stima": 120.0,
+       "id": "2026-12-07/italia1k/grok/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "importo",
+       "valore": 110.0,
+       "motivo": "La difesa europea cresce: +15% nell'ultimo mese.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 110.0,
+       "id": "2026-12-07/italia1k/grok/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "G.MI",
+       "modo": "importo",
+       "valore": 90.0,
+       "motivo": "Un'assicurazione solida che tiene bene nei momenti difficili.",
+       "nome": "Assicurazioni Generali S.p.A.",
+       "stima": 90.0,
+       "id": "2026-12-07/italia1k/grok/5"
+      }
+     ],
+     "scartati": []
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Adotto una strategia più aggressiva, concentrandomi sui settori con maggiore forza relativa e aggiungendo una piccola protezione contro ulteriori ribassi americani. Evito inizialmente la leva tripla e mantengo circa il 7% di liquidità, perché l'obiettivo è battere il mercato con continuità e non attraverso una singola scommessa.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Mantengo una base diversificata di aziende di qualità per limitare il rischio complessivo.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 242.04,
+       "id": "2026-12-07/italia1k/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "La sanità presenta una tendenza positiva su tutti i principali periodi osservati.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 252.36,
+       "id": "2026-12-07/italia1k/gpt/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "La difesa sta mostrando una forza crescente anche mentre altri settori rallentano.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 215.32,
+       "id": "2026-12-07/italia1k/gpt/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Dedico una quota significativa ma limitata al settore con la maggiore forza relativa del foglio.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 154.5,
+       "id": "2026-12-07/italia1k/gpt/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XSPS.MI",
+       "modo": "quantita",
+       "valore": 12,
+       "motivo": "Introduco una piccola protezione inversa giornaliera contro ulteriori ribassi dello S&P 500, da rivalutare al prossimo giro.",
+       "nome": "Xtrackers S&P 500 Inverse Daily Swap UCITS ETF 1",
+       "stima": 65.08,
+       "id": "2026-12-07/italia1k/gpt/5"
+      }
+     ],
+     "scartati": []
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Approccio più aggressivo che combina una base azionaria globale con due ETF a leva, puntando sul rimbalzo del settore tech USA e sul trend positivo del mercato europeo.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "importo",
+       "valore": 500.0,
+       "motivo": "Garantisce la copertura di base globale per non allontanarsi troppo dall'andamento del benchmark.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 500.0,
+       "id": "2026-12-07/italia1k/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "QQQ3.MI",
+       "modo": "importo",
+       "valore": 300.0,
+       "motivo": "Investimento a leva 3x sul Nasdaq per capitalizzare in modo aggressivo su un probabile rimbalzo tecnologico.",
+       "nome": "WisdomTree NASDAQ 100 3x Daily Leveraged",
+       "stima": 300.0,
+       "id": "2026-12-07/italia1k/gemini/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "3EUL.MI",
+       "modo": "importo",
+       "valore": 200.0,
+       "motivo": "Sfrutta la leva sull'Euro Stoxx 50 per spingere i rendimenti legati al buon momento delle borse europee.",
+       "nome": "WisdomTree EURO STOXX 50 3x Daily Leveraged",
+       "stima": 200.0,
+       "id": "2026-12-07/italia1k/gemini/3"
+      }
+     ],
+     "scartati": []
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 19%.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 129.66,
+       "id": "2026-12-07/italia1k/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tengono 3 AI su 4: nei loro conti pesa in media il 13%.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 126.18,
+       "id": "2026-12-07/italia1k/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 12%.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 168.88,
+       "id": "2026-12-07/italia1k/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 7%.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 53.83,
+       "id": "2026-12-07/italia1k/squadra/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "VHYL.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 6%.",
+       "nome": "Vanguard FTSE All-World High Dividend Yield UCIT",
+       "stima": 84.48,
+       "id": "2026-12-07/italia1k/squadra/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 6%.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 80.68,
+       "id": "2026-12-07/italia1k/squadra/6"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "3EUL.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 5%.",
+       "nome": "WisdomTree EURO STOXX 50 3x Daily Leveraged",
+       "stima": 54.4,
+       "id": "2026-12-07/italia1k/squadra/7"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENEL.MI",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 4%.",
+       "nome": "Enel SpA",
+       "stima": 39.82,
+       "id": "2026-12-07/italia1k/squadra/8"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 4%.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 51.5,
+       "id": "2026-12-07/italia1k/squadra/9"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XSPS.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 2%.",
+       "nome": "Xtrackers S&P 500 Inverse Daily Swap UCITS ETF 1",
+       "stima": 16.27,
+       "id": "2026-12-07/italia1k/squadra/10"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "ENI.MI",
+       "modo": "importo",
+       "valore": 215.63,
+       "motivo": "Lancio della monetina: compro.",
+       "nome": "Eni S.p.A.",
+       "stima": 215.63,
+       "id": "2026-12-07/italia1k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "percentuale",
+       "valore": 100,
+       "motivo": "Compro tutto il mercato e lo tengo: sono il metro di paragone.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 1000.0,
+       "id": "2026-12-07/italia1k/indice/1"
+      }
+     ],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "I soldi stanno uscendo dai colossi dell'intelligenza artificiale: venerdì Nvidia ha perso il 7,8% e l'indice americano S&P 500 l'1,5%, eppure la maggior parte delle azioni è salita, sanità e aziende da dividendo sono vicine ai massimi dell'anno e la difesa è ripartita. La settimana ruota attorno a mercoledì sera, quando è atteso un rialzo dei tassi americani di un quarto di punto contro l'inflazione (nonostante i 6.000 posti di lavoro persi a novembre); giovedì arrivano i dati sui prezzi negli USA e il 17 dicembre toccherà probabilmente alla BCE. Mi aspetto giornate nervose e penso che lo spostamento verso i settori più solidi continui; il pericolo è un rimbalzo improvviso dei tecnologici, come quello di fine novembre.",
+   "grok": "L'Europa è tranquilla e vicina ai massimi, mentre l'America e soprattutto la tecnologia e i chip restano deboli dopo il calo di venerdì. Salute, aziende di qualità, difesa ed energia elettrica stanno andando meglio del resto: mi aspetto ancora alti e bassi, con i settori più solidi favoriti.",
+   "gpt": "I dati del foglio mostrano un mercato americano in difficoltà, soprattutto nella tecnologia, con rendimenti obbligazionari elevati e volatilità ancora significativa. Sanità, difesa, sicurezza informatica ed Europa mostrano invece una forza superiore al mercato globale. Mi aspetto che questa rotazione possa continuare, pur considerando il rischio di un improvviso recupero americano.",
+   "gemini": "I mercati mostrano una rotazione settoriale: il settore tecnologico statunitense soffre e subisce storni significativi dai massimi, mentre le piazze europee evidenziano una maggiore resilienza. Mi aspetto che l'Europa continui a tenere nel breve termine, ma ritengo utile sfruttare i ribassi in America per posizionarsi in vista di un potenziale rimbalzo."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "06ec88b296ec65bfac81438a760b2b476f587adc7411de177600f38faba3de86",
+    "sigillata_alle": "2026-12-07T12:00:48+01:00",
+    "fonte": "istanza separata di Claude (ha letto solo il suo foglio; busta sigillata prima di leggere le risposte delle altre AI, che avevano già ricevuto il loro foglio)",
+    "modello": "Claude Fable 5.2"
+   },
+   "grok": {
+    "sha256": "281cc633fdb12eb2e0edecc593a7b3ee60da430824dd35ef7a502fa89df7e7d1",
+    "sigillata_alle": "2026-12-07T12:03:08+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot «Arena» (foglio incollato come testo; copiato il blocco JSON selezionandolo)",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "8b8994827c8f40addb99302bb770fc9113cc0dd3d515e4673a00ad461c8f9b1a",
+    "sigillata_alle": "2026-12-07T12:01:41+01:00",
+    "fonte": "app ChatGPT sul PC di Manu, chat nuova in modalità Chat (foglio incollato come testo, diventato allegato; copiato il blocco JSON con il suo tasto Copia)",
+    "modello": "GPT-6 Luna (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "5274e5db5de85b82e100167cf28e14783d45bd5267c5631f22e22e8b00db29b0",
+    "sigillata_alle": "2026-12-07T12:02:26+01:00",
+    "fonte": "app Gemini sul PC di Manu, chat nuova (foglio incollato come testo; copiato il blocco JSON con il suo tasto Copia)",
+    "modello": "Gemini Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "sha256": "9623cf4dfc9933c5e028cf18ff3ee1c5f9c8a1110b3832e4ec7e9477a28d74f9"
+ }
+}

@@ -1,0 +1,818 @@
+[
+ {
+  "file": "01-mattina-sereno-inverno-roma-pini.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Alta velocità tra i pini, brina",
+  "speciale": null,
+  "palette": [
+   "#55514D",
+   "#D4E1EA",
+   "#AA907C",
+   "#303231",
+   "#A6C2DE"
+  ]
+ },
+ {
+  "file": "02-mattina-sereno-inverno-dolomiti.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Regionale sotto le Dolomiti innevate",
+  "speciale": null,
+  "palette": [
+   "#01458C",
+   "#438ED2",
+   "#015EAF",
+   "#5F7A9D",
+   "#C9CDD9"
+  ]
+ },
+ {
+  "file": "03-mattina-sereno-primavera-toscana.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Vapore tra cipressi e papaveri",
+  "speciale": null,
+  "palette": [
+   "#6A6334",
+   "#85B8E5",
+   "#3C3E20",
+   "#91783F",
+   "#BCDDF3"
+  ]
+ },
+ {
+  "file": "04-mattina-sereno-primavera-stazione.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Littorina in stazione col glicine",
+  "speciale": null,
+  "palette": [
+   "#747D38",
+   "#566425",
+   "#9EC6ED",
+   "#C4E1F7",
+   "#969B50"
+  ]
+ },
+ {
+  "file": "05-mattina-sereno-estate-liguria.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Regionale sulla costa ligure",
+  "speciale": null,
+  "palette": [
+   "#A89576",
+   "#3F8FCA",
+   "#78B8ED",
+   "#504C2C",
+   "#2F3020"
+  ]
+ },
+ {
+  "file": "06-mattina-sereno-estate-girasoli.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Alta velocità tra i girasoli",
+  "speciale": null,
+  "palette": [
+   "#208CD0",
+   "#242F11",
+   "#9AD1F0",
+   "#4E4719",
+   "#877634"
+  ]
+ },
+ {
+  "file": "07-mattina-sereno-autunno-vigneti.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Regionale tra vigneti d'autunno",
+  "speciale": null,
+  "palette": [
+   "#6D3D11",
+   "#9BBFE1",
+   "#2D2112",
+   "#D0863B",
+   "#B05821"
+  ]
+ },
+ {
+  "file": "08-mattina-sereno-autunno-viadotto.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Vapore sul viadotto tra i boschi",
+  "speciale": null,
+  "palette": [
+   "#92C8EB",
+   "#4C3A1D",
+   "#B9E2F6",
+   "#955720",
+   "#281F0F"
+  ]
+ },
+ {
+  "file": "09-mattina-velato-inverno-roma.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Alta velocità tra i pini, foschia",
+  "speciale": null,
+  "palette": [
+   "#4D4236",
+   "#796857",
+   "#BFAC9D",
+   "#DFD3CC",
+   "#9D8A79"
+  ]
+ },
+ {
+  "file": "10-mattina-velato-primavera-lago.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Regionale lungo il lago, foschia",
+  "speciale": null,
+  "palette": [
+   "#DBD7CF",
+   "#A9A492",
+   "#817945",
+   "#434E29",
+   "#212B1D"
+  ]
+ },
+ {
+  "file": "11-mattina-velato-estate-uliveti.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Littorina tra gli ulivi pugliesi",
+  "speciale": null,
+  "palette": [
+   "#97613B",
+   "#372B1F",
+   "#F2EBE4",
+   "#534836",
+   "#B79067"
+  ]
+ },
+ {
+  "file": "12-mattina-velato-autunno-pianura.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Treno merci tra i pioppi",
+  "speciale": null,
+  "palette": [
+   "#514428",
+   "#CFC6BD",
+   "#98844F",
+   "#6C5E38",
+   "#E9E0D6"
+  ]
+ },
+ {
+  "file": "13-mattina-nuvoloso-inverno-stazione.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Regionale in arrivo in stazione",
+  "speciale": null,
+  "palette": [
+   "#2B2620",
+   "#CED1D8",
+   "#4D4742",
+   "#877C73",
+   "#6E6054"
+  ]
+ },
+ {
+  "file": "14-mattina-nuvoloso-primavera-colline.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Alta velocità tra colline verdi",
+  "speciale": null,
+  "palette": [
+   "#3F4821",
+   "#212D19",
+   "#C0C6C9",
+   "#7F8730",
+   "#E2E2E3"
+  ]
+ },
+ {
+  "file": "15-mattina-nuvoloso-estate-costa.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Regionale sulla costa, cielo coperto",
+  "speciale": null,
+  "palette": [
+   "#D5D6D7",
+   "#F2F1EF",
+   "#CAB7A0",
+   "#584F2F",
+   "#766E3C"
+  ]
+ },
+ {
+  "file": "16-mattina-nuvoloso-autunno-bosco.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Vapore nel bosco d'autunno",
+  "speciale": null,
+  "palette": [
+   "#E0E0E0",
+   "#804D29",
+   "#47311D",
+   "#997046",
+   "#1E1712"
+  ]
+ },
+ {
+  "file": "17-mattina-pioggia-inverno-stazione.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Regionale fermo sotto la pensilina",
+  "speciale": null,
+  "palette": [
+   "#B7BAC0",
+   "#6E655D",
+   "#49433B",
+   "#080705",
+   "#23211E"
+  ]
+ },
+ {
+  "file": "18-mattina-pioggia-primavera-campagna.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Alta velocità, pioggia e arcobaleno",
+  "speciale": null,
+  "palette": [
+   "#CACED3",
+   "#959B33",
+   "#B1B082",
+   "#4D5E19",
+   "#1A290C"
+  ]
+ },
+ {
+  "file": "19-mattina-pioggia-estate-acquazzone.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Regionale nell'acquazzone estivo",
+  "speciale": null,
+  "palette": [
+   "#919290",
+   "#353419",
+   "#7D725D",
+   "#575228",
+   "#EBC99F"
+  ]
+ },
+ {
+  "file": "20-mattina-pioggia-autunno-foglie.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Littorina tra foglie e pozzanghere",
+  "speciale": null,
+  "palette": [
+   "#D5D7DB",
+   "#754922",
+   "#83705B",
+   "#49341F",
+   "#1F1008"
+  ]
+ },
+ {
+  "file": "21-mattina-temporale-estate-campagna.jpg",
+  "momento": "mattina",
+  "meteo": "temporale",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Alta velocità, temporale sul grano",
+  "speciale": null,
+  "palette": [
+   "#575F6A",
+   "#342A1C",
+   "#353B45",
+   "#90622E",
+   "#B28344"
+  ]
+ },
+ {
+  "file": "22-mattina-temporale-autunno-viadotto.jpg",
+  "momento": "mattina",
+  "meteo": "temporale",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Treno merci sul viadotto",
+  "speciale": null,
+  "palette": [
+   "#604424",
+   "#8F969D",
+   "#322F26",
+   "#A1A8AF",
+   "#1C1A15"
+  ]
+ },
+ {
+  "file": "23-mattina-nebbia-autunno-pianura.jpg",
+  "momento": "mattina",
+  "meteo": "nebbia",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Regionale coi fari nella nebbia",
+  "speciale": null,
+  "palette": [
+   "#79726A",
+   "#E7E7E9",
+   "#221D17",
+   "#C8C8C8",
+   "#594E43"
+  ]
+ },
+ {
+  "file": "24-mattina-nebbia-inverno-stazione.jpg",
+  "momento": "mattina",
+  "meteo": "nebbia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Regionale in stazione, nebbia e lampioni",
+  "speciale": null,
+  "palette": [
+   "#1B1A16",
+   "#DFDEE2",
+   "#44423C",
+   "#A2968E",
+   "#777470"
+  ]
+ },
+ {
+  "file": "25-mattina-nebbia-inverno-pini.jpg",
+  "momento": "mattina",
+  "meteo": "nebbia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Alta velocità esce dalla nebbia",
+  "speciale": null,
+  "palette": [
+   "#D4D3D3",
+   "#B0A8A4",
+   "#302B26",
+   "#5A524A",
+   "#746C66"
+  ]
+ },
+ {
+  "file": "26-mattina-neve-inverno-montagna.jpg",
+  "momento": "mattina",
+  "meteo": "neve",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Trenino rosso tra abeti innevati",
+  "speciale": null,
+  "palette": [
+   "#ABC5E2",
+   "#423742",
+   "#6E7A8C",
+   "#9DADC2",
+   "#CFDBEB"
+  ]
+ },
+ {
+  "file": "27-mattina-neve-inverno-stazione.jpg",
+  "momento": "mattina",
+  "meteo": "neve",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Vapore in stazione sotto la neve",
+  "speciale": null,
+  "palette": [
+   "#918176",
+   "#433C38",
+   "#DCDADF",
+   "#CCCFD7",
+   "#ECE9E8"
+  ]
+ },
+ {
+  "file": "28-mattina-neve-inverno-pianura.jpg",
+  "momento": "mattina",
+  "meteo": "neve",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Regionale tra campi innevati",
+  "speciale": null,
+  "palette": [
+   "#F1F1F5",
+   "#D7D8DC",
+   "#E1E3E8",
+   "#F9F9FA",
+   "#999EA3"
+  ]
+ },
+ {
+  "file": "29-mattina-sereno-inverno-natale.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Vapore in stazione a Natale",
+  "speciale": "natale",
+  "palette": [
+   "#5C4937",
+   "#27221C",
+   "#D9D4D1",
+   "#987F66",
+   "#C4BBB3"
+  ]
+ },
+ {
+  "file": "30-mattina-sereno-estate-sicilia.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Regionale tra mare e fichi d'India",
+  "speciale": null,
+  "palette": [
+   "#AED6F2",
+   "#81BFEF",
+   "#458CC5",
+   "#A7884E",
+   "#826F3C"
+  ]
+ },
+ {
+  "file": "31-sera-sereno-inverno-stelle.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Treno illuminato sotto le stelle",
+  "speciale": null,
+  "palette": [
+   "#0F1A2B",
+   "#0B0C11",
+   "#333D4F",
+   "#252E3E",
+   "#474F5F"
+  ]
+ },
+ {
+  "file": "32-sera-sereno-primavera-luna.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Littorina al chiaro di luna",
+  "speciale": null,
+  "palette": [
+   "#071227",
+   "#2B2B1E",
+   "#0E2344",
+   "#060704",
+   "#283A4F"
+  ]
+ },
+ {
+  "file": "33-sera-sereno-estate-tramonto-mare.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Regionale sul mare al tramonto",
+  "speciale": null,
+  "palette": [
+   "#3A5284",
+   "#143163",
+   "#050709",
+   "#727095",
+   "#071B3E"
+  ]
+ },
+ {
+  "file": "34-sera-sereno-estate-stazione.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Regionale in stazione, notte stellata",
+  "speciale": null,
+  "palette": [
+   "#030302",
+   "#061424",
+   "#1E150D",
+   "#4B3319",
+   "#8C693E"
+  ]
+ },
+ {
+  "file": "35-sera-sereno-autunno-tramonto.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Alta velocità al tramonto, vigneti",
+  "speciale": null,
+  "palette": [
+   "#1B100A",
+   "#131F3E",
+   "#4E4A76",
+   "#8D6F86",
+   "#4D311B"
+  ]
+ },
+ {
+  "file": "36-sera-sereno-primavera-tramonto.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Vapore al tramonto rosa",
+  "speciale": null,
+  "palette": [
+   "#232C4B",
+   "#555584",
+   "#856184",
+   "#1A1918",
+   "#B37E98"
+  ]
+ },
+ {
+  "file": "37-sera-sereno-inverno-roma.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Treno tra i pini, cupola al tramonto",
+  "speciale": null,
+  "palette": [
+   "#120F12",
+   "#1F1B3F",
+   "#41326A",
+   "#58417A",
+   "#82577B"
+  ]
+ },
+ {
+  "file": "38-sera-sereno-autunno-viadotto.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Treno sul viadotto sotto le stelle",
+  "speciale": null,
+  "palette": [
+   "#030A15",
+   "#081323",
+   "#0D1E34",
+   "#060607",
+   "#1C1815"
+  ]
+ },
+ {
+  "file": "39-sera-nuvoloso-inverno-stazione.jpg",
+  "momento": "sera",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Stazione coi lampioni, sera",
+  "speciale": null,
+  "palette": [
+   "#1F3F68",
+   "#3B2E29",
+   "#050607",
+   "#956737",
+   "#111B29"
+  ]
+ },
+ {
+  "file": "40-sera-nuvoloso-estate-crepuscolo.jpg",
+  "momento": "sera",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Regionale al crepuscolo",
+  "speciale": null,
+  "palette": [
+   "#151914",
+   "#244680",
+   "#0D244D",
+   "#4D6CA1",
+   "#8A92B4"
+  ]
+ },
+ {
+  "file": "41-sera-pioggia-inverno-stazione.jpg",
+  "momento": "sera",
+  "meteo": "pioggia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Stazione sotto la pioggia, riflessi",
+  "speciale": null,
+  "palette": [
+   "#161D2C",
+   "#090807",
+   "#3E2E21",
+   "#1E1918",
+   "#906B3E"
+  ]
+ },
+ {
+  "file": "42-sera-pioggia-primavera-campagna.jpg",
+  "momento": "sera",
+  "meteo": "pioggia",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Treno illuminato sotto la pioggia",
+  "speciale": null,
+  "palette": [
+   "#1B406C",
+   "#102645",
+   "#153157",
+   "#17211D",
+   "#040605"
+  ]
+ },
+ {
+  "file": "43-sera-pioggia-autunno-stazione.jpg",
+  "momento": "sera",
+  "meteo": "pioggia",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Stazioncina, pioggia e foglie",
+  "speciale": null,
+  "palette": [
+   "#34414E",
+   "#010101",
+   "#47301E",
+   "#211D1A",
+   "#69594A"
+  ]
+ },
+ {
+  "file": "44-sera-nebbia-autunno-stazione.jpg",
+  "momento": "sera",
+  "meteo": "nebbia",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Treno fermo, lampioni nella nebbia",
+  "speciale": null,
+  "palette": [
+   "#454C59",
+   "#2E3541",
+   "#0C0C0C",
+   "#6C5E57",
+   "#30231A"
+  ]
+ },
+ {
+  "file": "45-sera-nebbia-inverno-campagna.jpg",
+  "momento": "sera",
+  "meteo": "nebbia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Fari del treno nella nebbia",
+  "speciale": null,
+  "palette": [
+   "#37465B",
+   "#050505",
+   "#575E6C",
+   "#191D23",
+   "#8C8786"
+  ]
+ },
+ {
+  "file": "46-sera-neve-inverno-stazione.jpg",
+  "momento": "sera",
+  "meteo": "neve",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Stazione innevata, finestre calde",
+  "speciale": null,
+  "palette": [
+   "#142645",
+   "#384C70",
+   "#546892",
+   "#A7887A",
+   "#231B20"
+  ]
+ },
+ {
+  "file": "47-sera-neve-inverno-montagna.jpg",
+  "momento": "sera",
+  "meteo": "neve",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Trenino illuminato nella neve",
+  "speciale": null,
+  "palette": [
+   "#074B97",
+   "#3162A5",
+   "#011642",
+   "#022D70",
+   "#6078A8"
+  ]
+ },
+ {
+  "file": "48-sera-temporale-estate-campagna.jpg",
+  "momento": "sera",
+  "meteo": "temporale",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Treno e temporale lontano",
+  "speciale": null,
+  "palette": [
+   "#090A09",
+   "#1E3354",
+   "#0D1C35",
+   "#44352C",
+   "#76574B"
+  ]
+ }
+]

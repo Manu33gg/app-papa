@@ -1,0 +1,1310 @@
+[
+ {
+  "file": "01-mattina-sereno-inverno-pini.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Pini e cupola nel sole d'inverno",
+  "speciale": null,
+  "palette": [
+   "#131411",
+   "#333632",
+   "#E9E2D4",
+   "#535856",
+   "#C1996E"
+  ],
+  "tema": null
+ },
+ {
+  "file": "02-mattina-sereno-inverno-terrazza.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Terrazza romana al sole d'inverno",
+  "speciale": null,
+  "palette": [
+   "#9EB8D2",
+   "#3E2C1E",
+   "#55463C",
+   "#DDE0DF",
+   "#9F7758"
+  ],
+  "tema": null
+ },
+ {
+  "file": "03-mattina-sereno-primavera-glicine.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Glicine in fiore sui tetti",
+  "speciale": null,
+  "palette": [
+   "#673B2E",
+   "#CC835D",
+   "#94C0E9",
+   "#361D1B",
+   "#AB6C50"
+  ],
+  "tema": null
+ },
+ {
+  "file": "04-mattina-sereno-primavera-appia.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Via Appia tra pini e prati",
+  "speciale": null,
+  "palette": [
+   "#90C1EA",
+   "#1C1C0F",
+   "#674E29",
+   "#44433A",
+   "#B5D8F0"
+  ],
+  "tema": null
+ },
+ {
+  "file": "05-mattina-sereno-estate-mare.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Mare calmo al mattino",
+  "speciale": null,
+  "palette": [
+   "#3E351C",
+   "#65522E",
+   "#4992CB",
+   "#79B0D9",
+   "#93AEB9"
+  ],
+  "tema": null
+ },
+ {
+  "file": "06-mattina-sereno-estate-girasoli.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Campo di girasoli",
+  "speciale": null,
+  "palette": [
+   "#112610",
+   "#83C5EF",
+   "#7D631B",
+   "#2C92D7",
+   "#A27C1E"
+  ],
+  "tema": null
+ },
+ {
+  "file": "07-mattina-sereno-autunno-vigna.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Vigna d'autunno sulle colline",
+  "speciale": null,
+  "palette": [
+   "#580D07",
+   "#90BDDF",
+   "#87A5BD",
+   "#5592C6",
+   "#D2E2E6"
+  ],
+  "tema": null
+ },
+ {
+  "file": "08-mattina-sereno-autunno-fiume.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Fiume e ponte nella luce d'autunno",
+  "speciale": null,
+  "palette": [
+   "#99C6EF",
+   "#372C1C",
+   "#8D6333",
+   "#7AADE2",
+   "#33495B"
+  ],
+  "tema": null
+ },
+ {
+  "file": "09-mattina-velato-inverno-acquedotto.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Acquedotto antico nel cielo velato",
+  "speciale": null,
+  "palette": [
+   "#F8E5CB",
+   "#80735C",
+   "#312E25",
+   "#5E5644",
+   "#CAB59A"
+  ],
+  "tema": null
+ },
+ {
+  "file": "10-mattina-velato-inverno-tetti.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Tetti di Roma sotto cielo velato",
+  "speciale": null,
+  "palette": [
+   "#F3E2D2",
+   "#5C2E1A",
+   "#A87A5A",
+   "#361C0F",
+   "#D0A984"
+  ],
+  "tema": null
+ },
+ {
+  "file": "11-mattina-velato-primavera-colle.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Colle in fiore, cielo velato",
+  "speciale": null,
+  "palette": [
+   "#E3D9CF",
+   "#C5BBB4",
+   "#43471D",
+   "#9D8761",
+   "#655B37"
+  ],
+  "tema": null
+ },
+ {
+  "file": "12-mattina-velato-estate-uliveto.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Uliveto nella luce velata",
+  "speciale": null,
+  "palette": [
+   "#52422D",
+   "#F1E6D4",
+   "#9A8561",
+   "#776041",
+   "#CFBFA5"
+  ],
+  "tema": null
+ },
+ {
+  "file": "13-mattina-velato-autunno-borgo.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Borgo collinare nella foschia",
+  "speciale": null,
+  "palette": [
+   "#E2CEB4",
+   "#4D4130",
+   "#BB8B55",
+   "#FCEDC8",
+   "#967450"
+  ],
+  "tema": null
+ },
+ {
+  "file": "14-mattina-nuvoloso-inverno-fiume.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Fiume sotto nuvole d'inverno",
+  "speciale": null,
+  "palette": [
+   "#F1EAE4",
+   "#A39A8E",
+   "#5F523F",
+   "#272519",
+   "#797062"
+  ],
+  "tema": null
+ },
+ {
+  "file": "15-mattina-nuvoloso-inverno-piazzetta.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Piazzetta sotto cielo nuvoloso",
+  "speciale": null,
+  "palette": [
+   "#5F5952",
+   "#BE8E5C",
+   "#DEDBD9",
+   "#433F35",
+   "#7D4D32"
+  ],
+  "tema": null
+ },
+ {
+  "file": "16-mattina-nuvoloso-primavera-prato.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Prato fiorito e nuvole gonfie",
+  "speciale": null,
+  "palette": [
+   "#E4DFD8",
+   "#B0B1B1",
+   "#877C3D",
+   "#4E5024",
+   "#1C2112"
+  ],
+  "tema": null
+ },
+ {
+  "file": "17-mattina-nuvoloso-estate-spiaggia.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Spiaggia e barca sotto le nuvole",
+  "speciale": null,
+  "palette": [
+   "#CAB091",
+   "#E0C8AD",
+   "#4B3B22",
+   "#8E7953",
+   "#F2F1F3"
+  ],
+  "tema": null
+ },
+ {
+  "file": "18-mattina-nuvoloso-autunno-viale.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Viale alberato d'autunno",
+  "speciale": null,
+  "palette": [
+   "#4A3317",
+   "#976521",
+   "#BC8738",
+   "#6C481A",
+   "#E2D9D0"
+  ],
+  "tema": null
+ },
+ {
+  "file": "19-mattina-pioggia-inverno-vicolo.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Vicolo sotto la pioggia, lanterna",
+  "speciale": null,
+  "palette": [
+   "#786D61",
+   "#301F11",
+   "#5E462F",
+   "#94582C",
+   "#DED9D5"
+  ],
+  "tema": null
+ },
+ {
+  "file": "20-mattina-pioggia-inverno-finestra.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Finestra con pioggia e tazza calda",
+  "speciale": null,
+  "palette": [
+   "#BAAA99",
+   "#413322",
+   "#D6D7D6",
+   "#836854",
+   "#9F8F7F"
+  ],
+  "tema": null
+ },
+ {
+  "file": "21-mattina-pioggia-primavera-giardino.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Giardino di limoni sotto la pioggia",
+  "speciale": null,
+  "palette": [
+   "#BBC4CF",
+   "#88855E",
+   "#584435",
+   "#BD8E70",
+   "#625C56"
+  ],
+  "tema": null
+ },
+ {
+  "file": "22-mattina-pioggia-estate-campagna.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Campagna estiva sotto la pioggia",
+  "speciale": null,
+  "palette": [
+   "#7F8185",
+   "#222513",
+   "#A8A39E",
+   "#40421E",
+   "#645D2D"
+  ],
+  "tema": null
+ },
+ {
+  "file": "23-mattina-pioggia-autunno-fontana.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Fontana sotto la pioggia d'autunno",
+  "speciale": null,
+  "palette": [
+   "#271E15",
+   "#CFCFD0",
+   "#6C645E",
+   "#45392D",
+   "#8D6743"
+  ],
+  "tema": null
+ },
+ {
+  "file": "24-mattina-temporale-estate-grano.jpg",
+  "momento": "mattina",
+  "meteo": "temporale",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Campo di grano, temporale lontano",
+  "speciale": null,
+  "palette": [
+   "#424953",
+   "#626D78",
+   "#553719",
+   "#36200E",
+   "#D4984A"
+  ],
+  "tema": null
+ },
+ {
+  "file": "25-mattina-nebbia-inverno-pini.jpg",
+  "momento": "mattina",
+  "meteo": "nebbia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Pini nella nebbia d'inverno",
+  "speciale": null,
+  "palette": [
+   "#7B6F5C",
+   "#EAD8C1",
+   "#5D5544",
+   "#978872",
+   "#B6A692"
+  ],
+  "tema": null
+ },
+ {
+  "file": "26-mattina-nebbia-autunno-ponte.jpg",
+  "momento": "mattina",
+  "meteo": "nebbia",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Ponte con lampioni nella nebbia",
+  "speciale": null,
+  "palette": [
+   "#EDD5B6",
+   "#6D5B44",
+   "#CDB290",
+   "#9A886F",
+   "#91724D"
+  ],
+  "tema": null
+ },
+ {
+  "file": "27-mattina-neve-inverno-pini.jpg",
+  "momento": "mattina",
+  "meteo": "neve",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Pini e cupola sotto la neve",
+  "speciale": null,
+  "palette": [
+   "#87B7E5",
+   "#B3C5DD",
+   "#4E4B45",
+   "#272622",
+   "#787571"
+  ],
+  "tema": null
+ },
+ {
+  "file": "28-mattina-sereno-inverno-natale.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Piazzetta con albero di Natale",
+  "speciale": "natale",
+  "palette": [
+   "#30271B",
+   "#C3D9EC",
+   "#504F4C",
+   "#96BBDF",
+   "#B0773F"
+  ],
+  "tema": null
+ },
+ {
+  "file": "29-sera-sereno-inverno-stelle.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Tetti e cupola sotto le stelle",
+  "speciale": null,
+  "palette": [
+   "#041E40",
+   "#0C0302",
+   "#58321B",
+   "#976232",
+   "#2D2529"
+  ],
+  "tema": null
+ },
+ {
+  "file": "30-sera-sereno-primavera-luna.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Terrazza col gelsomino e luna",
+  "speciale": null,
+  "palette": [
+   "#12120A",
+   "#013979",
+   "#011C49",
+   "#413226",
+   "#886A51"
+  ],
+  "tema": null
+ },
+ {
+  "file": "31-sera-sereno-estate-mare.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Barche sul mare al crepuscolo",
+  "speciale": null,
+  "palette": [
+   "#031029",
+   "#1D355C",
+   "#76615B",
+   "#483A3D",
+   "#4D5261"
+  ],
+  "tema": null
+ },
+ {
+  "file": "32-sera-sereno-estate-piazzetta.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Piazzetta con fontana e lucine",
+  "speciale": null,
+  "palette": [
+   "#01357C",
+   "#1C1510",
+   "#473528",
+   "#021C4E",
+   "#925C28"
+  ],
+  "tema": null
+ },
+ {
+  "file": "33-sera-sereno-autunno-tramonto.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Tramonto dietro pini e cupola",
+  "speciale": null,
+  "palette": [
+   "#172741",
+   "#110D0A",
+   "#36465E",
+   "#5C606B",
+   "#3F2A19"
+  ],
+  "tema": null
+ },
+ {
+  "file": "34-sera-velato-inverno-luna.jpg",
+  "momento": "sera",
+  "meteo": "velato",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Luna velata sopra i tetti",
+  "speciale": null,
+  "palette": [
+   "#2A3C5A",
+   "#141213",
+   "#362E30",
+   "#525565",
+   "#7D746F"
+  ],
+  "tema": null
+ },
+ {
+  "file": "35-sera-nuvoloso-inverno-vicolo.jpg",
+  "momento": "sera",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Vicolo con lampione e finestra",
+  "speciale": null,
+  "palette": [
+   "#28558C",
+   "#13100F",
+   "#16345F",
+   "#6D3E1A",
+   "#3C2515"
+  ],
+  "tema": null
+ },
+ {
+  "file": "36-sera-nuvoloso-estate-terrazza.jpg",
+  "momento": "sera",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Terrazza con lanterne e tetti",
+  "speciale": null,
+  "palette": [
+   "#505A69",
+   "#3A414F",
+   "#110C06",
+   "#8C4726",
+   "#3A1E16"
+  ],
+  "tema": null
+ },
+ {
+  "file": "37-sera-pioggia-inverno-vicolo.jpg",
+  "momento": "sera",
+  "meteo": "pioggia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Selciato bagnato e lampioni",
+  "speciale": null,
+  "palette": [
+   "#14263F",
+   "#30190B",
+   "#6B4225",
+   "#090503",
+   "#A87841"
+  ],
+  "tema": null
+ },
+ {
+  "file": "38-sera-pioggia-autunno-finestra.jpg",
+  "momento": "sera",
+  "meteo": "pioggia",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Finestra con pioggia, lampada e tisana",
+  "speciale": null,
+  "palette": [
+   "#416894",
+   "#234066",
+   "#18120F",
+   "#7B4925",
+   "#EBAE57"
+  ],
+  "tema": null
+ },
+ {
+  "file": "39-sera-nebbia-inverno-ponte.jpg",
+  "momento": "sera",
+  "meteo": "nebbia",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Ponte e lampioni nella nebbia",
+  "speciale": null,
+  "palette": [
+   "#484E5B",
+   "#3C3633",
+   "#7A6B63",
+   "#151A22",
+   "#AB8A68"
+  ],
+  "tema": null
+ },
+ {
+  "file": "40-sera-sereno-inverno-natale.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Albero di Natale illuminato",
+  "speciale": "natale",
+  "palette": [
+   "#02122A",
+   "#251B13",
+   "#482F17",
+   "#8B551E",
+   "#BA7F33"
+  ],
+  "tema": null
+ },
+ {
+  "file": "41-mattina-interno-arte-scultore.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Bottega dello scultore",
+  "speciale": null,
+  "palette": [
+   "#BB925F",
+   "#DBC1A1",
+   "#A47844",
+   "#4E3820",
+   "#6C5134"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "42-mattina-interno-arte-pittore.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Studio del pittore",
+  "speciale": null,
+  "palette": [
+   "#36210D",
+   "#835E39",
+   "#5D4125",
+   "#E8DBC7",
+   "#92785E"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "43-mattina-interno-arte-architetto.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Tavolo dell'architetto",
+  "speciale": null,
+  "palette": [
+   "#44270D",
+   "#CFB38E",
+   "#A3774B",
+   "#62401F",
+   "#F9EAD2"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "44-sera-interno-arte-studio.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Studio d'artista di sera",
+  "speciale": null,
+  "palette": [
+   "#110A06",
+   "#34200F",
+   "#754B24",
+   "#593313",
+   "#AF8C61"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "45-mattina-interno-musica-pianoforte.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Pianoforte a coda alla finestra",
+  "speciale": null,
+  "palette": [
+   "#060503",
+   "#8A7257",
+   "#594227",
+   "#E2DAD1",
+   "#BCA892"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "46-mattina-interno-musica-violino.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Violino e leggio",
+  "speciale": null,
+  "palette": [
+   "#1E0F04",
+   "#9D6A38",
+   "#7B542E",
+   "#CBA77C",
+   "#5E3C1E"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "47-mattina-interno-musica-teatro.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Teatro all'italiana illuminato",
+  "speciale": null,
+  "palette": [
+   "#220102",
+   "#D9AB77",
+   "#6C3A12",
+   "#550706",
+   "#EDCA9A"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "48-sera-interno-musica-teatro.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Sala teatrale col lampadario",
+  "speciale": null,
+  "palette": [
+   "#150303",
+   "#42220C",
+   "#2D1409",
+   "#BB8B55",
+   "#5C3619"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "49-mattina-interno-lettere-scrittoio.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Scrittoio con calamaio e piuma",
+  "speciale": null,
+  "palette": [
+   "#DCC5AB",
+   "#1B0E06",
+   "#74553C",
+   "#C1A384",
+   "#FCFBF7"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "50-mattina-interno-lettere-biblioteca.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Biblioteca antica",
+  "speciale": null,
+  "palette": [
+   "#180E05",
+   "#D9B078",
+   "#7D4E2A",
+   "#A97548",
+   "#EAC897"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "51-mattina-interno-lettere-libri.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Libri, occhiali e caffè",
+  "speciale": null,
+  "palette": [
+   "#160B03",
+   "#483119",
+   "#705437",
+   "#ECDFCE",
+   "#927656"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "52-sera-interno-lettere-lampada.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Poltrona, lampada e libri",
+  "speciale": null,
+  "palette": [
+   "#061B3D",
+   "#36200F",
+   "#070603",
+   "#69492D",
+   "#BC8A54"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "53-mattina-interno-scienza-cannocchiale.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Studio col cannocchiale",
+  "speciale": null,
+  "palette": [
+   "#39210D",
+   "#100702",
+   "#583819",
+   "#C29B6E",
+   "#9F7142"
+  ],
+  "tema": "scienza"
+ },
+ {
+  "file": "54-mattina-interno-scienza-laboratorio.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Laboratorio antico",
+  "speciale": null,
+  "palette": [
+   "#221004",
+   "#6F4924",
+   "#BA9265",
+   "#90683F",
+   "#EED3AD"
+  ],
+  "tema": "scienza"
+ },
+ {
+  "file": "55-mattina-interno-scienza-officina.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Banco dell'inventore",
+  "speciale": null,
+  "palette": [
+   "#B18E66",
+   "#855F37",
+   "#1A0F06",
+   "#F5DCB8",
+   "#3E220E"
+  ],
+  "tema": "scienza"
+ },
+ {
+  "file": "56-sera-interno-scienza-stelle.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Telescopio sotto le stelle",
+  "speciale": null,
+  "palette": [
+   "#112036",
+   "#070606",
+   "#271911",
+   "#080E1D",
+   "#242731"
+  ],
+  "tema": "scienza"
+ },
+ {
+  "file": "57-mattina-interno-spettacolo-cinepresa.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Cinepresa d'epoca e pellicole",
+  "speciale": null,
+  "palette": [
+   "#332314",
+   "#F4EDE0",
+   "#A58C76",
+   "#D0B193",
+   "#634A30"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "58-mattina-interno-spettacolo-platea.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Platea del cinema d'epoca",
+  "speciale": null,
+  "palette": [
+   "#E8CEAE",
+   "#290404",
+   "#F9F9F7",
+   "#B78045",
+   "#D6A66D"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "59-mattina-interno-spettacolo-camerino.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Camerino con specchio e luci",
+  "speciale": null,
+  "palette": [
+   "#32190C",
+   "#673C1E",
+   "#9B7A55",
+   "#DFB88D",
+   "#0E0504"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "60-sera-interno-spettacolo-sala.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Sala buia e fascio del proiettore",
+  "speciale": null,
+  "palette": [
+   "#360909",
+   "#080403",
+   "#5B371F",
+   "#805C32",
+   "#CD9E5F"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "61-sera-interno-arte-bottega.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Bottega dello scultore di sera",
+  "speciale": null,
+  "palette": [
+   "#130B04",
+   "#40240D",
+   "#A18469",
+   "#5E4530",
+   "#C2A383"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "62-sera-interno-arte-disegni.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Tavolo con rotoli e modellino",
+  "speciale": null,
+  "palette": [
+   "#352010",
+   "#0D0603",
+   "#21130A",
+   "#6B4020",
+   "#4F2D14"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "63-sera-interno-musica-pianoforte.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Pianoforte in penombra, candelabro",
+  "speciale": null,
+  "palette": [
+   "#003477",
+   "#4B250D",
+   "#170D08",
+   "#6B4C39",
+   "#13223C"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "64-sera-interno-musica-violino.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Violino sul tavolo accanto al lume",
+  "speciale": null,
+  "palette": [
+   "#0F0703",
+   "#28170A",
+   "#6E3D1B",
+   "#5D2E11",
+   "#3E2614"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "65-sera-interno-lettere-scrittoio.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Scrittoio con candela e calamaio",
+  "speciale": null,
+  "palette": [
+   "#2D1709",
+   "#CB9963",
+   "#592C0E",
+   "#E2B37A",
+   "#AF7A47"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "66-sera-interno-lettere-biblioteca.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Biblioteca antica con lampade",
+  "speciale": null,
+  "palette": [
+   "#351A0A",
+   "#0B0603",
+   "#6E3914",
+   "#88491B",
+   "#52290D"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "67-sera-interno-scienza-studio.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Studio con mappamondo e lume",
+  "speciale": null,
+  "palette": [
+   "#010101",
+   "#010F20",
+   "#1D1006",
+   "#6E3C15",
+   "#532B0D"
+  ],
+  "tema": "scienza"
+ },
+ {
+  "file": "68-sera-interno-scienza-laboratorio.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Laboratorio a lume di candela",
+  "speciale": null,
+  "palette": [
+   "#140B05",
+   "#27150A",
+   "#4C2B12",
+   "#351E0E",
+   "#7B4F29"
+  ],
+  "tema": "scienza"
+ },
+ {
+  "file": "69-sera-interno-spettacolo-palco.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Palcoscenico vuoto, sipario rosso",
+  "speciale": null,
+  "palette": [
+   "#000000",
+   "#160D07",
+   "#412613",
+   "#350B0A",
+   "#9B673A"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "70-sera-interno-spettacolo-camerino.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Camerino di sera con specchio",
+  "speciale": null,
+  "palette": [
+   "#030405",
+   "#2F190A",
+   "#7A4319",
+   "#4E2D14",
+   "#AA6F3C"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "71-sera-velato-primavera-fiume.jpg",
+  "momento": "sera",
+  "meteo": "velato",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Fiume al crepuscolo, ponte e lampioni",
+  "speciale": null,
+  "palette": [
+   "#221E1B",
+   "#9E7F82",
+   "#3E383B",
+   "#BC9594",
+   "#7E6664"
+  ],
+  "tema": null
+ },
+ {
+  "file": "72-sera-velato-autunno-colle.jpg",
+  "momento": "sera",
+  "meteo": "velato",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Pini in controluce, ultime luci",
+  "speciale": null,
+  "palette": [
+   "#2C323C",
+   "#7C736C",
+   "#050607",
+   "#53555B",
+   "#CE9961"
+  ],
+  "tema": null
+ },
+ {
+  "file": "73-sera-nuvoloso-primavera-piazzetta.jpg",
+  "momento": "sera",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Piazzetta con fontana, cielo coperto",
+  "speciale": null,
+  "palette": [
+   "#61738A",
+   "#3C2D21",
+   "#6D4929",
+   "#18110A",
+   "#48586C"
+  ],
+  "tema": null
+ },
+ {
+  "file": "74-sera-nuvoloso-autunno-viale.jpg",
+  "momento": "sera",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Viale d'autunno con lampioni",
+  "speciale": null,
+  "palette": [
+   "#1A1109",
+   "#4C2D11",
+   "#6E8299",
+   "#764C2B",
+   "#4A4745"
+  ],
+  "tema": null
+ },
+ {
+  "file": "75-sera-pioggia-primavera-fontana.jpg",
+  "momento": "sera",
+  "meteo": "pioggia",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Pioggia sulla fontana illuminata",
+  "speciale": null,
+  "palette": [
+   "#042751",
+   "#2E2319",
+   "#0E0D0B",
+   "#553B22",
+   "#AE8757"
+  ],
+  "tema": null
+ },
+ {
+  "file": "76-sera-pioggia-estate-terrazza.jpg",
+  "momento": "sera",
+  "meteo": "pioggia",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Terrazza sotto la pioggia, lanterne",
+  "speciale": null,
+  "palette": [
+   "#0E3056",
+   "#442727",
+   "#2E130D",
+   "#0C0707",
+   "#8A5630"
+  ],
+  "tema": null
+ }
+]

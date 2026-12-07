@@ -1,0 +1,448 @@
+[
+ {
+  "file": "mattina-01-tetti-roma-alba.jpg",
+  "momento": "mattina",
+  "tema": "Alba sui tetti di Roma",
+  "stagioni": [],
+  "palette": [
+   "#CFB2BD",
+   "#66413B",
+   "#DBB8BA",
+   "#F6CBB7",
+   "#C49590"
+  ]
+ },
+ {
+  "file": "mattina-02-balcone-fiorito.jpg",
+  "momento": "mattina",
+  "tema": "Balcone fiorito",
+  "stagioni": [
+   "primavera",
+   "estate"
+  ],
+  "palette": [
+   "#E7DDCD",
+   "#F7F3E9",
+   "#4A3014",
+   "#746438",
+   "#A88052"
+  ]
+ },
+ {
+  "file": "mattina-03-caffe-davanzale.jpg",
+  "momento": "mattina",
+  "tema": "Caffè sul davanzale",
+  "stagioni": [],
+  "palette": [
+   "#E1C294",
+   "#5F4527",
+   "#DCBB8D",
+   "#EACC9E",
+   "#CBA779"
+  ]
+ },
+ {
+  "file": "mattina-04-mare-alba.jpg",
+  "momento": "mattina",
+  "tema": "Mare all'alba",
+  "stagioni": [],
+  "palette": [
+   "#CFBBAF",
+   "#6E5852",
+   "#D8B79D",
+   "#F9D7A0",
+   "#A7918E"
+  ]
+ },
+ {
+  "file": "mattina-05-campagna-toscana.jpg",
+  "momento": "mattina",
+  "tema": "Campagna toscana",
+  "stagioni": [],
+  "palette": [
+   "#DDDBD5",
+   "#38391F",
+   "#D6CDC2",
+   "#ECE0CF",
+   "#756941"
+  ]
+ },
+ {
+  "file": "mattina-06-primavera-fiori.jpg",
+  "momento": "mattina",
+  "tema": "Primavera in fiore",
+  "stagioni": [
+   "primavera"
+  ],
+  "palette": [
+   "#C9D6EE",
+   "#D1E1F6",
+   "#5C5438",
+   "#C99484",
+   "#8F834C"
+  ]
+ },
+ {
+  "file": "mattina-07-estate-girasoli.jpg",
+  "momento": "mattina",
+  "tema": "Estate: girasoli",
+  "stagioni": [
+   "estate"
+  ],
+  "palette": [
+   "#F1C583",
+   "#3C3218",
+   "#F7CC80",
+   "#8A6522",
+   "#C6903B"
+  ]
+ },
+ {
+  "file": "mattina-08-autunno-vigneto.jpg",
+  "momento": "mattina",
+  "tema": "Autunno: vigneto dorato",
+  "stagioni": [
+   "autunno"
+  ],
+  "palette": [
+   "#F8E5BC",
+   "#4B2C16",
+   "#78441A",
+   "#F8E4BC",
+   "#E8C08B"
+  ]
+ },
+ {
+  "file": "mattina-09-inverno-neve.jpg",
+  "momento": "mattina",
+  "tema": "Inverno: neve al sole",
+  "stagioni": [
+   "inverno"
+  ],
+  "palette": [
+   "#E9C4BF",
+   "#574642",
+   "#E1BAB6",
+   "#F8CCB5",
+   "#8C787F"
+  ]
+ },
+ {
+  "file": "mattina-10-colazione-giardino.jpg",
+  "momento": "mattina",
+  "tema": "Colazione in giardino",
+  "stagioni": [
+   "primavera",
+   "estate"
+  ],
+  "palette": [
+   "#DBCC9F",
+   "#4D451D",
+   "#8F824D",
+   "#BEAC80",
+   "#F7E2C1"
+  ]
+ },
+ {
+  "file": "mattina-11-lago-montagna.jpg",
+  "momento": "mattina",
+  "tema": "Lago di montagna",
+  "stagioni": [],
+  "palette": [
+   "#DAB8C6",
+   "#3F3840",
+   "#806B78",
+   "#FCD8C8",
+   "#B499B1"
+  ]
+ },
+ {
+  "file": "mattina-12-uliveto-alba.jpg",
+  "momento": "mattina",
+  "tema": "Uliveto all'alba",
+  "stagioni": [],
+  "palette": [
+   "#F1DCB4",
+   "#FBE3B6",
+   "#413723",
+   "#77613A",
+   "#A5834E"
+  ]
+ },
+ {
+  "file": "mattina-13-piazza-borgo.jpg",
+  "momento": "mattina",
+  "tema": "Piazza del borgo",
+  "stagioni": [],
+  "palette": [
+   "#F0E1CE",
+   "#F5E7D4",
+   "#54412C",
+   "#A57955",
+   "#7B644A"
+  ]
+ },
+ {
+  "file": "mattina-14-lavanda.jpg",
+  "momento": "mattina",
+  "tema": "Campo di lavanda",
+  "stagioni": [
+   "estate"
+  ],
+  "palette": [
+   "#B1A4BA",
+   "#261E34",
+   "#9A8CA9",
+   "#4E3A59",
+   "#6F4E6C"
+  ]
+ },
+ {
+  "file": "mattina-15-porto-alba.jpg",
+  "momento": "mattina",
+  "tema": "Porticciolo all'alba",
+  "stagioni": [],
+  "palette": [
+   "#E8C8CC",
+   "#715752",
+   "#CEA4A0",
+   "#D9BFD0",
+   "#FBD5BD"
+  ]
+ },
+ {
+  "file": "mattina-16-finestra-luce.jpg",
+  "momento": "mattina",
+  "tema": "Finestra di luce",
+  "stagioni": [
+   "primavera",
+   "estate"
+  ],
+  "palette": [
+   "#E9D9C2",
+   "#7D745A",
+   "#C2B28E",
+   "#DCCAA8",
+   "#F8EDDC"
+  ]
+ },
+ {
+  "file": "sera-01-notte-stellata.jpg",
+  "momento": "sera",
+  "tema": "Notte stellata in campagna",
+  "stagioni": [],
+  "palette": [
+   "#2A3669",
+   "#161C2C",
+   "#3C4173",
+   "#1D2B57",
+   "#6B5786"
+  ]
+ },
+ {
+  "file": "sera-02-luna-mare.jpg",
+  "momento": "sera",
+  "tema": "Luna piena sul mare",
+  "stagioni": [],
+  "palette": [
+   "#1A2345",
+   "#192041",
+   "#4A506E",
+   "#28345A",
+   "#8A8588"
+  ]
+ },
+ {
+  "file": "sera-03-lanterne-vicolo.jpg",
+  "momento": "sera",
+  "tema": "Lanterne nel vicolo",
+  "stagioni": [],
+  "palette": [
+   "#2B2D2D",
+   "#13120F",
+   "#3C3125",
+   "#342210",
+   "#57442E"
+  ]
+ },
+ {
+  "file": "sera-04-tetti-roma-sera.jpg",
+  "momento": "sera",
+  "tema": "Roma al crepuscolo",
+  "stagioni": [],
+  "palette": [
+   "#756F9C",
+   "#211820",
+   "#786991",
+   "#BC8A9A",
+   "#EAA79F"
+  ]
+ },
+ {
+  "file": "sera-05-candela-tisana.jpg",
+  "momento": "sera",
+  "tema": "Candela e tisana",
+  "stagioni": [],
+  "palette": [
+   "#071833",
+   "#171414",
+   "#22344E",
+   "#15253C",
+   "#05132B"
+  ]
+ },
+ {
+  "file": "sera-06-balcone-lucine.jpg",
+  "momento": "sera",
+  "tema": "Balcone con le lucine",
+  "stagioni": [
+   "primavera",
+   "estate"
+  ],
+  "palette": [
+   "#1E4374",
+   "#392514",
+   "#053C87",
+   "#583C23",
+   "#16191E"
+  ]
+ },
+ {
+  "file": "sera-07-luna-colline.jpg",
+  "momento": "sera",
+  "tema": "Falce di luna sulle colline",
+  "stagioni": [],
+  "palette": [
+   "#272C5C",
+   "#1C2042",
+   "#574B7E",
+   "#8C6993",
+   "#3A355B"
+  ]
+ },
+ {
+  "file": "sera-08-lago-luna.jpg",
+  "momento": "sera",
+  "tema": "Lago sotto la luna",
+  "stagioni": [],
+  "palette": [
+   "#103159",
+   "#0B2D53",
+   "#183C62",
+   "#274D71",
+   "#486882"
+  ]
+ },
+ {
+  "file": "sera-09-borgo-illuminato.jpg",
+  "momento": "sera",
+  "tema": "Borgo illuminato",
+  "stagioni": [],
+  "palette": [
+   "#555B8E",
+   "#211C1B",
+   "#7C6D91",
+   "#3A4777",
+   "#A78AA5"
+  ]
+ },
+ {
+  "file": "sera-10-tramonto-mare.jpg",
+  "momento": "sera",
+  "tema": "Tramonto sul mare",
+  "stagioni": [],
+  "palette": [
+   "#967986",
+   "#8A6D7F",
+   "#C3715D",
+   "#DDA482",
+   "#CB8B75"
+  ]
+ },
+ {
+  "file": "sera-11-inverno-notte.jpg",
+  "momento": "sera",
+  "tema": "Inverno: notte di neve",
+  "stagioni": [
+   "inverno"
+  ],
+  "palette": [
+   "#03225A",
+   "#061538",
+   "#113C7C",
+   "#215092",
+   "#112853"
+  ]
+ },
+ {
+  "file": "sera-12-estate-lucciole.jpg",
+  "momento": "sera",
+  "tema": "Estate: lucciole",
+  "stagioni": [
+   "estate"
+  ],
+  "palette": [
+   "#03263B",
+   "#03263B",
+   "#081B22",
+   "#455241",
+   "#123944"
+  ]
+ },
+ {
+  "file": "sera-13-autunno-lampione.jpg",
+  "momento": "sera",
+  "tema": "Autunno: viale col lampione",
+  "stagioni": [
+   "autunno"
+  ],
+  "palette": [
+   "#222C4F",
+   "#412011",
+   "#1E3260",
+   "#673313",
+   "#1A1822"
+  ]
+ },
+ {
+  "file": "sera-14-primavera-glicine.jpg",
+  "momento": "sera",
+  "tema": "Primavera: glicine al crepuscolo",
+  "stagioni": [
+   "primavera"
+  ],
+  "palette": [
+   "#AAA1CA",
+   "#352929",
+   "#C0AFD2",
+   "#6D5058",
+   "#534243"
+  ]
+ },
+ {
+  "file": "sera-15-faro-notte.jpg",
+  "momento": "sera",
+  "tema": "Faro nella notte",
+  "stagioni": [],
+  "palette": [
+   "#13264F",
+   "#0B142F",
+   "#193970",
+   "#0A2251",
+   "#28497E"
+  ]
+ },
+ {
+  "file": "sera-16-via-lattea-uliveto.jpg",
+  "momento": "sera",
+  "tema": "Via Lattea sull'uliveto",
+  "stagioni": [],
+  "palette": [
+   "#242A53",
+   "#1A1E33",
+   "#22294D",
+   "#41405D",
+   "#5E5475"
+  ]
+ }
+]

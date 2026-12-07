@@ -1,0 +1,1013 @@
+{
+ "versione": 2,
+ "nota": "Proverbi italiani e aforismi d'autore per il Buongiorno di papà, raccolti e controllati da Claude (7 dicembre 2026). Aforismi: autori classici o testi pubblicati prima del 1929, in italiano originale o resi in italiano dal testo originale. t = testo, a = autore, tm = tema (arte, musica, lettere, scienza, spettacolo: esce più volentieri quando il personaggio di «Oggi nasceva» fa quel mestiere), mo = solo mattina o solo sera, s = stagioni, m = meteo, g = giorni, mesi = mesi (01-12), d = date (MM-GG) o feste mobili (pasqua, carnevale…).",
+ "proverbi": [
+  {
+   "t": "Chi va piano va sano e va lontano."
+  },
+  {
+   "t": "Chi trova un amico trova un tesoro."
+  },
+  {
+   "t": "Chi la dura la vince."
+  },
+  {
+   "t": "Volere è potere."
+  },
+  {
+   "t": "L'unione fa la forza."
+  },
+  {
+   "t": "Meglio tardi che mai."
+  },
+  {
+   "t": "Chi cerca trova."
+  },
+  {
+   "t": "A buon intenditor, poche parole."
+  },
+  {
+   "t": "Non tutto il male viene per nuocere."
+  },
+  {
+   "t": "Ride bene chi ride ultimo."
+  },
+  {
+   "t": "Tra il dire e il fare c'è di mezzo il mare."
+  },
+  {
+   "t": "L'appetito vien mangiando."
+  },
+  {
+   "t": "Chi semina raccoglie."
+  },
+  {
+   "t": "Chi fa da sé fa per tre."
+  },
+  {
+   "t": "Una mano lava l'altra, e tutte e due lavano il viso."
+  },
+  {
+   "t": "Paese che vai, usanza che trovi."
+  },
+  {
+   "t": "Il riso fa buon sangue."
+  },
+  {
+   "t": "Sbagliando s'impara."
+  },
+  {
+   "t": "Chi si accontenta gode."
+  },
+  {
+   "t": "A caval donato non si guarda in bocca."
+  },
+  {
+   "t": "L'abito non fa il monaco."
+  },
+  {
+   "t": "Non è tutto oro quel che luccica."
+  },
+  {
+   "t": "Batti il ferro finché è caldo."
+  },
+  {
+   "t": "Aiutati che il ciel t'aiuta."
+  },
+  {
+   "t": "La calma è la virtù dei forti."
+  },
+  {
+   "t": "Il tempo è galantuomo."
+  },
+  {
+   "t": "Con il tempo e con la paglia maturano le nespole."
+  },
+  {
+   "t": "Roma non fu fatta in un giorno."
+  },
+  {
+   "t": "Tutte le strade portano a Roma."
+  },
+  {
+   "t": "Chi va a Roma perde la poltrona."
+  },
+  {
+   "t": "Chi non risica non rosica."
+  },
+  {
+   "t": "Meglio un uovo oggi che una gallina domani."
+  },
+  {
+   "t": "Chi ha tempo non aspetti tempo."
+  },
+  {
+   "t": "Ogni promessa è debito."
+  },
+  {
+   "t": "Patti chiari, amicizia lunga."
+  },
+  {
+   "t": "Le bugie hanno le gambe corte."
+  },
+  {
+   "t": "Can che abbaia non morde."
+  },
+  {
+   "t": "Quando il gatto non c'è, i topi ballano."
+  },
+  {
+   "t": "Non dire gatto se non ce l'hai nel sacco."
+  },
+  {
+   "t": "Chi troppo vuole nulla stringe."
+  },
+  {
+   "t": "La gatta frettolosa fece i gattini ciechi."
+  },
+  {
+   "t": "Gallina vecchia fa buon brodo."
+  },
+  {
+   "t": "Buon vino fa buon sangue."
+  },
+  {
+   "t": "A tavola non s'invecchia."
+  },
+  {
+   "t": "Il primo amore non si scorda mai."
+  },
+  {
+   "t": "Al cuor non si comanda."
+  },
+  {
+   "t": "Chi si somiglia si piglia."
+  },
+  {
+   "t": "Tra moglie e marito non mettere il dito."
+  },
+  {
+   "t": "Casa mia, casa mia, per piccina che tu sia, tu mi sembri una badia."
+  },
+  {
+   "t": "Impara l'arte e mettila da parte."
+  },
+  {
+   "t": "L'esperienza è madre della scienza."
+  },
+  {
+   "t": "Val più la pratica che la grammatica."
+  },
+  {
+   "t": "Ogni lasciata è persa."
+  },
+  {
+   "t": "Prima il dovere, poi il piacere."
+  },
+  {
+   "t": "Uomo avvisato, mezzo salvato."
+  },
+  {
+   "t": "Prevenire è meglio che curare."
+  },
+  {
+   "t": "Una mela al giorno toglie il medico di torno."
+  },
+  {
+   "t": "Dimmi con chi vai e ti dirò chi sei."
+  },
+  {
+   "t": "Meglio soli che male accompagnati."
+  },
+  {
+   "t": "Gli amici si vedono nel momento del bisogno."
+  },
+  {
+   "t": "Chi ha la salute è ricco e non lo sa."
+  },
+  {
+   "t": "Quando c'è la salute c'è tutto."
+  },
+  {
+   "t": "Ogni cosa a suo tempo."
+  },
+  {
+   "t": "Ogni frutto vuole la sua stagione."
+  },
+  {
+   "t": "Non tutte le ciambelle riescono col buco."
+  },
+  {
+   "t": "Non c'è rosa senza spine."
+  },
+  {
+   "t": "Acqua passata non macina più."
+  },
+  {
+   "t": "Chi si ferma è perduto."
+  },
+  {
+   "t": "Chi non semina non raccoglie."
+  },
+  {
+   "t": "Tentar non nuoce."
+  },
+  {
+   "t": "Domandare è lecito, rispondere è cortesia."
+  },
+  {
+   "t": "Il silenzio è d'oro, la parola è d'argento."
+  },
+  {
+   "t": "Chi sa tacere sa anche parlare."
+  },
+  {
+   "t": "Chi fa bene, bene trova."
+  },
+  {
+   "t": "Fai del bene e scordalo."
+  },
+  {
+   "t": "L'occhio del padrone ingrassa il cavallo."
+  },
+  {
+   "t": "Chi pecora si fa, il lupo se la mangia."
+  },
+  {
+   "t": "L'erba del vicino è sempre più verde."
+  },
+  {
+   "t": "Tanto va la gatta al lardo che ci lascia lo zampino."
+  },
+  {
+   "t": "Non svegliare il can che dorme."
+  },
+  {
+   "t": "Chi ha arte ha parte."
+  },
+  {
+   "t": "Poco e spesso riempie il borsello."
+  },
+  {
+   "t": "Il risparmio è il primo guadagno."
+  },
+  {
+   "t": "Chi più sa, meno crede."
+  },
+  {
+   "t": "Vivi e lascia vivere."
+  },
+  {
+   "t": "Cuor contento il ciel l'aiuta."
+  },
+  {
+   "t": "Canta che ti passa."
+  },
+  {
+   "t": "Chi canta a tavola e a letto è un matto perfetto."
+  },
+  {
+   "t": "Finché c'è vita c'è speranza."
+  },
+  {
+   "t": "La speranza è l'ultima a morire."
+  },
+  {
+   "t": "Se son rose fioriranno."
+  },
+  {
+   "t": "Chi fa falla, e chi non fa sfarfalla."
+  },
+  {
+   "t": "Chi ben semina, ben raccoglie."
+  },
+  {
+   "t": "Il buongiorno si vede dal mattino.",
+   "mo": "mattina"
+  },
+  {
+   "t": "Il mattino ha l'oro in bocca.",
+   "mo": "mattina"
+  },
+  {
+   "t": "Chi dorme non piglia pesci.",
+   "mo": "mattina"
+  },
+  {
+   "t": "Chi ben comincia è a metà dell'opera.",
+   "mo": "mattina",
+   "g": [
+    "lunedì"
+   ]
+  },
+  {
+   "t": "Rosso di mattina, la pioggia si avvicina.",
+   "mo": "mattina",
+   "m": [
+    "velato",
+    "nuvoloso"
+   ]
+  },
+  {
+   "t": "La notte porta consiglio.",
+   "mo": "sera"
+  },
+  {
+   "t": "Il letto è una rosa: se non si dorme, si riposa.",
+   "mo": "sera"
+  },
+  {
+   "t": "Chi va a letto senza cena tutta la notte si dimena.",
+   "mo": "sera"
+  },
+  {
+   "t": "Rosso di sera, bel tempo si spera.",
+   "mo": "sera"
+  },
+  {
+   "t": "Dopo pranzo riposare, dopo cena passeggiare.",
+   "mo": "sera"
+  },
+  {
+   "t": "Tutto è bene quel che finisce bene.",
+   "mo": "sera"
+  },
+  {
+   "t": "Domani è un altro giorno.",
+   "mo": "sera"
+  },
+  {
+   "t": "Né di venere né di marte non si sposa e non si parte, né si dà principio all'arte.",
+   "g": [
+    "martedì",
+    "venerdì"
+   ]
+  },
+  {
+   "t": "Non c'è sabato senza sole.",
+   "g": [
+    "sabato"
+   ],
+   "m": [
+    "sereno",
+    "velato"
+   ]
+  },
+  {
+   "t": "Dopo la pioggia viene il sereno.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Bel tempo e brutto tempo non durano tutto il tempo.",
+   "m": [
+    "pioggia",
+    "nuvoloso",
+    "temporale"
+   ]
+  },
+  {
+   "t": "Dove entra il sole non entra il dottore.",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Il sole bacia i belli.",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Cielo a pecorelle, acqua a catinelle.",
+   "m": [
+    "velato",
+    "nuvoloso"
+   ]
+  },
+  {
+   "t": "Chi semina vento raccoglie tempesta.",
+   "m": [
+    "temporale"
+   ]
+  },
+  {
+   "t": "Nebbia bassa, bel tempo lascia.",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "Sotto la neve pane, sotto la pioggia fame.",
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "Anno di neve, anno di bene.",
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "Gennaio secco, massaio ricco.",
+   "mesi": [
+    "01"
+   ]
+  },
+  {
+   "t": "Anno nevoso, anno fruttuoso.",
+   "mesi": [
+    "12",
+    "01"
+   ]
+  },
+  {
+   "t": "Febbraio, febbraietto, corto e maledetto.",
+   "mesi": [
+    "02"
+   ]
+  },
+  {
+   "t": "Marzo pazzerello: guarda il sole e prendi l'ombrello.",
+   "mesi": [
+    "03"
+   ]
+  },
+  {
+   "t": "Marzo asciutto e aprile bagnato, beato il contadino che ha seminato.",
+   "mesi": [
+    "03",
+    "04"
+   ]
+  },
+  {
+   "t": "Aprile, dolce dormire.",
+   "mesi": [
+    "04"
+   ]
+  },
+  {
+   "t": "Aprile, ogni goccia un barile.",
+   "mesi": [
+    "04"
+   ],
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Aprile non ti scoprire, maggio vai adagio.",
+   "mesi": [
+    "04",
+    "05"
+   ]
+  },
+  {
+   "t": "Una rondine non fa primavera.",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Maggio ortolano, molta paglia e poco grano.",
+   "mesi": [
+    "05"
+   ]
+  },
+  {
+   "t": "Giugno, la falce in pugno.",
+   "mesi": [
+    "06"
+   ]
+  },
+  {
+   "t": "Luglio dal gran caldo, bevi bene e batti saldo.",
+   "mesi": [
+    "07"
+   ]
+  },
+  {
+   "t": "La prima pioggia d'agosto rinfresca il bosco.",
+   "mesi": [
+    "08"
+   ],
+   "m": [
+    "pioggia",
+    "temporale"
+   ]
+  },
+  {
+   "t": "Chi d'estate non lavora, d'inverno perde la coda.",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Settembre, l'uva è fatta e il fico pende.",
+   "mesi": [
+    "09"
+   ]
+  },
+  {
+   "t": "Aria settembrina, fresco la sera e fresco la mattina.",
+   "mesi": [
+    "09"
+   ]
+  },
+  {
+   "t": "Ottobre piovoso, campo prosperoso.",
+   "mesi": [
+    "10"
+   ],
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Anno nuovo, vita nuova.",
+   "d": [
+    "01-01"
+   ]
+  },
+  {
+   "t": "L'Epifania tutte le feste porta via.",
+   "d": [
+    "01-06"
+   ]
+  },
+  {
+   "t": "Sant'Antonio dalla barba bianca, se non piove la neve non manca.",
+   "d": [
+    "01-17"
+   ]
+  },
+  {
+   "t": "Per la Candelora dell'inverno siamo fuori; ma se piove o tira vento, dell'inverno siamo dentro.",
+   "d": [
+    "02-02"
+   ]
+  },
+  {
+   "t": "Per San Valentino la primavera sta vicino.",
+   "d": [
+    "02-14"
+   ]
+  },
+  {
+   "t": "A Carnevale ogni scherzo vale.",
+   "d": [
+    "carnevale"
+   ]
+  },
+  {
+   "t": "San Benedetto, la rondine sotto il tetto.",
+   "d": [
+    "03-21"
+   ]
+  },
+  {
+   "t": "Natale con i tuoi, Pasqua con chi vuoi.",
+   "d": [
+    "pasqua",
+    "12-25"
+   ]
+  },
+  {
+   "t": "San Lorenzo, la gran calura; Sant'Antonio, la gran freddura: l'una e l'altra poco dura.",
+   "d": [
+    "08-10"
+   ]
+  },
+  {
+   "t": "Per San Michele l'uva è come il miele.",
+   "d": [
+    "09-29"
+   ]
+  },
+  {
+   "t": "Per i Santi, manicotto e guanti.",
+   "d": [
+    "11-01"
+   ]
+  },
+  {
+   "t": "A San Martino ogni mosto diventa vino.",
+   "d": [
+    "11-11"
+   ]
+  },
+  {
+   "t": "L'estate di San Martino dura tre giorni e un pochino.",
+   "d": [
+    "11-12"
+   ]
+  },
+  {
+   "t": "Per Santa Caterina, o neve o brina.",
+   "d": [
+    "11-25"
+   ]
+  },
+  {
+   "t": "Santa Lucia, il giorno più corto che ci sia.",
+   "d": [
+    "12-13"
+   ]
+  }
+ ],
+ "aforismi": [
+  {
+   "t": "Non è perché le cose sono difficili che non osiamo: è perché non osiamo che sono difficili.",
+   "a": "Seneca"
+  },
+  {
+   "t": "Non abbiamo poco tempo: ne perdiamo molto.",
+   "a": "Seneca"
+  },
+  {
+   "t": "Nessun vento è favorevole per chi non sa a quale porto vuole arrivare.",
+   "a": "Seneca"
+  },
+  {
+   "t": "Finché si vive, bisogna imparare a vivere.",
+   "a": "Seneca"
+  },
+  {
+   "t": "Cogli il giorno, e fidati il meno possibile del domani.",
+   "a": "Orazio",
+   "mo": "mattina"
+  },
+  {
+   "t": "Chi ha cominciato è già a metà dell'opera: abbi il coraggio di sapere.",
+   "a": "Orazio",
+   "mo": "mattina",
+   "tm": "scienza"
+  },
+  {
+   "t": "La fortuna aiuta gli audaci.",
+   "a": "Virgilio"
+  },
+  {
+   "t": "L'amore vince tutto.",
+   "a": "Virgilio"
+  },
+  {
+   "t": "Finché c'è vita, c'è speranza.",
+   "a": "Cicerone"
+  },
+  {
+   "t": "La gratitudine non è solo la più grande delle virtù: è la madre di tutte le altre.",
+   "a": "Cicerone"
+  },
+  {
+   "t": "La goccia scava la pietra.",
+   "a": "Ovidio"
+  },
+  {
+   "t": "Sono un uomo: niente di ciò che è umano mi è estraneo.",
+   "a": "Terenzio"
+  },
+  {
+   "t": "Chi dà subito, dà due volte.",
+   "a": "Publilio Siro"
+  },
+  {
+   "t": "L'anima prende il colore dei suoi pensieri.",
+   "a": "Marco Aurelio"
+  },
+  {
+   "t": "Guarda dentro di te: lì c'è la sorgente del bene, e può sempre zampillare, se sempre scavi.",
+   "a": "Marco Aurelio"
+  },
+  {
+   "t": "Non sono le cose a turbare gli uomini, ma le opinioni che hanno delle cose.",
+   "a": "Epitteto"
+  },
+  {
+   "t": "Di tutte le cose che la saggezza procura per una vita felice, la più grande è l'amicizia.",
+   "a": "Epicuro"
+  },
+  {
+   "t": "Una rondine non fa primavera, e nemmeno un giorno solo.",
+   "a": "Aristotele",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Una vita senza ricerca non è degna di essere vissuta.",
+   "a": "Socrate",
+   "tm": "scienza"
+  },
+  {
+   "t": "Non ci si bagna due volte nello stesso fiume.",
+   "a": "Eraclito"
+  },
+  {
+   "t": "Il carattere di un uomo è il suo destino.",
+   "a": "Eraclito"
+  },
+  {
+   "t": "Invecchio imparando sempre molte cose.",
+   "a": "Solone",
+   "tm": "scienza"
+  },
+  {
+   "t": "Imparare senza pensare è fatica sprecata; pensare senza imparare è pericoloso.",
+   "a": "Confucio",
+   "tm": "scienza"
+  },
+  {
+   "t": "Un viaggio di mille miglia comincia con un solo passo.",
+   "a": "Lao Tzu"
+  },
+  {
+   "t": "Nessun atto di gentilezza, per piccolo che sia, va mai sprecato.",
+   "a": "Esopo"
+  },
+  {
+   "t": "Mente sana in corpo sano.",
+   "a": "Giovenale"
+  },
+  {
+   "t": "Affrettati lentamente.",
+   "a": "l'imperatore Augusto"
+  },
+  {
+   "t": "Nessun giorno senza una linea.",
+   "a": "Plinio il Vecchio",
+   "tm": "arte"
+  },
+  {
+   "t": "Ama, e fa' ciò che vuoi.",
+   "a": "Sant'Agostino"
+  },
+  {
+   "t": "State buoni, se potete.",
+   "a": "San Filippo Neri"
+  },
+  {
+   "t": "Scrupoli e malinconia, fuori di casa mia!",
+   "a": "San Filippo Neri"
+  },
+  {
+   "t": "Se sarete quello che dovete essere, metterete fuoco in tutta Italia.",
+   "a": "Santa Caterina da Siena"
+  },
+  {
+   "t": "Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.",
+   "a": "Dante",
+   "e": "Verso del giorno",
+   "tm": "lettere"
+  },
+  {
+   "t": "L'amor che move il sole e l'altre stelle.",
+   "a": "Dante",
+   "e": "Verso del giorno",
+   "tm": "lettere"
+  },
+  {
+   "t": "E quindi uscimmo a riveder le stelle.",
+   "a": "Dante",
+   "e": "Verso del giorno",
+   "mo": "sera"
+  },
+  {
+   "t": "Vien dietro a me, e lascia dir le genti.",
+   "a": "Dante",
+   "e": "Verso del giorno",
+   "tm": "lettere"
+  },
+  {
+   "t": "Poca favilla gran fiamma seconda.",
+   "a": "Dante",
+   "e": "Verso del giorno",
+   "tm": "lettere"
+  },
+  {
+   "t": "Chi poco pensa, molto erra.",
+   "a": "Leonardo da Vinci",
+   "tm": "arte"
+  },
+  {
+   "t": "Chi non stima la vita, non la merita.",
+   "a": "Leonardo da Vinci"
+  },
+  {
+   "t": "Una giornata bene spesa dà lieto dormire.",
+   "a": "Leonardo da Vinci",
+   "mo": "sera"
+  },
+  {
+   "t": "L'acqua che tocchi dei fiumi è l'ultima di quella che andò e la prima di quella che viene. Così il tempo presente.",
+   "a": "Leonardo da Vinci"
+  },
+  {
+   "t": "Ancora imparo.",
+   "a": "Michelangelo",
+   "tm": "arte"
+  },
+  {
+   "t": "Eppur si muove.",
+   "a": "Galileo Galilei",
+   "tm": "scienza"
+  },
+  {
+   "t": "Il mondo è un bel libro, ma poco serve a chi non lo sa leggere.",
+   "a": "Carlo Goldoni",
+   "tm": "lettere"
+  },
+  {
+   "t": "Chi non esce mai dal proprio paese vive pieno di pregiudizi.",
+   "a": "Carlo Goldoni",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Chi ha coraggio di ridere è padrone del mondo.",
+   "a": "Giacomo Leopardi",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Si dovrebbe pensare più a far bene che a star bene: e così si finirebbe anche a star meglio.",
+   "a": "Alessandro Manzoni",
+   "tm": "lettere"
+  },
+  {
+   "t": "Il buon senso c'era; ma se ne stava nascosto, per paura del senso comune.",
+   "a": "Alessandro Manzoni",
+   "tm": "lettere"
+  },
+  {
+   "t": "Le bugie si riconoscono subito: ci sono quelle che hanno le gambe corte e quelle che hanno il naso lungo.",
+   "a": "Carlo Collodi",
+   "tm": "lettere"
+  },
+  {
+   "t": "Torniamo all'antico: sarà un progresso.",
+   "a": "Giuseppe Verdi",
+   "tm": "musica"
+  },
+  {
+   "t": "Siamo fatti della stessa sostanza dei sogni.",
+   "a": "William Shakespeare",
+   "mo": "sera",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Non c'è nulla di buono o di cattivo: è il pensiero a renderlo tale.",
+   "a": "William Shakespeare",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Sii fedele a te stesso.",
+   "a": "William Shakespeare",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Chi legge molto e viaggia molto, vede molto e sa molto.",
+   "a": "Miguel de Cervantes",
+   "tm": "lettere"
+  },
+  {
+   "t": "Il segno più certo della saggezza è una serenità costante.",
+   "a": "Michel de Montaigne"
+  },
+  {
+   "t": "Il cuore ha le sue ragioni, che la ragione non conosce.",
+   "a": "Blaise Pascal"
+  },
+  {
+   "t": "Bisogna coltivare il nostro giardino.",
+   "a": "Voltaire"
+  },
+  {
+   "t": "La pazienza e il tempo fanno più della forza e della rabbia.",
+   "a": "Jean de La Fontaine"
+  },
+  {
+   "t": "Ogni giorno si dovrebbe ascoltare una canzone, leggere una bella poesia, guardare un bel quadro e, se possibile, dire qualche parola ragionevole.",
+   "a": "Goethe",
+   "tm": "arte"
+  },
+  {
+   "t": "Il cielo stellato sopra di me, e la legge morale dentro di me.",
+   "a": "Immanuel Kant",
+   "mo": "sera"
+  },
+  {
+   "t": "Nove decimi della nostra felicità dipendono dalla salute.",
+   "a": "Arthur Schopenhauer"
+  },
+  {
+   "t": "Senza musica la vita sarebbe un errore.",
+   "a": "Friedrich Nietzsche",
+   "tm": "musica"
+  },
+  {
+   "t": "Scrivi nel tuo cuore che ogni giorno è il più bello dell'anno.",
+   "a": "Ralph Waldo Emerson",
+   "mo": "mattina"
+  },
+  {
+   "t": "Chi avanza fiducioso nella direzione dei propri sogni incontra un successo inatteso nelle ore comuni.",
+   "a": "Henry David Thoreau"
+  },
+  {
+   "t": "Il modo migliore per tirarti su è provare a tirare su qualcun altro.",
+   "a": "Mark Twain"
+  },
+  {
+   "t": "Le rughe dovrebbero indicare soltanto dove sono stati i sorrisi.",
+   "a": "Mark Twain"
+  },
+  {
+   "t": "Siamo tutti nel fango, ma alcuni di noi guardano le stelle.",
+   "a": "Oscar Wilde",
+   "mo": "sera"
+  },
+  {
+   "t": "Posso resistere a tutto, tranne che alle tentazioni.",
+   "a": "Oscar Wilde"
+  },
+  {
+   "t": "La bellezza salverà il mondo.",
+   "a": "Fëdor Dostoevskij",
+   "tm": "arte"
+  },
+  {
+   "t": "Anche la notte più buia finirà, e il sole sorgerà.",
+   "a": "Victor Hugo",
+   "mo": "mattina"
+  },
+  {
+   "t": "Il riso è il sole che scaccia l'inverno dal volto umano.",
+   "a": "Victor Hugo",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Nessuno è inutile a questo mondo, se alleggerisce il peso di qualcun altro.",
+   "a": "Charles Dickens"
+  },
+  {
+   "t": "Viaggiare con speranza è meglio che arrivare.",
+   "a": "Robert Louis Stevenson"
+  },
+  {
+   "t": "Presto a letto e presto alzato fa l'uomo sano, ricco e saggio.",
+   "a": "Benjamin Franklin",
+   "mo": "sera"
+  },
+  {
+   "t": "La pittura è una poesia muta, e la poesia è una pittura cieca.",
+   "a": "Leonardo da Vinci",
+   "tm": "arte"
+  },
+  {
+   "t": "Tristo è quel discepolo che non avanza il suo maestro.",
+   "a": "Leonardo da Vinci",
+   "tm": "arte"
+  },
+  {
+   "t": "Si dipinge col cervello e non con le mani.",
+   "a": "Michelangelo",
+   "tm": "arte"
+  },
+  {
+   "t": "Natura il fece, e poi ruppe la stampa.",
+   "a": "Ludovico Ariosto",
+   "tm": "arte"
+  },
+  {
+   "t": "Copiare il vero può essere una buona cosa, ma inventare il vero è meglio, molto meglio.",
+   "a": "Giuseppe Verdi",
+   "tm": "musica"
+  },
+  {
+   "t": "La musica trae a sé gli spiriti umani.",
+   "a": "Dante",
+   "tm": "musica"
+  },
+  {
+   "t": "Se la musica è il nutrimento dell'amore, continuate a suonare.",
+   "a": "William Shakespeare",
+   "tm": "musica"
+  },
+  {
+   "t": "La sapienza è figlia dell'esperienza.",
+   "a": "Leonardo da Vinci",
+   "tm": "scienza"
+  },
+  {
+   "t": "Il moto è causa d'ogni vita.",
+   "a": "Leonardo da Vinci",
+   "tm": "scienza"
+  },
+  {
+   "t": "Tutto il mondo è un palcoscenico, e gli uomini e le donne non sono che attori.",
+   "a": "William Shakespeare",
+   "tm": "spettacolo"
+  }
+ ]
+}

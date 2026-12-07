@@ -1,0 +1,152 @@
+{
+ "dal": "2026-12-06",
+ "min_operazioni_al_giorno": 1,
+ "max_ordini_per_giro": 6,
+ "giocatori": [
+  {
+   "id": "claude",
+   "nome": "Claude",
+   "tipo": "ai"
+  },
+  {
+   "id": "grok",
+   "nome": "Grok",
+   "tipo": "ai"
+  },
+  {
+   "id": "gpt",
+   "nome": "GPT",
+   "tipo": "ai"
+  },
+  {
+   "id": "gemini",
+   "nome": "Gemini",
+   "tipo": "ai"
+  },
+  {
+   "id": "squadra",
+   "nome": "Squadra",
+   "tipo": "squadra",
+   "membri": [
+    "claude",
+    "grok",
+    "gpt",
+    "gemini"
+   ]
+  },
+  {
+   "id": "scimmia",
+   "nome": "Scimmia",
+   "tipo": "casuale"
+  },
+  {
+   "id": "indice",
+   "nome": "Indice",
+   "tipo": "benchmark"
+  }
+ ],
+ "leghe": [
+  {
+   "id": "sp500",
+   "chiave": "sfida_10k",
+   "nome": "Sfida 10k",
+   "sottotitolo": "10.000 $ contro l'S&P 500: azioni ed ETF americani veri, senza leva",
+   "valuta": "USD",
+   "capitale": 10000,
+   "benchmark": {
+    "nome": "S&P 500 (ETF SPY)",
+    "simbolo": "SPY"
+   },
+   "permessi": {
+    "solo_valuta": "USD",
+    "tipi_ammessi": [
+     "EQUITY",
+     "ETF"
+    ],
+    "leva": false,
+    "prezzo_minimo": 2,
+    "scambi_minimi": 2000000
+   },
+   "costi": {
+    "commissione_fissa": 0,
+    "commissione_pct": 0,
+    "commissione_min": 0,
+    "spread_pct": 0.0004,
+    "cambio_pct": 0,
+    "ritenuta_dividendi_pct": 0.26
+   },
+   "ordine_minimo": 100,
+   "universo_scimmia": [
+    "SPY",
+    "QQQ",
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "JPM",
+    "XOM",
+    "KO",
+    "WMT",
+    "XLE",
+    "XLV",
+    "GLD",
+    "TLT"
+   ]
+  },
+  {
+   "id": "world",
+   "chiave": "sfida_1k",
+   "nome": "Sfida 1k",
+   "sottotitolo": "1.000 € contro il FTSE All-World: azioni, ETF ed ETP a leva veri, di tutte le borse",
+   "valuta": "EUR",
+   "capitale": 1000,
+   "benchmark": {
+    "nome": "FTSE All-World (ETF VWCE)",
+    "simbolo": "VWCE.DE"
+   },
+   "permessi": {
+    "tipi_ammessi": [
+     "EQUITY",
+     "ETF"
+    ],
+    "leva": true,
+    "scambi_minimi": 20000
+   },
+   "costi": {
+    "commissione_fissa": 0,
+    "commissione_pct": 0,
+    "commissione_min": 0,
+    "spread_pct": 0.001,
+    "spread_leva_pct": 0.004,
+    "cambio_pct": 0.0025,
+    "ritenuta_dividendi_pct": 0.26,
+    "imposte_acquisto": {
+     ".MI": 0.001,
+     ".PA": 0.004,
+     ".MC": 0.002,
+     ".L": 0.005
+    }
+   },
+   "ordine_minimo": 25,
+   "universo_scimmia": [
+    "VWCE.DE",
+    "SXR8.DE",
+    "SGLD.MI",
+    "ENI.MI",
+    "ISP.MI",
+    "ENEL.MI",
+    "BTCE.DE",
+    "3USL.MI",
+    "3USS.MI",
+    "QQQ3.MI",
+    "3ITL.MI",
+    "3ITS.MI",
+    "LEVMIB.MI",
+    "3GOL.MI"
+   ]
+  }
+ ],
+ "sha256": "fd1032570d0986fdb49e7bc6819e8bb8d4e7567b037bd61934f169e54c0d17f6"
+}

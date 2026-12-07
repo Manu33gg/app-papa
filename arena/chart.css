@@ -1,0 +1,18 @@
+.ar-chart { width:100%; min-width:0; color:#f0f3e7; font-variant-numeric:tabular-nums }
+.ar-chart-plot { display:block; width:100%; touch-action:pan-y; cursor:crosshair; border-radius:4px; background:linear-gradient(180deg,rgba(57,95,85,.09),transparent) }
+.ar-chart-plot:focus-visible, .ar-chart-chip:focus-visible { outline:3px solid #d9ff62; outline-offset:3px }
+.ar-chart-reader { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:3px 16px; padding:14px 0 9px; color:#bdcbc3; font-size:.86rem }
+.ar-chart-reader strong { color:#f0f3e7; font-weight:650 }
+.ar-chart-hint { font-size:.78rem }
+.ar-chart-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr)); gap:6px; }
+.ar-chart-chip { font:inherit; line-height:1.15; display:grid; grid-template-columns:12px minmax(0,1fr); align-content:center; align-items:center; gap:3px 7px; padding:7px 10px; min-height:56px; text-align:left; border:1px solid #394b4b; border-radius:6px; color:#f0f3e7; background:#15262a; cursor:pointer }
+.ar-chart-chip:hover { background:#203438; border-color:#87988f }
+.ar-chart-chip[aria-pressed=true] { border-color:#d9ff62; background:#24332a; box-shadow:inset 0 0 0 1px #d9ff62 }
+.ar-chart-name { font-size:.85rem; overflow-wrap:anywhere; font-weight:600 }
+.ar-chart-val { grid-column:2; color:#b9c9bf; font-size:.78rem; font-weight:550; }
+.ar-chart-swatch { display:block; width:12px; height:3px; border-radius:2px; background:var(--ar-line) }
+.ar-chart-dash { background:repeating-linear-gradient(90deg,var(--ar-line) 0 4px,transparent 4px 7px) }
+.ar-chart-out { background:transparent; color:#b5c3ba }
+.ar-chart-chip:disabled { background:transparent; color:#abb9b0; cursor:default; border-style:dashed }
+.ar-chart-empty { margin:0; padding:1.5rem .3rem; color:#bdcbc3 }
+@media(max-width:480px){ .ar-chart-legend {grid-template-columns:repeat(2,minmax(0,1fr))} .ar-chart-reader {gap:3px 12px}.ar-chart-chip {padding:7px 8px} }

@@ -1,0 +1,9 @@
+import {moon} from './art.js';
+export function paintSky(d){const el=document.querySelector('#skyArt'),band=el.parentElement;const w=band.clientWidth,h=band.clientHeight;if(!w||!h)return;const ratio=Math.min(devicePixelRatio,2);el.width=w*ratio;el.height=h*ratio;const g=el.getContext('2d');g.scale(ratio,ratio);
+const t=new Date(),minute=t.getHours()*60+t.getMinutes(),parse=s=>s.split(':').reduce((a,b)=>a*60+Number(b),0),m=d.meteo||{},a=parse(m.alba||'07:15'),b=parse(m.tramonto||'17:30');
+const phase=Math.abs(minute-a)<45?'alba':Math.abs(minute-b)<45?'tramonto':minute>a&&minute<b?'giorno':'notte';
+const hues={alba:['#f0d7c3','#f7e8ba','#9e816b'],tramonto:['#e6b09b','#f4d2a0','#916d5e'],giorno:['#dbe6e5','#efe8d1','#7f9990'],notte:['#263952','#465674','#b7c8d0']},[left,right,line]=hues[phase];band.style.setProperty('--sky',left);band.style.setProperty('--skyInk',phase==='notte'?'#fffae9':'#243e38');
+const bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,left);bg.addColorStop(1,right);g.fillStyle=bg;g.fillRect(0,0,w,h);
+g.save();const center=w*(w<730?.87:.65),s=Math.min(1,h/158);g.translate(center,h);g.scale(s,s);
+if(phase==='notte'){moon(g,0,-103,24,d.luna);for(let i=0;i<80;i++){const x=Math.sin(i*31.7)*w,y=-8-((i*71)%h);g.fillStyle='#eeeace9c';g.fillRect(x,y,1.4,1.4)}}else{g.fillStyle='#fff0c1';g.beginPath();g.arc(0,-82,28,0,Math.PI*2);g.fill();g.strokeStyle=line;g.globalAlpha=.4;for(const r of [33,37]){g.beginPath();g.arc(0,-82,r,0,Math.PI*2);g.stroke()}g.globalAlpha=1}
+for(let j=0;j<20;j++){g.beginPath();for(let x=-w;x<w;x+=5){const height=22+25*Math.sin(x/143+.2)+14*Math.sin(x/70)+Math.cos(x/37)*4;const y=4-height*(.85+Math.sin(j*.1)*.15)+j*3.1+Math.sin(x/100+j*.18)*j/4;x===-w?g.moveTo(x,y):g.lineTo(x,y)}g.strokeStyle=line;g.globalAlpha=.34;g.lineWidth=.85;g.stroke()}g.restore()}

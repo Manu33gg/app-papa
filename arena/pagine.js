@@ -46,7 +46,8 @@ export function today(view,l,players,data){
    const det=stage('details');det.id='attesa-'+p._key;det.append(stage('summary',p._label+' · '+(items.length===1?'1 ordine':items.length+' ordini')+(names.length?': '+names.join(', '):'')),pendingOrders(p,l.valuta));box.append(det)}
   grid.append(box);
  }else{
-  if(num(l.ordini_in_coda)>0)rank.append(stage('p',(l.esecuzione_passata?'Ordini dell’ultimo giro partiti ':'Ordini dell’ultimo giro in coda: partono ')+quando+'.','inactive'));
+  if(Array.isArray(l.avvisi)){for(const a of l.avvisi)if(str(a,''))rank.append(stage('p',str(a),'inactive'))}
+  else if(num(l.ordini_in_coda)>0)rank.append(stage('p',(l.esecuzione_passata?'Ordini dell’ultimo giro partiti ':'Ordini dell’ultimo giro in coda: partono ')+quando+'.','inactive'));
   const graph=section('Andamento dei conti','Guadagno in percentuale dalla partenza. Tocca la linea per leggere il giorno.');const host=stage('div',null,'chartHost');graph.append(host);grid.append(graph);renderChart(host,l,players);
  }
  const news=section('Ultime mosse'),moves=records(l.novita);if(moves.length){const ul=stage('ul',null,'news');for(const n of moves){const li=stage('li');li.append(stage('time',date(n.data)),stage('span',str(n.testo)));ul.append(li)}news.append(ul)}else news.append(empty('Le mosse compariranno dopo le prime operazioni.'));

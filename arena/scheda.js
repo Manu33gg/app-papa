@@ -10,7 +10,7 @@ function orderList(items,currency){
   li.append(top);const info=[str(o.nome,''),str(o.misura,''),num(o.importo)!==null?'Stima '+money(o.importo,currency):''].filter(Boolean);
   if(info.length)li.append(stage('p',info.join(' · '),'muted'));
   if(o.motivo)li.append(stage('p',o.motivo));
-  if(o.data_esecuzione||num(o.prezzo)!==null||num(o.quantita)!==null)li.append(stage('small',[o.data_esecuzione&&date(o.data_esecuzione),num(o.quantita)!==null&&format(o.quantita)+' titoli',num(o.prezzo)!==null&&'a '+money(o.prezzo,o.valuta||currency)].filter(Boolean).join(' · ')));
+  if(o.data_esecuzione||num(o.prezzo)!==null||num(o.quantita)!==null)li.append(stage('small',[o.data_esecuzione&&date(o.data_esecuzione),num(o.quantita)!==null&&format(o.quantita)+(num(o.quantita)===1?' titolo':' titoli'),num(o.prezzo)!==null&&'a '+money(o.prezzo,o.valuta||currency)].filter(Boolean).join(' · ')));
   ul.append(li);
  }return ul;
 }

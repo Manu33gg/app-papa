@@ -1,0 +1,160 @@
+{
+ "dal": "2026-12-07",
+ "min_operazioni_al_giorno": 1,
+ "max_ordini_per_giro": 6,
+ "giocatori": [
+  {
+   "id": "claude",
+   "nome": "Claude",
+   "tipo": "ai"
+  },
+  {
+   "id": "grok",
+   "nome": "Grok",
+   "tipo": "ai"
+  },
+  {
+   "id": "gpt",
+   "nome": "GPT",
+   "tipo": "ai"
+  },
+  {
+   "id": "gemini",
+   "nome": "Gemini",
+   "tipo": "ai"
+  },
+  {
+   "id": "squadra",
+   "nome": "Squadra",
+   "tipo": "squadra",
+   "membri": [
+    "claude",
+    "grok",
+    "gpt",
+    "gemini"
+   ]
+  },
+  {
+   "id": "scimmia",
+   "nome": "Scimmia",
+   "tipo": "casuale"
+  },
+  {
+   "id": "indice",
+   "nome": "Indice",
+   "tipo": "benchmark"
+  }
+ ],
+ "leghe": [
+  {
+   "id": "italia10k",
+   "chiave": "sfida_10k",
+   "nome": "Sfida 10k",
+   "sottotitolo": "10.000 € contro il FTSE All-World: azioni ed ETF di Borsa Italiana, senza leva",
+   "valuta": "EUR",
+   "capitale": 10000,
+   "benchmark": {
+    "nome": "FTSE All-World (ETF VWCE)",
+    "simbolo": "VWCE.MI"
+   },
+   "permessi": {
+    "solo_valuta": "EUR",
+    "solo_borse": [
+     ".MI"
+    ],
+    "tipi_ammessi": [
+     "EQUITY",
+     "ETF"
+    ],
+    "leva": false,
+    "scambi_minimi": 100000
+   },
+   "costi": {
+    "commissione_fissa": 0,
+    "commissione_pct": 0,
+    "commissione_min": 0,
+    "spread_pct": 0.001,
+    "cambio_pct": 0,
+    "ritenuta_dividendi_pct": 0.26,
+    "imposte_acquisto": {
+     ".MI": 0.001
+    }
+   },
+   "ordine_minimo": 100,
+   "universo_scimmia": [
+    "VWCE.MI",
+    "SWDA.MI",
+    "CSSPX.MI",
+    "CSNDX.MI",
+    "EIMI.MI",
+    "MEUD.MI",
+    "ETFMIB.MI",
+    "XEON.MI",
+    "SGLD.MI",
+    "BTP10.MI",
+    "ENI.MI",
+    "ISP.MI",
+    "UCG.MI",
+    "ENEL.MI",
+    "RACE.MI",
+    "G.MI",
+    "LDO.MI",
+    "STMMI.MI"
+   ]
+  },
+  {
+   "id": "italia1k",
+   "chiave": "sfida_1k",
+   "nome": "Sfida 1k",
+   "sottotitolo": "1.000 € contro il FTSE All-World: azioni, ETF ed ETP di Borsa Italiana, anche a leva",
+   "valuta": "EUR",
+   "capitale": 1000,
+   "benchmark": {
+    "nome": "FTSE All-World (ETF VWCE)",
+    "simbolo": "VWCE.MI"
+   },
+   "permessi": {
+    "solo_valuta": "EUR",
+    "solo_borse": [
+     ".MI"
+    ],
+    "tipi_ammessi": [
+     "EQUITY",
+     "ETF"
+    ],
+    "leva": true,
+    "scambi_minimi": 20000
+   },
+   "costi": {
+    "commissione_fissa": 0,
+    "commissione_pct": 0,
+    "commissione_min": 0,
+    "spread_pct": 0.001,
+    "cambio_pct": 0,
+    "ritenuta_dividendi_pct": 0.26,
+    "imposte_acquisto": {
+     ".MI": 0.001
+    },
+    "spread_leva_pct": 0.004
+   },
+   "ordine_minimo": 25,
+   "universo_scimmia": [
+    "VWCE.MI",
+    "ETFMIB.MI",
+    "SGLD.MI",
+    "XEON.MI",
+    "ENI.MI",
+    "ISP.MI",
+    "ENEL.MI",
+    "3USL.MI",
+    "3USS.MI",
+    "QQQ3.MI",
+    "3ITL.MI",
+    "3ITS.MI",
+    "LEVMIB.MI",
+    "3GOL.MI"
+   ]
+  }
+ ],
+ "sha256": "9d72f03677f2d68782bc821999e686101c566728102d322c926a7f8c03725a1c"
+}

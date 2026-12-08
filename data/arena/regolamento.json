@@ -1,6 +1,6 @@
 {
- "dal": "2026-12-07",
- "min_operazioni_al_giorno": 1,
+ "dal": "2026-12-08",
+ "min_operazioni_al_giorno": 0,
  "max_ordini_per_giro": 6,
  "giocatori": [
   {
@@ -47,12 +47,12 @@
  ],
  "leghe": [
   {
-   "id": "italia10k",
-   "chiave": "sfida_10k",
-   "nome": "Sfida 10k",
-   "sottotitolo": "10.000 € contro il FTSE All-World: azioni ed ETF di Borsa Italiana, senza leva",
+   "id": "italia30k",
+   "chiave": "sfida_30k",
+   "nome": "Sfida 30k",
+   "sottotitolo": "30.000 € contro il FTSE All-World: azioni ed ETF di Borsa Italiana, senza leva",
    "valuta": "EUR",
-   "capitale": 10000,
+   "capitale": 30000,
    "benchmark": {
     "nome": "FTSE All-World (ETF VWCE)",
     "simbolo": "VWCE.MI"
@@ -80,7 +80,7 @@
      ".MI": 0.001
     }
    },
-   "ordine_minimo": 100,
+   "ordine_minimo": 300,
    "universo_scimmia": [
     "VWCE.MI",
     "SWDA.MI",
@@ -103,12 +103,12 @@
    ]
   },
   {
-   "id": "italia1k",
-   "chiave": "sfida_1k",
-   "nome": "Sfida 1k",
-   "sottotitolo": "1.000 € contro il FTSE All-World: azioni, ETF ed ETP di Borsa Italiana, anche a leva",
+   "id": "italia3k",
+   "chiave": "sfida_3k",
+   "nome": "Sfida 3k",
+   "sottotitolo": "3.000 € contro il FTSE All-World: azioni, ETF ed ETP di Borsa Italiana, anche a leva",
    "valuta": "EUR",
-   "capitale": 1000,
+   "capitale": 3000,
    "benchmark": {
     "nome": "FTSE All-World (ETF VWCE)",
     "simbolo": "VWCE.MI"
@@ -137,7 +137,7 @@
     },
     "spread_leva_pct": 0.004
    },
-   "ordine_minimo": 25,
+   "ordine_minimo": 75,
    "universo_scimmia": [
     "VWCE.MI",
     "ETFMIB.MI",
@@ -156,5 +156,5 @@
    ]
   }
  ],
- "sha256": "9d72f03677f2d68782bc821999e686101c566728102d322c926a7f8c03725a1c"
+ "sha256": "6e873b1acf39e1c6c6a2d2c5c53fe73e0b95dc80f96eecf6f0cb7fdf41be30b6"
 }

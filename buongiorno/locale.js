@@ -183,7 +183,7 @@ export function santoDi(iso, almanacco) {
   return { principale: santi[0], altri: santi.slice(1, 6), nomi, fonte: 'calendario' };
 }
 /**
- * «Oggi nasceva»: prima i grandi italiani dell'arte e della cultura (l'ordine è già nell'almanacco); le persone di quel giorno ruotano
+ * «Oggi nasceva»: i personaggi più famosi del giorno, dal più noto (l'ordine è già nell'almanacco); le persone di quel giorno ruotano
  * di anno in anno e di sera tocca alla successiva, così le due cartoline dello stesso giorno non ripetono il personaggio.
  */
 export function natoDi(iso, almanacco, momento = 'mattina') {
@@ -193,6 +193,13 @@ export function natoDi(iso, almanacco, momento = 'mattina') {
   const annata = Number(iso.slice(0, 4)) + (iso.slice(5, 7) === '12' ? 1 : 0) - 2027 + (momento === 'sera' ? 1 : 0);
   const n = nati[((annata % nati.length) + nati.length) % nati.length];
   return { nome: n.nome, anno: n.anno, professione: n.professione, morto: n.morto ?? null };
+}
+/** Tutti i personaggi famosi del giorno, a partire da quello della cartolina: l'app li fa scorrere con «Altro personaggio». */
+export function natiDi(iso, almanacco, momento = 'mattina') {
+  const nati = (almanacco?.giorni?.[iso.slice(5)] || {}).nati || [], primo = natoDi(iso, almanacco, momento);
+  if (!primo) return [];
+  const da = Math.max(0, nati.findIndex(n => n.nome === primo.nome));
+  return nati.map((_, i) => nati[(da + i) % nati.length]).map(n => ({ nome: n.nome, anno: n.anno, professione: n.professione, morto: n.morto ?? null }));
 }
 async function meteo(iso, citta) {
   try {
@@ -327,7 +334,7 @@ export async function edizioneLocale(riserva, { quando = new Date(), citta, mome
   if (!candidati.length) throw Error('Nessun testo disponibile');
   return { versione: 2, generato_il: new Date().toISOString(), fonte_edizione: 'telefono', data: iso, momento, tema,
     saluto: momento === 'mattina' ? 'Buongiorno' : 'Buonanotte', etichetta_giorno: `${nomeGiorno[0].toUpperCase() + nomeGiorno.slice(1)} ${d.getUTCDate()} ${MESI[d.getUTCMonth()]}`,
-    santo, santo_domani: { principale: santoDomani.principale, nomi: santoDomani.nomi }, nato,
+    santo, santo_domani: { principale: santoDomani.principale, nomi: santoDomani.nomi }, nato, nati: natiDi(iso, almanacco, momento),
     ricorrenze: ricorrenze(iso), meteo: met, luna: luna(iso), stagione: stag, vincitore: 'c1', candidati,
     gara: { concorrenti: [], giudici: [], riassunto: '' }, archivio: [], costi_stimati_usd: 0 };
 }

@@ -1,6 +1,6 @@
 const base=new URL('./',self.location.href);
 const prefix='buongiorno-papa-'+base.pathname+'-';
-const cacheName=prefix+'11';
+const cacheName=prefix+'12';
 const shell=['./','index.html','style.css','app.js','art.js','manifesto-art.js','polaroid-art.js','dediche.js','sky.js','ritocco.js','locale.js','extra.js','avvio.js','papa.js','sfondi.js','../fonts/playball-latin-400-normal.woff2','../fonts/lora-latin-700-normal.woff2','../fonts/lora-latin-600-italic.woff2','../config.js','../fonts/lora-latin-400-normal.woff2','../fonts/lora-latin-600-normal.woff2','../fonts/lora-latin-400-italic.woff2','../fonts/caveat-latin-600-normal.woff2','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 const dataBase=new URL('../data/buongiorno/',base);
 self.addEventListener('install',event=>event.waitUntil((async()=>{

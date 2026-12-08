@@ -39,5 +39,6 @@ export function badgeList(p,giro){
  if(absent)el.append(chip('Assente','bad'));
  else if(num(p.giri)!==null&&num(p.risposte)!==null&&p.giri>p.risposte)el.append(chip(format(p.giri-p.risposte)+(p.giri-p.risposte===1?' assenza':' assenze'),'bad'));
  if(Array.isArray(p.ordini_in_attesa)&&p.ordini_in_attesa.length)el.append(chip('Ordini in attesa','wait'));
+ else if(p.ultima_decisione?.ferma)el.append(chip('Ferma in questo giro'));
  return el;
 }

@@ -1,11 +1,11 @@
 const base=new URL('./',self.location.href);
 const prefix='buongiorno-papa-'+base.pathname+'-';
-const cacheName=prefix+'14';
+const cacheName=prefix+'15';
 const shell=['./','index.html','style.css','app.js','art.js','manifesto-art.js','polaroid-art.js','dediche.js','sky.js','ritocco.js','locale.js','extra.js','avvio.js','papa.js','sfondi.js','../fonts/playball-latin-400-normal.woff2','../fonts/lora-latin-700-normal.woff2','../fonts/lora-latin-600-italic.woff2','../config.js','../fonts/lora-latin-400-normal.woff2','../fonts/lora-latin-600-normal.woff2','../fonts/lora-latin-400-italic.woff2','../fonts/caveat-latin-600-normal.woff2','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 const dataBase=new URL('../data/buongiorno/',base);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
- await cache.addAll(shell.map(s=>new URL(s,base)));
+ await cache.addAll(shell.map(s=>new Request(new URL(s,base),{cache:'reload'})));   // dalla rete, non dalla memoria del browser: dopo un aggiornamento niente file vecchi
  // La prima visita può precedere il controllo del service worker.
  await Promise.all(['oggi.json','classifica.json','riserva.json','rime.json','detti.json','almanacco.json','treni/treni.json','sfondi/sfondi.json','vignette/vignette.json'].map(async file=>{
   try{const u=new URL(file,dataBase),res=await fetch(u,{cache:'no-store'});if(!res.ok)return;const d=await res.clone().json();await cache.put(u,res);

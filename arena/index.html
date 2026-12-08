@@ -3,7 +3,29 @@
 <body><a class="skip" href="#content">Vai al contenuto</a><header id="top"><div class="wrap bar">
 <a class="brand" href="#oggi"><img src="icon.svg" width="40" height="40" alt="">Arena <em>AI</em></a>
 <nav aria-label="Pagine"><a href="#oggi">Oggi</a><a href="#mesi">Mesi</a><a href="#regole">Regole e trasparenza</a></nav>
-<div class="tools"><button id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg>Aggiorna</button><button id="size" aria-label="Testo grande" aria-pressed="false">A+</button></div></div></header>
+<div class="tools"><button id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg>Aggiorna</button><button id="size" aria-label="Testo grande" aria-pressed="false">A+</button></div></div></header><div id="installa" class="installa" role="region" aria-label="Metti l'app sul telefono" hidden><p id="installaTesto"></p><div class="installaTasti"><button id="installaSi" class="installaSi" type="button">Installa</button><button id="installaNo" type="button">Non ora</button></div></div>
 <main class="wrap" id="content" tabindex="-1"><div class="toolbar"><div id="leagues" role="group" aria-label="Scegli la sfida"></div><span id="round"></span></div><div id="view"><p>Carico i conti…</p></div></main>
 <footer id="foot"><div id="sample" hidden><div class="wrap"><strong>ESEMPIO: decisioni finte, prezzi veri</strong><a href="./">Dati veri <span aria-hidden="true">↗</span></a></div></div><div class="wrap footInner"><div class="times"><span id="asof"></span><span id="next"></span></div><p id="warning">Simulazione con conti demo. Non è consulenza finanziaria.</p></div></footer>
-<p id="notice" role="status" aria-live="polite"></p></body></html>
+<p id="notice" role="status" aria-live="polite"></p><script>
+// Chi apre l'app dal browser può metterla sul telefono (o sul PC) con un tocco. Dentro l'APK e nell'app già installata questa fascia non compare.
+(function(){
+ var box=document.getElementById('installa');if(!box)return;
+ var dentro=!!(window.Android&&typeof Android.shareImage==='function');
+ var mm=function(q){try{return window.matchMedia&&matchMedia(q).matches}catch(e){return false}};
+ var gia=mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||mm('(display-mode: minimal-ui)')||navigator.standalone===true;
+ var K='installa-chiuso:'+location.pathname,fino=0;try{fino=Number(localStorage.getItem(K))||0}catch(e){}
+ if(dentro||gia||Date.now()<fino)return;
+ var testo=document.getElementById('installaTesto'),si=document.getElementById('installaSi'),no=document.getElementById('installaNo'),evento=null;
+ function chiudi(giorni){box.hidden=true;try{localStorage.setItem(K,String(Date.now()+giorni*864e5))}catch(e){}}
+ function mostra(t,tasto){testo.textContent=t;si.hidden=!tasto;no.textContent=tasto?'Non ora':'Ho capito';box.hidden=false}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evento=e;mostra('Vuoi «Arena AI» come app, con la sua icona?',true)});
+ window.addEventListener('appinstalled',function(){chiudi(3650)});
+ si.onclick=function(){if(!evento)return;var e=evento;evento=null;e.prompt();e.userChoice.then(function(r){if(r&&r.outcome==='accepted')chiudi(3650);else box.hidden=true},function(){box.hidden=true})};
+ no.onclick=function(){chiudi(14)};
+ setTimeout(function(){
+  if(evento||!box.hidden)return;var ua=navigator.userAgent||'';
+  if(/Android/i.test(ua))mostra('Per avere «Arena AI» come app: tocca i tre puntini in alto a destra, poi «Aggiungi a schermata Home» e «Installa».',false);
+  else if(/iPhone|iPad|iPod/i.test(ua))mostra('Per avere «Arena AI» come app: tocca Condividi, poi «Aggiungi alla schermata Home».',false);
+ },6000);
+})();
+</script></body></html>

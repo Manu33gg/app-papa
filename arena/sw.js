@@ -1,7 +1,7 @@
-const root=new URL('./',self.location.href),prefix='arena-ai:'+root.pathname+':',version=prefix+'9';
+const root=new URL('./',self.location.href),prefix='arena-ai:'+root.pathname+':',version=prefix+'10';
 const folder=new URL('../data/arena/',root);
 const shell=['./','index.html','arena.css','chart.css','arena.js','dati.js','stadio.js','chart.js','scheda.js','pagine.js','ui.js','sorgente.js','documenti-worker.js','../config.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(version);await c.addAll(shell.map(s=>new URL(s,root)));await self.skipWaiting()})()));
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(version);await c.addAll(shell.map(s=>new Request(new URL(s,root),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==version)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==root.origin)return;

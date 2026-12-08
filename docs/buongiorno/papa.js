@@ -62,7 +62,13 @@ function landscape(g,night){
  g.fillStyle=night?'#f8e6b1':'#fff0bb';g.beginPath();g.arc(794,702,56,0,Math.PI*2);g.fill();
  for(let i=0;i<4;i++){g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,910+i*70+Math.sin(x/(134+i*31)+i)*36+Math.sin(x/260+i)*35);g.lineTo(W,H);g.fillStyle=(night?['#516078','#434f68','#34465b','#25384a']:['#c4b695','#a0aa8c','#80957c','#637d67'])[i];g.fill()}
 }
-export function drawPapa(canvas,{d,img,message,dedication='',signature='',contrast=false},meteoIcona){
+// layout: {preset, blocchi}. «preset» è la disposizione dei riquadri (vedi DISPOSIZIONI); «blocchi» = {id: {dx, dy, s}} dice di quanto
+// papà ha spostato a mano (in punti della cartolina, 1080×1920) e ingrandito ogni testo, partendo da dove lo mette la disposizione.
+// mark: {scelto} disegna i contorni tratteggiati mentre si spostano i testi (mai nell'immagine da mandare).
+// Dopo il disegno canvas._blocchi elenca i riquadri: {id, x, y, w, h} com'è ora e {bx, by, bw, bh} dov'è di suo.
+export const BLOCCHI={saluto:'Saluto',data:'Data',meteo:'Meteo',santo:'Santo',frase:'Frase',nato:'Oggi nasceva',dedica:'Dedica',firma:'Firma'};
+export const DISPOSIZIONI={classica:'Classica: tutto in basso','alto':'Tutto in alto, foto libera in basso','frase-alto':'Frase in alto','nato-alto':'«Oggi nasceva» in alto',foglietti:'Foglietti appoggiati'};
+export function drawPapa(canvas,{d,img,message,dedication='',signature='',contrast=false,layout={},mark=null},meteoIcona){
  const g=canvas.getContext('2d'),night=d.momento==='sera',t=cardWords(d);g.save();g.textAlign='center';g.textBaseline='middle';
  // Impagina dal basso: conserva prima i versi scritti, poi compatta i pannelli
  // soltanto se sottrarrebbero spazio al soggetto fotografico al centro.
@@ -86,26 +92,55 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
   start=bottom-(t.name?bornH+bornGap:0)-poemH-(t.saint?saintGap+saintH:0)-(dedication?92:0);
   if(start>=1080)break;
  }
+ // Dove vanno i riquadri: di suo impilati dal basso (classica); le altre disposizioni portano in alto, sotto l'intestazione, tutto o una parte.
+ const pre=Object.hasOwn(DISPOSIZIONI,layout?.preset)?layout.preset:'classica',top0=(t.weather?485:406)+46,Y={};
+ const giu=ids=>{let end=bottom;for(const id of ids){
+  if(id==='nato'&&t.name){Y.nato=end-bornH;end=Y.nato-bornGap}else if(id==='frase'){Y.frase=end-poemH;end=Y.frase-saintGap}
+  else if(id==='santo'&&t.saint){Y.santo=end-saintH;end=Y.santo-20}else if(id==='dedica'&&dedication){Y.dedica=end-36;end=Y.dedica-56}}return end};
+ const su=ids=>{let y=top0;ids.forEach((id,n)=>{
+  if(id==='dedica'&&dedication){Y.dedica=y+36;y+=92}else if(id==='santo'&&t.saint){Y.santo=y;y+=saintH+saintGap}
+  else if(id==='frase'){Y.frase=y;y+=poemH+bornGap}else if(id==='nato'&&t.name){Y.nato=y+(n?0:40);y=Y.nato+bornH+34}})};
+ if(pre==='alto'){su(['dedica','santo','frase','nato']);start=H}
+ else if(pre==='frase-alto'){su(['frase']);start=giu(['nato','santo','dedica'])}
+ else if(pre==='nato-alto'){su(['nato']);start=giu(['frase','santo','dedica'])}
+ else start=giu(['nato','frase','santo','dedica']);
+ // nei «foglietti» i riquadri sono un filo più piccoli e appena ruotati, come biglietti appoggiati sulla foto
+ const posa=pre==='foglietti'?{santo:{r:-.022,s:.93,dx:-30},frase:{r:.016,s:.95,dx:18},nato:{r:-.012,s:.95,dx:-10},dedica:{r:.02,s:.95,dx:24}}:{};
  // La foto si ingrandisce un poco dal basso quando i pannelli salgono, così il treno resta visibile sopra i riquadri.
  if(img){const zoom=Math.min(1.2,Math.max(1,(H-(start-25))/(H*.38))),k=Math.max(W/img.width,H/img.height)*zoom,w=img.width*k,h=img.height*k;g.drawImage(img,(W-w)/2,zoom>1?H-h:(H-h)/2,w,h)}else landscape(g,night);
 
  g.fillStyle=gradient(g,0,710,[[0,night?'rgba(10,18,44,.86)':'rgba(255,250,240,.9)'],[.56,night?'rgba(10,18,44,.69)':'rgba(255,250,240,.74)'],[1,night?'rgba(10,18,44,0)':'rgba(255,250,240,0)']]);g.fillRect(0,0,W,710);
  g.fillStyle=gradient(g,980,940,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.28)']]);g.fillRect(0,980,W,940);
- g.save();g.shadowColor=night?'#08122e':'#fffcf0';g.shadowBlur=8;single(g,d.saluto,183,210,900,night?light:red,'400',script);g.restore();flourish(g,540,290,520);
- single(g,t.date,364,62,963,night?light:ink,'700');
- if(t.weather){font(g,38,'italic 600');const width=Math.min(978,g.measureText(t.weather).width+112),x=(W-width)/2;rounded(g,x,416,width,69,34);g.fillStyle=night?'rgba(15,27,61,.87)':'rgba(251,243,223,.92)';g.fill();meteoIcona(g,t.forecast.codice,x+19,425,48,night);g.save();g.translate(23,0);single(g,t.weather,451,38,width-92,night?light:ink,'italic 600');g.restore()}
- let end=bottom;
+ // Ogni testo è un blocco: senza layout resta dov'è sempre stato, altrimenti si sposta e si ingrandisce attorno al proprio centro.
+ const boxes=[];
+ const blocco=(id,x,y,w,h,draw)=>{
+  const o=layout?.blocchi?.[id]||{},q=posa[id]||{},dx=(+o.dx||0)+(q.dx||0),dy=+o.dy||0,cx=x+w/2,cy=y+h/2;
+  const s=Math.max(.6,Math.min(1.6,(W-24)/w,(H-24)/h,(+o.s||1)*(q.s||1)));      // ingrandito mai oltre i bordi della cartolina
+  g.save();g.translate(cx+dx,cy+dy);if(q.r)g.rotate(q.r);g.scale(s,s);g.translate(-cx,-cy);draw(Math.abs(+o.dx||0)+Math.abs(dy)>24);g.restore();
+  boxes.push({id,x:cx+dx-w*s/2,y:cy+dy-h*s/2,w:w*s,h:h*s,bx:x,by:y,bw:w,bh:h});
+ };
+ // un testo senza riquadro (saluto, data, firma) portato fuori dal suo velo si legge male: gli si mette dietro un velo suo
+ const velo=(x,y,w,h)=>{rounded(g,x,y,w,h,34);g.fillStyle=night?'rgba(10,18,44,.66)':'rgba(255,250,240,.78)';g.fill()};
+ blocco('saluto',90,64,900,252,moved=>{if(moved)velo(96,70,888,240);g.save();g.shadowColor=night?'#08122e':'#fffcf0';g.shadowBlur=8;single(g,d.saluto,183,210,900,night?light:red,'400',script);g.restore();flourish(g,540,290,520)});
+ blocco('data',58,322,964,84,moved=>{if(moved)velo(70,324,940,80);single(g,t.date,364,62,963,night?light:ink,'700')});
+ if(t.weather){font(g,38,'italic 600');const width=Math.min(978,g.measureText(t.weather).width+112),x=(W-width)/2;
+  blocco('meteo',x,416,width,69,()=>{rounded(g,x,416,width,69,34);g.fillStyle=night?'rgba(15,27,61,.87)':'rgba(251,243,223,.92)';g.fill();meteoIcona(g,t.forecast.codice,x+19,425,48,night);g.save();g.translate(23,0);single(g,t.weather,451,38,width-92,night?light:ink,'italic 600');g.restore()})}
  if(t.name){
-  const y=end-bornH;plate(g,y,960,bornH,contrast);
-  pill(g,'Oggi nasceva',y,44,'#fff9e6','#96651f',lora,420,'600');
-  renderLines(g,name,y+bornTop,red);if(t.bio)renderLines(g,bio,y+bornTop+4+name.h,ink);end=y-bornGap;
+  const y=Y.nato;
+  blocco('nato',60,y-38,960,bornH+38,()=>{plate(g,y,960,bornH,contrast);pill(g,'Oggi nasceva',y,44,'#fff9e6','#96651f',lora,420,'600');renderLines(g,name,y+bornTop,red);if(t.bio)renderLines(g,bio,y+bornTop+4+name.h,ink)});
  }
- const poemY=end-poemH;plate(g,poemY,960,poemH,contrast);
+ const poemY=Y.frase;
  // nessun titolo sopra la frase (niente «Aforisma», «Proverbio»…): solo il ricciolo dorato
- flourish(g,540,poemY+22,130);
- renderLines(g,poem,poemY+(poemH-poem.h)/2+7,ink);end=poemY-saintGap;
- if(t.saint){const sw=Math.max(460,Math.min(920,Math.max(...saint.lines.map(s=>{font(g,saint.size,'700');return g.measureText(s).width}))+120));const y=end-saintH;plate(g,y,sw,saintH,contrast);renderLines(g,saint,y+saintPad+2,ink);end=y-20}
- if(dedication)pill(g,dedication,end-36,53,red,'#fbf3df',script,920);
- if(signature){g.save();g.shadowColor='#19130e';g.shadowBlur=7;g.shadowOffsetY=2;single(g,'— '+signature,H-49,44,920,light,'400',script);g.restore()}
+ blocco('frase',60,poemY,960,poemH,()=>{plate(g,poemY,960,poemH,contrast);flourish(g,540,poemY+22,130);renderLines(g,poem,poemY+(poemH-poem.h)/2+7,ink)});
+ if(t.saint){const sw=Math.max(460,Math.min(920,Math.max(...saint.lines.map(s=>{font(g,saint.size,'700');return g.measureText(s).width}))+120)),y=Y.santo;
+  blocco('santo',(W-sw)/2,y,sw,saintH,()=>{plate(g,y,sw,saintH,contrast);renderLines(g,saint,y+saintPad+2,ink)})}
+ if(dedication){const y=Y.dedica;blocco('dedica',80,y-38,920,76,()=>pill(g,dedication,y,53,red,'#fbf3df',script,920))}
+ if(signature)blocco('firma',80,H-88,920,78,moved=>{if(moved)velo(90,H-86,900,74);g.save();g.shadowColor=moved&&!night?'transparent':'#19130e';g.shadowBlur=7;g.shadowOffsetY=2;single(g,'— '+signature,H-49,44,920,moved&&!night?ink:light,'400',script);g.restore()});
+ if(mark){
+  g.save();g.strokeStyle='#ffd35c';g.shadowColor='#0009';g.shadowBlur=6;
+  for(const b of boxes){const on=b.id===mark.scelto;g.setLineDash(on?[]:[16,14]);g.lineWidth=on?7:3;g.globalAlpha=on?1:.75;rounded(g,b.x-7,b.y-7,b.w+14,b.h+14,24);g.stroke()}
+  g.restore();
+ }
+ canvas._blocchi=boxes;
  g.restore();
 }

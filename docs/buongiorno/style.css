@@ -26,3 +26,13 @@ button[data-icon]:not(.iconBtn)>svg{margin-right:.45em}
 #card{display:block;width:auto;height:auto;max-height:62vh;max-height:62svh;max-width:100%;border-radius:8px;box-shadow:0 6px 21px #3b2a1b33;touch-action:pan-y}.studio .quickTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 12px}.quickTools button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:7px 3px;font-size:.92rem}.quickTools button[data-icon]>svg{margin:0}.studio details.subcard{margin-bottom:8px}.studio .controls{border:0;margin:0;padding:8px 0}.studio .controls fieldset{margin-top:16px}.studio .models{grid-template-columns:repeat(3,minmax(0,1fr))}.studio .wordEditor{margin:0 0 10px}.studio .entries{grid-template-columns:1fr 1fr}.studio #copy{width:100%}.studio #sent{text-align:center;color:var(--green);font-weight:650;margin-top:8px}#loading{text-align:center;margin:8px}.studio .duel h2{margin-top:8px}.studio .scores{gap:14px}.studio .duel p{margin:8px 0}.studio .primary{min-height:56px}.contrast #carta{background:var(--paper)}
 #welcome{max-width:535px;margin:24px auto}#welcome h1{font-size:2rem;margin-bottom:20px}#welcomeReminders{margin:0}#welcomeReminders label{margin-bottom:6px}body:has(#welcome:not([hidden])) header nav,body:has(#welcome:not([hidden])) #menu{display:none}
 @media(max-width:730px){.bar{min-height:56px}.studio .quickTools button{flex-direction:column;gap:2px;font-size:.87rem}.studio .entries{grid-template-columns:1fr}#carta{padding-top:10px}.studio .preview{margin-bottom:10px}.notice{bottom:10px}body:has(#carta:not([hidden])) footer{padding-bottom:18px}}
+/* Spostare i testi della cartolina: mentre si sposta, il dito muove i riquadri e non la pagina */
+#card.moving{touch-action:none;cursor:grab;outline:3px solid #e0a92e;outline-offset:3px}
+.moveBar{margin:0 0 12px;padding:10px 12px;border:2px solid #e0a92e;border-radius:14px;background:#fff8e6;color:#2b1a12}
+.moveBar p{margin:0 0 8px;font-weight:600;font-size:.95rem}
+.moveTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.moveTools button{padding:8px 4px;font-size:.92rem}
+.moveTools .primary{grid-column:1/-1}
+.quickTools button{white-space:normal;line-height:1.15}
+#muovi[aria-pressed="true"]{background:#e0a92e;color:#2b1a12;border-color:#b8862f}
+body.contrast .moveBar{background:#fff;border-color:#000}

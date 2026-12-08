@@ -28,6 +28,31 @@ function decision(p,ccy){
  if(d.busta){box.append(stage('h3','Busta della decisione'),facts([['Sigillata',date(d.busta.sigillata_alle,'full')],['Impronta',shortHash(d.busta.sha256)],['Fonte',str(d.busta.fonte)],['Modello',str(d.busta.modello)]]))}
  return box;
 }
+// Consapevolezza: fiducia, diario e scommesse contro l'indice. I numeri li calcola il programma della gara (arena/consapevolezza.py).
+export const trustDots=f=>'●'.repeat(f)+'○'.repeat(5-f);
+function mind(p,l){
+ const d=p.ultima_decisione&&typeof p.ultima_decisione==='object'?p.ultima_decisione:{},c=p.consapevolezza||{},bets=records(p.scommesse),f=num(d.fiducia);
+ if(f===null&&!str(d.diario,'')&&!d.ferma&&!bets.length)return null;
+ const box=section('La testa di '+p._label,p.tipo==='ai'?'Che cosa pensa, quanto si fida di sé e se le sue scommesse battono l’indice.':'Le sue scommesse a confronto con l’indice.');
+ if(f!==null&&f>=1&&f<=5)box.append(stage('h3','Fiducia'),stage('p',trustDots(f)+'  '+f+' su 5','trust'),stage('p','Quanto è sicura che questo conto batterà l’indice nelle prossime '+format(c.sedute??5)+' sedute di borsa.','muted'));
+ if(d.ferma)box.append(stage('p','In questo giro è rimasta ferma: nessuna mossa le sembrava migliore dell’indice.','story'));
+ if(str(d.diario,''))box.append(stage('h3','Il suo diario'),stage('p','«'+d.diario+'»','story'));
+ const cal=c.fiducia,seen=records(c.esiti).filter(e=>e.battuto===true||e.battuto===false);
+ if(cal&&num(cal.nette)>0)box.append(stage('h3','Sa quando ha ragione?'),stage('p','Quando si è sbilanciata (fiducia alta o bassa) ci ha preso '+format(cal.giuste)+(cal.giuste===1?' volta':' volte')+' su '+format(cal.nette)+'.','story'));
+ else if(seen.length){const e=seen[seen.length-1];box.append(stage('h3','Com’è andata finora'),stage('p','Dal '+date(e.data)+', dopo '+format(e.sedute)+(e.sedute===1?' seduta':' sedute')+': conto '+pct(e.conto_pct)+', indice '+pct(e.indice_pct)+'. Il giudizio sulla fiducia arriva dopo '+format(c.sedute??5)+' sedute.','story'))}
+ if(bets.length){
+  const b=c.bilancio;box.append(stage('h3','Le scommesse contro l’indice'),stage('p','Ogni titolo è confrontato con gli stessi soldi messi nell’indice lo stesso giorno.','muted'));
+  if(b)box.append(stage('p',format(b.vinte)+(b.vinte===1?' vinta':' vinte')+' · '+format(b.perse)+(b.perse===1?' persa':' perse')+' · '+format(b.pari)+' alla pari · in tutto '+(num(b.vantaggio)>0?'+':'')+money(b.vantaggio,l.valuta)+' rispetto all’indice','story'));
+  const table=gridTable('Scommesse contro l’indice',['Titolo','Periodo','Vale','Gli stessi soldi nell’indice','Risultato'],bets.map(x=>{
+   const res=stage('span',null,'instrument');res.append(chip(x.esito==='vince'?(x.al?'Vinta':'Sta vincendo'):x.esito==='perde'?(x.al?'Persa':'Sta perdendo'):'Alla pari',x.esito==='vince'?'good':x.esito==='perde'?'bad':''));
+   if(x.esito!=='pari'&&num(x.differenza)!==null)res.append(change(x.differenza,l.valuta));
+   return [instrument(x),x.al?date(x.dal)+' – '+date(x.al):'dal '+date(x.dal),money(x.valore,l.valuta),num(x.con_indice)===null?dash:money(x.con_indice,l.valuta),res];
+  }));
+  // tante scommesse allungano troppo la pagina sul telefono: oltre le tre si aprono con un tocco
+  if(bets.length>3){const more=stage('details');more.id='scommesse-'+p._key;more.append(stage('summary','Le '+format(bets.length)+' scommesse una per una'),table);box.append(more)}else box.append(table);
+ }
+ return box;
+}
 function movementRows(items,ccy){
  return items.map(m=>{
   const what=stage('span',null,'instrument');what.append(stage('b',actionName(m.tipo)+' · '+str(m.simbolo)),stage('small',str(m.nome,'')));
@@ -54,6 +79,7 @@ export function account(view,l,p,players){
  const chart=stage('div',null,'smallChart');chart.setAttribute('aria-label','Andamento del conto rispetto all’indice');top.append(chart);view.append(top);
  renderChart(chart,l,players.filter(x=>x===p||x._index),true);
  view.append(facts([['Liquidità (soldi non investiti)',money(p.liquidita,l.valuta)],['Soldi investiti',money(p.investito,l.valuta)],['Costi pagati',money(p.costi_pagati,l.valuta)],['Dividendi incassati',money(p.dividendi,l.valuta)],['Guadagni già realizzati',change(p.guadagni_realizzati,l.valuta)]],'metrics'));
+ const head=mind(p,l);if(head)view.append(head);
  const pos=section('Titoli in conto','Posizioni aperte e quota del conto investita in ciascun titolo.'),positions=records(p.posizioni);
  pos.append(positions.length?gridTable('Posizioni aperte',['Titolo','Quantità','Prezzo medio','Prezzo di oggi','Valore','Guadagno','Peso'],positions.map(x=>{
   const gain=stage('span',null,'instrument');gain.append(change(x.guadagno,l.valuta),change(x.pnl_pct,'%'));

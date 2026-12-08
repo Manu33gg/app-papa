@@ -1,6 +1,6 @@
 import {stage,records,list,str,date,format,num,money,pct,dot,dash,tone,consistent} from './dati.js';
 import {section,empty,change,cashGain,titlePage,facts,chip,badgeList} from './ui.js';
-import {pendingOrders} from './scheda.js';
+import {pendingOrders,trustDots} from './scheda.js';
 import {drawStadium} from './stadio.js';
 import {renderChart} from './chart.js';
 
@@ -43,7 +43,7 @@ export function today(view,l,players,data){
  if(starting){
   const box=section('Ordini inseriti',(l.esecuzione_passata?'Partiti ':'Partono ')+quando+', al prezzo ufficiale di apertura. Titoli comprati e andamento compaiono qui al primo aggiornamento dopo l’apertura.');
   for(const p of players){const items=records(p.ordini_in_attesa),names=items.map(o=>str(o.simbolo,'').replace(/\.MI$/,'')).filter(Boolean);
-   const det=stage('details');det.id='attesa-'+p._key;det.append(stage('summary',p._label+' · '+(items.length===1?'1 ordine':items.length+' ordini')+(names.length?': '+names.join(', '):'')),pendingOrders(p,l.valuta));box.append(det)}
+   const det=stage('details');det.id='attesa-'+p._key;det.append(stage('summary',p._label+' · '+(!items.length&&p.ultima_decisione?.ferma?'resta ferma':items.length===1?'1 ordine':items.length+' ordini')+(names.length?': '+names.join(', '):'')),!items.length&&p.ultima_decisione?.ferma?stage('p',str(p.ultima_decisione.commento,'Nessuna mossa le sembrava migliore dell’indice.'),'story'):pendingOrders(p,l.valuta));box.append(det)}
   grid.append(box);
  }else{
   if(Array.isArray(l.avvisi)){for(const a of l.avvisi)if(str(a,''))rank.append(stage('p',str(a),'inactive'))}
@@ -52,6 +52,20 @@ export function today(view,l,players,data){
  }
  const news=section('Ultime mosse'),moves=records(l.novita);if(moves.length){const ul=stage('ul',null,'news');for(const n of moves){const li=stage('li');li.append(stage('time',date(n.data)),stage('span',str(n.testo)));ul.append(li)}news.append(ul)}else news.append(empty('Le mosse compariranno dopo le prime operazioni.'));
  const stories=stage('div',null,'frontGrid');stories.append(news);view.append(stories);
+ // La testa delle AI: fiducia dichiarata, scommesse vinte contro l'indice e diario. Tutto calcolato dal programma della gara.
+ const minds=players.filter(p=>p.tipo==='ai'&&(records(p.scommesse).length||num(p.ultima_decisione?.fiducia)!==null||str(p.ultima_decisione?.diario,'')));
+ if(minds.length){
+  const box=section('La testa delle AI','Quanto si fidano di sé e quante scommesse stanno vincendo contro l’indice. Tocca un nome per i dettagli.');
+  for(const p of minds){
+   const d=p.ultima_decisione||{},b=p.consapevolezza?.bilancio,f=num(d.fiducia),a=stage('a',null,'mind');a.href='#conto/'+encodeURIComponent(idOf(p));
+   const who=stage('strong');who.append(dot(p),p._label);
+   const bits=[f!==null&&f>=1&&f<=5?'Fiducia '+trustDots(f):'',b&&num(b.totali)>0?format(b.vinte)+(b.vinte===1?' scommessa vinta':' scommesse vinte')+' e '+format(b.perse)+(b.perse===1?' persa':' perse')+' su '+format(b.totali):'',d.ferma?'ferma in questo giro':''].filter(Boolean);
+   a.append(who,stage('small',bits.join(' · ')||'Ancora nessuna scommessa'));
+   if(str(d.diario,''))a.append(stage('p','«'+d.diario+'»','story'));
+   box.append(a);
+  }
+  stories.append(box);
+ }
  const radar=records(data.giro?.radar);if(radar.length){const box=section('Il radar delle AI','Che cosa hanno visto sui mercati nell’ultimo giro.');for(const r of radar){box.append(stage('h3',str(r.nome,str(r.giocatore))),stage('p',str(r.testo),'story'))}stories.append(box)}
  return observer;
 }

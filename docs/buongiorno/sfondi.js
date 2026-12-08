@@ -49,14 +49,25 @@ const TEMI_NATO = [
   ['lettere', /scrittor|scrittric|poet|drammaturg|commediograf|romanzier|novellier|favolist|librettist|letterat|umanista|filosof|giornalist/],
   ['scienza', /fisic|matematic|astronom|astrofisic|scienziat|inventor|ingegner|medic|chimic|biolog|naturalist|neurolog|botanic|geolog|esplorator|esploratric|navigator|pedagog|astronaut/],
   ['spettacolo', /attor|attric|regista|comic|sceneggiator|ballerin|coreograf|showman|conduttor|conduttric|cabarettist|produttore cinematografic/],
+  // dall'8 dicembre 2026 «Oggi nasceva» porta anche campioni, grandi della storia e religiosi: hanno le loro scene (lotto 3 delle vignette)
+  ['sport', /calciator|calciatric|ciclist|pilota|tennist|pugile|cestist|sciator|sciatric|nuotator|nuotatric|atleta|allenator|motociclist|alpinist|schermidor|ginnast|velocist|maratonet|pallavolist|rugbist/],
+  ['storia', /imperator|imperatric|sovran|regina|condottier|general|statista|presidente|patriota|politic|magistrat|giurist|nobil|principe|principessa|duca |duchessa|banchier|signore di|cancellier|padre dell|militar|ammiragli/],
+  ['fede', /\bpapa\b|religios|presbiter|frate|mistic|monac|cardinal|teolog|sacerdot|mission|suora|gesuita|pastore/],
 ];
 // Dentro il tema, la scena più vicina al mestiere: lo scultore trova la bottega col marmo, il pianista il pianoforte, l'astronomo il cannocchiale.
 const AFFINI = [
-  [/scultor|scultric/, /scultore|bottega/], [/architett/, /architetto|disegni/], [/pittor|pittric|incisor|miniator/, /pittore|arte-studio/],
-  [/pianist|compositor|compositric/, /pianoforte/], [/violinist|liutaio/, /violino/], [/tenore|soprano|baritono|cantant|cantautor|direttore d.orchestra|musicist/, /teatro/],
-  [/poet|scrittor|scrittric|romanzier|novellier|favolist|drammaturg|commediograf/, /scrittoio|libri|lampada/], [/filosof|letterat|umanista|giornalist/, /biblioteca|libri/],
+  [/scultor|scultric/, /scultore|bottega/], [/architett/, /architetto|disegni/], [/pittor|pittric|incisor|miniator/, /pittore|arte-studio|colori|galleria/], [/stilist|designer/, /atelier/],
+  [/pianist|compositor|compositric/, /pianoforte/], [/violinist|liutaio/, /violino/], [/tenore|soprano|baritono|direttore d.orchestra|musicist/, /teatro/],
+  // chi canta le canzoni ha il microfono, i dischi e la chitarra; finché quelle foto non ci sono resta il teatro, che è dello stesso tema
+  [/cantant|cantautor|cantautric|chitarrist/, /microfono|giradischi|chitarra|radio|fisarmonica/],
+  [/poet|scrittor|scrittric|romanzier|novellier|favolist|drammaturg|commediograf/, /scrittoio|libri|lampada|macchina|caffe/], [/filosof|letterat|umanista|giornalist/, /biblioteca|libri/],
   [/astronom|astrofisic|navigator|esplorator|esploratric|fisic|matematic/, /cannocchiale|stelle|scienza-studio/], [/chimic|medic|biolog|naturalist|botanic|neurolog/, /laboratorio/],
-  [/inventor|ingegner/, /officina|scienza-studio/], [/regista|sceneggiator|produttore cinematografic/, /cinepresa|sala/], [/attor|attric|comic|ballerin|showman|cabarettist/, /platea|camerino|palco/],
+  [/inventor|ingegner/, /officina|scienza-studio/], [/regista|sceneggiator|produttore cinematografic/, /cinepresa|sala|ciak|proiettore/],
+  [/attor|attric|comic|ballerin|showman|cabarettist/, /platea|camerino|palco|poltrone|costumi|riflettore|maschere|foyer|quinte|arena/],
+  [/calciator|calciatric|allenator/, /pallone|trofei/], [/ciclist/, /bicicletta/], [/pilota|motociclist/, /casco/], [/pugile/, /guantoni/], [/tennist/, /racchetta/],
+  [/general|condottier|militar|ammiragli/, /storia-mappa/], [/imperator|imperatric|sovran|regina|principe|principessa|nobil|duca |duchessa|signore di/, /storia-sala/],
+  [/presidente|statista|politic|patriota|cancellier|padre dell|banchier/, /storia-studio/], [/magistrat|giurist/, /bilancia/],
+  [/\bpapa\b|cardinal|vescov/, /navata|cappella/], [/frate|monac|religios|mistic|suora|gesuita/, /chiostro|cella/], [/presbiter|sacerdot|mission|pastore/, /cappella|candele/],
 ];
 /** Quale scena cercare per quel mestiere (un'espressione da provare sul nome del file), oppure null. Conta il primo mestiere. */
 export function scenaAffine(professione) {

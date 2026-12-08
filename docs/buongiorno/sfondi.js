@@ -44,30 +44,40 @@ export function giroDelGiorno(iso, momento = 'mattina') {
 }
 
 const TEMI_NATO = [
-  ['arte', /scultor|scultric|architett|pittor|pittric|incisor|orafo|mosaicist|ceramist|miniator|designer|stilist|fotograf|artista/],
-  ['musica', /compositor|compositric|musicist|direttore d.orchestra|pianist|violinist|violoncellist|organist|liutaio|tenore|soprano|baritono|cantant|cantautor|cantautric|chitarrist/],
-  ['lettere', /scrittor|scrittric|poet|drammaturg|commediograf|romanzier|novellier|favolist|librettist|letterat|umanista|filosof|giornalist/],
-  ['scienza', /fisic|matematic|astronom|astrofisic|scienziat|inventor|ingegner|medic|chimic|biolog|naturalist|neurolog|botanic|geolog|esplorator|esploratric|navigator|pedagog|astronaut/],
-  ['spettacolo', /attor|attric|regista|comic|sceneggiator|ballerin|coreograf|showman|conduttor|conduttric|cabarettist|produttore cinematografic/],
+  ['arte', /scultor|scultric|architett|pittor|pittric|incisor|orafo|mosaicist|ceramist|miniator|designer|stilist|fotograf|fumettist|progettist|artista(?! marzial)/],
+  ['musica', /compositor|compositric|musicist|direttore d.orchestra|pianist|violinist|violoncellist|organist|liutaio|tenore|soprano|baritono|cantant|cantautor|cantautric|chitarrist|polistrumentist|batterist|bassist|sassofonist|trombettist|fisarmonicist|rapper|parolier|produttore discografic|disc jockey/],
+  ['lettere', /scrittor|scrittric|poet|drammaturg|commediograf|romanzier|novellier|favolist|librettist|letterat|umanista|filosof|giornalist|\bstoric[oa]\b|linguist|pedagog|educator|educatric|saggist/],
+  ['scienza', /fisic|matematic|astronom|astrofisic|scienziat|inventor|ingegner|medic|chimic|biolog|naturalist|neurolog|botanic|geolog|esplorator|esploratric|navigator|astronaut|cosmonaut|aviator|aviatric|paleontolog|archeolog|antropolog|divulgator|psicolog|psicoanalist|psichiatr/],
+  ['spettacolo', /attor|attric|regista|comic|sceneggiator|ballerin|coreograf|showman|showgirl|conduttor|conduttric|presentator|presentatric|cabarettist|illusionist|animator|costumist|doppiator|doppiatric|produttore cinematografic/],
   // dall'8 dicembre 2026 «Oggi nasceva» porta anche campioni, grandi della storia e religiosi: hanno le loro scene (lotto 3 delle vignette)
-  ['sport', /calciator|calciatric|ciclist|pilota|tennist|pugile|cestist|sciator|sciatric|nuotator|nuotatric|atleta|allenator|motociclist|alpinist|schermidor|ginnast|velocist|maratonet|pallavolist|rugbist/],
-  ['storia', /imperator|imperatric|sovran|regina|condottier|general|statista|presidente|patriota|politic|magistrat|giurist|nobil|principe|principessa|duca |duchessa|banchier|signore di|cancellier|padre dell|militar|ammiragli/],
-  ['fede', /\bpapa\b|religios|presbiter|frate|mistic|monac|cardinal|teolog|sacerdot|mission|suora|gesuita|pastore/],
+  ['sport', /calciator|calciatric|ciclist|pilota|tennist|pugile|cestist|sciator|sciatric|nuotator|nuotatric|atleta|allenator|motociclist|alpinist|schermidor|ginnast|velocist|maratonet|pallavolist|rugbist|marzial|lottator|scacchist/],
+  ['storia', /imperator|imperatric|sovran|regina|condottier|general|statista|presidente|patriota|politic|magistrat|giurist|nobil|principe|principessa|duca |duchessa|banchier|signore di|cancellier|padre dell|militar|ammiragli|attivist|rivoluzionari|partigian|diplomatic|economist/],
+  ['fede', /\bpapa\b|religios|presbiter|frate|mistic|monac|cardinal|teolog|sacerdot|mission|suora|gesuita|pastore|francescan|domenican|benedettin|predicator|vescov|eremita/],
 ];
+// Temi in cui una scena generica non va bene: o c'è quella del mestiere esatto, o la cartolina prende un paesaggio o un treno.
+const SOLO_SCENA_ESATTA = new Set(['sport']);
 // Dentro il tema, la scena più vicina al mestiere: lo scultore trova la bottega col marmo, il pianista il pianoforte, l'astronomo il cannocchiale.
 const AFFINI = [
   [/scultor|scultric/, /scultore|bottega/], [/architett/, /architetto|disegni/], [/pittor|pittric|incisor|miniator/, /pittore|arte-studio|colori|galleria/], [/stilist|designer/, /atelier/],
+  [/fotograf/, /fotocamera|galleria|arte-studio/], [/fumettist|progettist/, /disegni|architetto|colori/], [/artista(?! marzial)/, /pittore|arte-studio|galleria|colori/],
   [/pianist|compositor|compositric/, /pianoforte/], [/violinist|liutaio/, /violino/], [/tenore|soprano|baritono|direttore d.orchestra|musicist/, /teatro/],
-  // chi canta le canzoni ha il microfono, i dischi e la chitarra; finché quelle foto non ci sono resta il teatro, che è dello stesso tema
+  // chi canta le canzoni ha il microfono, i dischi, la chitarra e la radio (foto del lotto 3)
   [/cantant|cantautor|cantautric|chitarrist/, /microfono|giradischi|chitarra|radio|fisarmonica/],
-  [/poet|scrittor|scrittric|romanzier|novellier|favolist|drammaturg|commediograf/, /scrittoio|libri|lampada|macchina|caffe/], [/filosof|letterat|umanista|giornalist/, /biblioteca|libri/],
+  [/polistrumentist|batterist|bassist|sassofonist|trombettist|rapper|parolier|produttore discografic|disc jockey/, /giradischi|microfono|chitarra|radio/], [/fisarmonicist/, /fisarmonica/],
+  [/poet|scrittor|scrittric|romanzier|novellier|favolist|drammaturg|commediograf/, /scrittoio|libri|lampada|macchina|caffe/], [/filosof|letterat|umanista|giornalist|\bstoric[oa]\b|linguist|pedagog|educator|educatric|saggist/, /biblioteca|libri/],
   [/astronom|astrofisic|navigator|esplorator|esploratric|fisic|matematic/, /cannocchiale|stelle|scienza-studio/], [/chimic|medic|biolog|naturalist|botanic|neurolog/, /laboratorio/],
+  [/astronaut|cosmonaut|aviator|aviatric/, /stelle|cannocchiale/], [/paleontolog|archeolog|antropolog|divulgator|psicolog|psicoanalist|psichiatr|scienziat|geolog/, /scienza-studio|laboratorio/],
   [/inventor|ingegner/, /officina|scienza-studio/], [/regista|sceneggiator|produttore cinematografic/, /cinepresa|sala|ciak|proiettore/],
   [/attor|attric|comic|ballerin|showman|cabarettist/, /platea|camerino|palco|poltrone|costumi|riflettore|maschere|foyer|quinte|arena/],
-  [/calciator|calciatric|allenator/, /pallone|trofei/], [/ciclist/, /bicicletta/], [/pilota|motociclist/, /casco/], [/pugile/, /guantoni/], [/tennist/, /racchetta/],
+  [/conduttor|conduttric|showgirl|presentator|presentatric/, /telecamera|riflettore|palco|quinte|poltrone/], [/illusionist|coreograf/, /palco|quinte|maschere/],
+  [/animator|doppiator|doppiatric/, /ciak|proiettore|cinepresa|sala/], [/costumist/, /costumi/],
+  [/calciator|calciatric|allenator/, /pallone|trofei/], [/ciclist/, /bicicletta/], [/pilota|motociclist/, /casco/], [/pugile|marzial|lottator/, /guantoni/], [/tennist/, /racchetta/],
+  [/cestist/, /canestro|trofei/], [/alpinist/, /montagna/], [/sciator|sciatric/, /montagna|trofei/], [/nuotator|nuotatric|atleta|schermidor|ginnast|velocist|maratonet|pallavolist|rugbist|scacchist/, /trofei/],
   [/general|condottier|militar|ammiragli/, /storia-mappa/], [/imperator|imperatric|sovran|regina|principe|principessa|nobil|duca |duchessa|signore di/, /storia-sala/],
-  [/presidente|statista|politic|patriota|cancellier|padre dell|banchier/, /storia-studio/], [/magistrat|giurist/, /bilancia/],
-  [/\bpapa\b|cardinal|vescov/, /navata|cappella/], [/frate|monac|religios|mistic|suora|gesuita/, /chiostro|cella/], [/presbiter|sacerdot|mission|pastore/, /cappella|candele/],
+  [/presidente|statista|politic|patriota|cancellier|padre dell|banchier|attivist|rivoluzionari|partigian|diplomatic|economist/, /storia-studio/], [/magistrat|giurist/, /bilancia/],
+  [/\bpapa\b|cardinal|vescov/, /navata|cappella/], [/frate|monac|religios|suora|gesuita|francescan|domenican|benedettin/, /chiostro|cella/], [/presbiter|sacerdot|mission|pastore/, /cappella|candele/],
+  // mistici, predicatori e teologi di ogni fede: le scene più semplici (la cella, le candele), senza chiostri né altari
+  [/mistic|predicator|eremita/, /fede-cella|fede-candele/], [/teolog/, /fede-cella|navata/],
 ];
 /** Quale scena cercare per quel mestiere (un'espressione da provare sul nome del file), oppure null. Conta il primo mestiere. */
 export function scenaAffine(professione) {
@@ -167,9 +177,11 @@ export function opzioniSfondo(d, i, librerie, prefs = {}, recenti = []) {
   const temaNato = temaDelNato(d.nato && d.nato.professione);
   const treni = ordinaTreni(librerie.treni || [], d, recenti);
   const paesaggi = ordinaTreni(nuove.filter(v => !v.tema), d, recenti, 'vignette');
-  const scene = temaNato ? ordinaTreni(nuove.filter(v => v.tema === temaNato), d, recenti, 'vignette') : vuoto;
-  // tra le scene del tema passa davanti quella del mestiere esatto, se non è uscita nelle ultime due settimane
   const affine = scenaAffine(d.nato && d.nato.professione);
+  // nello sport una scena qualsiasi stonerebbe (un pilota col pallone): vale solo quella del mestiere, altrimenti quel giorno niente scena
+  const delTema = temaNato ? nuove.filter(v => v.tema === temaNato && (!SOLO_SCENA_ESATTA.has(temaNato) || (affine && affine.test(v.file)))) : [];
+  const scene = delTema.length ? ordinaTreni(delTema, d, recenti, 'vignette') : vuoto;
+  // tra le scene del tema passa davanti quella del mestiere esatto, se non è uscita nelle ultime due settimane
   if (affine) {
     const k = scene.lista.slice(0, scene.scelte).findIndex(x => affine.test(x) && !recenti.slice(0, 28).includes(x));
     if (k > 0) scene.lista.unshift(...scene.lista.splice(k, 1));

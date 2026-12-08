@@ -1,6 +1,6 @@
 {
- "versione": 2,
- "nota": "Proverbi italiani e aforismi d'autore per il Buongiorno di papà, raccolti e controllati da Claude (7 dicembre 2026). Aforismi: autori classici o testi pubblicati prima del 1929, in italiano originale o resi in italiano dal testo originale. t = testo, a = autore, tm = tema (arte, musica, lettere, scienza, spettacolo: esce più volentieri quando il personaggio di «Oggi nasceva» fa quel mestiere), mo = solo mattina o solo sera, s = stagioni, m = meteo, g = giorni, mesi = mesi (01-12), d = date (MM-GG) o feste mobili (pasqua, carnevale…).",
+ "versione": 3,
+ "nota": "Proverbi italiani e aforismi d'autore per il Buongiorno di papà, raccolti e controllati da Claude (7 dicembre 2026). Aforismi: autori classici o testi pubblicati prima del 1929, in italiano originale o resi in italiano dal testo originale. t = testo, a = autore, tm = tema (arte, musica, lettere, scienza, spettacolo e, dall'8 dicembre 2026, sport, storia, fede: esce più volentieri quando il personaggio di «Oggi nasceva» fa quel mestiere), mo = solo mattina o solo sera, s = stagioni, m = meteo, g = giorni, mesi = mesi (01-12), d = date (MM-GG) o feste mobili (pasqua, carnevale…).",
  "proverbi": [
   {
    "t": "Chi va piano va sano e va lontano."
@@ -675,11 +675,13 @@
   },
   {
    "t": "L'anima prende il colore dei suoi pensieri.",
-   "a": "Marco Aurelio"
+   "a": "Marco Aurelio",
+   "tm": "storia"
   },
   {
    "t": "Guarda dentro di te: lì c'è la sorgente del bene, e può sempre zampillare, se sempre scavi.",
-   "a": "Marco Aurelio"
+   "a": "Marco Aurelio",
+   "tm": "storia"
   },
   {
    "t": "Non sono le cose a turbare gli uomini, ma le opinioni che hanno delle cose.",
@@ -729,11 +731,13 @@
   },
   {
    "t": "Mente sana in corpo sano.",
-   "a": "Giovenale"
+   "a": "Giovenale",
+   "tm": "sport"
   },
   {
    "t": "Affrettati lentamente.",
-   "a": "l'imperatore Augusto"
+   "a": "l'imperatore Augusto",
+   "tm": "storia"
   },
   {
    "t": "Nessun giorno senza una linea.",
@@ -742,19 +746,23 @@
   },
   {
    "t": "Ama, e fa' ciò che vuoi.",
-   "a": "Sant'Agostino"
+   "a": "Sant'Agostino",
+   "tm": "fede"
   },
   {
    "t": "State buoni, se potete.",
-   "a": "San Filippo Neri"
+   "a": "San Filippo Neri",
+   "tm": "fede"
   },
   {
    "t": "Scrupoli e malinconia, fuori di casa mia!",
-   "a": "San Filippo Neri"
+   "a": "San Filippo Neri",
+   "tm": "fede"
   },
   {
    "t": "Se sarete quello che dovete essere, metterete fuoco in tutta Italia.",
-   "a": "Santa Caterina da Siena"
+   "a": "Santa Caterina da Siena",
+   "tm": "fede"
   },
   {
    "t": "Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.",
@@ -1008,6 +1016,141 @@
    "t": "Tutto il mondo è un palcoscenico, e gli uomini e le donne non sono che attori.",
    "a": "William Shakespeare",
    "tm": "spettacolo"
+  },
+  {
+   "t": "Possono, perché credono di potere.",
+   "a": "Virgilio",
+   "tm": "sport"
+  },
+  {
+   "t": "Senza avversario il valore appassisce.",
+   "a": "Seneca",
+   "tm": "sport"
+  },
+  {
+   "t": "Vince due volte chi, nella vittoria, vince sé stesso.",
+   "a": "Publilio Siro",
+   "tm": "sport"
+  },
+  {
+   "t": "L'importante nella vita non è il trionfo, ma la lotta; l'essenziale non è aver vinto, ma essersi battuti bene.",
+   "a": "Pierre de Coubertin",
+   "tm": "sport"
+  },
+  {
+   "t": "Seggendo in piuma, in fama non si vien, né sotto coltre.",
+   "a": "Dante",
+   "mo": "mattina",
+   "tm": "sport"
+  },
+  {
+   "t": "Chi vuole toccare nella corsa la meta sognata, da ragazzo ha molto sopportato e molto fatto: ha sudato e ha patito il freddo.",
+   "a": "Orazio",
+   "tm": "sport"
+  },
+  {
+   "t": "Concedi riposo: il campo che ha riposato rende bene quello che gli è stato affidato.",
+   "a": "Ovidio",
+   "mo": "sera",
+   "tm": "sport"
+  },
+  {
+   "t": "Diventa quello che sei, dopo averlo imparato.",
+   "a": "Pindaro",
+   "tm": "sport"
+  },
+  {
+   "t": "La storia è testimone dei tempi, luce della verità, vita della memoria, maestra della vita.",
+   "a": "Cicerone",
+   "tm": "storia"
+  },
+  {
+   "t": "Al mattino, quando ti alzi controvoglia, tieni pronto questo pensiero: mi sveglio per fare il mio lavoro di uomo.",
+   "a": "Marco Aurelio",
+   "mo": "mattina",
+   "tm": "storia"
+  },
+  {
+   "t": "Il modo migliore di difendersi è non diventare simile a chi ti fa torto.",
+   "a": "Marco Aurelio",
+   "tm": "storia"
+  },
+  {
+   "t": "La giustizia è la volontà costante e perpetua di dare a ciascuno il suo.",
+   "a": "Ulpiano",
+   "tm": "storia"
+  },
+  {
+   "t": "Con la concordia le piccole cose crescono, con la discordia anche le più grandi vanno in rovina.",
+   "a": "Sallustio",
+   "tm": "storia"
+  },
+  {
+   "t": "Gli uomini credono volentieri ciò che desiderano.",
+   "a": "Giulio Cesare",
+   "tm": "storia"
+  },
+  {
+   "t": "La felicità sta nella libertà, e la libertà nel coraggio.",
+   "a": "Pericle",
+   "tm": "storia"
+  },
+  {
+   "t": "Non siamo nati soltanto per noi.",
+   "a": "Cicerone",
+   "tm": "storia"
+  },
+  {
+   "t": "Lunga è la strada dei precetti, breve ed efficace quella degli esempi.",
+   "a": "Seneca",
+   "tm": "storia"
+  },
+  {
+   "t": "Laudato sie, mi' Signore, cum tucte le tue creature, spetialmente messor lo frate sole, lo qual è iorno, et allumini noi per lui.",
+   "a": "San Francesco d'Assisi",
+   "mo": "mattina",
+   "tm": "fede"
+  },
+  {
+   "t": "Laudato si', mi' Signore, per sora luna e le stelle: in celu l'ài formate clarite et pretiose et belle.",
+   "a": "San Francesco d'Assisi",
+   "mo": "sera",
+   "tm": "fede"
+  },
+  {
+   "t": "Canta e cammina.",
+   "a": "Sant'Agostino",
+   "tm": "fede"
+  },
+  {
+   "t": "Nulla ti turbi, nulla ti spaventi: tutto passa.",
+   "a": "Santa Teresa d'Avila",
+   "tm": "fede"
+  },
+  {
+   "t": "Noi qui facciamo consistere la santità nello stare molto allegri.",
+   "a": "San Domenico Savio",
+   "tm": "fede"
+  },
+  {
+   "t": "Si prendono più mosche con un cucchiaio di miele che con cento barili d'aceto.",
+   "a": "San Francesco di Sales",
+   "tm": "fede"
+  },
+  {
+   "t": "Ascolta, figlio, gli insegnamenti del maestro, e porgi l'orecchio del tuo cuore.",
+   "a": "San Benedetto",
+   "tm": "fede"
+  },
+  {
+   "t": "E 'n la sua volontade è nostra pace.",
+   "a": "Dante",
+   "tm": "fede"
+  },
+  {
+   "t": "Chi dava a voi tanta giocondità è per tutto; e non turba mai la gioia de' suoi figli, se non per prepararne loro una più certa e più grande.",
+   "a": "Alessandro Manzoni",
+   "tm": "fede"
   }
  ]
 }

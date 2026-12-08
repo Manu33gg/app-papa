@@ -1306,5 +1306,1101 @@
    "#8A5630"
   ],
   "tema": null
+ },
+ {
+  "file": "77-mattina-sereno-estate-costiera.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Terrazza con limoni sul mare",
+  "speciale": null,
+  "palette": [
+   "#343416",
+   "#65B5DD",
+   "#161C07",
+   "#B19168",
+   "#D6B890"
+  ],
+  "tema": null
+ },
+ {
+  "file": "78-mattina-sereno-inverno-dolomiti.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Dolomiti rosa all'alba, baita",
+  "speciale": null,
+  "palette": [
+   "#AEBCDF",
+   "#5F5F6F",
+   "#29282D",
+   "#E2DFEB",
+   "#9199B6"
+  ],
+  "tema": null
+ },
+ {
+  "file": "79-mattina-sereno-primavera-colline.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Colline, cipressi e casale nella foschia",
+  "speciale": null,
+  "palette": [
+   "#B6C9D8",
+   "#D9DDDC",
+   "#FCE0B2",
+   "#917B3B",
+   "#504F20"
+  ],
+  "tema": null
+ },
+ {
+  "file": "80-mattina-sereno-autunno-lago.jpg",
+  "momento": "mattina",
+  "meteo": "sereno",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Lago d'autunno, barca di legno",
+  "speciale": null,
+  "palette": [
+   "#211911",
+   "#4B5053",
+   "#8EB9E3",
+   "#748795",
+   "#303433"
+  ],
+  "tema": null
+ },
+ {
+  "file": "81-mattina-velato-primavera-laguna.jpg",
+  "momento": "mattina",
+  "meteo": "velato",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Laguna calma con pali e barche",
+  "speciale": null,
+  "palette": [
+   "#848275",
+   "#EAD4BC",
+   "#342C1D",
+   "#C4B198",
+   "#5A4B31"
+  ],
+  "tema": null
+ },
+ {
+  "file": "82-mattina-nuvoloso-autunno-vigne.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Vigne d'autunno e borgo lontano",
+  "speciale": null,
+  "palette": [
+   "#A9B0B9",
+   "#393615",
+   "#191809",
+   "#856A27",
+   "#E3E1DC"
+  ],
+  "tema": null
+ },
+ {
+  "file": "83-mattina-nuvoloso-estate-ulivi.jpg",
+  "momento": "mattina",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Ulivi secolari e muretti a secco",
+  "speciale": null,
+  "palette": [
+   "#80482B",
+   "#4F432F",
+   "#F3F2F2",
+   "#A06540",
+   "#A78C6A"
+  ],
+  "tema": null
+ },
+ {
+  "file": "84-mattina-pioggia-primavera-portici.jpg",
+  "momento": "mattina",
+  "meteo": "pioggia",
+  "stagioni": [
+   "primavera"
+  ],
+  "soggetto": "Portici lucidi di pioggia, bicicletta",
+  "speciale": null,
+  "palette": [
+   "#7B5627",
+   "#46341D",
+   "#9E7441",
+   "#E0C196",
+   "#B48C59"
+  ],
+  "tema": null
+ },
+ {
+  "file": "85-mattina-neve-inverno-borgo.jpg",
+  "momento": "mattina",
+  "meteo": "neve",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Borgo di montagna innevato",
+  "speciale": null,
+  "palette": [
+   "#746F6D",
+   "#A2B2CB",
+   "#8F98A8",
+   "#393530",
+   "#E5E4E3"
+  ],
+  "tema": null
+ },
+ {
+  "file": "86-sera-sereno-estate-faro.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "estate"
+  ],
+  "soggetto": "Faro sulla scogliera al crepuscolo",
+  "speciale": null,
+  "palette": [
+   "#213C65",
+   "#030407",
+   "#0C2043",
+   "#626070",
+   "#9E7A6C"
+  ],
+  "tema": null
+ },
+ {
+  "file": "87-sera-sereno-inverno-baita.jpg",
+  "momento": "sera",
+  "meteo": "sereno",
+  "stagioni": [
+   "inverno"
+  ],
+  "soggetto": "Baita illuminata nella neve",
+  "speciale": null,
+  "palette": [
+   "#2D4E7E",
+   "#032350",
+   "#0E3768",
+   "#0B111D",
+   "#506185"
+  ],
+  "tema": null
+ },
+ {
+  "file": "88-sera-nuvoloso-autunno-pontile.jpg",
+  "momento": "sera",
+  "meteo": "nuvoloso",
+  "stagioni": [
+   "autunno"
+  ],
+  "soggetto": "Pontile sul lago con lampione",
+  "speciale": null,
+  "palette": [
+   "#43546F",
+   "#0F1B2B",
+   "#22324A",
+   "#3C2921",
+   "#8B7565"
+  ],
+  "tema": null
+ },
+ {
+  "file": "89-mattina-interno-spettacolo-ciak.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Ciak, bobine e megafono sul tavolo",
+  "speciale": null,
+  "palette": [
+   "#5F3D21",
+   "#B39778",
+   "#8D5F39",
+   "#3B2714",
+   "#B18255"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "90-mattina-interno-spettacolo-poltrone.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Fila di poltroncine rosse del teatro",
+  "speciale": null,
+  "palette": [
+   "#0A0402",
+   "#E8C596",
+   "#B78754",
+   "#521910",
+   "#D3A875"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "91-mattina-interno-spettacolo-palcoscenico.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Palcoscenico vuoto, sipario rosso",
+  "speciale": null,
+  "palette": [
+   "#936D4D",
+   "#31100E",
+   "#080302",
+   "#A18A74",
+   "#CEB69B"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "92-mattina-interno-spettacolo-costumi.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Costumi d'epoca su manichini",
+  "speciale": null,
+  "palette": [
+   "#B48B60",
+   "#0E0704",
+   "#BFA488",
+   "#815D3D",
+   "#4E3118"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "93-mattina-interno-spettacolo-riflettore.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Riflettore su cavalletto, luce dorata",
+  "speciale": null,
+  "palette": [
+   "#CFB497",
+   "#1E1108",
+   "#B99B7A",
+   "#EBD8C2",
+   "#8B7258"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "94-mattina-interno-spettacolo-maschere.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Maschere bianche appese al muro",
+  "speciale": null,
+  "palette": [
+   "#2F1A09",
+   "#B9A082",
+   "#CFBAA0",
+   "#8F6946",
+   "#F9EBD7"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "95-sera-interno-spettacolo-foyer.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Foyer con scalinata e lampadario",
+  "speciale": null,
+  "palette": [
+   "#54371E",
+   "#7A5534",
+   "#100705",
+   "#361F0B",
+   "#C9955E"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "96-sera-interno-spettacolo-proiettore.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Proiettore a bobine nella cabina",
+  "speciale": null,
+  "palette": [
+   "#0E0A06",
+   "#221409",
+   "#493018",
+   "#38210F",
+   "#8A5E2B"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "97-sera-interno-spettacolo-quinte.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Sedia da regista tra le quinte",
+  "speciale": null,
+  "palette": [
+   "#130B08",
+   "#20120A",
+   "#391E0D",
+   "#090403",
+   "#502C13"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "98-sera-interno-spettacolo-arena.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Cinema all'aperto con lucine, sera",
+  "speciale": null,
+  "palette": [
+   "#050C1E",
+   "#2B1C0F",
+   "#50341A",
+   "#D7C9BE",
+   "#7F5D39"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "99-mattina-interno-musica-microfono.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Microfono d'epoca, tende bianche",
+  "speciale": null,
+  "palette": [
+   "#51361B",
+   "#C39F78",
+   "#F3E9DA",
+   "#A37E5A",
+   "#E5BE92"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "100-mattina-interno-musica-giradischi.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Giradischi su una credenza di legno",
+  "speciale": null,
+  "palette": [
+   "#957045",
+   "#553E22",
+   "#321706",
+   "#C8A67B",
+   "#AF8B5C"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "101-mattina-interno-musica-chitarra.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Chitarra e sedia accanto alla finestra",
+  "speciale": null,
+  "palette": [
+   "#201105",
+   "#59442D",
+   "#CCB7A0",
+   "#A68364",
+   "#F8F7F3"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "102-mattina-interno-musica-radio.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Radio d'epoca con fiori su credenza",
+  "speciale": null,
+  "palette": [
+   "#2C190B",
+   "#E6D3B8",
+   "#90744E",
+   "#BFA27D",
+   "#D1BA9D"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "103-mattina-interno-musica-fisarmonica.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Fisarmonica e mandolino sul tavolo",
+  "speciale": null,
+  "palette": [
+   "#BB9A78",
+   "#735437",
+   "#D2BEA6",
+   "#0F0804",
+   "#3D230E"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "104-sera-interno-musica-microfono.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Microfono al centro del palco, sera",
+  "speciale": null,
+  "palette": [
+   "#000000",
+   "#321C11",
+   "#492F1D",
+   "#160302",
+   "#956C49"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "105-sera-interno-musica-chitarra.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Chitarra elettrica e amplificatore",
+  "speciale": null,
+  "palette": [
+   "#090401",
+   "#1F0F07",
+   "#583116",
+   "#321B0C",
+   "#7D4F28"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "106-sera-interno-musica-giradischi.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Giradischi e lampada in salotto, sera",
+  "speciale": null,
+  "palette": [
+   "#291A11",
+   "#1C0E07",
+   "#3D2313",
+   "#020201",
+   "#7F522E"
+  ],
+  "tema": "musica"
+ },
+ {
+  "file": "107-mattina-interno-sport-pallone.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Pallone e scarpe sulla panca",
+  "speciale": null,
+  "palette": [
+   "#C0A687",
+   "#5C4934",
+   "#7B644C",
+   "#201408",
+   "#D1BFA7"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "108-mattina-interno-sport-bicicletta.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Bicicletta d'epoca appesa al muro",
+  "speciale": null,
+  "palette": [
+   "#0C0803",
+   "#CFC1B0",
+   "#47331F",
+   "#967B5D",
+   "#B09A82"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "109-mattina-interno-sport-guantoni.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Guantoni e sacco da boxe",
+  "speciale": null,
+  "palette": [
+   "#201308",
+   "#64462C",
+   "#D7C6B3",
+   "#AF8B63",
+   "#8A6444"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "110-mattina-interno-sport-racchetta.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Racchetta e palline su una panca",
+  "speciale": null,
+  "palette": [
+   "#C0AA8C",
+   "#2E1A06",
+   "#9A744C",
+   "#D5C2AA",
+   "#684728"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "111-sera-interno-sport-trofei.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Vetrina di coppe e trofei, sera",
+  "speciale": null,
+  "palette": [
+   "#1A0D05",
+   "#341707",
+   "#54290E",
+   "#070402",
+   "#905A28"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "112-sera-interno-sport-casco.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Casco d'epoca e guanti sul banco",
+  "speciale": null,
+  "palette": [
+   "#0A0704",
+   "#654125",
+   "#25180E",
+   "#432C1A",
+   "#8F623D"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "113-mattina-interno-storia-mappa.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Mappa antica con compasso e cannocchiale",
+  "speciale": null,
+  "palette": [
+   "#916C45",
+   "#D0AB7F",
+   "#301F0F",
+   "#543C25",
+   "#ECCCA3"
+  ],
+  "tema": "storia"
+ },
+ {
+  "file": "114-mattina-interno-storia-sala.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Poltrona rossa e tende dorate",
+  "speciale": null,
+  "palette": [
+   "#AE8657",
+   "#B09C85",
+   "#3A2915",
+   "#E4CEA9",
+   "#D8B589"
+  ],
+  "tema": "storia"
+ },
+ {
+  "file": "115-mattina-interno-storia-studio.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Scrittoio con globo e penna d'oca",
+  "speciale": null,
+  "palette": [
+   "#0D0601",
+   "#997853",
+   "#42240C",
+   "#B0906B",
+   "#654324"
+  ],
+  "tema": "storia"
+ },
+ {
+  "file": "116-mattina-interno-storia-bilancia.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Bilancia d'ottone sulla scrivania",
+  "speciale": null,
+  "palette": [
+   "#3E210F",
+   "#D4AE7A",
+   "#966F43",
+   "#160C05",
+   "#613F20"
+  ],
+  "tema": "storia"
+ },
+ {
+  "file": "117-sera-interno-storia-sala.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Camino acceso e candelabri, sera",
+  "speciale": null,
+  "palette": [
+   "#0E0906",
+   "#432B16",
+   "#613A1A",
+   "#2B180A",
+   "#C27B32"
+  ],
+  "tema": "storia"
+ },
+ {
+  "file": "118-sera-interno-storia-mappa.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Mappa e lanterna a lume, sera",
+  "speciale": null,
+  "palette": [
+   "#1E140B",
+   "#040302",
+   "#754E2B",
+   "#B07E4A",
+   "#4E321B"
+  ],
+  "tema": "storia"
+ },
+ {
+  "file": "119-mattina-interno-fede-chiostro.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Chiostro con pozzo e gerani",
+  "speciale": null,
+  "palette": [
+   "#2C2912",
+   "#56442E",
+   "#84786C",
+   "#6C5D4A",
+   "#BCD1E6"
+  ],
+  "tema": "fede"
+ },
+ {
+  "file": "120-mattina-interno-fede-navata.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Navata con luce dalle vetrate",
+  "speciale": null,
+  "palette": [
+   "#130903",
+   "#6C4F32",
+   "#403121",
+   "#92714D",
+   "#B99575"
+  ],
+  "tema": "fede"
+ },
+ {
+  "file": "121-mattina-interno-fede-cella.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Cella semplice con libro e brocca",
+  "speciale": null,
+  "palette": [
+   "#67462B",
+   "#B4A68B",
+   "#A78664",
+   "#2B1908",
+   "#D6C9B5"
+  ],
+  "tema": "fede"
+ },
+ {
+  "file": "122-mattina-interno-fede-candele.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Candele e fiori in una nicchia",
+  "speciale": null,
+  "palette": [
+   "#BCB6AE",
+   "#D7D5D2",
+   "#A79A8C",
+   "#8A775E",
+   "#745E40"
+  ],
+  "tema": "fede"
+ },
+ {
+  "file": "123-sera-interno-fede-chiostro.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Chiostro con lanterne, sera",
+  "speciale": null,
+  "palette": [
+   "#011A3F",
+   "#2D221A",
+   "#5E3F23",
+   "#C5791F",
+   "#0D0C0E"
+  ],
+  "tema": "fede"
+ },
+ {
+  "file": "124-sera-interno-fede-cappella.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Cappella di pietra a lume di candela",
+  "speciale": null,
+  "palette": [
+   "#1A120B",
+   "#0B0703",
+   "#402710",
+   "#5F3C1C",
+   "#2C1C0E"
+  ],
+  "tema": "fede"
+ },
+ {
+  "file": "125-mattina-interno-lettere-macchina.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Macchina per scrivere e fogli bianchi",
+  "speciale": null,
+  "palette": [
+   "#CBBDA7",
+   "#AF9D88",
+   "#0B0A06",
+   "#483A29",
+   "#2C2216"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "126-mattina-interno-lettere-caffe.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Tavolino di caffè storico e specchiera",
+  "speciale": null,
+  "palette": [
+   "#160503",
+   "#5C361F",
+   "#AD9277",
+   "#E7D8C8",
+   "#8F6E4D"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "127-sera-interno-lettere-macchina.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Macchina per scrivere, lampada verde",
+  "speciale": null,
+  "palette": [
+   "#0F0905",
+   "#381F0D",
+   "#613617",
+   "#7C4D27",
+   "#C09567"
+  ],
+  "tema": "lettere"
+ },
+ {
+  "file": "128-mattina-interno-arte-colori.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Vasetti di pigmenti e pennelli",
+  "speciale": null,
+  "palette": [
+   "#E4DFDB",
+   "#9D7957",
+   "#533922",
+   "#CBBFB5",
+   "#2B1D0F"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "129-mattina-interno-arte-atelier.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Atelier di sartoria con manichino",
+  "speciale": null,
+  "palette": [
+   "#120A05",
+   "#B59979",
+   "#95795D",
+   "#3E2B19",
+   "#5F462F"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "130-sera-interno-arte-galleria.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Sala di museo con cornici dorate",
+  "speciale": null,
+  "palette": [
+   "#0F0404",
+   "#633E22",
+   "#815531",
+   "#331410",
+   "#B58555"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "131-mattina-interno-sport-casco.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Casco di cuoio, occhialoni e guanti",
+  "speciale": null,
+  "palette": [
+   "#2A1507",
+   "#BB9F81",
+   "#DECDB7",
+   "#5C3C23",
+   "#F7F2E8"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "132-mattina-interno-sport-trofei.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Coppe e medaglie su una mensola",
+  "speciale": null,
+  "palette": [
+   "#B9A288",
+   "#DCCBB7",
+   "#956B46",
+   "#FAEDD8",
+   "#744F2F"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "133-mattina-interno-sport-canestro.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Canestro di legno e pallone in palestra",
+  "speciale": null,
+  "palette": [
+   "#BCAB98",
+   "#D7C6B3",
+   "#F5EADC",
+   "#74563A",
+   "#472A13"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "134-mattina-interno-sport-montagna.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Piccozza, corda e sci in baita",
+  "speciale": null,
+  "palette": [
+   "#966337",
+   "#462B15",
+   "#150C05",
+   "#CA9A69",
+   "#E6C69E"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "135-sera-interno-sport-guantoni.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Guantoni su una panca sotto la lampada",
+  "speciale": null,
+  "palette": [
+   "#010101",
+   "#191009",
+   "#53321A",
+   "#3E2614",
+   "#2D1B0F"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "136-sera-interno-sport-bicicletta.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Bicicletta da corsa d'epoca in officina",
+  "speciale": null,
+  "palette": [
+   "#050402",
+   "#190F07",
+   "#482913",
+   "#321E0F",
+   "#7A4D27"
+  ],
+  "tema": "sport"
+ },
+ {
+  "file": "137-sera-interno-storia-studio.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Scrivania con lampada a olio e globo",
+  "speciale": null,
+  "palette": [
+   "#201209",
+   "#010101",
+   "#190C05",
+   "#0E0804",
+   "#080502"
+  ],
+  "tema": "storia"
+ },
+ {
+  "file": "138-sera-interno-storia-bilancia.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Bilancia d'ottone a lume, boiserie",
+  "speciale": null,
+  "palette": [
+   "#0B0603",
+   "#532E11",
+   "#211106",
+   "#43210A",
+   "#8E5C2D"
+  ],
+  "tema": "storia"
+ },
+ {
+  "file": "139-sera-interno-arte-atelier.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Manichino con stoffa drappeggiata, sera",
+  "speciale": null,
+  "palette": [
+   "#070503",
+   "#452E1A",
+   "#2D1C10",
+   "#7D593A",
+   "#B5916C"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "140-mattina-interno-arte-fotocamera.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Macchina a soffietto su cavalletto",
+  "speciale": null,
+  "palette": [
+   "#A78F73",
+   "#CABBA9",
+   "#301F11",
+   "#82664A",
+   "#5D4630"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "141-sera-interno-arte-fotocamera.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Macchina a soffietto a lume di lampada",
+  "speciale": null,
+  "palette": [
+   "#21150B",
+   "#030303",
+   "#332011",
+   "#50321B",
+   "#7C512C"
+  ],
+  "tema": "arte"
+ },
+ {
+  "file": "142-mattina-interno-spettacolo-telecamera.jpg",
+  "momento": "mattina",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Telecamera su carrello e poltroncina",
+  "speciale": null,
+  "palette": [
+   "#1B1914",
+   "#B2A18F",
+   "#4D4438",
+   "#938473",
+   "#6F6354"
+  ],
+  "tema": "spettacolo"
+ },
+ {
+  "file": "143-sera-interno-spettacolo-telecamera.jpg",
+  "momento": "sera",
+  "meteo": "interno",
+  "stagioni": [],
+  "soggetto": "Studio tv di sera con telecamera",
+  "speciale": null,
+  "palette": [
+   "#17100A",
+   "#3B2716",
+   "#825831",
+   "#634224",
+   "#BF8E5A"
+  ],
+  "tema": "spettacolo"
  }
 ]

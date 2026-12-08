@@ -1,4 +1,4 @@
-const root=new URL('./',self.location.href),prefix='arena-ai:'+root.pathname+':',version=prefix+'7';
+const root=new URL('./',self.location.href),prefix='arena-ai:'+root.pathname+':',version=prefix+'8';
 const folder=new URL('../data/arena/',root);
 const shell=['./','index.html','arena.css','chart.css','arena.js','dati.js','stadio.js','chart.js','scheda.js','pagine.js','ui.js','sorgente.js','documenti-worker.js','../config.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(version);await c.addAll(shell.map(s=>new URL(s,root)));await self.skipWaiting()})()));

@@ -41,7 +41,7 @@ export function today(view,l,players,data){
  // Quando partono gli ordini in coda: giorno e ora li scrive il programma della gara (prossima_esecuzione).
  const quando=str(l.prossima_esecuzione,'alla prossima apertura di borsa');
  if(starting){
-  const box=section('Ordini inseriti',(l.esecuzione_passata?'Partiti ':'Partono ')+quando+', al prezzo ufficiale di apertura. Titoli comprati e andamento compaiono qui in serata.');
+  const box=section('Ordini inseriti',(l.esecuzione_passata?'Partiti ':'Partono ')+quando+', al prezzo ufficiale di apertura. Titoli comprati e andamento compaiono qui al primo aggiornamento dopo l’apertura.');
   for(const p of players){const items=records(p.ordini_in_attesa),names=items.map(o=>str(o.simbolo,'').replace(/\.MI$/,'')).filter(Boolean);
    const det=stage('details');det.id='attesa-'+p._key;det.append(stage('summary',p._label+' · '+(items.length===1?'1 ordine':items.length+' ordini')+(names.length?': '+names.join(', '):'')),pendingOrders(p,l.valuta));box.append(det)}
   grid.append(box);

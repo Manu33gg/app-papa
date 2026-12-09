@@ -67,6 +67,7 @@ export function today(view,l,players,data){
   stories.append(box);
  }
  const radar=records(data.giro?.radar);if(radar.length){const box=section('Il radar delle AI','Che cosa hanno visto sui mercati nell’ultimo giro.');for(const r of radar){box.append(stage('h3',str(r.nome,str(r.giocatore))),stage('p',str(r.testo),'story'))}stories.append(box)}
+ const freq=records(data.giro?.frequenze);if(freq.length){const box=section('Quanti giri fanno','Ogni AI sceglie a quali giri partecipare: anche giocare poco è una scelta.');for(const f of freq){box.append(stage('p',str(f.nome,str(f.giocatore))+': '+str(f.testo,str(f.scelta)),'story'))}stories.append(box)}
  return observer;
 }
 export function months(view,l,players){

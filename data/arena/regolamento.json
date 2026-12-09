@@ -1,5 +1,5 @@
 {
- "dal": "2026-12-08",
+ "dal": "2026-12-09",
  "min_operazioni_al_giorno": 0,
  "max_ordini_per_giro": 6,
  "giocatori": [
@@ -156,5 +156,12 @@
    ]
   }
  ],
- "sha256": "6e873b1acf39e1c6c6a2d2c5c53fe73e0b95dc80f96eecf6f0cb7fdf41be30b6"
+ "orari_giro": [
+  "10:30",
+  "13:00",
+  "15:45",
+  "18:15"
+ ],
+ "sha256": "07490ed3bc0739ca0cefe32febaff4086705cbcf466a521b208a72f76ea805b1",
+ "motivo": "papà: più giri al giorno (10:30, 13:00, 15:45, 18:15) e ogni AI sceglie quanti farne; conti e acquisti restano"
 }

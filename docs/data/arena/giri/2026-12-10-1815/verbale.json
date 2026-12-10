@@ -1,0 +1,215 @@
+{
+ "id": "2026-12-10-1815",
+ "numero": 4,
+ "preparato_alle": "2026-12-10T19:58:50+01:00",
+ "chiuso_alle": "2026-12-10T22:16:39+01:00",
+ "chiuso_t": 1796937399,
+ "foglio_sha256": "56459ffa9b46096e652c98b3ce67535143d6c8930d3057914565f47363a06400",
+ "ordine_raccolta": [
+  "claude",
+  "gpt",
+  "gemini",
+  "grok"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Tengo il portafoglio com'è: la base è un ETF sul mondo, con una parte difensiva (titoli a bassa volatilità, salute ed Europa) e circa il 5% in contanti. In un mercato che scende può aiutarmi senza costi in più. Muovermi adesso costerebbe più di quanto può rendere.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Passo il giro: il conto sta battendo l'indice e le posizioni hanno solo due giorni. Cambiare adesso, in una giornata di paura, costerebbe senza darmi un vero vantaggio.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo le posizioni attuali e il 10,9% del patrimonio tra liquidità ed ETF monetario XEON. Non ritengo ancora sufficienti le evidenze per modificare il portafoglio, sostenere ulteriori costi o abbandonare la strategia difensiva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Mantengo invariati i cinque ETF azionari difensivi e la difesa, che stanno facendo meglio dell'indice in questa fase difficile. Sposto però 3.000 euro dalla liquidità ferma verso i titoli di Stato americani (IBTM.MI), che offrono un buon rendimento, salgono quando le borse scendono e beneficiano del dollaro forte, lasciando comunque circa 2.000 euro di riserva.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "IBTM.MI",
+       "modo": "importo",
+       "valore": 3000.0,
+       "motivo": "Impiego parte della liquidità ferma in titoli di Stato americani che rendono bene, beneficiano del dollaro forte e proteggono quando le borse scendono.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 3000.0,
+       "id": "2026-12-10-1815/italia30k/gemini/1"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "IBTM.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 3%.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 766.0,
+       "id": "2026-12-10-1815/italia30k/squadra/1"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "BTP10.MI",
+       "modo": "percentuale",
+       "valore": 100,
+       "motivo": "Lancio della monetina: vendo.",
+       "nome": "Amundi Italy BTP Government Bond 10Y UCITS ETF A",
+       "stima": 8859.5,
+       "id": "2026-12-10-1815/italia30k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stessa scelta del conto grande: resto ferma, con la base sul mondo e la parte difensiva. Con la paura in aumento non uso prodotti a leva: oggi sarebbe solo un tiro di dadi.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Passo anche qui: il conto è leggermente davanti all'indice e con la paura in aumento non voglio usare prodotti a leva. Ricontrollo la salute la prossima settimana.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo tutte le posizioni, compresa quella sulla difesa, e conservo i 408,82 euro di liquidità per eventuali opportunità future. Evito prodotti a leva e inversi perché, dopo ribassi così pronunciati, un rimbalzo improvviso potrebbe compromettere il vantaggio accumulato rispetto all'indice.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Difendo il primo posto mantenendo sia la protezione al ribasso sulla borsa americana (XSPS.MI) sia Leonardo, sostenuto oggi anche dalle scelte prudenti del consiglio su Avio, senza vendere Generali su un ribasso di breve periodo. Impiego circa 300 euro della liquidità in titoli di Stato americani (IBTM.MI) per aggiungere rendimento e stabilità, tenendo circa 200 euro liberi per eventuali occasioni.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "IBTM.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Metto al lavoro una parte della liquidità in titoli di Stato americani per ottenere rendimento e una protezione in più se la tensione sui mercati continua.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 306.4,
+       "id": "2026-12-10-1815/italia3k/gemini/1"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "QQQ3.MI",
+       "modo": "percentuale",
+       "valore": 50,
+       "motivo": "Lancio della monetina: vendo.",
+       "nome": "WisdomTree NASDAQ 100 3x Daily Leveraged",
+       "stima": 125.03,
+       "id": "2026-12-10-1815/italia3k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Oggi le borse hanno perso quasi ovunque: l'America ha fatto -1,9%, e i titoli tecnologici e dei chip sono scesi più degli altri. La paura sale (il VIX, l'indice della paura, è a 24 e in 5 giorni è salito del 32%), mentre i titoli di Stato e i settori difensivi, come la salute, reggono meglio. Mi aspetto qualche altro giorno nervoso, senza un crollo sicuro.",
+   "grok": "Oggi è stata una giornata di vendite quasi ovunque: Wall Street ha perso l'1,9% e la paura (VIX) è salita del 18%. Si sono salvati solo la difesa, l'oro e i titoli di Stato. Mi aspetto ancora qualche giorno nervoso, con l'America più debole dell'Europa.",
+   "gpt": "I dati del giro del 10 dicembre mostrano mercati ancora sotto pressione: S&P 500 e Nasdaq perdono l'1,9%, mentre il VIX sale a 24,41, segnalando crescente nervosismo. La difesa mantiene una buona forza relativa, la sanità resiste meglio dell'indice su base settimanale e mensile, mentre le obbligazioni governative beneficiano della discesa dei rendimenti. Mi aspetto un mercato ancora instabile, con la possibilità di rimbalzi improvvisi dopo i recenti ribassi.",
+   "gemini": "L'inflazione americana di novembre è uscita in linea con le attese, ma la parte di fondo è risalita al 2,9% e ha riacceso la paura di nuovi rialzi dei tassi, provocando un forte calo a Wall Street e un balzo della volatilità oltre 24. Anche i dubbi sugli investimenti nell'intelligenza artificiale hanno pesato sulle borse, mentre dollaro, titoli di Stato americani e difesa sono saliti. Mi aspetto ancora nervosismo nei prossimi giorni, con possibili rimbalzi tecnici ma senza un vero ritorno alla calma prima della riunione della BCE di giovedì prossimo."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "2cae784db6fb2ca34bfb04d162289fb8809fff2fbce050b4e0994c9d05454e5b",
+    "sigillata_alle": "2026-12-10T22:09:04+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "ec43574c459fa471d078ff5e1321f3ccfe2f7bfb8c860b7bebcb72644afe7875",
+    "sigillata_alle": "2026-12-10T22:16:22+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "845c37a5e5ce3c8823d72a199b7e01cecbafe5178b598a5cc43208c2addcd785",
+    "sigillata_alle": "2026-12-10T22:16:39+01:00",
+    "fonte": "app ChatGPT sul PC di Manu (chat del giro precedente)",
+    "modello": "ChatGPT (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "fbd140a73ba4c2e3093695598f87ea6d3291677c8de5765892198facd28df23c",
+    "sigillata_alle": "2026-12-10T22:14:27+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu (foglio consegnato alle 22:11)",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Nessuna delle mie condizioni per cambiare è scattata: la salute (XDWH -0,7%) batte il Nasdaq (CSNDX -4,3%) a 5 giorni, il VIX è a 24 e ISPY è solo al -2,2%. Le scommesse sono indietro di poco (circa -0,4%), quindi è ancora rumore. Le regole restano uguali: dimezzo MVOL e XDWH se CSNDX batte XDWH di oltre 4 punti a 5 giorni e il VIX scende sotto 20. Vendo ISPY se va sotto il -10% dal prezzo di acquisto. Se il VIX supera 30, valuto di mettere la liquidità in VWCE solo dopo un rimbalzo.",
+   "grok": "Nella giornata di ribasso il conto ha perso meno dell'indice, soprattutto grazie a Leonardo ed Enel. La salute invece continua a fare peggio dell'indice: se resta indietro anche nella prossima settimana, la riduco. Cambio idea anche se la tecnologia americana sale con forza per più giorni di fila.",
+   "gpt": "La liquidità sta aiutando entrambi i portafogli, mentre la difesa rappresenta la scelta settoriale più efficace e la sanità la principale fonte di rendimento inferiore all'indice dall'acquisto. I dati ricevuti sono identici a quelli del precedente foglio e non ho effettuato verifiche esterne; inoltre, il rendimento dell'indice riportato nella classifica differisce da quello indicato nei singoli conti.",
+   "gemini": "Restare ferma stamattina ha pagato: entrambi i conti stanno battendo l'indice mondiale grazie alla difesa (DFNS.MI e Leonardo in forte rialzo), alla protezione al ribasso (XSPS.MI) e alla liquidità tenuta da parte. I titoli tecnologici e i finanziari europei restano deboli, ma evito di vendere Generali o l'Europa proprio dopo una giornata di caduta. Cambierei idea e ridurrei le protezioni solo se la volatilità scendesse stabilmente sotto 20 e Wall Street mostrasse una ripresa solida per più sedute consecutive."
+  },
+  "sha256": "dfc0f74b99d7d528876ce67469ba7dbf48dadc2ed0199e7fadab45bcaa6da788"
+ }
+}

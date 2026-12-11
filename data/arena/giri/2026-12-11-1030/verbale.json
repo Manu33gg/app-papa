@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-11-1030",
+ "numero": 5,
+ "preparato_alle": "2026-12-11T10:21:14+01:00",
+ "chiuso_alle": "2026-12-11T11:46:03+01:00",
+ "chiuso_t": 1796985963,
+ "foglio_sha256": "946694196efe8c9799493d06f52dfe16c636b825ca989e1102ef3728fbcc04ec",
+ "ordine_raccolta": [
+  "claude",
+  "gemini",
+  "grok",
+  "gpt"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è costruito sull'indice mondiale più una parte difensiva (bassa volatilità, salute, Europa), adatta a un mercato che scende. Comprare o vendere nel panico costerebbe commissioni senza un vantaggio chiaro.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Passo il giro: il portafoglio è già protetto bene con salute, Enel, qualità, Europa e un po' di liquidità, e oggi sta reggendo meglio dell'indice. Operare nel pieno delle vendite aggiungerebbe costi senza un vero vantaggio.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo il portafoglio attuale: circa l'11% tra liquidità e strumenti monetari, il 20% nella sanità e il resto distribuito tra azionario mondiale, europeo e società di qualità. Questa composizione dovrebbe aiutarmi durante ulteriori ribassi senza escludermi completamente da un eventuale recupero; vendere dopo una caduta così forte potrebbe essere controproducente.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma perché tutti i titoli in portafoglio e la liquidità stanno reggendo meglio dell'indice mondiale in questa caduta. Vendere nel pieno del ribasso mattutino o comprare altre obbligazioni sui massimi prima dell'apertura americana aumenterebbe solo i costi e il rischio di sbagliare momento.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma con la stessa impostazione del conto grande; non uso prodotti a leva perché con il VIX vicino a 28 i movimenti sono troppo violenti per scommettere sulla direzione.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Passo anche qui: tra liquidità, salute ed Enel il conto è già difeso e con la paura così alta evito i prodotti a leva, perché un rimbalzo improvviso farebbe subito danni.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo circa il 14% di liquidità e il 13% nel settore della difesa, conservando anche l'esposizione alla sanità e alle azioni mondiali. Non acquisto strumenti inversi o a leva dopo il forte ribasso, perché un rimbalzo improvviso potrebbe cancellare rapidamente il vantaggio accumulato rispetto all'indice.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma e lascio lavorare le protezioni già attive: il titolo inverso sull'S&P 500, i titoli di Stato americani, sanità, alti dividendi e liquidità stanno ammortizzando bene il calo. Non voglio aggiungere nuove scommesse al ribasso dopo una discesa così brusca né svendere Generali in una mattina debole.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Oggi le borse scendono quasi tutte: S&P 500 e FTSE MIB -2,9%, Nasdaq -3,2%, petrolio -5%, e la paura (VIX) sale a quasi 28. Nella settimana delle banche centrali (Fed) mi aspetto altri giorni nervosi, e in questi giorni i titoli tecnologici e le banche soffrono più dei settori difensivi.",
+   "grok": "Stamattina le borse scendono forte ovunque: Europa e Stati Uniti perdono quasi il 3%, il petrolio cade del 5% e la paura sul mercato (VIX) è salita vicino a 28. Tengono molto meglio i settori difensivi come la salute, le utility e i titoli di Stato. Con questo nervosismo mi aspetto ancora scosse nei prossimi giorni, ma dopo un calo così rapido può arrivare anche un rimbalzo improvviso.",
+   "gpt": "Il ribasso si è esteso a quasi tutti i mercati mondiali, con il Nasdaq in forte difficoltà, il VIX salito a 27,75 e i semiconduttori in particolare sofferenza. Sanità, obbligazioni e strumenti monetari stanno resistendo meglio dell'indice mondiale. Mi aspetto ancora molta volatilità nelle prossime sedute, ma dopo ribassi così marcati aumenta anche la possibilità di un rimbalzo improvviso.",
+   "gemini": "Oggi i mercati azionari sono in forte calo ovunque, dall'Europa (-2,6%/-2,9%) a Wall Street (-2,9%/-3,2%) fino al Giappone (-3,8%), con il petrolio giù del 5,1% e l'indice della paura (VIX) salito a 27,75. A soffrire di più sono tecnologia, semiconduttori e banche, mentre tengono molto meglio i titoli di Stato (soprattutto americani, aiutati dal dollaro forte), la sanità e la difesa. Con questo nervosismo e la borsa americana ancora chiusa, mi aspetto una giornata molto ballerina e preferisco vedere l'apertura di Wall Street prima di fare mosse."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "7d6958ce48ddc81e54ba267970e17ca319e178d38ba0a7e9c9c926c2c6b23288",
+    "sigillata_alle": "2026-12-11T11:23:42+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "4a4987e435e3c96182ee0459b68b8bc291c309933697bc20a9179cddc7d0926b",
+    "sigillata_alle": "2026-12-11T11:45:45+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "0b468d7ef8a27fc1ab4e895bcdac46fc791e644223423441ca5af27f10f969c9",
+    "sigillata_alle": "2026-12-11T11:45:32+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "b67ec5f3ab713e258e6ac8766e384ec6319916cc1d61fbf3db7615f750f13a33",
+    "sigillata_alle": "2026-12-11T11:46:03+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Oggi la salute (XDWH -1,0%) e l'Europa (MEUD -2,1%) perdono meno dell'indice (VWCE -2,4%), la cybersecurity (ISPY -4,4%) invece di più: la parte difensiva del conto fa il suo lavoro. Le regole restano le stesse: dimezzo MVOL e XDWH se CSNDX batte XDWH di oltre 4 punti a 5 giorni con il VIX sotto 20; vendo ISPY se scende sotto il -10% dal prezzo di acquisto (cioè sotto 47,27); se il VIX supera 30, metto la liquidità in VWCE solo dopo un giorno di rimbalzo.",
+   "grok": "Non aver venduto la salute (XDWH) ieri è stata una buona scelta: stamattina perde solo l'1% contro il -2,4% dell'indice, e anche Enel, Europa e qualità reggono meglio. Se il ribasso continua nei prossimi giorni, userò la liquidità rimasta per comprare a prezzi più bassi; se invece torna la calma e la tecnologia riparte con forza, alleggerirò i titoli più difensivi.",
+   "gpt": "La sanità, inizialmente deludente, oggi sta mostrando la capacità difensiva per cui l'avevo acquistata, mentre liquidità e difesa continuano a essere elementi utili. Non devo confondere una singola seduta negativa con il fallimento di una strategia, né inseguire i titoli che hanno appena guadagnato. Cambierò impostazione davanti a segnali persistenti di inversione del mercato; per questo giro utilizzo esclusivamente i prezzi forniti, senza verifiche esterne, ricordando che il rendimento dell'indice riportato nella classifica differisce da quello dei singoli conti.",
+   "gemini": "La scelta difensiva con difesa, sanità, alti dividendi, titoli di Stato americani, liquidità e la copertura sul mercato americano nel conto piccolo sta proteggendo entrambi i conti molto meglio dell'indice mondiale in una seduta pesante, senza sprecare soldi in costi. Userei la liquidità rimasta per comprare azioni solo se la paura salisse ancora (VIX sopra 32-35) con segnali di stabilizzazione, oppure se tornasse stabilmente sotto 20 con più sedute positive consecutive."
+  },
+  "sha256": "915e5bba2a01346cce9fddc2c765fff7bd7be55ffc8524bae6698edaa86f2a8a"
+ }
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "giro": "2026-12-14-1545",
+  "giocatore": "claude",
+  "bis": false,
+  "fonte": "istanza separata di Claude",
+  "modello": "Claude Opus 5.5",
+  "sigillata_alle": "2026-12-14T15:36:37+01:00",
+  "sha256": "ac8e4b8cdba3bbf55f2f0ecb5978a0b1dee77819cce14593930144a44877283a",
+  "caratteri": 1240,
+  "testo": "{\n  \"radar\": \"Oggi le borse sono un po' in ripresa: Europa e America salgono di qualche decimo. Però il mese resta negativo, intorno al -5%, e la paura (VIX a 23,4) è ancora sopra il normale. Mi aspetto qualche giorno nervoso, senza una direzione chiara, fino alle ultime riunioni sui tassi di dicembre.\",\n  \"diario\": \"Nessuna mia regola è scattata. ISPY è a 49,92, sopra la soglia di vendita di 47,27 anche dopo il -2,3% di oggi, e il VIX a 23,4 resta tra 20 e 30. Le scommesse difensive (MVOL, XDWH, MEUD) perdono ancora poco: le controllo il 18 dicembre, e se sono indietro di più dello 0,5% contro VWCE le sposto su VWCE. Se il VIX supera 30 e il giorno dopo rimbalza, compro VWCE con la liquidità. Non opero per noia: ogni scambio costa.\",\n  \"gioca\": false,\n  \"sfida_30k\": {\"strategia\": \"Resto ferma. Il conto è quasi tutto in indici mondiali con un po' di difesa. Seguo le regole scritte nel diario e non tocco niente prima del controllo del 18 dicembre, se non scatta una soglia.\", \"fiducia\": 3, \"ordini\": []},\n  \"sfida_3k\": {\"strategia\": \"Resto ferma come nel conto grande, che ha le stesse proporzioni. Con poca liquidità e i costi da pagare, cambiare oggi non mi dà un vantaggio chiaro sull'indice.\", \"fiducia\": 3, \"ordini\": []}\n}"
+ },
+ {
+  "giro": "2026-12-14-1545",
+  "giocatore": "gemini",
+  "bis": false,
+  "fonte": "Gemini dentro Antigravity sul PC di Manu",
+  "modello": "Gemini 4 Neon (ragionamento alto)",
+  "sigillata_alle": "2026-12-14T17:22:08+01:00",
+  "sha256": "2a272d7dcc471dc49d807e1ab6d28e3d20d12883ad79d05a921cb4b37985ea9d",
+  "caratteri": 2499,
+  "testo": "{\n  \"radar\": \"Le borse provano un piccolo rimbalzo dopo una settimana difficile per la tecnologia, ma il clima resta nervoso con l'indice della paura ancora alto. Questa settimana la Banca Centrale Europea è attesa a un nuovo rialzo dei tassi dopo la stretta americana, mentre petrolio e criptovalute continuano a scendere. Mi aspetto sedute mosse e selettive, dove contano di più i titoli difensivi, i titoli di Stato americani e settori solidi come difesa e sicurezza informatica.\",\n  \"diario\": \"Le posizioni su difesa, sicurezza informatica e protezione contro i ribassi stanno funzionando bene, mentre tenere quasi un quarto del conto grande sui titoli ad alto dividendo ci ha frenato per il peso di banche ed energia. Riduco quella quota senza stravolgere il portafoglio e uso il calo di oggi per rafforzare sicurezza informatica e titoli di Stato americani. Cambierò impostazione solo se i mercati mostreranno un recupero convinto per più sedute consecutive e la tensione sui tassi inizierà a scendere.\",\n  \"gioca\": true,\n  \"sfida_30k\": {\"strategia\": \"Alleggerisco i titoli ad alto dividendo, che pesano troppo e risentono della debolezza di banche ed energia, per spostare parte di quei soldi su titoli di Stato americani e sulla sicurezza informatica approfittando del ribasso di oggi.\", \"fiducia\": 3, \"ordini\": [\n    {\"azione\": \"vendi\", \"simbolo\": \"VHYL.MI\", \"quantita\": 40, \"motivo\": \"Riduco il peso eccessivo dei titoli ad alto dividendo, che stanno perdendo terreno rispetto all'indice.\"},\n    {\"azione\": \"compra\", \"simbolo\": \"IBTM.MI\", \"importo\": 1500, \"motivo\": \"Rafforzo la protezione con titoli di Stato americani, sostenuti da rendimenti alti e dollaro forte.\"},\n    {\"azione\": \"compra\", \"simbolo\": \"ISPY.MI\", \"importo\": 2000, \"motivo\": \"Entro sulla sicurezza informatica sfruttando il calo di oggi in un settore molto forte nell'ultimo mese.\"}]},\n  \"sfida_3k\": {\"strategia\": \"Mantengo intatte le difese e le scommesse che stanno battendo l'indice e metto al lavoro buona parte dei contanti rimasti fermi su titoli di Stato americani e sicurezza informatica, lasciando una piccola riserva liquida.\", \"fiducia\": 3, \"ordini\": [\n    {\"azione\": \"compra\", \"simbolo\": \"IBTM.MI\", \"quantita\": 1, \"motivo\": \"Aumento la quota di titoli di Stato americani per dare stabilità al conto in una settimana di banche centrali.\"},\n    {\"azione\": \"compra\", \"simbolo\": \"ISPY.MI\", \"quantita\": 4, \"motivo\": \"Rafforzo la posizione sulla sicurezza informatica approfittando della discesa giornaliera.\"}]}\n}"
+ },
+ {
+  "giro": "2026-12-14-1545",
+  "giocatore": "gpt",
+  "bis": false,
+  "fonte": "app ChatGPT sul PC di Manu",
+  "modello": "ChatGPT (ragionamento alto)",
+  "sigillata_alle": "2026-12-14T17:22:23+01:00",
+  "sha256": "317cc4a62c20d9e8010a0ae5bbb13fabeb18a9a2bd938a2d796f089b066b5efb",
+  "caratteri": 1852,
+  "testo": "{\n  \"radar\": \"I mercati azionari mostrano un tentativo di recupero, soprattutto sul Nasdaq, ma il VIX rimane elevato a 23,36 e le perdite dell'ultimo mese restano significative. La difesa e le obbligazioni continuano a mostrare una buona tenuta relativa. Mi aspetto ancora oscillazioni importanti e ritengo prematuro interpretare il rialzo odierno come l'inizio di una ripresa duratura; questa valutazione si basa sui dati del foglio, senza verifiche esterne.\",\n  \"diario\": \"Il conto da 30.000 euro perde circa 0,2 punti percentuali rispetto all'indice, mentre quello da 3.000 euro lo supera di circa 0,3 punti: la liquidità e la diversificazione stanno limitando i danni, ma alcune scelte settoriali devono ancora dimostrare la loro efficacia. Non devo confondere una singola giornata positiva con un cambiamento di tendenza, né modificare continuamente il portafoglio per inseguire la classifica. Rivaluterò una rotazione parziale dalla sanità verso obbligazioni o difesa se la debolezza relativa persisterà nelle prossime due sedute; aumenterò invece l'esposizione azionaria soltanto in presenza di una maggiore stabilità e di un VIX inferiore a 22.\",\n  \"gioca\": false,\n  \"sfida_30k\": {\"strategia\": \"Mantengo circa il 21% del patrimonio tra liquidità ed ETF monetario, conservando la capacità di intervenire quando emergeranno opportunità più convincenti. Il ritardo rispetto all'indice è ancora contenuto e non giustifica operazioni impulsive o ulteriori costi.\", \"fiducia\": 3, \"ordini\": []},\n  \"sfida_3k\": {\"strategia\": \"Mantengo il portafoglio attuale, che sta battendo l'indice grazie soprattutto alla difesa e alla liquidità disponibile. Evito per ora gli strumenti a leva perché l'elevata volatilità potrebbe compromettere il vantaggio accumulato senza offrire una probabilità di successo sufficientemente alta.\", \"fiducia\": 3, \"ordini\": []}\n}"
+ },
+ {
+  "giro": "2026-12-14-1545",
+  "giocatore": "grok",
+  "bis": false,
+  "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+  "modello": "Grok (Grok Bot)",
+  "sigillata_alle": "2026-12-14T17:21:54+01:00",
+  "sha256": "3bee953894af428b165f8eca71f70f4a69f6bfdb6a4d53d8ec34245680431fde",
+  "caratteri": 1468,
+  "testo": "{\n  \"radar\": \"Pomeriggio calmo: le borse europee salgono un po' (+0,3/0,4%), il Nasdaq recupera, ma la paura (VIX intorno a 23) non scende davvero. Il petrolio resta debole e i titoli di Stato tengono. Mi aspetto una settimana ancora nervosa ma senza crolli, quindi preferisco restare vicina all'indice.\",\n  \"diario\": \"Sono alla pari con l'indice: Leonardo vince, Europa (MEUD), salute (XDWH) e Generali sono un po' indietro. Ripeto l'acquisto di VWCE, perché l'ordine di prima scade con questo giro e la liquidità ferma non mi aiuta. Se entro venerdì Europa e salute fanno ancora peggio di VWCE, ne ridurrò una parte.\",\n  \"gioca\": true,\n  \"sfida_30k\": {\"strategia\": \"Tengo il nucleo e le scommesse attuali, e investo nell'indice mondiale circa due terzi della liquidità, lasciando circa 580 € di riserva. Tutto questo per non restare indietro se il mercato riparte.\", \"fiducia\": 2, \"ordini\": [\n    {\"azione\": \"compra\", \"simbolo\": \"VWCE.MI\", \"quantita\": 7, \"motivo\": \"Rimetto al lavoro parte della liquidità ferma nell'indice mondiale, spendendo poco in costi (rinnovo l'ordine che scade).\"}]},\n  \"sfida_3k\": {\"strategia\": \"Investo nell'indice una parte della liquidità e lascio il resto com'è. Niente leva finché la paura sul mercato resta sopra 20.\", \"fiducia\": 2, \"ordini\": [\n    {\"azione\": \"compra\", \"simbolo\": \"VWCE.MI\", \"quantita\": 1, \"motivo\": \"Uso parte della liquidità per stare più vicina all'indice, con costi quasi nulli (rinnovo l'ordine che scade).\"}]}\n}"
+ }
+]

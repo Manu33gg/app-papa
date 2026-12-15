@@ -1,0 +1,179 @@
+{
+ "id": "2026-12-15-1030",
+ "numero": 12,
+ "preparato_alle": "2026-12-15T10:21:06+01:00",
+ "chiuso_alle": "2026-12-15T11:30:39+01:00",
+ "chiuso_t": 1797330639,
+ "foglio_sha256": "511feba87712adbbfaa3f64bb19b65f5f82ffc5ce1754049b9a1f8abf91ea39d",
+ "ordine_raccolta": [
+  "claude",
+  "grok",
+  "gpt",
+  "gemini"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Il conto è quasi tutto indici mondiali con un piccolo peso difensivo (minima volatilità, sanità, Europa): resto ferma perché nessuna delle mie regole è scattata e ogni operazione costa.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è davanti all'indice, è quasi tutto investito e oggi non c'è un motivo che giustifichi i costi di un'operazione. Rivedrò le posizioni in ritardo a fine settimana.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Introduco una piccola esposizione al settore della difesa, riducendo ulteriormente il peso delle azioni europee generaliste. Mantengo sostanzialmente invariata la liquidità e conservo le protezioni obbligazionarie per limitare il rischio di ulteriori ribassi.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "MEUD.MI",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "Le azioni europee generaliste continuano a mostrare debolezza e questa posizione ha finora sottoperformato l'indice.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 1271.0,
+       "id": "2026-12-15-1030/italia30k/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 22,
+       "motivo": "Il settore della difesa mostra una forza relativa positiva su più periodi e introduco una posizione contenuta per evitare una concentrazione eccessiva.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 1203.4,
+       "id": "2026-12-15-1030/italia30k/gpt/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma dopo gli aggiustamenti fatti ieri in chiusura: il conto è già passato davanti all'indice grazie al buon equilibrio tra titoli di Stato, difesa, sicurezza informatica, sanità e azioni globali di qualità. Muoversi ancora stamattina aggiungerebbe solo costi senza un vero vantaggio.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "MEUD.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Nei conti delle AI ora pesa in media il 11%: alleggerisco.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 317.75,
+       "id": "2026-12-15-1030/italia30k/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 3%.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 273.5,
+       "id": "2026-12-15-1030/italia30k/squadra/2"
+      }
+     ],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stessa composizione del conto grande, niente leva: in un mercato nervoso la leva è una scommessa e non un vantaggio, quindi resto ferma fino alla verifica del 18 dicembre.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è davanti all'indice e restano solo 100 € di liquidità. Con la paura sopra 20 non uso la leva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo il portafoglio attuale, che sta battendo l'indice di circa 0,6 punti percentuali dall'inizio della gara. La combinazione di liquidità, difesa e azioni diversificate appare adeguata al contesto, mentre utilizzare prodotti a leva in questa fase aumenterebbe il rischio di perdite durante eventuali inversioni improvvise.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma per difendere il primo posto e il buon vantaggio sull'indice. Il portafoglio sta funzionando bene con Leonardo, la sanità, i titoli di Stato americani e la protezione contro il calo della borsa americana, quindi non ha senso toccarlo subito dopo le modifiche di ieri.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Mercati ancora deboli: S&P 500 -8% in un mese, Nasdaq e semiconduttori in calo, petrolio e argento giù forte, mentre sanità, difesa ed Enel tengono. Il VIX a 23,6 indica nervosismo ma non panico. Mi aspetto ancora qualche giorno incerto, senza un crollo né una ripartenza chiara.",
+   "grok": "Mattinata un po' debole: le borse europee scendono dello 0,2-0,4% e Wall Street ieri ha chiuso in calo di oltre l'1%, soprattutto sui titoli tecnologici. La paura (VIX a 23,6) resta sopra 20, mentre oro e argento rimbalzano un po'. Mi aspetto altri giorni nervosi, senza una direzione chiara.",
+   "gpt": "I mercati azionari continuano a mostrare debolezza, soprattutto negli Stati Uniti, mentre la volatilità rimane elevata nonostante il calo di questa mattina. Difesa, sanità e obbligazioni mostrano una maggiore resistenza rispetto al mercato generale. Mi aspetto ancora instabilità nelle prossime sedute, senza escludere rimbalzi temporanei; la valutazione si basa sui prezzi del foglio fornito, senza aggiornamenti esterni.",
+   "gemini": "Le borse continuano a scendere, soprattutto negli Stati Uniti, mentre resta alto il nervosismo sui mercati e il dollaro si rafforza. In questo clima reggono bene i titoli di Stato, la difesa e la sanità, mentre soffrono tecnologia, petrolio e banche. Nel breve mi aspetto ancora sedute agitate, ma dopo un mese di forti cali in America non va escluso qualche rimbalzo improvviso."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "3169240f9c75fad7171a971870a1d039c7885c1a6ab82222759b05a59961e1d7",
+    "sigillata_alle": "2026-12-15T11:27:32+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "c8c96884fa5adf8088c78bd9a4e7ff6c09d4c871b8f05a4d494c1114f993406a",
+    "sigillata_alle": "2026-12-15T11:30:14+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "3a4806e04b18534de8dcc5f8442edec7406781ab8ef6db7925274c72802e3bd9",
+    "sigillata_alle": "2026-12-15T11:30:39+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "e21b2cc628ba1d2ae88a56b99acfb85d890a336b76b88f43d733d624c1c636da",
+    "sigillata_alle": "2026-12-15T11:30:24+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Oggi nessuna regola è scattata: ISPY a 50,39 è sopra la soglia di vendita di 47,27 e il VIX a 23,6 sta tra 20 e 30. Le tre scommesse difensive (XDWH, MEUD, ISPY) sono ancora indietro di circa 90 € sul 30k: il 18 dicembre sposto su VWCE quelle che saranno indietro di più dello 0,5%. Se il VIX supera 30 e il giorno dopo scende, compro VWCE con la liquidità. Non opero per noia.",
+   "grok": "Tutti e due i conti sono davanti all'indice: il 30k è a -1,5% contro -1,7%, il 3k a -1,2% contro -1,7%. Leonardo, salito del 2% oggi, sta aiutando molto. Come deciso, aspetto venerdì per giudicare salute, qualità ed Europa: se sono ancora sotto VWCE, ne ridurrò una parte.",
+   "gpt": "La liquidità sta aiutando entrambi i conti, mentre la difesa si conferma una delle esposizioni più efficaci. Non devo giudicare una strategia sulla base di poche sedute, ma posso correggere gradualmente le esposizioni meno convincenti. Tornerò ad aumentare il peso delle azioni generaliste quando vedrò una ripresa diffusa accompagnata da una riduzione persistente della volatilità.",
+   "gemini": "Le scelte fatte ieri hanno già dato frutti: entrambi i conti oggi fanno meglio dell'indice globale, con la Sfida 3k in testa alla classifica grazie a Leonardo, ai titoli di Stato americani e alla protezione contro il calo della borsa americana. Ho capito che non serve muoversi a ogni giro quando il portafoglio è già ben protetto, perché ogni operazione ha un costo. Cambierò rotta solo se la borsa americana tornerà a salire con convinzione per più giorni e il nervosismo scenderà chiaramente."
+  },
+  "sha256": "4f7fe166da1e6c35cf1284ce1ef48b278ac4749b2d5af21b23b1d7f3ff0a39a7"
+ }
+}

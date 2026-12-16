@@ -1,79 +1,118 @@
-import {stage,records,date,format,str,roster} from './dati.js';
-import {releaseChart} from './chart.js';
+import {records,date,format,str,roster} from './dati.js';
+import {releaseChart} from './grafico.js';
 import {today,months,rules,idOf} from './pagine.js';
+import {rounds} from './giri.js';
 import {account} from './scheda.js';
+import {shareStandings} from './condividi.js';
+import {h} from './ui.js';
 import {source,localURL,fixture,localGet,localSet,remoteURL,previous,fetchData,remember,documentsFor,SPENTO,scelto,previsto} from './sorgente.js';
-const $=s=>document.querySelector(s),view=$('#view');
-const fallbackWarning=$('#warning').textContent;
-let data,serialized='',league,players=[],selected=localGet('arena-sfida'),stadiumObserver,worker,offline=false,running=false,queued=false,noticeTimer;
-const leadId=(l,i)=>str(l.id,'lega-'+i);
-function toast(text){clearTimeout(noticeTimer);$('#notice').textContent=text;noticeTimer=setTimeout(()=>$('#notice').textContent='',3500)}
+
+const $=s=>document.querySelector(s),view=$('#view'),root=document.documentElement;
+const fallbackWarning=$('#warning').textContent,SCALE=['small','normal','large','xlarge'];
+let data,serialized='',league,players=[],selected=localGet('arena-sfida'),worker,offline=false,running=false,queued=false,noticeTimer,sharing=false;
+const leagueId=(l,i)=>str(l.id,'lega-'+i);
+function toast(text){clearTimeout(noticeTimer);$('#notice').textContent=text;noticeTimer=setTimeout(()=>$('#notice').textContent='',4000)}
 function current(){try{return decodeURIComponent(location.hash.slice(1))||'oggi'}catch{return 'oggi'}}
+
+// ---- lettura: grandezza del testo e contrasto (restano salvati sul telefono)
+function aspect(){document.dispatchEvent(new Event('arena:aspetto'))}
+function setScale(s){
+ if(!SCALE.includes(s))s='normal';root.dataset.fontScale=s;localSet('arena-testo',s);
+ const i=SCALE.indexOf(s);$('#testoMeno').disabled=i===0;$('#testoPiu').disabled=i===SCALE.length-1;$('#testoNormale').classList.toggle('is-active',s==='normal');
+ $('#testoNormale').setAttribute('aria-pressed',String(s==='normal'));aspect();
+}
+function setContrast(high){root.dataset.contrast=high?'high':'standard';localSet('arena-contrasto',high?'high':'standard');$('#contrasto').setAttribute('aria-pressed',String(high));aspect()}
+$('#testoMeno').onclick=()=>setScale(SCALE[Math.max(0,SCALE.indexOf(root.dataset.fontScale)-1)]);
+$('#testoPiu').onclick=()=>setScale(SCALE[Math.min(SCALE.length-1,SCALE.indexOf(root.dataset.fontScale)+1)]);
+$('#testoNormale').onclick=()=>setScale('normal');
+$('#contrasto').onclick=()=>setContrast(root.dataset.contrast!=='high');
+setScale(root.dataset.fontScale);setContrast(root.dataset.contrast==='high');
+
 function foot(){
- $('#asof').textContent=(offline?(navigator.onLine===false?'Senza rete: dati del ':'Dati del '):'Aggiornato il ')+date(data?.aggiornato,'full');
+ const quando=date(data?.aggiornato,'time');
+ $('#asof').textContent=(offline?(navigator.onLine===false?'Senza rete: dati del ':'Dati del '):'Aggiornato il ')+quando+'.';
  const atteso=Date.parse(data?.prossimo_giro_t||''),fermi=Number.isFinite(atteso)&&Date.now()-atteso>6*36e5;
  const giorni=Math.max(1,Math.round((Date.now()-Date.parse(data?.aggiornato||''))/864e5));
- $('#next').textContent=fermi?'Dati fermi da '+giorni+(giorni===1?' giorno':' giorni')+': i risultati nuovi arrivano con il prossimo aggiornamento.':'Prossimo giro: '+str(data?.prossimo_giro,'da definire');
+ $('#next').textContent=fermi?'Dati fermi da '+giorni+(giorni===1?' giorno':' giorni')+': i risultati nuovi arrivano con il prossimo aggiornamento.':'Prossimo giro: '+str(data?.prossimo_giro,'da definire')+'.';
  $('#warning').textContent=str(data?.avviso,fallbackWarning);
  $('#sample').hidden=data?.esempio!==true;
+ const pill=$('#stato'),prov=records(data?.leghe).find(l=>l.provvisorio)?.provvisorio;
+ pill.classList.toggle('is-offline',offline);pill.classList.toggle('is-live',!offline&&!!prov);
+ $('#statoTesto').textContent=offline?'Senza rete · '+quando:prov?'Borsa aperta · prezzi delle '+str(prov.alle,''):'Aggiornato '+quando;
 }
 function tabs(){
- const bar=$('#leagues'),leagues=records(data?.leghe);
- if(!leagues.some((l,i)=>leadId(l,i)===selected))selected=leagues.length?leadId(leagues[0],0):'';
- bar.replaceChildren();
- leagues.forEach((l,i)=>{const id=leadId(l,i),button=stage('button',str(l.nome,'Sfida '+(i+1)));button.type='button';button.dataset.league=id;button.setAttribute('aria-pressed',String(id===selected));
-  if(id===selected)league=l;
-  button.onclick=()=>{if(selected===id)return;selected=id;localSet('arena-sfida',id);render();window.scrollTo(0,0);$('#leagues [aria-pressed=true]')?.focus({preventScroll:true})};bar.append(button);
+ const bar=$('#leagues'),leagues=records(data?.leghe),meta=$('#leagueMeta');
+ if(!leagues.some((l,i)=>leagueId(l,i)===selected))selected=leagues.length?leagueId(leagues[0],0):'';
+ bar.replaceChildren();league=null;
+ leagues.forEach((l,i)=>{
+  const id=leagueId(l,i),on=id===selected;if(on)league=l;
+  const sub=str(l.sottotitolo,''),leva=/anche a leva/i.test(sub)?'Anche a leva':/senza leva/i.test(sub)?'Senza leva':'';
+  const b=h('button','league-tab',h('span','league-tab-top',h('span','league-tab-name',str(l.nome,'Sfida '+(i+1))),h('span','league-tab-cap',format(l.capitale,0)+' '+(l.valuta==='EUR'?'€':str(l.valuta,'')))),
+   h('span','league-tab-desc',['contro '+str(l.benchmark?.nome,'l’indice'),leva].filter(Boolean).join(' · ')));
+  b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(on));b.dataset.league=id;
+  b.onclick=()=>{if(selected===id)return;selected=id;localSet('arena-sfida',id);render();$('#leagues [aria-selected=true]')?.focus({preventScroll:true})};
+  bar.append(b);
  });
+ bar.hidden=leagues.length<2;
+ if(league){
+  const bits=[h('span','league-meta-strong',str(league.sottotitolo,''))];
+  if(league.ultima_data)bits.push(h('span',null,'Prezzi di Borsa Italiana del ',h('strong','league-meta-strong',date(league.ultima_data,'day'))));
+  meta.replaceChildren(...bits.flatMap((b,i)=>i?[h('span','meta-sep','•'),b]:[b]));meta.hidden=false;
+ }else meta.hidden=true;
 }
 function connectForm(){
- const det=stage('details',null,'panel');det.id='collegamento';det.append(stage('summary','Collegamento ai dati della gara'));
- const form=stage('form'),label=stage('label','Indirizzo delle app'),input=stage('input');input.type='url';input.required=true;input.placeholder='https://…';input.value=scelto===SPENTO?'':(scelto||window.APP_CONFIG?.datiArena||'');label.append(input);
- const buttons=stage('div',null,'inline'),save=stage('button','Collega'),off=stage('button','Scollega'),msg=stage('p');off.type='button';msg.setAttribute('role','status');
+ const det=h('details','panel more connect');det.id='collegamento';det.append(h('summary',null,'Collegamento ai dati della gara'));
+ const form=h('form'),label=h('label',null,'Indirizzo delle app'),input=h('input');input.type='url';input.required=true;input.placeholder='https://…';input.value=scelto===SPENTO?'':(scelto||window.APP_CONFIG?.datiArena||'');label.append(input);
+ const save=h('button','primary','Collega'),off=h('button',null,'Scollega'),msg=h('p','muted');off.type='button';msg.setAttribute('role','status');
  msg.textContent=source.href===localURL.href?'Non collegata: mostra i dati che ha dentro.':'Collegata: legge i risultati nuovi da sola.';
  off.onclick=()=>{localSet('arena-dati',previsto?SPENTO:'');location.reload()};
  form.onsubmit=async e=>{e.preventDefault();const url=remoteURL(input.value);if(!url||!url.startsWith('https://')){msg.textContent='Inserisci un indirizzo HTTPS valido.';return}
   save.disabled=true;try{await fetchData(url);localSet('arena-dati',input.value);location.reload()}catch{msg.textContent='Dati non disponibili a questo indirizzo.'}finally{save.disabled=false}};
- buttons.append(save,off);form.append(label,buttons,msg);det.append(form);view.append(det);
+ form.append(label,h('div','inline',save,off),msg);det.append(form);view.append(det);
 }
-function fileLinks(root){
- const files=documentsFor(data,source),items=files.map(f=>{const el=stage('span',f.label+' · Non disponibile','file off');root.append(el);return el});
+function fileLinks(box){
+ const files=documentsFor(data,source),items=files.map(f=>{const el=h('span','file off',f.label+' · non disponibile');box.append(el);return el});
  if(fixture||data.esempio||offline||!window.Worker)return;
  worker=new Worker(new URL('./documenti-worker.js',import.meta.url));
- worker.onmessage=e=>{const i=e.data;if(!items[i]?.isConnected||!files[i]?.url)return;const a=stage('a',files[i].label+' ↗','file');a.href=files[i].url;items[i].replaceWith(a)};
+ worker.onmessage=e=>{const i=e.data;if(!items[i]?.isConnected||!files[i]?.url)return;const a=h('a','file',files[i].label+' ↗');a.href=files[i].url;a.target='_blank';a.rel='noopener';items[i].replaceWith(a)};
  worker.postMessage(files.map(f=>f.url));
 }
+async function share(l,list){
+ if(sharing)return;sharing=true;toast('Preparo l’immagine della classifica…');
+ try{await shareStandings(l,list,data,toast)}catch{toast('Impossibile preparare l’immagine. Riprova.')}finally{sharing=false}
+}
 function render(){
- stadiumObserver?.disconnect();worker?.terminate();view.querySelectorAll('.chartHost,.smallChart').forEach(releaseChart);
- const route=current();league=null;tabs();foot();view.replaceChildren();$('#round').textContent=data?.giro?.numero!=null?'Giro '+format(data.giro.numero):'';
- for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+route||(a.hash==='#oggi'&&route.startsWith('conto/')))a.setAttribute('aria-current',route.startsWith('conto/')?'location':'page');else a.removeAttribute('aria-current')}
- if(!league){const h=stage('h1','Nessuna sfida disponibile');h.tabIndex=-1;view.append(h);return}
+ worker?.terminate();view.querySelectorAll('.chart-host').forEach(releaseChart);
+ const route=current();tabs();foot();view.replaceChildren();
+ for(const a of document.querySelectorAll('.pages a')){const on=a.hash==='#'+route||(a.hash==='#oggi'&&route.startsWith('conto/'));if(on)a.setAttribute('aria-current',route.startsWith('conto/')?'location':'page');else a.removeAttribute('aria-current')}
+ if(!league){const t=h('h1',null,'Nessuna sfida disponibile');t.tabIndex=-1;view.append(t);return}
  players=roster(league);
  if(route==='mesi')months(view,league,players);
+ else if(route==='giri')rounds(view,league,players,data);
  else if(route==='regole'){fileLinks(rules(view,league,data));connectForm()}
  else if(route.startsWith('conto/')){
   const p=players.find(p=>idOf(p)===route.slice(6));
-  if(p)account(view,league,p,players);else {const a=stage('a','Torna alla classifica','back');a.href='#oggi';view.append(stage('h1','Conto non disponibile per questa sfida'),a)}
- }else stadiumObserver=today(view,league,players,data);
- document.title='Arena AI · '+(route==='mesi'?'Mesi':route==='regole'?'Regole':route.startsWith('conto/')?'Il conto':'Oggi');
+  if(p)account(view,league,p,players);else{const a=h('a','back','‹ Torna alla classifica');a.href='#oggi';const t=h('h1',null,'Conto non disponibile in questa sfida');t.tabIndex=-1;view.append(a,t)}
+ }else today(view,league,players,data,{share});
+ const p=route.startsWith('conto/')&&players.find(p=>idOf(p)===route.slice(6));
+ document.title='Arena AI · '+(route==='mesi'?'Mesi':route==='giri'?'Giri':route==='regole'?'Regole':p?p._label:'Oggi');
 }
 function repaint(){
- const y=window.scrollY,focus=document.activeElement,focused=focus?.id?{id:focus.id}:focus?.getAttribute('href')?{href:focus.getAttribute('href')}:focus?.dataset.league?{league:focus.dataset.league}:null;
+ const y=window.scrollY,focus=document.activeElement;
+ const focused=focus?.id?{id:focus.id}:focus?.getAttribute?.('href')?{href:focus.getAttribute('href')}:focus?.dataset?.league?{league:focus.dataset.league}:null;
  const open=Array.from(view.querySelectorAll('details[open][id]'),e=>e.id);
- const chosen=view.querySelector('.ar-chart-chip[aria-pressed=true] .ar-chart-name')?.textContent;
- const anchor=[...view.querySelectorAll('section,summary,.racer')].find(e=>{const b=e.getBoundingClientRect();return b.top>=0&&b.top<innerHeight});
- const hint=anchor&&{type:anchor.tagName,label:anchor.querySelector('h2')?.textContent||anchor.textContent,offset:anchor.getBoundingClientRect().top};
+ const anchor=[...view.querySelectorAll('section,details')].find(e=>{const b=e.getBoundingClientRect();return b.top>=0&&b.top<innerHeight});
+ const hint=anchor&&{label:anchor.querySelector('h1,h2,summary')?.textContent||'',offset:anchor.getBoundingClientRect().top};
  render();open.forEach(id=>{const e=document.getElementById(id);if(e)e.open=true});
- if(chosen)[...view.querySelectorAll('.ar-chart-chip')].find(b=>b.querySelector('.ar-chart-name')?.textContent===chosen)?.click();
  if(focused){const el=focused.id?document.getElementById(focused.id):focused.href?[...document.links].find(a=>a.getAttribute('href')===focused.href):[...$('#leagues').children].find(b=>b.dataset.league===focused.league);el?.focus({preventScroll:true})}
- const next=hint&&[...view.querySelectorAll(hint.type)].find(e=>(e.querySelector('h2')?.textContent||e.textContent)===hint.label);
+ const next=hint&&hint.label&&[...view.querySelectorAll('section,details')].find(e=>(e.querySelector('h1,h2,summary')?.textContent||'')===hint.label);
  window.scrollTo(0,next?window.scrollY+next.getBoundingClientRect().top-hint.offset:y);
 }
 async function refresh(manual=false){
  if(running){queued=true;return}running=true;$('#refresh').setAttribute('aria-busy','true');
  try{
   let packet;
-  if(!navigator.onLine&&data){offline=true;foot();return}
+  if(!navigator.onLine&&data){offline=true;foot();if(manual)toast('Senza rete: restano i dati di prima.');return}
   try{packet=await fetchData(source)}
   catch{const quando=j=>Date.parse(j?.aggiornato||'')||0;let best=data||previous();
    // l'indirizzo dei dati non risponde: vale la copia più recente fra quella salvata e quella dentro l'app
@@ -81,17 +120,18 @@ async function refresh(manual=false){
    if(!best)throw Error();packet={j:best,offline:true}}
   const raw=JSON.stringify(packet.j),changed=raw!==serialized,had=!!data;
   offline=packet.offline;data=packet.j;if(!offline&&changed)remember(data);
-  if(changed){serialized=raw;had?repaint():render();if(had&&!offline)toast('Dati aggiornati')}else{foot();if(manual&&!offline)toast('I dati sono già aggiornati.')}
- }catch{offline=true;foot();if(!data)view.replaceChildren(stage('h1','Dati non disponibili'),stage('p','Controlla la connessione e premi Aggiorna.'))}
+  if(changed){serialized=raw;had?repaint():render();if(had&&!offline)toast('Dati aggiornati.')}else{foot();if(manual)toast(offline?'Senza rete: restano i dati di prima.':'I dati sono già aggiornati.')}
+ }catch{offline=true;foot();if(!data){const t=h('h1',null,'Dati non disponibili');view.replaceChildren(t,h('p','empty','Controlla la connessione e premi Aggiorna.'))}}
  finally{running=false;$('#refresh').removeAttribute('aria-busy');if(queued){queued=false;void refresh()}}
 }
-function setSize(big){document.documentElement.classList.toggle('large',big);$('#size').setAttribute('aria-pressed',String(big));$('#size').textContent=big?'A−':'A+'}
-setSize(localGet('arena-testo-grande')==='1');$('#size').onclick=()=>{const big=!document.documentElement.classList.contains('large');localSet('arena-testo-grande',big?'1':'0');setSize(big)};
-$('#refresh').onclick=()=>refresh(true);window.addEventListener('hashchange',()=>{if(!data)return;render();window.scrollTo(0,0);view.querySelector('h1')?.focus({preventScroll:true})});
-$('.skip').onclick=e=>{e.preventDefault();$('#content').focus();$('#content').scrollIntoView()};
+$('#refresh').onclick=()=>refresh(true);
+window.addEventListener('hashchange',()=>{if(!data)return;render();window.scrollTo(0,0);view.querySelector('h1')?.focus({preventScroll:true})});
+$('.skip-link').onclick=e=>{e.preventDefault();$('#content').focus();$('#content').scrollIntoView()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
-window.addEventListener('online',()=>refresh());window.addEventListener('offline',()=>{offline=true;foot()});setInterval(()=>{if(!document.hidden)refresh()},300000);
+window.addEventListener('online',()=>refresh());window.addEventListener('offline',()=>{offline=true;foot()});
+setInterval(()=>{if(!document.hidden)refresh()},300000);setInterval(()=>{if(data&&!document.hidden)foot()},60000);
 new ResizeObserver(()=>document.body.style.setProperty('--footer',($('#foot').offsetHeight+18)+'px')).observe($('#foot'));
+new ResizeObserver(()=>document.body.style.setProperty('--topbar',(getComputedStyle($('#top')).position==='sticky'?$('#top').offsetHeight:0)+'px')).observe($('#top'));
 const cached=previous();if(cached){data=cached;serialized=JSON.stringify(data);offline=!navigator.onLine;render()}
 await refresh();
 if('serviceWorker' in navigator&&!(window.Android&&typeof Android.shareImage==='function'))navigator.serviceWorker.register('./sw.js').catch(()=>{});

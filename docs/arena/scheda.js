@@ -1,94 +1,138 @@
-import {stage,records,date,money,pct,format,num,str,dot,dash} from './dati.js';
-import {section,empty,facts,gridTable,instrument,change,cashGain,shortHash,chip} from './ui.js';
-import {renderChart} from './chart.js';
+// La scheda di un conto: numeri, composizione, la testa dell'AI, l'ultima decisione, titoli e movimenti.
+// Impaginazione della «scheda giocatore» di Gemini, contenuti della gara.
+import {records,date,money,pct,format,num,str,dash} from './dati.js';
+import {h,link,button,panel,empty,facts,ledger,details,change,vsPill,costante,shortHash,shortSymbol,actionTag,trustMeter,signOf,composition,allocBar,allocLegend,CLASSI,tag} from './ui.js';
+import {renderChart} from './grafico.js';
+import {roleLabel} from './pagine.js';
 
-const actionName=x=>({compra:'Acquisto',vendi:'Vendita',dividendo:'Dividendo',frazionamento:'Frazionamento'})[x]||str(x,'Movimento');
-function orderList(items,currency){
- const ul=stage('ul',null,'orders');
- for(const o of items){
-  const li=stage('li'),top=stage('div',null,'line');top.append(stage('strong',actionName(o.azione)+' · '+str(o.simbolo)),chip(str(o.esito,'In attesa')));
-  li.append(top);const info=[str(o.nome,''),str(o.misura,''),num(o.importo)!==null?'Stima '+money(o.importo,currency):''].filter(Boolean);
-  if(info.length)li.append(stage('p',info.join(' · '),'muted'));
-  if(o.motivo)li.append(stage('p',o.motivo));
-  if(o.data_esecuzione||num(o.prezzo)!==null||num(o.quantita)!==null)li.append(stage('small',[o.data_esecuzione&&date(o.data_esecuzione),num(o.quantita)!==null&&format(o.quantita)+(num(o.quantita)===1?' titolo':' titoli'),num(o.prezzo)!==null&&'a '+money(o.prezzo,o.valuta||currency)].filter(Boolean).join(' · ')));
-  ul.append(li);
- }return ul;
+const kpi=(label,value,help,cls='')=>h('div','kpi-card',h('div','kpi-label',label),h('div','kpi-val '+cls,value),help?h('div','kpi-help',help):null);
+function misura(o,ccy){
+ if(str(o.misura,''))return o.misura;
+ if(o.modo==='tutto')return 'tutto';
+ if(o.modo==='importo'&&num(o.valore)!==null)return money(o.valore,ccy);
+ if(num(o.valore)!==null)return format(o.valore,3)+(num(o.valore)===1?' titolo':' titoli');
+ if(num(o.importo)!==null)return 'circa '+money(o.importo,ccy);
+ return '';
 }
-export function pendingOrders(p,currency){const items=records(p.ordini_in_attesa);return items.length?orderList(items,currency):empty('Nessun ordine in attesa.')}
-function decision(p,ccy){
- const box=section('L’ultima decisione'),d=p.ultima_decisione;
- if(!d||typeof d!=='object'||!Object.keys(d).length){box.append(empty('Nessuna decisione disponibile.'));return box}
- box.append(stage('p',[date(d.data),d.giro&&'Giro '+d.giro,str(d.esito,'')].filter(Boolean).join(' · '),'muted'));
- for(const [title,body] of [['Cosa ha visto sui mercati',d.radar],['La strategia',d.commento]])if(body){box.append(stage('h3',title),stage('p',body,'story'))}
- const orders=records(d.ordini);if(orders.length)box.append(stage('h3','Gli ordini decisi'),orderList(orders,ccy));
- for(const r of records(d.scartati)){
-  const o=r.ordine,what=typeof o==='string'?o:[actionName(o?.azione),str(o?.simbolo,''),num(o?.valore)!==null?(o.modo==='importo'?money(o.valore,ccy):format(o.valore)+' titoli'):''].filter(Boolean).join(' · ');
-  box.append(stage('h3','Ordine scartato'),stage('p',what),stage('p',str(r.motivo,'Motivo non disponibile.'),'muted'));
+function orderCards(items,ccy){
+ const box=h('div','order-list');
+ for(const o of items){
+  const when=[o.data_esecuzione&&date(o.data_esecuzione,'short'),num(o.quantita)!==null&&format(o.quantita,3)+(num(o.quantita)===1?' titolo':' titoli'),num(o.prezzo)!==null&&'a '+money(o.prezzo,o.valuta||ccy)].filter(Boolean).join(' · ');
+  box.append(h('div','order-card',h('div','order-top',h('span','order-name',actionTag(o.azione),h('strong',null,shortSymbol(o.simbolo)),h('span','muted',str(o.nome,''))),h('span','num strong',misura(o,ccy))),
+   str(o.esito,'')?h('p','order-state',tag(o.esito,o.esito==='eseguito'?'is-good':'')):null,when?h('p','order-when',when):null,str(o.motivo,'')?h('p','order-motivo',o.motivo):null));
  }
- if(d.busta){box.append(stage('h3','Busta della decisione'),facts([['Sigillata',date(d.busta.sigillata_alle,'full')],['Impronta',shortHash(d.busta.sha256)],['Fonte',str(d.busta.fonte)],['Modello',str(d.busta.modello)]]))}
  return box;
 }
-// Consapevolezza: fiducia, diario e scommesse contro l'indice. I numeri li calcola il programma della gara (arena/consapevolezza.py).
-export const trustDots=f=>'●'.repeat(f)+'○'.repeat(5-f);
-function mind(p,l){
+export function pendingOrders(p,ccy){const items=records(p.ordini_in_attesa);return items.length?orderCards(items,ccy):empty('Nessun ordine in attesa.')}
+
+function header(l,p,players){
+ const rivals=players.filter(x=>!x._index),rank=rivals.indexOf(p)+1;
+ const pill=h('span','drawer-color-pill');pill.style.background=p._index?'repeating-linear-gradient(180deg,#cbd5e1 0 8px,transparent 8px 13px)':p._line;
+ const title=h('h1','drawer-title',p._index?'Indice':p._label);title.tabIndex=-1;
+ const sub=(p._index?'':rank+'° in classifica · ')+roleLabel(p,l);
+ const box=h('section','account-head',h('div','drawer-head-info',pill,h('div',null,h('p','eyebrow','Il conto · '+str(l.nome)),title,h('p','drawer-subtitle',sub))));
+ const badges=h('div','account-badges',vsPill(p,true),costante(p)?h('span','badge-costante','★ Costante'):null,num(p.violazioni)>0?h('span','violation-pill','⚠ '+format(p.violazioni,0)+(p.violazioni==1?' giorno senza operazioni valide':' giorni senza operazioni valide')):null);
+ const big=h('div','account-money',h('span','account-value num',money(p.valore,l.valuta)),h('span','account-change',change(num(p.valore)-num(l.capitale),l.valuta),change(p.rendimento_pct,'%')));
+ box.append(big,badges);if(str(p.descrizione,''))box.append(h('p','story',p.descrizione));
+ return box;
+}
+function numbers(l,p){
+ const liq=num(p.liquidita),val=num(p.valore),cash=val>0&&liq!==null?liq/val*100:null;
+ return h('div','kpi-grid',
+  kpi('Valore di oggi',money(p.valore,l.valuta),'Partenza: '+money(l.capitale,l.valuta)),
+  kpi('Rendimento netto',pct(p.rendimento_pct),'Dopo i costi pagati',signOf(p.rendimento_pct)),
+  kpi('Rendimento lordo',pct(p.rendimento_lordo_pct),'Come se non ci fossero costi',signOf(p.rendimento_lordo_pct)),
+  kpi('Costi pagati',money(p.costi_pagati,l.valuta),format(p.operazioni,0)+(num(p.operazioni)===1?' operazione':' operazioni')),
+  kpi('Perdita massima',pct(p.max_drawdown_pct),'Il calo peggiore dal punto più alto',signOf(p.max_drawdown_pct)),
+  kpi('Liquidità',money(p.liquidita,l.valuta),cash===null?'':format(cash,1)+'% del conto, non investita'));
+}
+function compositionPanel(l,p){
+ const parts=composition(p);if(!parts.length)return null;
+ const box=panel('Com’è fatto il conto','Quanta parte dei soldi sta in ogni tipo di titolo.');
+ box.append(allocBar(parts,'Composizione del conto'),allocLegend(parts,l.valuta));
+ if(parts.some(x=>x.key==='leva'||x.key==='ribasso'))box.append(h('p','leva-help-box','⚡ I titoli «a leva» moltiplicano ogni giorno i movimenti del loro indice (per 2 o per 3); quelli «al ribasso» guadagnano quando l’indice scende. Anche le perdite si moltiplicano.'));
+ return box;
+}
+// La testa dell'AI: fiducia, diario e scommesse contro l'indice. I numeri li calcola il programma della gara (arena/consapevolezza.py).
+function mind(l,p){
  const d=p.ultima_decisione&&typeof p.ultima_decisione==='object'?p.ultima_decisione:{},c=p.consapevolezza||{},bets=records(p.scommesse),f=num(d.fiducia);
  if(f===null&&!str(d.diario,'')&&!d.ferma&&!bets.length)return null;
- const box=section('La testa di '+p._label,p.tipo==='ai'?'Che cosa pensa, quanto si fida di sé e se le sue scommesse battono l’indice.':'Le sue scommesse a confronto con l’indice.');
- if(f!==null&&f>=1&&f<=5)box.append(stage('h3','Fiducia'),stage('p',trustDots(f)+'  '+f+' su 5','trust'),stage('p','Quanto è sicura che questo conto batterà l’indice nelle prossime '+format(c.sedute??5)+' sedute di borsa.','muted'));
- if(d.ferma)box.append(stage('p','In questo giro è rimasta ferma: nessuna mossa le sembrava migliore dell’indice.','story'));
- if(str(d.diario,''))box.append(stage('h3','Il suo diario'),stage('p','«'+d.diario+'»','story'));
+ const box=panel('La testa di '+p._label,p.tipo==='ai'?'Che cosa pensa, quanto si fida di sé e se le sue scommesse battono l’indice.':'Le sue scommesse a confronto con l’indice.');
+ const meter=trustMeter(f);
+ if(meter)box.append(h('div','trust-row',h('span','kpi-label','Fiducia'),meter,h('span','muted','quanto è sicura di battere l’indice nelle prossime '+format(c.sedute??5,0)+' sedute')));
+ if(d.ferma)box.append(h('p','note','In questo giro è rimasta ferma: nessuna mossa le sembrava migliore dell’indice.'));
+ if(str(d.diario,''))box.append(h('blockquote','decision-quote','«'+d.diario+'»'));
  const cal=c.fiducia,seen=records(c.esiti).filter(e=>e.battuto===true||e.battuto===false);
- if(cal&&num(cal.nette)>0)box.append(stage('h3','Sa quando ha ragione?'),stage('p','Quando si è sbilanciata (fiducia alta o bassa) ci ha preso '+format(cal.giuste)+(cal.giuste===1?' volta':' volte')+' su '+format(cal.nette)+'.','story'));
- else if(seen.length){const e=seen[seen.length-1];box.append(stage('h3','Com’è andata finora'),stage('p','Dal '+date(e.data)+', dopo '+format(e.sedute)+(e.sedute===1?' seduta':' sedute')+': conto '+pct(e.conto_pct)+', indice '+pct(e.indice_pct)+'. Il giudizio sulla fiducia arriva dopo '+format(c.sedute??5)+' sedute.','story'))}
+ if(cal&&num(cal.nette)>0)box.append(h('p','story','Sa quando ha ragione? Quando si è sbilanciata (fiducia alta o bassa) ci ha preso '+format(cal.giuste,0)+(cal.giuste===1?' volta':' volte')+' su '+format(cal.nette,0)+'.'));
+ else if(seen.length){const e=seen.at(-1);box.append(h('p','story','Dal '+date(e.data,'short')+', dopo '+format(e.sedute,0)+(e.sedute===1?' seduta':' sedute')+': conto '+pct(e.conto_pct)+', indice '+pct(e.indice_pct)+'. Il giudizio sulla fiducia arriva dopo '+format(c.sedute??5,0)+' sedute.'))}
  if(bets.length){
-  const b=c.bilancio;box.append(stage('h3','Le scommesse contro l’indice'),stage('p','Ogni titolo è confrontato con gli stessi soldi messi nell’indice lo stesso giorno.','muted'));
-  if(b)box.append(stage('p',format(b.vinte)+(b.vinte===1?' vinta':' vinte')+' · '+format(b.perse)+(b.perse===1?' persa':' perse')+' · '+format(b.pari)+' alla pari · in tutto '+(num(b.vantaggio)>0?'+':'')+money(b.vantaggio,l.valuta)+' rispetto all’indice','story'));
-  const table=gridTable('Scommesse contro l’indice',['Titolo','Periodo','Vale','Gli stessi soldi nell’indice','Risultato'],bets.map(x=>{
-   const res=stage('span',null,'instrument');res.append(chip(x.esito==='vince'?(x.al?'Vinta':'Sta vincendo'):x.esito==='perde'?(x.al?'Persa':'Sta perdendo'):'Alla pari',x.esito==='vince'?'good':x.esito==='perde'?'bad':''));
-   if(x.esito!=='pari'&&num(x.differenza)!==null)res.append(change(x.differenza,l.valuta));
-   return [instrument(x),x.al?date(x.dal)+' – '+date(x.al):'dal '+date(x.dal),money(x.valore,l.valuta),num(x.con_indice)===null?dash:money(x.con_indice,l.valuta),res];
-  }));
-  // tante scommesse allungano troppo la pagina sul telefono: oltre le tre si aprono con un tocco
-  if(bets.length>3){const more=stage('details');more.id='scommesse-'+p._key;more.append(stage('summary','Le '+format(bets.length)+' scommesse una per una'),table);box.append(more)}else box.append(table);
+  const b=c.bilancio;box.append(h('h3',null,'Le scommesse contro l’indice'),h('p','muted','Ogni titolo è confrontato con gli stessi soldi messi nell’indice lo stesso giorno.'));
+  if(b){const bar=h('div','bets-bar big');for(const [k,cls] of [['vinte','won'],['pari','even'],['perse','lost']]){const n=num(b[k])||0;if(n){const s=h('span',cls,format(n,0));s.style.flex=String(n);bar.append(s)}}
+   box.append(bar,h('p','story',format(b.vinte,0)+(b.vinte===1?' vinta':' vinte')+', '+format(b.perse,0)+(b.perse===1?' persa':' perse')+', '+format(b.pari,0)+' alla pari: in tutto ',change(b.vantaggio,l.valuta),' rispetto all’indice.'))}
+  const rows=bets.map(x=>{const res=h('span','cell-stack',tag(x.esito==='vince'?(x.al?'Vinta':'Sta vincendo'):x.esito==='perde'?(x.al?'Persa':'Sta perdendo'):'Alla pari',x.esito==='vince'?'is-good':x.esito==='perde'?'is-bad':''));if(x.esito!=='pari'&&num(x.differenza)!==null)res.append(change(x.differenza,l.valuta));
+   return [h('span','cell-stack',h('b',null,shortSymbol(x.simbolo)),h('small',null,str(x.nome,''))),x.al?date(x.dal,'short')+' – '+date(x.al,'short'):'dal '+date(x.dal,'short'),money(x.valore,l.valuta),num(x.con_indice)===null?dash:money(x.con_indice,l.valuta),res]});
+  const table=ledger('Scommesse contro l’indice',['Titolo','Periodo','Vale','Stessi soldi nell’indice','Risultato'],rows);
+  box.append(bets.length>3?details('scommesse-'+p._key,'Le '+format(bets.length,0)+' scommesse una per una',table):table);
  }
  return box;
 }
-function movementRows(items,ccy){
- return items.map(m=>{
-  const what=stage('span',null,'instrument');what.append(stage('b',actionName(m.tipo)+' · '+str(m.simbolo)),stage('small',str(m.nome,'')));
-  if(m.motivo)what.append(stage('small',m.motivo));
-  if(num(m.guadagno)!==null)what.append(change(m.guadagno,ccy));
-  const costs=stage('span',null,'instrument');
-  const parts=[['Commissione',m.commissione],['Differenza di prezzo',m.costo_spread],['Cambio valuta',m.costo_cambio],['Imposta',m.imposta]].filter(([,v])=>num(v)!==null);
-  if(parts.length){costs.append(stage('b',money(parts.reduce((a,[,v])=>a+num(v),0),ccy)));for(const [k,v] of parts)if(num(v)!==0)costs.append(stage('small',k+' '+money(v,ccy)))}
-  else if(m.tipo==='dividendo'&&num(m.lordo)!==null&&num(m.netto)!==null)costs.textContent='Trattenuta '+money(m.lordo-m.netto,ccy);
-  else costs.textContent=dash;
-  const amount=stage('span',null,'instrument');if(m.tipo==='dividendo'){amount.append(stage('b',money(m.netto,ccy)+' netti'),stage('small','Lordi '+money(m.lordo,ccy)))}else amount.textContent=money(m.controvalore,ccy);
-  return [date(m.data),what,format(m.quantita),money(m.prezzo??m.per_unita,m.valuta||ccy),amount,costs,money(m.liquidita,ccy)];
- });
+function decision(l,p){
+ const d=p.ultima_decisione;if(!d||typeof d!=='object'||!Object.keys(d).length)return null;
+ const ora=/-(\d{2})(\d{2})$/.exec(str(d.giro,''));
+ const box=panel('L’ultima decisione',[date(d.data,'day'),ora&&'giro delle '+Number(ora[1])+':'+ora[2]].filter(Boolean).join(' · '),str(d.esito,'')?h('span','decision-status',d.esito.charAt(0).toUpperCase()+d.esito.slice(1)):null);
+ if(str(d.radar,''))box.append(h('h3',null,'Cosa ha visto sui mercati'),h('p','story',d.radar));
+ if(str(d.commento,''))box.append(h('h3',null,'La strategia'),h('blockquote','decision-quote','«'+d.commento+'»'));
+ const orders=records(d.ordini);if(orders.length)box.append(h('h3',null,'Gli ordini decisi'),orderCards(orders,l.valuta));
+ for(const r of records(d.scartati)){const o=r.ordine,what=typeof o==='string'?o:[str(o?.azione,''),shortSymbol(o?.simbolo),num(o?.valore)!==null?(o.modo==='importo'?money(o.valore,l.valuta):format(o.valore,3)+' titoli'):''].filter(Boolean).join(' · ');
+  box.append(h('p','note is-warn','Ordine scartato: '+what+'. '+str(r.motivo,'Motivo non disponibile.')))}
+ if(d.busta)box.append(details('busta-conto-'+p._key,'La busta sigillata di questa decisione',facts([['Sigillata',date(d.busta.sigillata_alle,'full')],['Impronta',h('code',null,shortHash(d.busta.sha256))],['Fonte',str(d.busta.fonte)],['Modello',str(d.busta.modello)]])));
+ return box;
 }
+function positions(l,p){
+ const items=records(p.posizioni),box=panel('Titoli in conto','Ogni barra è la parte del conto messa in quel titolo.');
+ if(!items.length&&!(num(p.liquidita)>0)){box.append(empty('Nessun titolo in conto.'));return box}
+ const list=h('div','position-list');
+ for(const x of items){
+  const peso=Math.max(0,Math.min(100,num(x.peso_pct)||0)),[cl,col]=CLASSI[x.classe]||CLASSI.altro,fill=h('div','pos-weight-fill');fill.style.width=peso.toFixed(1)+'%';fill.style.background=col;
+  list.append(h('div','pos-card',h('div','pos-top',h('span','order-name',h('strong',null,shortSymbol(x.simbolo)),h('span','muted',str(x.nome,''))),h('span','num strong',format(peso,1)+'%')),
+   h('div','pos-sub',h('span',null,'Vale ',h('strong','num',money(x.valore,l.valuta))),h('span',null,'Guadagno ',change(x.guadagno,l.valuta),' ',change(x.pnl_pct,'%')),h('span',null,format(x.quantita,3)+' × '+money(x.prezzo,l.valuta)),h('span','class-tag',cl)),
+   h('div','pos-weight-track',fill)));
+ }
+ const liq=num(p.liquidita),val=num(p.valore);
+ if(!p._index&&liq!==null&&val>0){const w=Math.min(100,liq/val*100),fill=h('div','pos-weight-fill');fill.style.width=w.toFixed(1)+'%';fill.style.background=CLASSI.liquidita[1];
+  list.append(h('div','pos-card',h('div','pos-top',h('strong',null,'Liquidità (soldi finti non investiti)'),h('span','num strong',format(w,1)+'%')),h('div','pos-sub',h('span',null,'Disponibile ',h('strong','num',money(liq,l.valuta)))),h('div','pos-weight-track',fill)))}
+ box.append(list);return box;
+}
+function movements(l,p){
+ const items=records(p.movimenti),box=panel('Movimenti','Dal più recente. Sotto ogni movimento: i costi e i soldi rimasti dopo.');
+ if(!items.length){box.append(empty('Nessun movimento registrato.'));return box}
+ const card=m=>{
+  const costs=[['commissione',m.commissione],['differenza di prezzo',m.costo_spread],['cambio',m.costo_cambio],['imposta',m.imposta]].filter(([,v])=>num(v));
+  const amount=m.tipo==='dividendo'?money(m.netto,m.valuta||l.valuta)+' netti':money(m.controvalore,m.valuta||l.valuta);
+  return h('div','hist-card',h('div','hist-top',h('span','order-name',actionTag(m.tipo),h('strong',null,shortSymbol(m.simbolo)),h('span','muted',str(m.nome,''))),h('span','num strong',amount)),
+   h('div','hist-meta',h('span',null,date(m.data,'day')),num(m.quantita)!==null?h('span',null,format(m.quantita,3)+' × '+money(m.prezzo??m.per_unita,m.valuta||l.valuta)):null,
+    costs.length?h('span',null,'Costi '+costs.map(([k,v])=>k+' '+money(v,l.valuta)).join(', ')):null,num(m.liquidita)!==null?h('span',null,'Liquidità dopo '+money(m.liquidita,l.valuta)):null,
+    num(m.guadagno)!==null?h('span',null,'Guadagno ',change(m.guadagno,l.valuta)):null),
+   str(m.motivo,'')?h('p','hist-motivo',m.motivo):null);
+ };
+ const list=h('div','history-list',items.slice(0,6).map(card));box.append(list);
+ if(items.length>6){const more=button('Mostra tutti i '+format(items.length,0)+' movimenti','show-more-btn',()=>{list.replaceChildren(...items.map(card));more.remove()});box.append(more)}
+ return box;
+}
+function extra(l,p){
+ const box=panel('I numeri del conto');
+ box.append(facts([['Operazioni',format(p.operazioni,0)],['Violazioni',format(p.violazioni,0)],['Giri con risposta',format(p.risposte,0)+' su '+format(p.giri,0)],['Oscillazione dei rendimenti (volatilità)',pct(p.volatilita_pct,false)],['Mesi battuti',format(p.mesi_battuti,0)+' su '+format(p.mesi_totali,0)],['Soldi investiti',money(p.investito,l.valuta)],['Dividendi incassati',money(p.dividendi,l.valuta)],['Guadagni già realizzati',change(p.guadagni_realizzati,l.valuta)]]));
+ const c=p.costi;if(c)box.append(h('h3',null,'I costi nel dettaglio'),facts([['Commissioni',money(c.commissioni,l.valuta)],['Differenza tra prezzo di acquisto e di vendita',money(c.spread,l.valuta)],['Cambio valuta',money(c.cambio,l.valuta)],['Imposte',money(c.imposte,l.valuta)]]));
+ return box;
+}
+
 export function account(view,l,p,players){
- const back=stage('a','‹  Tutti i conti','back');back.href='#oggi';view.append(back);
- const top=stage('section',null,'accountHero');
- const info=stage('div');info.append(stage('p','Il conto · '+str(l.nome),'eyebrow'));
- const h=stage('h1',p._label);h.tabIndex=-1;h.prepend(dot(p));info.append(h,stage('p',str(p.descrizione,''),'sub'));
- if(p.modello)info.append(stage('small','Modello · '+p.modello));
- info.append(stage('div',money(p.valore,l.valuta),'bigMoney'));
- const numbers=stage('div',null,'inline');numbers.append(change(cashGain(p,l),l.valuta),change(p.rendimento_pct,'%'),stage('span',p._index?'Indice di riferimento':'Rispetto all’indice: '+(num(p._gap)===null?dash:format(p._gap,2,true)+' punti')));
- info.append(numbers);top.append(info);
- const chart=stage('div',null,'smallChart');chart.setAttribute('aria-label','Andamento del conto rispetto all’indice');top.append(chart);view.append(top);
- renderChart(chart,l,players.filter(x=>x===p||x._index),true);
- view.append(facts([['Liquidità (soldi non investiti)',money(p.liquidita,l.valuta)],['Soldi investiti',money(p.investito,l.valuta)],['Costi pagati',money(p.costi_pagati,l.valuta)],['Dividendi incassati',money(p.dividendi,l.valuta)],['Guadagni già realizzati',change(p.guadagni_realizzati,l.valuta)]],'metrics'));
- const head=mind(p,l);if(head)view.append(head);
- const pos=section('Titoli in conto','Posizioni aperte e quota del conto investita in ciascun titolo.'),positions=records(p.posizioni);
- pos.append(positions.length?gridTable('Posizioni aperte',['Titolo','Quantità','Prezzo medio','Prezzo di oggi','Valore','Guadagno','Peso'],positions.map(x=>{
-  const gain=stage('span',null,'instrument');gain.append(change(x.guadagno,l.valuta),change(x.pnl_pct,'%'));
-  return [instrument(x),format(x.quantita),money(x.prezzo_medio,l.valuta),money(x.prezzo,l.valuta),money(x.valore,l.valuta),gain,pct(x.peso_pct,false)];
- })):empty('Nessun titolo in conto.'));view.append(pos);
- const waits=section('Ordini in attesa');waits.append(pendingOrders(p,l.valuta));view.append(waits,decision(p,l.valuta));
- const moves=section('Movimenti','Dal più recente. La liquidità indica i soldi rimasti dopo ogni movimento.'),items=records(p.movimenti),cols=['Data','Movimento','Quantità','Prezzo unitario','Controvalore','Costi','Liquidità dopo'];
- if(!items.length)moves.append(empty('Nessun movimento registrato.'));
- else{moves.append(gridTable('Ultimi movimenti',cols,movementRows(items.slice(0,5),l.valuta)));if(items.length>5){const more=stage('details');more.id='resto-movimenti';more.append(stage('summary','Altri '+(items.length-5)+' movimenti'),gridTable('Movimenti precedenti',cols,movementRows(items.slice(5),l.valuta)));moves.append(more)}}view.append(moves);
- const extra=section('I numeri del conto');extra.append(facts([['Operazioni',format(p.operazioni)],['Violazioni',format(p.violazioni)],['Giri con risposta',format(p.risposte)+' su '+format(p.giri)],['Calo massimo dal valore più alto',pct(p.max_drawdown_pct,false)],['Oscillazione dei rendimenti (volatilità)',pct(p.volatilita_pct,false)],['Mesi battuti',format(p.mesi_battuti)+' su '+format(p.mesi_totali)],['Rendimento prima dei costi',pct(p.rendimento_lordo_pct)],['Rendimento netto',pct(p.rendimento_pct)]]));
- const costs=p.costi;if(costs){extra.append(stage('h3','I costi nel dettaglio'),facts([['Commissioni',money(costs.commissioni,l.valuta)],['Differenza tra prezzo di acquisto e vendita',money(costs.spread,l.valuta)],['Cambio valuta',money(costs.cambio,l.valuta)],['Imposte',money(costs.imposte,l.valuta)]]))}view.append(extra);
+ view.append(link('#oggi','back','‹ Torna alla classifica'),header(l,p,players),numbers(l,p));
+ const graph=panel(p._index?'Andamento dell’indice':'Il conto contro l’indice','Guadagno in percentuale dalla partenza. Tocca il grafico per leggere il giorno.'),host=h('div','chart-host');graph.append(host);view.append(graph);
+ renderChart(host,l,players.filter(x=>x===p||x._index),{compact:true,memory:'conto:'+l.id+':'+p._key});
+ const duo=h('div','duo');for(const x of [compositionPanel(l,p),mind(l,p)])if(x)duo.append(x);if(duo.children.length)view.append(duo);
+ if(p._index){const box=panel('Come funziona l’indice');box.append(h('p','story','Con gli stessi soldi degli altri, il giocatore Indice ha comprato solo '+str(l.benchmark?.nome,'l’indice')+' il primo giorno e non lo tocca più: niente scelte, quasi niente costi. È il traguardo da battere.'));view.append(box)}
+ const dec=decision(l,p);if(dec)view.append(dec);
+ if(records(p.ordini_in_attesa).length){const w=panel('Ordini in attesa','Partono '+str(l.prossima_esecuzione,'alla prossima apertura di borsa')+'.');w.append(pendingOrders(p,l.valuta));view.append(w)}
+ view.append(positions(l,p),movements(l,p),extra(l,p));
 }

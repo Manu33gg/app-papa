@@ -2,6 +2,7 @@ import {records,date,format,str,roster} from './dati.js';
 import {releaseChart} from './grafico.js';
 import {today,months,rules,idOf} from './pagine.js';
 import {rounds} from './giri.js';
+import {market} from './mercato.js';
 import {account} from './scheda.js';
 import {shareStandings} from './condividi.js';
 import {h} from './ui.js';
@@ -89,13 +90,14 @@ function render(){
  players=roster(league);
  if(route==='mesi')months(view,league,players);
  else if(route==='giri')rounds(view,league,players,data);
+ else if(route==='mercato')market(view,league,players,data);
  else if(route==='regole'){fileLinks(rules(view,league,data));connectForm()}
  else if(route.startsWith('conto/')){
   const p=players.find(p=>idOf(p)===route.slice(6));
   if(p)account(view,league,p,players);else{const a=h('a','back','‹ Torna alla classifica');a.href='#oggi';const t=h('h1',null,'Conto non disponibile in questa sfida');t.tabIndex=-1;view.append(a,t)}
  }else today(view,league,players,data,{share});
  const p=route.startsWith('conto/')&&players.find(p=>idOf(p)===route.slice(6));
- document.title='Arena AI · '+(route==='mesi'?'Mesi':route==='giri'?'Giri':route==='regole'?'Regole':p?p._label:'Oggi');
+ document.title='Arena AI · '+({mesi:'Mesi',giri:'Giri',regole:'Regole',mercato:'Mercato'}[route]||(p?p._label:'Oggi'));
 }
 function repaint(){
  const y=window.scrollY,focus=document.activeElement;

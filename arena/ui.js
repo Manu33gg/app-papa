@@ -87,6 +87,21 @@ export const CLASSI={
  oro:['Oro','#f5b942'],materie:['Materie prime','#f59e6b'],cripto:['Criptovalute','#f472b6'],monetario:['Fondo monetario','#38bdf8'],
  leva:['A leva','#fb7185'],ribasso:['Al ribasso','#ff6b6b'],altro:['Altro','#94a3b8'],liquidita:['Liquidità','#64748b']
 };
+// Dove sono investiti i soldi (lo dice arena/classi.py, «area»).
+export const AREE={mondo:['Tutto il mondo','#22d3ee'],italia:['Italia','#4ade80'],europa:['Europa','#818cf8'],usa:['Stati Uniti','#f472b6'],
+ emergenti:['Paesi emergenti','#fb923c'],materie:['Oro e materie prime','#facc15'],cripto:['Criptovalute','#e879f9'],monetario:['Liquidità parcheggiata','#94a3b8'],liquidita:['Liquidità','#475569']};
+export function areas(p){
+ return records(p.analisi?.aree).map(a=>{const [label,color]=AREE[a.area]||[str(a.nome,a.area),'#94a3b8'];return {key:a.area,label,color,valore:num(a.valore),peso:num(a.peso_pct)}}).filter(x=>x.peso>=.05);
+}
+/** Barre a destra (guadagno) e a sinistra (perdita) intorno allo zero, per «da dove viene il risultato». */
+export function divergingBars(items,ccy){
+ const max=Math.max(...items.map(x=>Math.abs(num(x.euro)||0)),.01),ul=h('ul','diverging');
+ for(const x of items){
+  const v=num(x.euro)||0,w=(Math.abs(v)/max*50).toFixed(2)+'%',bar=h('span','div-bar '+(v>=0?'is-pos':'is-neg'));bar.style.width=w;
+  ul.append(h('li',null,h('span','div-name',h('b',null,shortSymbol(x.simbolo)),h('small',null,str(x.nome,'')+(x.in_conto===false?' · venduto':''))),h('span','div-track',bar),change(v,ccy,'chg div-val')));
+ }
+ return ul;
+}
 export function composition(p){
  const valore=num(p.valore);if(!(valore>0))return [];
  const sums=new Map();

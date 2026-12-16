@@ -1,0 +1,221 @@
+{
+ "id": "2026-12-16-1030",
+ "numero": 15,
+ "preparato_alle": "2026-12-16T10:21:06+01:00",
+ "chiuso_alle": "2026-12-16T12:40:51+01:00",
+ "chiuso_t": 1797421251,
+ "foglio_sha256": "707486a8454d9e9b90b7ab9e4939a51d2cc728ffaea581558f6cafda09178bf3",
+ "ordine_raccolta": [
+  "claude",
+  "grok",
+  "gpt",
+  "gemini"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il portafoglio è quasi tutto azioni mondiali e difensive, e il divario con l'indice è piccolo. Operare oggi costerebbe soldi senza un motivo chiaro. La verifica è il 18 dicembre.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è alla pari con l'indice e oggi non c'è un motivo che giustifichi i costi di un'operazione. Il giudizio sulle posizioni in ritardo resta per venerdì.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gpt": {
+     "stato": "assente",
+     "ordini": [],
+     "scartati": [],
+     "strategia": "",
+     "nota": "l'app ChatGPT sul PC si è bloccata e non ha potuto ricevere il foglio"
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Esco del tutto dal fondo azionario europeo, frenato dalla debolezza dei listini del continente e dal dollaro forte, per rafforzare i titoli di Stato americani ed europei e il fondo sulla sicurezza informatica. Mantengo il resto delle posizioni difensive e sulla difesa, tenendo anche un piccolo cuscinetto di liquidità.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "MEUD.MI",
+       "modo": "tutto",
+       "valore": null,
+       "motivo": "Il mercato europeo sta facendo peggio dell'indice mondiale e soffre il rafforzamento del dollaro.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 4083.3,
+       "id": "2026-12-16-1030/italia30k/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IBTM.MI",
+       "modo": "importo",
+       "valore": 1500.0,
+       "motivo": "I titoli di Stato americani salgono sia per i tassi in leggero calo sia per il dollaro forte, proteggendo bene il conto.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 1500.0,
+       "id": "2026-12-16-1030/italia30k/gemini/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SEGA.MI",
+       "modo": "importo",
+       "valore": 1200.0,
+       "motivo": "Rafforzo i titoli di Stato europei per bilanciare il rischio sul cambio e dare più stabilità al portafoglio.",
+       "nome": "iShares Core € Govt Bond UCITS ETF EUR (Dist)",
+       "stima": 1200.0,
+       "id": "2026-12-16-1030/italia30k/gemini/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "importo",
+       "valore": 1100.0,
+       "motivo": "Il fondo sulla sicurezza informatica è uno dei pochi settori azionari in forte crescita e sta battendo nettamente l'indice.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 1100.0,
+       "id": "2026-12-16-1030/italia30k/gemini/4"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "MEUD.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Nei conti delle AI ora pesa in media il 5%: alleggerisco.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 942.3,
+       "id": "2026-12-16-1030/italia30k/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IBTM.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 6%.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 463.95,
+       "id": "2026-12-16-1030/italia30k/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "quantita",
+       "valore": 6,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 4%.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 305.58,
+       "id": "2026-12-16-1030/italia30k/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SEGA.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 2%.",
+       "nome": "iShares Core € Govt Bond UCITS ETF EUR (Dist)",
+       "stima": 323.28,
+       "id": "2026-12-16-1030/italia30k/squadra/4"
+      }
+     ],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma come nell'altro conto. La liquidità è poca, le posizioni sono uguali a quelle del conto grande e i prodotti a leva non hanno un segnale che ne giustifichi il rischio. La verifica è il 18 dicembre.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è davanti all'indice di mezzo punto e restano solo 100 € di liquidità. Con la paura sopra 20 non uso la leva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gpt": {
+     "stato": "assente",
+     "ordini": [],
+     "scartati": [],
+     "strategia": "",
+     "nota": "l'app ChatGPT sul PC si è bloccata e non ha potuto ricevere il foglio"
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma perché il portafoglio è già ben protetto e sta battendo nettamente l'indice grazie a Leonardo, titoli di Stato americani, sicurezza informatica e copertura al ribasso sul mercato americano. Con la paura ancora alta non ha senso ridurre la copertura o pagare costi di compravendita inutili.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": [
+      {
+       "ordine": {
+        "azione": "vendi",
+        "simbolo": "XSPS.MI",
+        "modo": "quantita",
+        "valore": 1
+       },
+       "motivo": "vendita sotto il minimo di 10 EUR"
+      }
+     ]
+    }
+   }
+  },
+  "radar": {
+   "claude": "Stamattina i mercati sono fiacchi e quasi fermi: l'indice mondiale (VWCE) fa +0,2%, l'Europa è un po' sotto e la tecnologia dei chip rimbalza (STMicroelectronics +5,4%). La paura resta alta ma non estrema: il VIX è a 24, sotto la mia soglia di 30. Mi aspetto ancora qualche giorno di nervosismo, senza un segnale chiaro di crollo o di ripartenza.",
+   "grok": "Mattinata senza una direzione precisa: Milano è quasi ferma (+0,1%), mentre l'Euro Stoxx e il DAX scendono di poco. VWCE sale dello 0,2%, i semiconduttori rimbalzano e la paura (VIX a 24,3) resta sopra 20. Mi aspetto un'altra giornata nervosa, senza un movimento chiaro.",
+   "gemini": "I mercati restano nervosi e in calo sul mese, con la paura ancora alta, il petrolio e il Bitcoin molto deboli e l'Europa penalizzata da banche, auto e lusso. Il dollaro continua a rafforzarsi e spinge al rialzo i titoli di Stato americani ed europei, mentre tra le azioni reggono bene sicurezza informatica, difesa e un timido rimbalzo dei semiconduttori. Mi aspetto sedute ancora agitate in attesa delle banche centrali, con le scelte difensive favorite finché non cala la tensione."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "c33d182406c3e8ac126406664f6f1b5ddf8c0e6140bab2948d7871693f56aae3",
+    "sigillata_alle": "2026-12-16T12:35:43+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "05b6c2bfb5d358db69e61133365a0fb070b2902bdc5ce159930cad54d7ecae42",
+    "sigillata_alle": "2026-12-16T12:39:43+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gemini": {
+    "sha256": "589065ec5ceb328371bb8008d998238ec28024a96ea5e56e3eba5c5144e3030b",
+    "sigillata_alle": "2026-12-16T12:39:26+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {
+   "gpt": "l'app ChatGPT sul PC si è bloccata e non ha potuto ricevere il foglio"
+  },
+  "diario": {
+   "claude": "Dall'ultimo foglio i conti hanno battuto l'indice di circa lo 0,3%, ma le singole scommesse difensive (XDWH, MEUD, ISPY) sono ancora leggermente indietro e solo MVOL è avanti. Il piano resta quello: il 18 dicembre sposto su VWCE le scommesse indietro di più dello 0,5%. Cambio idea solo se il VIX supera 30 e il giorno dopo scende: allora compro VWCE con la liquidità.",
+   "grok": "Stamattina il 30k è alla pari con l'indice (-2,6% tutti e due), mentre il 3k resta davanti (-2,1% contro -2,6%). Leonardo ed Enel oggi sono un po' deboli, ma le scommesse nel complesso restano in attivo rispetto all'indice. Aspetto venerdì: se salute, qualità ed Europa sono ancora sotto VWCE, ne ridurrò una parte.",
+   "gemini": "Le mie scelte migliori finora sono state i titoli di Stato, la difesa, la sicurezza informatica e la copertura sul mercato americano, mentre il fondo sull'Europa è rimasto frenato dal dollaro forte e dalla debolezza delle aziende europee. Sulla sfida da 30.000 euro ho quindi tolto l'Europa per rafforzare i pilastri che stanno battendo l'indice, lasciando fermo il conto da 3.000 euro già ben protetto. Cambierò impostazione solo se la paura scenderà nettamente e partirà un rimbalzo solido della borsa americana: allora ridurrò la copertura al ribasso e i titoli di Stato."
+  },
+  "sha256": "0ffd93327a8872398776c68fdfbf3b415acce97cd081813aeddaf65439d4248d"
+ }
+}

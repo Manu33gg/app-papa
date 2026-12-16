@@ -7,15 +7,17 @@ export function num(v){
  const n=Number(v);
  return Number.isFinite(n)?n:null;
 }
-export function format(v,places=2,sign=false){
+// Il meno tipografico (−) è largo come il più: le colonne di numeri restano allineate.
+const minus=s=>s.replace(/^-|(\s)-/,(m,sp)=>(sp||'')+'−');
+export function format(v,places=2,sign=false,min=0){
  const n=num(v);
- return n===null?dash:new Intl.NumberFormat('it-IT',{maximumFractionDigits:places,signDisplay:sign?'exceptZero':'auto'}).format(n);
+ return n===null?dash:minus(new Intl.NumberFormat('it-IT',{minimumFractionDigits:Math.min(min,places),maximumFractionDigits:places,useGrouping:'always',signDisplay:sign?'exceptZero':'auto'}).format(n));
 }
-export function pct(v,sign=true){return num(v)===null?dash:format(v,2,sign)+'%'}
-export function points(v){return num(v)===null?dash:format(v,2,true)+' pt'}
+export function pct(v,sign=true){return num(v)===null?dash:format(v,2,sign,2)+'%'}
+export function points(v){return num(v)===null?dash:format(v,2,true,2)+' punti'}
 export function money(v,ccy){
  if(num(v)===null)return dash;
- try{return new Intl.NumberFormat('it-IT',{style:'currency',currency:ccy,currencyDisplay:'narrowSymbol',minimumFractionDigits:2,maximumFractionDigits:2}).format(num(v))}
+ try{return minus(new Intl.NumberFormat('it-IT',{style:'currency',currency:ccy,currencyDisplay:'narrowSymbol',minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'}).format(num(v)))}
  catch{return format(v)}
 }
 export function date(v,kind='day'){
@@ -23,8 +25,11 @@ export function date(v,kind='day'){
  const s=kind==='month'?v+'-01T12:00:00Z':/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T12:00:00Z':v;
  const d=new Date(s);
  if(!Number.isFinite(d.getTime()))return dash;
- const options=kind==='month'?{month:'short',year:'numeric'}:kind==='full'?{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'};
- return new Intl.DateTimeFormat('it-IT',{...options,timeZone:'Europe/Rome'}).format(d);
+ const options={month:{month:'long',year:'numeric'},full:{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'},
+  time:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'},hour:{hour:'2-digit',minute:'2-digit'},long:{weekday:'long',day:'numeric',month:'long'},
+  short:{day:'numeric',month:'short'},day:{day:'numeric',month:'short',year:'numeric'}}[kind]||{day:'numeric',month:'short',year:'numeric'};
+ const t=new Intl.DateTimeFormat('it-IT',{...options,timeZone:'Europe/Rome'}).format(d);
+ return kind==='long'||kind==='month'?t.charAt(0).toUpperCase()+t.slice(1):t;
 }
 export const stage=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 export function action(text,fn){const b=stage('button',text);b.type='button';b.onclick=fn;return b}

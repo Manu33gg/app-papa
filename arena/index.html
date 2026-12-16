@@ -1,12 +1,73 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d181b"><title>Arena AI · Oggi</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="arena.css"><link rel="stylesheet" href="chart.css"><script src="../config.js"></script><script type="module" src="arena.js"></script></head>
-<body><a class="skip" href="#content">Vai al contenuto</a><header id="top"><div class="wrap bar">
-<a class="brand" href="#oggi"><img src="icon.svg" width="40" height="40" alt="">Arena <em>AI</em></a>
-<nav aria-label="Pagine"><a href="#oggi">Oggi</a><a href="#mesi">Mesi</a><a href="#regole">Regole e trasparenza</a></nav>
-<div class="tools"><button id="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg>Aggiorna</button><button id="size" aria-label="Testo grande" aria-pressed="false">A+</button></div></div></header><div id="installa" class="installa" role="region" aria-label="Metti l'app sul telefono" hidden><p id="installaTesto"></p><div class="installaTasti"><button id="installaSi" class="installaSi" type="button">Installa</button><button id="installaNo" type="button">Non ora</button></div></div>
-<main class="wrap" id="content" tabindex="-1"><div class="toolbar"><div id="leagues" role="group" aria-label="Scegli la sfida"></div><span id="round"></span></div><div id="view"><p>Carico i conti…</p></div></main>
-<footer id="foot"><div id="sample" hidden><div class="wrap"><strong>ESEMPIO: decisioni finte, prezzi veri</strong><a href="./">Dati veri <span aria-hidden="true">↗</span></a></div></div><div class="wrap footInner"><div class="times"><span id="asof"></span><span id="next"></span></div><p id="warning">Simulazione con conti demo. Non è consulenza finanziaria.</p></div></footer>
-<p id="notice" role="status" aria-live="polite"></p><script>
+<html lang="it" data-font-scale="normal" data-contrast="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070c16">
+<meta name="description" content="Arena AI: le intelligenze artificiali giocano in borsa con soldi finti contro l'indice.">
+<title>Arena AI · Oggi</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="../fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/plus-jakarta-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="arena.css">
+<script>
+// Grandezza del testo e contrasto scelti l'ultima volta: si applicano prima di disegnare, così la pagina non salta.
+(function(){try{var s=localStorage.getItem('arena-testo'),c=localStorage.getItem('arena-contrasto'),r=document.documentElement;
+ if(!s&&localStorage.getItem('arena-testo-grande')==='1')s='large';
+ if(['small','normal','large','xlarge'].indexOf(s)>=0)r.dataset.fontScale=s;if(c==='high')r.dataset.contrast='high'}catch(e){}})();
+</script>
+<script src="../config.js"></script>
+<script type="module" src="arena.js"></script>
+</head>
+<body>
+<div class="stadium-glow" aria-hidden="true"></div>
+<a class="skip-link" href="#content">Vai al contenuto</a>
+
+<header class="topbar" id="top">
+ <div class="container topbar-inner">
+  <a class="brand" href="#oggi" aria-label="Arena AI, torna a Oggi">
+   <img class="brand-icon" src="icon.svg" width="48" height="48" alt="">
+   <span class="brand-text">
+    <span class="brand-title-row"><span class="brand-title">Arena <em>AI</em></span><span class="live-pill" id="stato"><span class="live-dot" aria-hidden="true"></span><span id="statoTesto">Carico i conti…</span></span></span>
+    <span class="brand-sub">Le AI giocano in borsa con soldi finti: chi batte il mercato?</span>
+   </span>
+  </a>
+  <div class="accessibility-bar" role="group" aria-label="Lettura e aggiornamento">
+   <div class="font-control" role="group" aria-label="Grandezza del testo">
+    <button type="button" class="tool-btn" id="testoMeno" aria-label="Testo più piccolo">A−</button>
+    <button type="button" class="tool-btn" id="testoNormale" aria-label="Testo normale">A</button>
+    <button type="button" class="tool-btn" id="testoPiu" aria-label="Testo più grande">A+</button>
+   </div>
+   <button type="button" class="tool-btn tool-btn-contrast" id="contrasto" aria-pressed="false"><svg class="contrast-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="tool-label">Contrasto</span></button>
+   <button type="button" class="tool-btn tool-btn-contrast" id="refresh" aria-label="Aggiorna i dati"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg><span class="tool-label">Aggiorna</span></button>
+  </div>
+ </div>
+ <nav class="container pages" aria-label="Pagine">
+  <a href="#oggi">Oggi</a><a href="#giri">Giri</a><a href="#mesi">Mesi</a><a href="#regole">Regole</a>
+ </nav>
+</header>
+
+<div id="installa" class="installa container" role="region" aria-label="Metti l'app sul telefono" hidden><p id="installaTesto"></p><div class="installaTasti"><button id="installaSi" class="installaSi" type="button">Installa</button><button id="installaNo" type="button">Non ora</button></div></div>
+
+<main class="container main-content" id="content" tabindex="-1">
+ <section class="league-section" id="sfide" aria-label="Scelta della sfida"><div id="leagues" class="league-tabs" role="tablist" aria-label="Sfide"></div><div id="leagueMeta" class="league-meta" hidden></div></section>
+ <div id="view"><p class="empty">Carico i conti…</p></div>
+</main>
+
+<footer class="disclaimer-bar" id="foot">
+ <div id="sample" class="sample" hidden><div class="container"><strong>ESEMPIO: decisioni finte, prezzi veri</strong><a href="./">Dati veri <span aria-hidden="true">↗</span></a></div></div>
+ <div class="container disclaimer-inner">
+  <span class="disclaimer-icon" aria-hidden="true">i</span>
+  <div><p class="disclaimer-text" id="warning">Simulazione con conti demo. Non è consulenza finanziaria.</p><p class="disclaimer-times"><span id="asof"></span> <span id="next"></span></p></div>
+ </div>
+</footer>
+<p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+<script>
 // Chi apre l'app dal browser può metterla sul telefono (o sul PC) con un tocco. Dentro l'APK e nell'app già installata questa fascia non compare.
 (function(){
  var box=document.getElementById('installa');if(!box)return;
@@ -28,4 +89,6 @@
   else if(/iPhone|iPad|iPod/i.test(ua))mostra('Per avere «Arena AI» come app: tocca Condividi, poi «Aggiungi alla schermata Home».',false);
  },6000);
 })();
-</script></body></html>
+</script>
+</body>
+</html>

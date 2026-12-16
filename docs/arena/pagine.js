@@ -3,6 +3,7 @@ import {records,list,str,date,format,num,money,pct} from './dati.js';
 import {h,link,button,panel,pageTitle,empty,swatch,who,change,vsPill,statusTags,costante,sparkline,facts,details,shortHash,shortSymbol,actionTag,trustMeter,signOf,accountHref,idOf,composition,allocBar,tag} from './ui.js';
 import {renderChart} from './grafico.js';
 import {pendingOrders} from './scheda.js';
+import {marketToday} from './mercato.js';
 
 export {idOf};
 const refName=l=>str(l.benchmark?.nome,'l’indice');
@@ -62,7 +63,8 @@ function tower(l,players,data,ctx){
   const badge=h('span','pos-badge '+(p._index?'pos-ref':rank<=3?'pos-'+rank:''),p._index?'IND':String(rank));
   const name=h('span','player-name-box',h('span','player-name-line',h('span','player-name',p._index?'Indice':p._label),costante(p)?h('span','badge-costante','★ Costante'):null),h('span','player-role',roleLabel(p,l)));
   const money_=h('span','tower-numbers',h('span','tower-value',money(p.valore,l.valuta)),h('span','tower-return '+signOf(p.rendimento_pct),pct(p.rendimento_pct)),change(num(p.valore)!==null&&num(l.capitale)!==null?num(p.valore)-num(l.capitale):null,l.valuta,'tower-cash'));
-  const meta=h('div','tower-left-meta',vsPill(p));
+  const meta=h('div','tower-left-meta',vsPill(p)),day=p.analisi?.oggi;
+  if(day&&num(day.pct)!==null)meta.append(h('span','day-pill '+signOf(day.pct),'oggi '+pct(day.pct)));
   if(!p._index){
    const tot=num(p.mesi_totali)||0,won=num(p.mesi_battuti)||0;
    if(tot>0){const dots=h('span','month-dots');for(let i=0;i<Math.min(tot,12);i++)dots.append(h('span','month-dot'+(i<won?' is-won':'')));meta.append(h('span','meta-stat','Mesi ',h('strong',null,won+'/'+tot),dots))}
@@ -169,6 +171,7 @@ export function today(view,l,players,data,ctx){
    box.append(details('attesa-'+p._key,p._label+' · '+(ferma?'resta ferma':items.length===1?'1 ordine':items.length+' ordini'),ferma?h('p','story',str(p.ultima_decisione.commento,'Nessuna mossa le sembrava migliore dell’indice.')):pendingOrders(p,l.valuta)))}
   board.append(box);
  }else{const box=panel('Andamento dei conti','Guadagno in percentuale dalla partenza. Tocca un nome per isolarlo, tocca il grafico per leggere il giorno.');box.classList.add('chart-panel');box.append(host);board.append(box);renderChart(host,l,players,{memory:'oggi:'+l.id})}
+ const mkt=marketToday(l,data);if(mkt)view.append(mkt);
  view.append(movesPanel(l,players));
  const duo=h('div','duo');for(const x of [mindsPanel(l,players),radarPanel(players,data)])if(x)duo.append(x);if(duo.children.length)view.append(duo);
  const play=playPanel(l,players,data);if(play)view.append(play);

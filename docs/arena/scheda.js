@@ -1,7 +1,7 @@
 // La scheda di un conto: numeri, composizione, la testa dell'AI, l'ultima decisione, titoli e movimenti.
 // Impaginazione della «scheda giocatore» di Gemini, contenuti della gara.
 import {records,date,money,pct,format,num,str,dash} from './dati.js';
-import {h,link,button,panel,empty,facts,ledger,details,change,vsPill,costante,shortHash,shortSymbol,actionTag,trustMeter,signOf,composition,allocBar,allocLegend,CLASSI,tag} from './ui.js';
+import {h,link,button,panel,empty,facts,ledger,details,change,vsPill,costante,shortHash,shortSymbol,actionTag,trustMeter,signOf,composition,allocBar,allocLegend,CLASSI,tag,areas,divergingBars} from './ui.js';
 import {renderChart} from './grafico.js';
 import {roleLabel} from './pagine.js';
 
@@ -45,6 +45,36 @@ function numbers(l,p){
   kpi('Costi pagati',money(p.costi_pagati,l.valuta),format(p.operazioni,0)+(num(p.operazioni)===1?' operazione':' operazioni')),
   kpi('Perdita massima',pct(p.max_drawdown_pct),'Il calo peggiore dal punto più alto',signOf(p.max_drawdown_pct)),
   kpi('Liquidità',money(p.liquidita,l.valuta),cash===null?'':format(cash,1)+'% del conto, non investita'));
+}
+// L'analisi del conto: oggi, giorni buoni e cattivi, quanto segue l'indice, quanto è concentrato, quanto si muove e quanto costa.
+// I numeri li calcola il programma della gara (arena/analisi.py), uguali per tutti.
+function analysis(l,p){
+ const a=p.analisi;if(!a||typeof a!=='object')return null;
+ const box=panel('L’analisi del conto','Le misure che si usano per giudicare un gestore. Le parole sono spiegate nella pagina «Mercato».');
+ const tiles=[],o=a.oggi,c=a.concentrazione,v=a.vendite;
+ if(o)tiles.push(kpi('Oggi ('+date(o.data,'short')+')',h('span',null,pct(o.pct)),change(o.euro,l.valuta),signOf(o.pct)));
+ if(num(a.sedute)>0)tiles.push(kpi('Giorni in guadagno',format(a.giorni_positivi??0,0)+' su '+format(a.sedute,0),num(a.giorni_positivi)*2>=num(a.sedute)?'più giorni su che giù':'più giorni giù che su'));
+ if(a.giorno_migliore)tiles.push(kpi('Giorno migliore',pct(a.giorno_migliore.pct),date(a.giorno_migliore.data,'long'),signOf(a.giorno_migliore.pct)));
+ if(a.giorno_peggiore)tiles.push(kpi('Giorno peggiore',pct(a.giorno_peggiore.pct),date(a.giorno_peggiore.data,'long'),signOf(a.giorno_peggiore.pct)));
+ if(num(p.volatilita_pct)>0)tiles.push(kpi('Volatilità annua',format(p.volatilita_pct,1)+'%','quanto oscilla il conto'));
+ if(!p._index){
+  if(num(a.beta)!==null)tiles.push(kpi('Beta (segue l’indice)',format(a.beta,2),'correlazione '+format(a.correlazione,2)+(num(a.scarto_pct)!==null?' · scarto annuo '+format(a.scarto_pct,1)+'%':'')));
+  else tiles.push(kpi('Beta (segue l’indice)','in arrivo','si calcola dalla '+format(a.servono_sedute??10,0)+'ª seduta: ora sono '+format(a.sedute,0)));
+ }
+ if(c)tiles.push(kpi('Concentrazione',format(c.titoli,0)+(c.titoli===1?' titolo':' titoli'),'come '+format(c.equivalenti,1)+' titoli dello stesso peso · il più grosso '+shortSymbol(c.simbolo_max)+' '+format(c.peso_max_pct,1)+'%'));
+ if(num(a.rotazione_pct)!==null)tiles.push(kpi('Rotazione',format(a.rotazione_pct,0)+'%','comprato e venduto rispetto al capitale'));
+ if(num(a.costi_pct)!==null)tiles.push(kpi('Costi sul capitale',format(a.costi_pct,2)+'%',money(p.costi_pagati,l.valuta)+' in tutto'));
+ if(v&&v.totali)tiles.push(kpi('Vendite in guadagno',format(v.in_guadagno,0)+' su '+format(v.totali,0),h('span',null,'risultato delle vendite ',change(v.guadagno,l.valuta))));
+ box.append(h('div','kpi-grid',tiles));
+ const contrib=records(a.contributi);
+ if(contrib.length){
+  const total=num(p.valore)-num(l.capitale),show=contrib.length>8?[...contrib.slice(0,4),...contrib.slice(-4)]:contrib;
+  box.append(h('h3',null,'Da dove viene il risultato'),h('p','muted','Per ogni titolo: il guadagno di quelli in conto, più quello già incassato vendendo, più i dividendi. La somma fa il risultato del conto: ',change(total,l.valuta),'.'),divergingBars(show,l.valuta));
+  if(contrib.length>8)box.append(details('contributi-'+p._key,'Tutti i '+contrib.length+' titoli',divergingBars(contrib,l.valuta)));
+ }
+ const zone=areas(p);
+ if(zone.length)box.append(h('h3',null,'Dove sono investiti i soldi'),allocBar(zone,'Zone del mondo'),allocLegend(zone,l.valuta));
+ return box;
 }
 function compositionPanel(l,p){
  const parts=composition(p);if(!parts.length)return null;
@@ -130,6 +160,7 @@ export function account(view,l,p,players){
  view.append(link('#oggi','back','‹ Torna alla classifica'),header(l,p,players),numbers(l,p));
  const graph=panel(p._index?'Andamento dell’indice':'Il conto contro l’indice','Guadagno in percentuale dalla partenza. Tocca il grafico per leggere il giorno.'),host=h('div','chart-host');graph.append(host);view.append(graph);
  renderChart(host,l,players.filter(x=>x===p||x._index),{compact:true,memory:'conto:'+l.id+':'+p._key});
+ const an=analysis(l,p);if(an)view.append(an);
  const duo=h('div','duo');for(const x of [compositionPanel(l,p),mind(l,p)])if(x)duo.append(x);if(duo.children.length)view.append(duo);
  if(p._index){const box=panel('Come funziona l’indice');box.append(h('p','story','Con gli stessi soldi degli altri, il giocatore Indice ha comprato solo '+str(l.benchmark?.nome,'l’indice')+' il primo giorno e non lo tocca più: niente scelte, quasi niente costi. È il traguardo da battere.'));view.append(box)}
  const dec=decision(l,p);if(dec)view.append(dec);

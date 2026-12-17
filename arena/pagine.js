@@ -123,6 +123,20 @@ function hitsPanel(l,players,data){
  return box;
 }
 
+/** «Le mosse sono servite?»: ogni conto contro sé stesso fermo con i titoli del primo giorno. Idea di Gemini (revisione del 17/12). */
+function movesWorthPanel(l,players){
+ const rows=players.filter(p=>!p._index&&p.analisi?.fermo&&num(p.analisi.fermo.operazioni_dopo)>0)
+  .map(p=>({p,f:p.analisi.fermo})).sort((a,b)=>num(b.f.differenza)-num(a.f.differenza));
+ if(rows.length<2)return null;
+ const box=panel('Le mosse sono servite?','Per ogni conto: quanto ha in più (o in meno) rispetto a se avesse tenuto fermi i titoli del primo giorno. Sopra zero, comprare e vendere ha aiutato; sotto zero, sarebbe stato meglio non toccare niente.');
+ const max=Math.max(...rows.map(x=>Math.abs(num(x.f.differenza))),1);
+ box.append(h('ul','hit-list',rows.map(({p,f})=>{
+  const d=num(f.differenza),bar=h('span','worth-bar '+(d>=0?'is-pos':'is-neg'));bar.style.width=Math.max(2,Math.abs(d)/max*100)+'%';
+  return h('li','hit worth',h('span','hit-name',h('b',null,swatch(p),' '+p._label+(p.tipo==='ai'?'':' (confronto)')),h('small',null,format(f.operazioni_dopo,0)+(num(f.operazioni_dopo)===1?' mossa':' mosse')+' dopo il '+date(f.dal,'short')),h('span','worth-track',bar)),change(d,l.valuta));
+ })));
+ return box;
+}
+
 function mindsPanel(l,players){
  const ais=players.filter(p=>p.tipo==='ai');
  if(!ais.length)return null;
@@ -193,6 +207,7 @@ export function today(view,l,players,data,ctx){
  const mkt=marketToday(l,data);if(mkt)view.append(mkt);
  view.append(movesPanel(l,players,data));
  const hits=hitsPanel(l,players,data);if(hits)view.append(hits);
+ const worth=movesWorthPanel(l,players);if(worth)view.append(worth);
  const duo=h('div','duo');for(const x of [mindsPanel(l,players),radarPanel(players,data)])if(x)duo.append(x);if(duo.children.length)view.append(duo);
  const play=playPanel(l,players,data);if(play)view.append(play);
  // la barra «vai a»: un tasto per ogni parte lunga della pagina (scorre senza cambiare pagina)

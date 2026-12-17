@@ -1148,3 +1148,10 @@ html[data-contrast="high"] .panel .mind, html[data-contrast="high"] .panel .pos-
 .vs-euro { white-space: nowrap; }
 .tower-left-meta { min-width: 0; }
 @media (max-width: 380px) { .pages { gap: 2px; } .pages a { padding: 0 8px; font-size: .9rem; } }
+/* «Le mosse sono servite?» */
+.worth .hit-name { gap: 3px; }
+.worth-track { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); overflow: hidden; margin-top: 3px; }
+.worth-bar { display: block; height: 100%; border-radius: 3px; }
+.worth-bar.is-pos { background: var(--accent-green); }
+.worth-bar.is-neg { background: var(--accent-red); }
+.hit-name b .swatch { display: inline-block; width: 9px; height: 9px; vertical-align: middle; }

@@ -9,7 +9,7 @@ import {h} from './ui.js';
 import {source,localURL,fixture,localGet,localSet,remoteURL,previous,fetchData,remember,documentsFor,SPENTO,scelto,previsto} from './sorgente.js';
 
 const $=s=>document.querySelector(s),view=$('#view'),root=document.documentElement;
-const fallbackWarning=$('#warning').textContent,SCALE=['small','normal','large','xlarge'];
+const SCALE=['small','normal','large','xlarge'];
 let data,serialized='',league,players=[],selected=localGet('arena-sfida'),worker,offline=false,running=false,queued=false,noticeTimer,sharing=false;
 const leagueId=(l,i)=>str(l.id,'lega-'+i);
 function toast(text){clearTimeout(noticeTimer);$('#notice').textContent=text;noticeTimer=setTimeout(()=>$('#notice').textContent='',4000)}
@@ -29,18 +29,20 @@ $('#testoNormale').onclick=()=>setScale('normal');
 $('#contrasto').onclick=()=>setContrast(root.dataset.contrast!=='high');
 setScale(root.dataset.fontScale);setContrast(root.dataset.contrast==='high');
 
+// Il bollino in alto dice tutto sull'aggiornamento: quando, se c'è rete, se la borsa è aperta e quando c'è il prossimo giro.
 function foot(){
- const quando=date(data?.aggiornato,'time');
- $('#asof').textContent=(offline?(navigator.onLine===false?'Senza rete: dati del ':'Dati del '):'Aggiornato il ')+quando+'.';
- const atteso=Date.parse(data?.prossimo_giro_t||''),fermi=Number.isFinite(atteso)&&Date.now()-atteso>6*36e5;
- const giorni=Math.max(1,Math.round((Date.now()-Date.parse(data?.aggiornato||''))/864e5));
- $('#next').textContent=fermi?'Dati fermi da '+giorni+(giorni===1?' giorno':' giorni')+': i risultati nuovi arrivano con il prossimo aggiornamento.':'Prossimo giro: '+str(data?.prossimo_giro,'da definire')+'.';
- $('#warning').textContent=str(data?.avviso,fallbackWarning);
+ const quando=date(data?.aggiornato,'time'),t=Date.parse(data?.prossimo_giro_t||''),oggi=new Date().toDateString();
+ const fermi=Number.isFinite(t)&&Date.now()-t>6*36e5,giorni=Math.max(1,Math.round((Date.now()-Date.parse(data?.aggiornato||''))/864e5));
+ const prossimo=Number.isFinite(t)&&!fermi?'· prossimo giro '+(new Date(t).toDateString()===oggi?'':date(data.prossimo_giro_t,'short')+' ')+date(data.prossimo_giro_t,'hour'):'';
  $('#sample').hidden=data?.esempio!==true;
  const pill=$('#stato'),prov=records(data?.leghe).find(l=>l.provvisorio)?.provvisorio;
- pill.classList.toggle('is-offline',offline);pill.classList.toggle('is-live',!offline&&!!prov);
- $('#statoTesto').textContent=offline?'Senza rete · '+quando:prov?'Borsa aperta · prezzi delle '+str(prov.alle,''):'Aggiornato '+quando;
+ pill.classList.toggle('is-offline',offline||fermi);pill.classList.toggle('is-live',!offline&&!!prov);
+ $('#statoTesto').textContent=offline?'Senza rete · dati del '+quando:fermi?'Dati fermi da '+giorni+(giorni===1?' giorno':' giorni'):(prov?'Borsa aperta · prezzi delle '+str(prov.alle,''):'Aggiornato '+quando);
+ $('#statoProssimo').textContent=offline?'':prossimo;
+ pill.title=str(data?.avviso,'');
 }
+// Sul telefono i tasti del testo stanno dietro «Aa», per lasciare spazio alla classifica.
+$('#lettura').onclick=()=>{const open=!$('#barra').classList.contains('is-open');$('#barra').classList.toggle('is-open',open);$('#lettura').setAttribute('aria-expanded',String(open))};
 function tabs(){
  const bar=$('#leagues'),leagues=records(data?.leghe),meta=$('#leagueMeta');
  if(!leagues.some((l,i)=>leagueId(l,i)===selected))selected=leagues.length?leagueId(leagues[0],0):'';
@@ -94,7 +96,7 @@ function render(){
  else if(route==='regole'){fileLinks(rules(view,league,data));connectForm()}
  else if(route.startsWith('conto/')){
   const p=players.find(p=>idOf(p)===route.slice(6));
-  if(p)account(view,league,p,players);else{const a=h('a','back','‹ Torna alla classifica');a.href='#oggi';const t=h('h1',null,'Conto non disponibile in questa sfida');t.tabIndex=-1;view.append(a,t)}
+  if(p)account(view,league,p,players,data);else{const a=h('a','back','‹ Torna alla classifica');a.href='#oggi';const t=h('h1',null,'Conto non disponibile in questa sfida');t.tabIndex=-1;view.append(a,t)}
  }else today(view,league,players,data,{share});
  const p=route.startsWith('conto/')&&players.find(p=>idOf(p)===route.slice(6));
  document.title='Arena AI · '+({mesi:'Mesi',giri:'Giri',regole:'Regole',mercato:'Mercato'}[route]||(p?p._label:'Oggi'));

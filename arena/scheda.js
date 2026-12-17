@@ -1,11 +1,12 @@
 // La scheda di un conto: numeri, composizione, la testa dell'AI, l'ultima decisione, titoli e movimenti.
 // Impaginazione della «scheda giocatore» di Gemini, contenuti della gara.
-import {records,date,money,pct,format,num,str,dash} from './dati.js';
+import {records,date,money,pct,format,num,str,dash,nice} from './dati.js';
 import {h,link,button,panel,empty,facts,ledger,details,change,vsPill,costante,shortHash,shortSymbol,actionTag,trustMeter,signOf,composition,allocBar,allocLegend,CLASSI,tag,areas,divergingBars} from './ui.js';
 import {renderChart} from './grafico.js';
 import {roleLabel} from './pagine.js';
 
-const kpi=(label,value,help,cls='')=>h('div','kpi-card',h('div','kpi-label',label),h('div','kpi-val '+cls,value),help?h('div','kpi-help',help):null);
+const swatchOf=p=>{const e=h('span','swatch'+(p._index?' is-index':''));if(!p._index)e.style.background=p._line;return e};
+const kpi=(label,value,help,cls='',wide=false)=>h('div','kpi-card'+(wide?' kpi-wide':''),h('div','kpi-label',label),h('div','kpi-val '+cls,value),help?h('div','kpi-help',help):null);
 function misura(o,ccy){
  if(str(o.misura,''))return o.misura;
  if(o.modo==='tutto')return 'tutto';
@@ -50,30 +51,34 @@ function numbers(l,p){
 // I numeri li calcola il programma della gara (arena/analisi.py), uguali per tutti.
 function analysis(l,p,players){
  const a=p.analisi;if(!a||typeof a!=='object')return null;
- const box=panel('L’analisi del conto','Le misure che si usano per giudicare un gestore. Le parole sono spiegate nella pagina «Mercato».');
- const tiles=[],o=a.oggi,c=a.concentrazione,v=a.vendite;
- if(o)tiles.push(kpi('Oggi ('+date(o.data,'short')+')',h('span',null,pct(o.pct)),change(o.euro,l.valuta),signOf(o.pct)));
+ const data=players._data,o=a.oggi,c=a.concentrazione,v=a.vendite,f=a.fermo,bench=players.find(x=>x._index),contrib=records(a.contributi);
+ const box=panel('Come sta andando','Il conto in parole semplici: oggi, i giorni buoni e cattivi, le mosse riuscite e quelle sbagliate.');
+ const tiles=[];
+ if(o)tiles.push(kpi(players._live&&o.data===players._liveDate?'Oggi, seduta in corso':'L’ultima seduta ('+date(o.data,'short')+')',h('span',null,pct(o.pct)),change(o.euro,l.valuta),signOf(o.pct)));
  if(num(a.sedute)>0)tiles.push(kpi('Giorni in guadagno',format(a.giorni_positivi??0,0)+' su '+format(a.sedute,0),num(a.giorni_positivi)*2>=num(a.sedute)?'più giorni su che giù':'più giorni giù che su'));
- if(a.giorno_migliore)tiles.push(kpi('Giorno migliore',pct(a.giorno_migliore.pct),date(a.giorno_migliore.data,'long'),signOf(a.giorno_migliore.pct)));
- if(a.giorno_peggiore)tiles.push(kpi('Giorno peggiore',pct(a.giorno_peggiore.pct),date(a.giorno_peggiore.data,'long'),signOf(a.giorno_peggiore.pct)));
- if(num(p.volatilita_pct)>0)tiles.push(kpi('Volatilità annua',format(p.volatilita_pct,1)+'%','quanto oscilla il conto'));
- if(!p._index){
-  if(num(a.beta)!==null)tiles.push(kpi('Beta (segue l’indice)',format(a.beta,2),'correlazione '+format(a.correlazione,2)+(num(a.scarto_pct)!==null?' · scarto annuo '+format(a.scarto_pct,1)+'%':'')));
-  else tiles.push(kpi('Beta (segue l’indice)','in arrivo','si calcola dalla '+format(a.servono_sedute??10,0)+'ª seduta: ora sono '+format(a.sedute,0)));
- }
- if(c)tiles.push(kpi('Concentrazione',format(c.titoli,0)+(c.titoli===1?' titolo':' titoli'),'come '+format(c.equivalenti,1)+' titoli dello stesso peso · il più grosso '+shortSymbol(c.simbolo_max)+' '+format(c.peso_max_pct,1)+'%'));
- if(num(a.rotazione_pct)!==null)tiles.push(kpi('Rotazione',format(a.rotazione_pct,0)+'%','comprato e venduto rispetto al capitale'));
- if(num(a.costi_pct)!==null)tiles.push(kpi('Costi sul capitale',format(a.costi_pct,2)+'%',money(p.costi_pagati,l.valuta)+' in tutto'));
- if(v&&v.totali)tiles.push(kpi('Vendite in guadagno',format(v.in_guadagno,0)+' su '+format(v.totali,0),h('span',null,'risultato delle vendite ',change(v.guadagno,l.valuta))));
+ if(a.giorno_migliore)tiles.push(kpi('Il giorno migliore',pct(a.giorno_migliore.pct),date(a.giorno_migliore.data,'long'),signOf(a.giorno_migliore.pct)));
+ if(a.giorno_peggiore)tiles.push(kpi('Il giorno peggiore',pct(a.giorno_peggiore.pct),date(a.giorno_peggiore.data,'long'),signOf(a.giorno_peggiore.pct)));
+ if(f&&!p._index)tiles.push(kpi('E se fosse rimasta ferma?',h('span',null,(num(f.differenza)>=0?'+':'')+money(f.differenza,l.valuta)),num(f.operazioni_dopo)?'Con i titoli del '+date(f.dal,'short')+' e nessuna mossa dopo avrebbe '+money(f.valore,l.valuta)+': le sue '+format(f.operazioni_dopo,0)+' mosse '+(num(f.differenza)>=0?'hanno reso':'sono costate')+' la differenza.':'Non ha più mosso il conto dal '+date(f.dal,'short')+'.',num(f.operazioni_dopo)?signOf(f.differenza):'',true));
+ const best=contrib.find(x=>num(x.euro)>0),worst=[...contrib].reverse().find(x=>num(x.euro)<0);
+ if(best)tiles.push(kpi('Il colpo migliore',h('span',null,'+'+money(best.euro,l.valuta)),nice(best.simbolo,data,best.nome)+(best.in_conto===false?' (venduto)':''),'is-pos'));
+ if(worst)tiles.push(kpi('La cantonata',h('span',null,money(worst.euro,l.valuta)),nice(worst.simbolo,data,worst.nome)+(worst.in_conto===false?' (venduto)':''),'is-neg'));
  box.append(h('div','kpi-grid',tiles));
- const contrib=records(a.contributi);
  if(contrib.length){
   const total=num(p.valore)-num(l.capitale),show=contrib.length>8?[...contrib.slice(0,4),...contrib.slice(-4)]:contrib;
-  box.append(h('h3',null,'Da dove viene il risultato'),h('p','muted','Per ogni titolo: il guadagno di quelli in conto, più quello già incassato vendendo, più i dividendi. La somma fa il risultato del conto: ',change(total,l.valuta),'.'),divergingBars(show,l.valuta));
-  if(contrib.length>8)box.append(details('contributi-'+p._key,'Tutti i '+contrib.length+' titoli',divergingBars(contrib,l.valuta)));
+  box.append(h('h3',null,'Da dove viene il risultato'),h('p','hint','Per ogni titolo: il guadagno di quelli in conto, più quello già incassato vendendo, più i dividendi. La somma fa il risultato del conto: ',change(total,l.valuta),'.'),divergingBars(show.map(x=>({...x,nome:nice(x.simbolo,data,x.nome)})),l.valuta));
+  if(contrib.length>8)box.append(details('contributi-'+p._key,'Tutti i '+contrib.length+' titoli',divergingBars(contrib.map(x=>({...x,nome:nice(x.simbolo,data,x.nome)})),l.valuta)));
  }
  const zone=areas(p);
  if(zone.length)box.append(h('h3',null,'Dove sono investiti i soldi'),allocBar(zone,'Zone del mondo'),allocLegend(zone,l.valuta));
+ // le misure da esperti, ognuna con la sua spiegazione
+ const ex=[],sedute=num(a.sedute)||0,enough=sedute>=10;
+ ex.push(kpi('Quanto oscilla (volatilità)',enough&&num(p.volatilita_pct)>0?format(p.volatilita_pct,1)+'% all’anno':h('span','is-word','in arrivo'),enough?(num(bench?.volatilita_pct)>0&&!p._index?'l’indice: '+format(bench.volatilita_pct,1)+'%. Più è alta, più il conto va su e giù.':'Più è alta, più il conto va su e giù.'):'si calcola dalla 10ª seduta, ora sono '+format(sedute,0)+': con pochi giorni il numero non è affidabile'));
+ if(!p._index)ex.push(kpi('Quanto segue l’indice (beta)',num(a.beta)!==null?format(a.beta,2):h('span','is-word','in arrivo'),num(a.beta)!==null?'1 = si muove come l’indice, 0,5 = la metà. Correlazione '+format(a.correlazione,2)+'.':'si calcola dalla 10ª seduta, ora sono '+format(sedute,0)));
+ if(c)ex.push(kpi('Il titolo più grosso',format(c.peso_max_pct,1)+'%',nice(c.simbolo_max,data,c.nome_max)+' · in tutto '+format(c.titoli,0)+(c.titoli===1?' titolo':' titoli')));
+ if(num(a.rotazione_pct)!==null&&!p._index)ex.push(kpi('Soldi mossi',money(num(a.rotazione_pct)*num(l.capitale)/100,l.valuta),'comprati e venduti in '+format(sedute,0)+' sedute ('+format(a.rotazione_pct,0)+'% del capitale)'));
+ ex.push(kpi('Costi pagati',money(p.costi_pagati,l.valuta),format(a.costi_pct,2)+'% del capitale, in '+format(p.operazioni,0)+(num(p.operazioni)===1?' operazione':' operazioni')));
+ if(v&&v.totali)ex.push(kpi('Vendite in guadagno',format(v.in_guadagno,0)+' su '+format(v.totali,0),h('span',null,'risultato delle vendite ',change(v.guadagno,l.valuta))));
+ box.append(details('esperti-'+p._key,'Le misure da esperti (spiegate)',h('div','kpi-grid',ex)));
  const diary=dayByDay(l,p,players);if(diary)box.append(diary);
  return box;
 }
@@ -130,13 +135,13 @@ function decision(l,p){
  if(d.busta)box.append(details('busta-conto-'+p._key,'La busta sigillata di questa decisione',facts([['Sigillata',date(d.busta.sigillata_alle,'full')],['Impronta',h('code',null,shortHash(d.busta.sha256))],['Fonte',str(d.busta.fonte)],['Modello',str(d.busta.modello)]])));
  return box;
 }
-function positions(l,p){
+function positions(l,p,players){
  const items=records(p.posizioni),box=panel('Titoli in conto','Ogni barra è la parte del conto messa in quel titolo.');
  if(!items.length&&!(num(p.liquidita)>0)){box.append(empty('Nessun titolo in conto.'));return box}
  const list=h('div','position-list');
  for(const x of items){
   const peso=Math.max(0,Math.min(100,num(x.peso_pct)||0)),[cl,col]=CLASSI[x.classe]||CLASSI.altro,fill=h('div','pos-weight-fill');fill.style.width=peso.toFixed(1)+'%';fill.style.background=col;
-  list.append(h('div','pos-card',h('div','pos-top',h('span','order-name',h('strong',null,shortSymbol(x.simbolo)),h('span','muted',str(x.nome,''))),h('span','num strong',format(peso,1)+'%')),
+  list.append(h('div','pos-card',h('div','pos-top',h('span','order-name',h('strong',null,nice(x.simbolo,players._data,x.nome)),h('span','muted',shortSymbol(x.simbolo))),h('span','num strong',format(peso,1)+'%')),
    h('div','pos-sub',h('span',null,'Vale ',h('strong','num',money(x.valore,l.valuta))),h('span',null,'Guadagno ',change(x.guadagno,l.valuta),' ',change(x.pnl_pct,'%')),h('span',null,format(x.quantita,3)+' × '+money(x.prezzo,l.valuta)),h('span','class-tag',cl)),
    h('div','pos-weight-track',fill)));
  }
@@ -145,13 +150,13 @@ function positions(l,p){
   list.append(h('div','pos-card',h('div','pos-top',h('strong',null,'Liquidità (soldi finti non investiti)'),h('span','num strong',format(w,1)+'%')),h('div','pos-sub',h('span',null,'Disponibile ',h('strong','num',money(liq,l.valuta)))),h('div','pos-weight-track',fill)))}
  box.append(list);return box;
 }
-function movements(l,p){
+function movements(l,p,players){
  const items=records(p.movimenti),box=panel('Movimenti','Dal più recente. Sotto ogni movimento: i costi e i soldi rimasti dopo.');
  if(!items.length){box.append(empty('Nessun movimento registrato.'));return box}
  const card=m=>{
   const costs=[['commissione',m.commissione],['differenza di prezzo',m.costo_spread],['cambio',m.costo_cambio],['imposta',m.imposta]].filter(([,v])=>num(v));
   const amount=m.tipo==='dividendo'?money(m.netto,m.valuta||l.valuta)+' netti':money(m.controvalore,m.valuta||l.valuta);
-  return h('div','hist-card',h('div','hist-top',h('span','order-name',actionTag(m.tipo),h('strong',null,shortSymbol(m.simbolo)),h('span','muted',str(m.nome,''))),h('span','num strong',amount)),
+  return h('div','hist-card',h('div','hist-top',h('span','order-name',actionTag(m.tipo),h('strong',null,nice(m.simbolo,players._data,m.nome)),h('span','muted',shortSymbol(m.simbolo))),h('span','num strong',amount)),
    h('div','hist-meta',h('span',null,date(m.data,'day')),num(m.quantita)!==null?h('span',null,format(m.quantita,3)+' × '+money(m.prezzo??m.per_unita,m.valuta||l.valuta)):null,
     costs.length?h('span',null,'Costi '+costs.map(([k,v])=>k+' '+money(v,l.valuta)).join(', ')):null,num(m.liquidita)!==null?h('span',null,'Liquidità dopo '+money(m.liquidita,l.valuta)):null,
     num(m.guadagno)!==null?h('span',null,'Guadagno ',change(m.guadagno,l.valuta)):null),
@@ -168,8 +173,16 @@ function extra(l,p){
  return box;
 }
 
-export function account(view,l,p,players){
- view.append(link('#oggi','back','‹ Torna alla classifica'),header(l,p,players),numbers(l,p));
+let watcher=null;
+export function account(view,l,p,players,data){
+ players._data=data;players._live=!!l.provvisorio;players._liveDate=l.provvisorio?.data;
+ const sticky=h('div','account-sticky',h('span','who',swatchOf(p),h('b',null,p._index?'Indice':p._label)),h('span','num',money(p.valore,l.valuta)),h('span','tower-return '+signOf(p.rendimento_pct),pct(p.rendimento_pct)));
+ sticky.setAttribute('aria-hidden','true');
+ const head=header(l,p,players);
+ view.append(sticky,link('#oggi','back','‹ Torna alla classifica'),head,numbers(l,p));
+ // la barra compare solo quando l'intestazione del conto è uscita dallo schermo
+ watcher?.disconnect();
+ if('IntersectionObserver' in window){watcher=new IntersectionObserver(([e])=>sticky.classList.toggle('is-shown',!e.isIntersecting&&e.boundingClientRect.top<0));watcher.observe(head)}
  const graph=panel(p._index?'Andamento dell’indice':'Il conto contro l’indice','Guadagno in percentuale dalla partenza. Tocca il grafico per leggere il giorno.'),host=h('div','chart-host');graph.append(host);view.append(graph);
  renderChart(host,l,players.filter(x=>x===p||x._index),{compact:true,memory:'conto:'+l.id+':'+p._key});
  const an=analysis(l,p,players);if(an)view.append(an);
@@ -177,5 +190,5 @@ export function account(view,l,p,players){
  if(p._index){const box=panel('Come funziona l’indice');box.append(h('p','story','Con gli stessi soldi degli altri, il giocatore Indice ha comprato solo '+str(l.benchmark?.nome,'l’indice')+' il primo giorno e non lo tocca più: niente scelte, quasi niente costi. È il traguardo da battere.'));view.append(box)}
  const dec=decision(l,p);if(dec)view.append(dec);
  if(records(p.ordini_in_attesa).length){const w=panel('Ordini in attesa','Partono '+str(l.prossima_esecuzione,'alla prossima apertura di borsa')+'.');w.append(pendingOrders(p,l.valuta));view.append(w)}
- view.append(positions(l,p),movements(l,p),extra(l,p));
+ view.append(positions(l,p,players),movements(l,p,players),extra(l,p));
 }

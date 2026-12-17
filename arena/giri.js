@@ -44,9 +44,21 @@ function detailBody(box,g,v,l,players){
  if(!fixture)box.append(docs);
 }
 
+/** La cronaca di un giro in una frase: «Gemini manda 3 ordini; Claude, GPT e Grok restano ferme; GPT era assente.» */
+function story(g,l,players){
+ const name=x=>players.find(y=>y.id===x.giocatore)?._label||str(x.nome,x.giocatore),ais=records(g.giocatori).filter(x=>{const p=players.find(y=>y.id===x.giocatore);return !p||p.tipo==='ai'});
+ const played=ais.filter(x=>x.esito==='ordini'&&num(x.ordini?.[l.id])>0),still=ais.filter(x=>(x.esito==='ferma'||(x.esito==='ordini'&&!num(x.ordini?.[l.id])))),away=ais.filter(x=>x.esito==='assente');
+ const join=xs=>xs.map(name).join(', ').replace(/, ([^,]*)$/,' e $1');
+ const bits=[];
+ for(const x of played){const n=num(x.ordini[l.id]);bits.push(name(x)+' manda '+n+(n===1?' ordine':' ordini'))}
+ if(still.length)bits.push(join(still)+(still.length===1?' resta ferma':' restano ferme'));
+ if(away.length)bits.push(join(away)+(away.length===1?' era assente':' erano assenti'));
+ const t=bits.join('; ');return t?t.charAt(0).toUpperCase()+t.slice(1)+'.':'';
+}
+
 export function rounds(view,l,players,data){
  const cal=data.calendario||{},giri=records(data.giri),orari=[...new Set(giri.map(g=>g.orario).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
- view.append(pageTitle('I giri','Il diario della gara',(orari.length>1?'Nei giorni di borsa i giri sono alle '+orari.join(', ').replace(/, ([^,]*)$/,' e $1')+'. ':'')+'A ogni giro tutte le AI ricevono lo stesso foglio di mercato e scelgono se giocare o restare ferme.'));
+ view.append(pageTitle('I giri','Il diario della gara',(orari.length>1?'Nei giorni di borsa i giri sono alle '+orari.join(', ').replace(/, ([^,]*)$/,' e $1')+'. ':'')+'A ogni giro tutte le AI ricevono lo stesso foglio di mercato e scelgono se giocare o restare ferme. Gli ordini dei giri a borsa aperta si eseguono al prezzo di chiusura di quel giorno; quelli del giro della sera, all’apertura del giorno dopo.'));
  const cd=countdown(data.prossimo_giro_t);
  const next=h('section','next-round',h('span','next-kicker','Prossimo giro'),h('strong',null,str(data.prossimo_giro,'da definire')),cd?h('span','next-when',cd):null);
  const skipped=records(cal.giri_saltati),days=records(cal.saltati);
@@ -67,7 +79,7 @@ export function rounds(view,l,players,data){
    const text=x.esito==='ordini'?(n?n+(n===1?' ordine':' ordini'):altrove?'solo nell’altra sfida':'ferma'):ESITI[x.esito]||x.esito;
    chips.append(h('span','round-chip is-'+(x.esito==='ordini'&&!n?'ferma':x.esito),p?swatch(p):null,h('span',null,(p?p._label:str(x.nome,x.giocatore))+' · '+text)));
   }
-  const summary=h('span','round-summary',h('span','round-time',str(g.orario,'sera')),h('span','round-title','Giro '+format(g.numero,0)+(g.fascia==='giorno'?' · a borsa aperta':' · della sera')),chips);
+  const summary=h('span','round-summary',h('span','round-time',str(g.orario,'sera')),h('span','round-title','Giro '+format(g.numero,0)+(g.fascia==='giorno'?' · a borsa aperta':' · della sera')),h('span','round-story',story(g,l,players)),chips);
   const det=details('giro-'+g.id,summary),body=h('div','round-body',h('p','muted','Apro il verbale…'));det.append(body);
   det.addEventListener('toggle',()=>{if(!det.open||det.dataset.caricato)return;det.dataset.caricato='1';
    verbale(g.id).then(v=>detailBody(body,g,v,l,players)).catch(()=>{delete det.dataset.caricato;body.replaceChildren(h('p','muted',fixture?'Nell’esempio i verbali non ci sono.':'Verbale non disponibile adesso: riprova con la rete.'))})});

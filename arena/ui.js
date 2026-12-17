@@ -31,10 +31,13 @@ export function change(value,metric,cls='chg'){
  const n=num(value),text=n===null?dash:metric==='%'?pct(n):metric==='pt'?points(n):(n>0?'+':'')+money(n,metric);
  return h('span',cls+' '+signOf(n),text);
 }
-export function vsPill(p,long=false){
+/** «▲ 0,40 punti davanti all’indice (+118 €)»: lo scarto dall'indice in punti percentuali e in euro. */
+export function vsPill(p){
  if(p._index)return h('span','vs-pill is-ref','Traguardo da battere');
  const n=num(p._gap);if(n===null)return h('span','vs-pill is-ref','—');
- return h('span','vs-pill '+(n>=0?'is-up':'is-down'),arrow(n)+format(n,2,true,2)+(long?' punti sull’indice':' sull’indice'));
+ const e=num(p._gapEuro),even=Math.abs(n)<.005;
+ return h('span','vs-pill '+(even?'is-ref':n>0?'is-up':'is-down'),even?'Pari con l’indice':arrow(n)+format(Math.abs(n),2,false,2)+(n>0?' punti davanti all’indice':' punti dietro l’indice'),
+  e!==null&&!even?h('span','vs-euro',' ('+(e>0?'+':'')+money(e,p.valuta||'EUR')+')'):null);
 }
 export function tag(text,kind=''){return h('span','tag '+kind,text)}
 export function statusTags(p,giro){
@@ -98,7 +101,7 @@ export function divergingBars(items,ccy){
  const max=Math.max(...items.map(x=>Math.abs(num(x.euro)||0)),.01),ul=h('ul','diverging');
  for(const x of items){
   const v=num(x.euro)||0,w=(Math.abs(v)/max*50).toFixed(2)+'%',bar=h('span','div-bar '+(v>=0?'is-pos':'is-neg'));bar.style.width=w;
-  ul.append(h('li',null,h('span','div-name',h('b',null,shortSymbol(x.simbolo)),h('small',null,str(x.nome,'')+(x.in_conto===false?' · venduto':''))),h('span','div-track',bar),change(v,ccy,'chg div-val')));
+  ul.append(h('li',null,h('span','div-name',h('b',null,str(x.nome,shortSymbol(x.simbolo))),h('small',null,shortSymbol(x.simbolo)+(x.in_conto===false?' · venduto':''))),h('span','div-track',bar),change(v,ccy,'chg div-val')));
  }
  return ul;
 }

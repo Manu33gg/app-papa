@@ -164,6 +164,7 @@ export function today(view,l,players,data,ctx){
   const box=panel('Come si parte');const ol=h('ol','steps');for(const s of ['Ogni concorrente riceve un conto con soldi finti.','A ogni giro sceglie quali titoli comprare o vendere, oppure resta fermo.','Ogni mese si confronta il guadagno con quello dell’indice.'])ol.append(h('li',null,s));
   box.append(ol,link('?prova=esempio','primary','Guarda un esempio'));view.append(box);return;
  }
+ const jumps=h('nav','jump-bar');jumps.setAttribute('aria-label','Vai a una parte della pagina');view.append(jumps);
  const board=h('div','arena-board'),host=h('div','chart-host');view.append(board);board.append(tower(l,players,data,ctx));
  if(starting){
   const box=panel('Ordini inseriti',(l.esecuzione_passata?'Partiti ':'Partono ')+str(l.prossima_esecuzione,'alla prossima apertura di borsa')+', al prezzo ufficiale. Titoli e andamento compaiono qui al primo aggiornamento.');
@@ -175,6 +176,11 @@ export function today(view,l,players,data,ctx){
  view.append(movesPanel(l,players));
  const duo=h('div','duo');for(const x of [mindsPanel(l,players),radarPanel(players,data)])if(x)duo.append(x);if(duo.children.length)view.append(duo);
  const play=playPanel(l,players,data);if(play)view.append(play);
+ // la barra «vai a»: un tasto per ogni parte lunga della pagina (scorre senza cambiare pagina)
+ const parts=[['Classifica','.timing-tower'],['Grafico','.chart-panel'],['La borsa','.market-stats'],['Ultime mosse','.moves'],['Le AI','.minds'],['Quanto giocano','.strip-row']];
+ for(const [label,sel] of parts){const target=view.querySelector(sel)?.closest('.panel');if(!target)continue;
+  jumps.append(button(label,'jump-btn',()=>{target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});target.querySelector('h2')?.setAttribute('tabindex','-1');target.querySelector('h2')?.focus({preventScroll:true})}))}
+ if(!jumps.children.length)jumps.remove();
 }
 
 export function months(view,l,players){

@@ -48,7 +48,7 @@ function numbers(l,p){
 }
 // L'analisi del conto: oggi, giorni buoni e cattivi, quanto segue l'indice, quanto è concentrato, quanto si muove e quanto costa.
 // I numeri li calcola il programma della gara (arena/analisi.py), uguali per tutti.
-function analysis(l,p){
+function analysis(l,p,players){
  const a=p.analisi;if(!a||typeof a!=='object')return null;
  const box=panel('L’analisi del conto','Le misure che si usano per giudicare un gestore. Le parole sono spiegate nella pagina «Mercato».');
  const tiles=[],o=a.oggi,c=a.concentrazione,v=a.vendite;
@@ -74,7 +74,19 @@ function analysis(l,p){
  }
  const zone=areas(p);
  if(zone.length)box.append(h('h3',null,'Dove sono investiti i soldi'),allocBar(zone,'Zone del mondo'),allocLegend(zone,l.valuta));
+ const diary=dayByDay(l,p,players);if(diary)box.append(diary);
  return box;
+}
+// L'estratto conto: il valore di ogni seduta, la variazione del giorno e il confronto con l'indice dall'inizio.
+function dayByDay(l,p,players){
+ const curve=Array.isArray(p.curva)?p.curva.filter(x=>Array.isArray(x)&&num(x[1])!==null):[];if(curve.length<2)return null;
+ const bench=players.find(x=>x._index),bmap=new Map((Array.isArray(bench?.curva)?bench.curva:[]).map(x=>[x[0],num(x[1])])),cap=num(l.capitale);
+ const rows=[];
+ for(let i=curve.length-1;i>=0;i--){
+  const [d,v]=curve[i],prev=i?num(curve[i-1][1]):null,bv=bmap.get(d),r=(v/cap-1)*100,rb=bv?(bv/cap-1)*100:null;
+  rows.push([date(d,'short'),money(v,l.valuta),prev?change((v/prev-1)*100,'%'):'—',change(r,'%'),p._index||rb===null?'—':change(r-rb,'pt')]);
+ }
+ return details('estratto-'+p._key,'Il conto giorno per giorno ('+rows.length+' sedute)',ledger('Il conto giorno per giorno',['Seduta','Valore','Nel giorno','Dall’inizio','Sull’indice'],rows));
 }
 function compositionPanel(l,p){
  const parts=composition(p);if(!parts.length)return null;
@@ -160,7 +172,7 @@ export function account(view,l,p,players){
  view.append(link('#oggi','back','‹ Torna alla classifica'),header(l,p,players),numbers(l,p));
  const graph=panel(p._index?'Andamento dell’indice':'Il conto contro l’indice','Guadagno in percentuale dalla partenza. Tocca il grafico per leggere il giorno.'),host=h('div','chart-host');graph.append(host);view.append(graph);
  renderChart(host,l,players.filter(x=>x===p||x._index),{compact:true,memory:'conto:'+l.id+':'+p._key});
- const an=analysis(l,p);if(an)view.append(an);
+ const an=analysis(l,p,players);if(an)view.append(an);
  const duo=h('div','duo');for(const x of [compositionPanel(l,p),mind(l,p)])if(x)duo.append(x);if(duo.children.length)view.append(duo);
  if(p._index){const box=panel('Come funziona l’indice');box.append(h('p','story','Con gli stessi soldi degli altri, il giocatore Indice ha comprato solo '+str(l.benchmark?.nome,'l’indice')+' il primo giorno e non lo tocca più: niente scelte, quasi niente costi. È il traguardo da battere.'));view.append(box)}
  const dec=decision(l,p);if(dec)view.append(dec);

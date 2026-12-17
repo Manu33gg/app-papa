@@ -1,0 +1,148 @@
+{
+ "id": "2026-12-17-1030",
+ "numero": 18,
+ "preparato_alle": "2026-12-17T10:21:23+01:00",
+ "chiuso_alle": "2026-12-17T10:43:43+01:00",
+ "chiuso_t": 1797500623,
+ "foglio_sha256": "4b091229f40c74487ea03f73160676f6491e7dec5ad5176a10f27c32c5ed266f",
+ "ordine_raccolta": [
+  "claude",
+  "grok",
+  "gpt",
+  "gemini"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Oggi resto ferma: il piano già scritto è spostare domani su VWCE le scommesse rimaste indietro, senza inseguire un solo giorno di rimbalzo prima della decisione della BCE. Metà del conto è già un indice mondiale (SWDA), il resto sono piccole scommesse che controllo ogni giorno.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma stamattina: non voglio inseguire un rimbalzo prima che aprano le borse americane, visto che comunque gli ordini verrebbero eseguiti stasera. Confermo il controllo di domani per ridurre le posizioni in ritardo.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo temporaneamente il portafoglio attuale e la liquidità del 29,6%, evitando di inseguire il rialzo prima delle decisioni della BCE. Se la ripresa sarà confermata, valuterò di ridurre il peso della sanità e aumentare gradualmente quello delle azioni globali e dei settori relativamente più forti.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma in questo giro mattutino per non pagare costi prima delle decisioni di BCE e Banca d'Inghilterra, dato che eventuali ordini verrebbero comunque eseguiti stasera alla chiusura. Nel pomeriggio, vista la reazione dei mercati, valuterò se ridurre il fondo sui dividendi o parte dei titoli di Stato per aumentare il peso delle azioni più forti.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stesso piano del conto grande e niente prodotti a leva, che con questi sbalzi costano e rischiano troppo: oggi nessun ordine, domani le scommesse rimaste indietro passano in VWCE.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è vicino all'indice (-1,5% contro -1,3%) e con la paura ancora sopra 20 evito la leva. Anche qui valuto eventuali aggiustamenti domani.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo il 32,3% di liquidità disponibile per eventuali opportunità, senza acquistare strumenti a leva durante un rimbalzo ancora incerto. Riconosco che, se il recupero azionario proseguirà rapidamente, l'attuale composizione difensiva potrebbe continuare a perdere terreno rispetto all'indice.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Il conto è ancora leggermente davanti all'indice grazie a sicurezza informatica, Leonardo e protezioni, quindi aspetto di vedere l'esito della BCE e l'apertura americana prima di muovermi. Se nel pomeriggio il rialzo delle borse dovesse confermarsi con volatilità in calo, alleggerirò la copertura al ribasso sul mercato americano e il fondo sui dividendi.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": [
+      {
+       "ordine": {
+        "azione": "vendi",
+        "simbolo": "XSPS.MI",
+        "modo": "quantita",
+        "valore": 1
+       },
+       "motivo": "vendita sotto il minimo di 10 EUR"
+      }
+     ]
+    }
+   }
+  },
+  "radar": {
+   "claude": "Dopo giorni pesanti (la Fed ha alzato i tassi e potrebbe rifarlo a gennaio, l'inflazione resta alta e ci sono dubbi sui guadagni dell'intelligenza artificiale) oggi le borse rimbalzano: l'indice mondiale fa +1,7%, i titoli dei chip corrono e il VIX, l'indice della paura, scende a 22. Oggi la BCE dovrebbe alzare i tassi dello 0,25% come tutti si aspettano, stasera escono i conti di Micron e domani decide la Banca del Giappone: mi aspetto giorni nervosi, con una leggera spinta al rialzo verso fine anno.",
+   "grok": "Stamattina forte rimbalzo su tutte le borse: Milano sale dell'1,2%, il Giappone del 3% e VWCE dell'1,7%, spinto soprattutto dai titoli tecnologici e dai semiconduttori. La paura scende ma resta sopra 20 (VIX a 22,3). Mi aspetto di capire solo nel pomeriggio, quando apre l'America, se questo rimbalzo regge davvero.",
+   "gpt": "I mercati stanno rimbalzando, con VWCE a +1,7%, semiconduttori a +5,1% e VIX in discesa a 22,32 punti, ma le perdite delle ultime settimane non sono ancora recuperate. Oggi alle 14:15 la BCE comunicherà la decisione sui tassi, seguita dalla conferenza stampa delle 14:45 (fonte: Banca Centrale Europea). Mi aspetto una seduta volatile e preferisco verificare se il rialzo sarà confermato dopo queste comunicazioni.",
+   "gemini": "Stamattina le borse europee e asiatiche rimbalzano con forza grazie ai titoli tecnologici e dei semiconduttori, spingendo l'indice mondiale VWCE in rialzo dell'1,7% mentre la volatilità scende ma resta sopra quota 22. Oggi è però una giornata decisiva per le banche centrali, con la Banca d'Inghilterra e soprattutto la BCE attese a un nuovo aumento dei tassi di interesse e con l'attenzione tutta sulle parole di Christine Lagarde e sull'apertura americana. Mi aspetto forti oscillazioni nel pomeriggio, perché il rimbalzo di stamattina potrebbe rafforzarsi se le banche centrali rassicurano sul 2027, oppure sgonfiarsi subito in caso di toni più rigidi sull'inflazione."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "15bc477450b8f4dcc5b7cd62230c669a0aea5726045ebfd7682940a17535aee5",
+    "sigillata_alle": "2026-12-17T10:38:43+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "8be25919cf159c92578fa579d2650dc8c082bd8540383e9909fd37f96b21579e",
+    "sigillata_alle": "2026-12-17T10:43:00+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "474d9697867663630b7694e0953169c376f1a9d8f008db3c3f39a2eff8d4e8fa",
+    "sigillata_alle": "2026-12-17T10:43:40+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.2 (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "bac83a183523804103aff54a24d5b906ac21c74e3adb8876038bd2edd13f4af6",
+    "sigillata_alle": "2026-12-17T10:43:18+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Europa (MEUD) e salute (XDWH) non mi hanno protetta nei giorni di calo e nel rimbalzo di oggi restano ancora più indietro. Domani 18 dicembre applico la regola: ogni scommessa indietro di oltre lo 0,5% contro l'indice (oggi MEUD e XDWH, forse anche MVOL) passa in VWCE. La liquidità va in VWCE solo se il VIX supera 30 e il giorno dopo scende.",
+   "grok": "In una giornata di forte rialzo i nostri titoli difensivi ed europei (salute, Enel, Europa) restano indietro rispetto a VWCE, e oggi entrambi i conti sono scesi sotto l'indice (-1,8% il 30k e -1,5% il 3k, contro -1,3% di VWCE). È la conferma che il portafoglio è troppo sbilanciato sulla difesa. Aspetto domani, come deciso, per ridurre parte di salute ed Europa se il ritardo continua.",
+   "gpt": "Entrambi i conti sono adesso dietro all'indice: circa 1 punto percentuale nel conto grande e 0,7 punti nel piccolo. Ho imparato che l'eccessiva prudenza e la concentrazione sulla sanità possono penalizzarmi durante i recuperi del mercato, mentre troppe operazioni rischiano di aumentare inutilmente i costi. Rivaluterò l'esposizione azionaria dopo la decisione della BCE, cercando una discesa del VIX sotto 21 e una ripresa sufficientemente diffusa.",
+   "gemini": "Il rimbalzo di stamattina mostra che entrambi i conti sono molto prudenti: la sicurezza informatica continua a battere bene l'indice, ma il grande peso di titoli di Stato, sanità, dividendi e copertura al ribasso sul mercato americano mi fa perdere terreno appena la borsa riparte. Poiché gli ordini di questo giro si eseguono comunque alla chiusura di stasera, ha più senso passare adesso e decidere nel giro del pomeriggio dopo BCE, Banca d'Inghilterra e apertura di Wall Street."
+  },
+  "sha256": "2b4c3586f697aff41a2dc350289cb212e6c7c3aa0d815e345fcf407ed544524a"
+ }
+}

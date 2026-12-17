@@ -32,17 +32,21 @@
   <a class="brand" href="#oggi" aria-label="Arena AI, torna a Oggi">
    <img class="brand-icon" src="icon.svg" width="48" height="48" alt="">
    <span class="brand-text">
-    <span class="brand-title-row"><span class="brand-title">Arena <em>AI</em></span><span class="live-pill" id="stato"><span class="live-dot" aria-hidden="true"></span><span id="statoTesto">Carico i conti…</span></span></span>
+    <span class="brand-title-row"><span class="brand-title">Arena <em>AI</em></span></span>
     <span class="brand-sub">Le AI giocano in borsa con soldi finti: chi batte il mercato?</span>
    </span>
   </a>
-  <div class="accessibility-bar" role="group" aria-label="Lettura e aggiornamento">
+  <div class="accessibility-bar" id="barra" role="group" aria-label="Stato, lettura e aggiornamento">
+   <span class="live-pill" id="stato"><span class="live-dot" aria-hidden="true"></span><span id="statoTesto">Carico i conti…</span><span class="pill-next" id="statoProssimo"></span></span>
+   <button type="button" class="tool-btn reading-toggle" id="lettura" aria-expanded="false" aria-controls="strumentiLettura"><span aria-hidden="true">Aa</span><span class="tool-label">Testo</span></button>
+   <div class="reading-tools" id="strumentiLettura">
    <div class="font-control" role="group" aria-label="Grandezza del testo">
     <button type="button" class="tool-btn" id="testoMeno" aria-label="Testo più piccolo">A−</button>
     <button type="button" class="tool-btn" id="testoNormale" aria-label="Testo normale">A</button>
     <button type="button" class="tool-btn" id="testoPiu" aria-label="Testo più grande">A+</button>
    </div>
    <button type="button" class="tool-btn tool-btn-contrast" id="contrasto" aria-pressed="false"><svg class="contrast-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="tool-label">Contrasto</span></button>
+   </div>
    <button type="button" class="tool-btn tool-btn-contrast" id="refresh" aria-label="Aggiorna i dati"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg><span class="tool-label">Aggiorna</span></button>
   </div>
  </div>
@@ -62,7 +66,7 @@
  <div id="sample" class="sample" hidden><div class="container"><strong>ESEMPIO: decisioni finte, prezzi veri</strong><a href="./">Dati veri <span aria-hidden="true">↗</span></a></div></div>
  <div class="container disclaimer-inner">
   <span class="disclaimer-icon" aria-hidden="true">i</span>
-  <div><p class="disclaimer-text" id="warning">Simulazione con conti demo. Non è consulenza finanziaria.</p><p class="disclaimer-times"><span id="asof"></span> <span id="next"></span></p></div>
+  <p class="disclaimer-text" id="warning">Soldi finti, prezzi veri di Borsa Italiana. Non è consulenza finanziaria.</p>
  </div>
 </footer>
 <p id="notice" class="notice" role="status" aria-live="polite"></p>

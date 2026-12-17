@@ -1039,3 +1039,112 @@ a.share-btn { text-decoration: none; }
 .update-bar p { margin: 0; flex: 1; font-weight: 700; }
 .update-bar button { flex-shrink: 0; min-height: var(--tap-min); padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid var(--accent-gold); background: var(--accent-gold); color: #060a12; font: inherit; font-weight: 800; cursor: pointer; }
 
+
+/* ==========================================================================
+   Revisione del 17/12/2026, su consiglio di GPT-6.2 (ChatGPT) e Gemini 4 Neon (Antigravity):
+   intestazione e piede più leggeri, una sola legenda nel grafico, nomi prima dei simboli,
+   meno bordi annidati, scheda con barra fissa, colpi, accordi e cronaca dei giri.
+   ========================================================================== */
+/* Piede di una riga sola: lascia più schermo alla classifica */
+.disclaimer-bar { padding: 7px 0; }
+.disclaimer-inner { align-items: center; }
+.disclaimer-icon { width: 22px; height: 22px; font-size: .76rem; }
+.disclaimer-text { font-size: .8rem; }
+
+/* Il bollino in alto: sul telefono il prossimo giro lo dice già la pagina */
+.pill-next { white-space: nowrap; }
+.live-pill { max-width: 100%; min-width: 0; margin-right: auto; }
+#statoTesto { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.kpi-sub-line { display: block; margin-top: 2px; font-family: var(--font-sans); font-weight: 600; color: var(--text-secondary); white-space: normal; }
+.kpi-sub-line .is-pos { color: var(--accent-green-text); } .kpi-sub-line .is-neg { color: var(--accent-red-text); }
+
+/* «Aa»: sul telefono i tasti del testo stanno dietro un solo bottone */
+.reading-toggle { display: none; }
+.reading-tools { display: contents; }
+
+/* Classifica: i conti di confronto si riconoscono, ma restano in gara */
+.ref-tag { font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: var(--radius-pill); border: 1px dashed var(--border-strong); color: var(--text-muted); }
+.tower-row.is-reference { background: rgba(255, 255, 255, .02); }
+.tower-row.is-reference .player-name { color: var(--text-secondary); }
+.vs-euro { font-weight: 600; opacity: .9; }
+
+/* Grafico: i nomi sopra il grafico sono anche la legenda */
+.chart-tools { justify-content: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.mode-btn { min-height: 46px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: rgba(255, 255, 255, .04); color: var(--text-secondary); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.mode-btn[aria-pressed="true"] { border-color: var(--accent-gold); background: var(--accent-gold-soft); color: #ffe08a; }
+button.readout-chip { font: inherit; font-size: .84rem; color: var(--text-primary); cursor: pointer; min-height: 44px; padding: 6px 11px; text-align: left; }
+button.readout-chip:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, .08); }
+.readout-chip { flex-wrap: wrap; }
+.readout-chip.is-highlight { border-color: var(--accent-gold); box-shadow: 0 0 0 1px rgba(245, 185, 66, .35); }
+.readout-chip.is-dimmed { opacity: .42; }
+.readout-chip .readout-name.num { font-family: var(--font-mono); font-weight: 600; }
+
+/* Colpi migliori e cantonate, accordi e scontri */
+.hit-list, .agree-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 12px; border-radius: var(--radius-sm); background: var(--bg-row); }
+.hit-name, .agree-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hit-name b, .agree-name b { line-height: 1.25; }
+.hit-name small, .agree-name small { color: var(--text-muted); font-size: .76rem; }
+.hit-name small .swatch { display: inline-block; width: 8px; height: 8px; vertical-align: middle; }
+.agree { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-row); }
+.holders.left { justify-content: flex-end; }
+
+/* Dove investono: la barra con le percentuali scritte sotto */
+.invest-bar { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.invest-text { margin: 0; font-size: .78rem; color: var(--text-secondary); line-height: 1.35; }
+.alloc-legend.compact { margin: 0 0 10px; }
+.market-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Scheda del conto: barra con nome e valore che resta in alto mentre si scorre */
+.account-sticky { position: fixed; left: 50%; top: calc(var(--topbar, 0px) + 8px); z-index: 35; width: min(94vw, 720px); display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--radius-md); background: rgba(10, 16, 30, .95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border-strong); box-shadow: 0 10px 28px rgba(0, 0, 0, .5); opacity: 0; pointer-events: none; transform: translate(-50%, -10px); transition: opacity .18s ease, transform .18s ease; }
+.account-sticky.is-shown { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.account-sticky .who { display: inline-flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.account-sticky b { font-family: var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-sticky .num { font-family: var(--font-mono); font-weight: 700; }
+
+/* Giri: la cronaca in una frase, subito sotto il titolo del giro */
+.round-story { grid-column: 1 / -1; order: 3; font-size: .86rem; font-weight: 500; color: var(--text-secondary); line-height: 1.35; }
+.round-summary .round-chips { order: 4; }
+@media (min-width: 720px) { .round-summary .round-chips { grid-row: 1; grid-column: 3; } .round-story { grid-row: 2; } }
+
+/* Analisi del conto */
+.hint { margin: 4px 0 8px; font-size: .84rem; color: var(--text-secondary); line-height: 1.4; }
+.kpi-wide { grid-column: 1 / -1; }
+.kpi-grid { grid-auto-flow: row dense; }
+.kpi-val .is-word { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; color: var(--text-secondary); }
+
+/* Meno cornici dentro i pannelli: basta il fondo diverso */
+.panel .kpi-card, .panel .fact, .panel .move, .panel .mover, .panel .mind, .panel .pos-card, .panel .hist-card, .panel .order-card { border-color: transparent; }
+html[data-contrast="high"] .panel .kpi-card, html[data-contrast="high"] .panel .fact, html[data-contrast="high"] .panel .move, html[data-contrast="high"] .panel .mover,
+html[data-contrast="high"] .panel .mind, html[data-contrast="high"] .panel .pos-card, html[data-contrast="high"] .panel .hist-card { border-color: var(--border-strong); }
+
+@media (max-width: 719px) {
+  .pill-next, .brand-sub { display: none; }
+  .reading-toggle { display: inline-flex; background: var(--bg-panel); border-color: var(--border-subtle); }
+  .reading-toggle[aria-expanded="true"] { border-color: var(--accent-gold); color: var(--accent-gold); }
+  .reading-tools { display: none; }
+  .accessibility-bar.is-open .reading-tools { display: flex; order: 3; flex-basis: 100%; justify-content: space-between; gap: 8px; }
+  .accessibility-bar { justify-content: flex-end; gap: 8px; }
+  .league-meta, .league-tab-desc, .ops-stat { display: none; }
+  .league-tab { min-height: 56px; padding: 8px 12px; }
+  .tower-row { min-height: 0; padding: 10px 11px 9px 15px; gap: 7px; }
+  .tower-bottom { padding-top: 6px; }
+  .readout-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .readout-chip { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 7px; row-gap: 1px; align-items: center; min-width: 0; padding: 6px 10px; }
+  .readout-chip .readout-dot { grid-row: 1; justify-self: center; }
+  .readout-chip .readout-name, .readout-chip .readout-val { grid-column: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .agree { grid-template-columns: 1fr; }
+  .holders.left { justify-content: flex-start; }
+  .market-stats { gap: 6px; }
+  .market-stats .mini-kpi { padding: 9px 10px; }
+  .market-stats .mini-kpi-value { font-size: 1.02rem; }
+  .market-stats .mini-kpi-label { font-size: .66rem; }
+}
+@media (max-width: 420px) {
+  .reading-toggle .tool-label { display: none; }
+}
+/* La pillola «davanti / dietro l'indice» ora dice anche gli euro: va a capo invece di allargare la pagina */
+.vs-pill { font-family: var(--font-sans); font-variant-numeric: tabular-nums; white-space: normal; flex-wrap: wrap; row-gap: 0; border-radius: 12px; max-width: 100%; }
+.vs-euro { white-space: nowrap; }
+.tower-left-meta { min-width: 0; }
+@media (max-width: 380px) { .pages { gap: 2px; } .pages a { padding: 0 8px; font-size: .9rem; } }

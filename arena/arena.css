@@ -1027,3 +1027,15 @@ a.share-btn { text-decoration: none; }
   .div-val { grid-column: 2; grid-row: 1; min-width: 0; }
 }
 @media (max-width: 460px) { .pages a { padding: 0 11px; font-size: .95rem; } }
+
+/* Barra «vai a» della pagina Oggi e avviso di versione nuova */
+.jump-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; margin: -4px 0 0; }
+.jump-bar::-webkit-scrollbar { display: none; }
+.jump-btn { flex: 0 0 auto; min-height: 48px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: rgba(255, 255, 255, .05); color: var(--text-primary); font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; white-space: nowrap; }
+.jump-btn:hover, .jump-btn:focus-visible { border-color: var(--accent-gold); color: var(--accent-gold); }
+.panel { scroll-margin-top: calc(var(--topbar, 0px) + 12px); }
+.panel h2:focus { outline: none; }
+.update-bar { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 60; width: min(94vw, 560px); display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: #10203a; border: 1px solid var(--border-gold); box-shadow: 0 14px 40px rgba(0, 0, 0, .55); }
+.update-bar p { margin: 0; flex: 1; font-weight: 700; }
+.update-bar button { flex-shrink: 0; min-height: var(--tap-min); padding: 0 16px; border-radius: var(--radius-sm); border: 1px solid var(--accent-gold); background: var(--accent-gold); color: #060a12; font: inherit; font-weight: 800; cursor: pointer; }
+

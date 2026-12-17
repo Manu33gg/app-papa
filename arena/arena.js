@@ -136,4 +136,10 @@ new ResizeObserver(()=>document.body.style.setProperty('--footer',($('#foot').of
 new ResizeObserver(()=>document.body.style.setProperty('--topbar',(getComputedStyle($('#top')).position==='sticky'?$('#top').offsetHeight:0)+'px')).observe($('#top'));
 const cached=previous();if(cached){data=cached;serialized=JSON.stringify(data);offline=!navigator.onLine;render()}
 await refresh();
-if('serviceWorker' in navigator&&!(window.Android&&typeof Android.shareImage==='function'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+// Quando arriva una versione nuova dell'app (il service worker nuovo prende il controllo) lo si dice subito, con il tasto per caricarla.
+if('serviceWorker' in navigator&&!(window.Android&&typeof Android.shareImage==='function')){
+ const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#aggiornata').hidden=false});
+}
+$('#ricarica').onclick=()=>location.reload();

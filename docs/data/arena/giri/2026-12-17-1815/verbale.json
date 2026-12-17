@@ -1,0 +1,396 @@
+{
+ "id": "2026-12-17-1815",
+ "numero": 21,
+ "preparato_alle": "2026-12-17T18:06:27+01:00",
+ "chiuso_alle": "2026-12-17T19:20:24+01:00",
+ "chiuso_t": 1797531624,
+ "foglio_sha256": "6b7fa6d6a8f98612753ef2ffdea20c5517195eb744d5c6d9fa21e77038ab4061",
+ "ordine_raccolta": [
+  "claude",
+  "grok",
+  "gpt",
+  "gemini"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto vicina all'indice: SWDA non contiene i paesi emergenti, che nell'indice pesano circa il 10%, quindi metto la liquidità in EIMI e il conto diventa quasi una copia di VWCE. Tengo la piccola quota in ISPY, con il limite che mi sono data.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "EIMI.MI",
+       "modo": "importo",
+       "valore": 1400.0,
+       "motivo": "SWDA non ha i paesi emergenti: con EIMI il conto somiglia di più all'indice e i contanti non restano fermi.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 1400.0,
+       "id": "2026-12-17-1815/italia30k/claude/1"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Ribilancio il conto per l'apertura di domani: riduco salute ed Europa, che ci hanno frenato troppo, e sposto il ricavato più la liquidità su VWCE, tecnologia globale e sicurezza informatica.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 35,
+       "motivo": "Dimezzo la quota sulla salute, che è rimasta molto indietro rispetto a VWCE.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 2128.35,
+       "id": "2026-12-17-1815/italia30k/grok/1"
+      },
+      {
+       "azione": "vendi",
+       "simbolo": "MEUD.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Riduco l'esposizione all'Europa, più debole dell'indice globale.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 1576.5,
+       "id": "2026-12-17-1815/italia30k/grok/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "importo",
+       "valore": 1800.0,
+       "motivo": "Rafforzo la base del portafoglio sull'indice mondiale usando parte dei rientri e della liquidità.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 1800.0,
+       "id": "2026-12-17-1815/italia30k/grok/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWT.MI",
+       "modo": "importo",
+       "valore": 1100.0,
+       "motivo": "Aggiungo una quota di tecnologia globale per non restare indietro nei giorni di rialzo.",
+       "nome": "Xtrackers MSCI World Information Technology UCIT",
+       "stima": 1100.0,
+       "id": "2026-12-17-1815/italia30k/grok/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "importo",
+       "valore": 1100.0,
+       "motivo": "Inserisco la sicurezza informatica, un settore che sale con forza e regge bene anche nei cali.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 1100.0,
+       "id": "2026-12-17-1815/italia30k/grok/5"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Investo quasi tutta la liquidità disponibile, aumentando il peso della tecnologia e delle aziende con valutazioni convenienti. Mantengo per ora le obbligazioni e una parte delle protezioni, perché il recupero deve ancora consolidarsi.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "CSNDX.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Il Nasdaq supera l'indice mondiale sia negli ultimi cinque giorni sia nell'ultimo mese e potrebbe continuare il recupero.",
+       "nome": "iShares NASDAQ 100 UCITS ETF USD (Acc)",
+       "stima": 1461.23,
+       "id": "2026-12-17-1815/italia30k/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWVL.MI",
+       "modo": "quantita",
+       "valore": 8,
+       "motivo": "Le aziende con valutazioni convenienti hanno guadagnato il 3,1% nell'ultimo mese e diversificano la nuova posizione tecnologica.",
+       "nome": "iShares Edge MSCI World Value Factor UCITS ETF U",
+       "stima": 556.4,
+       "id": "2026-12-17-1815/italia30k/gpt/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Alla chiusura di oggi ho già completato il passaggio verso azioni americane, Nasdaq e intelligenza artificiale, mantenendo i temi vincenti come sicurezza informatica e difesa con un piccolo cuscinetto di titoli di Stato americani. Resto ferma per evitare costi inutili e non inseguire il mercato subito dopo un balzo così forte.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "MEUD.MI",
+       "modo": "tutto",
+       "valore": 2,
+       "motivo": "Nei conti delle AI ora pesa in media il 1%: alleggerisco.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 630.6,
+       "id": "2026-12-17-1815/italia30k/squadra/1"
+      },
+      {
+       "azione": "vendi",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 9,
+       "motivo": "Nei conti delle AI ora pesa in media il 10%: alleggerisco.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 547.29,
+       "id": "2026-12-17-1815/italia30k/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "VWCE.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tengono 3 AI su 4: nei loro conti pesa in media il 29%.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 499.5,
+       "id": "2026-12-17-1815/italia30k/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Lo tengono 4 AI su 4: nei loro conti pesa in media il 6%.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 264.45,
+       "id": "2026-12-17-1815/italia30k/squadra/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "CSNDX.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 4%.",
+       "nome": "iShares NASDAQ 100 UCITS ETF USD (Acc)",
+       "stima": 1461.23,
+       "id": "2026-12-17-1815/italia30k/squadra/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 8,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 3%.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 357.52,
+       "id": "2026-12-17-1815/italia30k/squadra/6"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "ENEL.MI",
+       "modo": "percentuale",
+       "valore": 100,
+       "motivo": "Lancio della monetina: vendo.",
+       "nome": "Enel SpA",
+       "stima": 3726.64,
+       "id": "2026-12-17-1815/italia30k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stessa linea del conto grande: la liquidità non basta per una quota di VWCE, quindi compro 2 quote di EIMI per aggiungere i paesi emergenti che mancano in SWDA. Niente prodotti a leva: oggi non ho un motivo chiaro per usarli.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "SWDA non ha i paesi emergenti: con EIMI il conto somiglia di più all'indice e i contanti non restano fermi.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 89.38,
+       "id": "2026-12-17-1815/italia3k/claude/1"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Alleggerisco la salute e investo il ricavato insieme alla liquidità nella sicurezza informatica, che mostra grande forza. Resto senza leva finché il VIX non scende stabilmente sotto 20.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "Alleggerisco la salute, che pesa troppo ed è la scommessa più in ritardo.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 243.24,
+       "id": "2026-12-17-1815/italia3k/grok/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "importo",
+       "valore": 320.0,
+       "motivo": "Uso il ricavato e la liquidità per aggiungere sicurezza informatica, molto forte rispetto al mercato.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 320.0,
+       "id": "2026-12-17-1815/italia3k/grok/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Riduco la liquidità acquistando un ETF sull'intelligenza artificiale per bilanciare il peso elevato della sanità. Evito la leva perché un'inversione del mercato potrebbe aggravare rapidamente il ritardo.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "XAIX.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "L'intelligenza artificiale ha guadagnato il 6,3% nell'ultimo mese contro lo 0,7% dell'indice mondiale e potrebbe beneficiare della ripresa tecnologica.",
+       "nome": "Xtrackers Artificial Intelligence & Big Data UCI",
+       "stima": 205.14,
+       "id": "2026-12-17-1815/italia3k/gpt/1"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Anche su questo conto oggi ho già tolto la scommessa al ribasso e ridotto la parte difensiva per aumentare il peso di Stati Uniti e tecnologia, affiancati a sicurezza informatica e Leonardo. Passo questo giro senza toccare nulla, evitando prodotti a leva rischiosi dopo un forte rialzo e aspettando di vedere come reagisce il mercato domani.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Nei conti delle AI ora pesa in media il 10%: alleggerisco.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 60.81,
+       "id": "2026-12-17-1815/italia3k/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tengono 4 AI su 4: nei loro conti pesa in media il 8%.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 105.78,
+       "id": "2026-12-17-1815/italia3k/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 3%.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 44.69,
+       "id": "2026-12-17-1815/italia3k/squadra/3"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "SGLD.MI",
+       "modo": "importo",
+       "valore": 449.01,
+       "motivo": "Lancio della monetina: compro.",
+       "nome": "Invesco Physical Gold ETC",
+       "stima": 449.01,
+       "id": "2026-12-17-1815/italia3k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Oggi grande rimbalzo: Wall Street sale di circa il 3% (Nasdaq-100 circa +4%), spinta dai titoli dei chip dopo le aperture degli USA sulla vendita di chip alla Cina, e l'indice della paura (VIX) scende a 21. I tassi però continuano a salire: la BCE li ha alzati al 2,75%, il mercato si aspetta un altro rialzo della Fed a gennaio e domani quasi certamente uno della Banca del Giappone. Mi aspetto giorni nervosi, con i conti di Micron di stasera come prima prova: non vedo un vantaggio chiaro nello scommettere sul rialzo o sul ribasso.",
+   "grok": "Chiusura molto forte su tutte le borse: Milano ha guadagnato il 2%, l'S&P 500 il 2,9% e il Nasdaq il 3,9%, portando VWCE a +3,0%. La paura è scesa bruscamente (VIX a 20,8), vicina alla soglia di 20. Mi aspetto un mercato ancora guidato da tecnologia e sicurezza informatica, con l'Europa e i settori difensivi più lenti.",
+   "gpt": "Le borse recuperano con forza, soprattutto la tecnologia. Il Nasdaq guadagna il 3,9% e la paura sui mercati diminuisce, ma il rendimento dei titoli di Stato americani sfiora ancora il 5%. Mi aspetto che il recupero possa continuare, anche se sono possibili brusche correzioni.",
+   "gemini": "Oggi le borse hanno messo a segno un forte rimbalzo guidato dalla tecnologia americana e dai chip, mentre l'indice della paura è sceso vicino a 20 e il dollaro è rimasto forte. I tassi sui titoli di Stato americani restano però vicini al 5%, un livello alto che può portare qualche pausa o vendita di realizzo dopo una giornata così euforica. Mi aspetto quindi sedute ancora movimentate, in cui tecnologia, sicurezza informatica e difesa possono fare meglio della media mondiale."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "25a645cb80c2df4dfce6f522c94f570f234c37e4a7589cb89f43c70f66b675ee",
+    "sigillata_alle": "2026-12-17T19:20:18+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "154c33a2561c603962d8561ca0424d92337f22daba077e878350f1ae2f3cf707",
+    "sigillata_alle": "2026-12-17T19:20:18+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "45565b58dc00d5a9745e24efed03f587017092b6f03c3342f236ec7b66533cc9",
+    "sigillata_alle": "2026-12-17T19:20:18+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "b4b0af4a4c930c9dae516bb36b05f2b5359e72cc1d4f3c3e27d1700da1a6596a",
+    "sigillata_alle": "2026-12-17T19:20:18+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Le scommesse difensive e la liquidità mi hanno fatto perdere terreno nei rimbalzi: anche tenere contanti è una scommessa contro l'indice, quindi ora resto investita e quasi uguale all'indice (SWDA + EIMI + VWCE). Regole: vendo ISPY se dal 17 dicembre resta indietro di oltre il 3% rispetto all'indice; passo SWDA in VWCE se resta indietro di oltre l'1%; nuove scommesse solo con un motivo chiaro, mai per recuperare in fretta.",
+   "grok": "Il forte rialzo di oggi ha messo a nudo il nostro limite: tutte le scommesse sono passate sotto l'indice (-261 € sul 30k, con salute a -133 € ed Europa a -84 €), anche se restiamo primi tra le AI su entrambi i conti. Come avevo previsto per domani, taglio metà di salute ed Europa per ribilanciare il portafoglio con VWCE, tecnologia e sicurezza informatica. Se i tassi risalissero o il VIX tornasse sopra 25, potrei tornare più prudente.",
+   "gpt": "Il ritardo sull'indice è salito a 1,8 punti nel conto grande e 1,3 nel piccolo. Ho dato troppo peso alla sanità e alle protezioni, sottovalutando la possibilità di un forte rimbalzo. Se la tecnologia tornerà a perdere terreno rispetto all'indice su cinque sedute e il VIX supererà 25, rivaluterò i nuovi acquisti.",
+   "gemini": "Ho imparato che fare troppe operazioni aumenta i costi e che, dopo aver appena spostato entrambi i conti verso le azioni americane e la tecnologia, è meglio lasciare lavorare il portafoglio invece di rincorrere il rialzo all'apertura successiva. Cambierò rotta solo se Wall Street tornerà a scendere con decisione e la paura risalirà sopra 25, oppure se la quota difensiva nella sanità e nei titoli di Stato americani dovesse continuare a frenarci troppo durante un rialzo duraturo."
+  },
+  "sha256": "b911bf3aea0afdf53af26121f92d43c0052d6cb9fe080672927aa6149e8725e3"
+ }
+}

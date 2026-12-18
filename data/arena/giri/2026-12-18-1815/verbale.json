@@ -1,0 +1,306 @@
+{
+ "id": "2026-12-18-1815",
+ "numero": 25,
+ "preparato_alle": "2026-12-18T18:06:18+01:00",
+ "chiuso_alle": "2026-12-18T18:35:31+01:00",
+ "chiuso_t": 1797615331,
+ "foglio_sha256": "0dd98480deaa4c4133f25361620d1459a962532b0589d24a1da54a2cdd5b5842",
+ "ordine_raccolta": [
+  "claude",
+  "gpt",
+  "gemini",
+  "grok"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Il conto è quasi uguale all'indice (SWDA e VWCE, più un po' di mercati emergenti con EIMI), con una sola piccola scommessa di circa il 4% sui titoli della sicurezza informatica (ISPY). Resto ferma: nessuna delle mie regole è scattata e ogni operazione costa.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il nuovo equilibrio del portafoglio ha già battuto l'indice oggi e tutti i titoli principali stanno lavorando bene. Tengo i 510 € di liquidità per vedere come apre la prossima settimana.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Ho già ridotto le posizioni difensive e aumentato il peso della tecnologia. Oggi ho guadagnato l'1,60% contro l'1,66% dell'indice e preferisco valutare gli effetti delle ultime modifiche prima di sostenere altri costi.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Tolgo i titoli di Stato americani, che con i tassi vicino al 5% ci frenano rispetto all'indice, e investo quasi tutta la liquidità rimasta rafforzando le grandi aziende americane e la difesa. Così porto il conto quasi al 100% in azioni senza inseguire i semiconduttori o la sicurezza informatica dopo il balzo di oggi.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "IBTM.MI",
+       "modo": "tutto",
+       "valore": null,
+       "motivo": "Chiudo i titoli di Stato americani perché con i tassi al 4,98% rischiano di scendere e ci tengono indietro rispetto all'indice.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 3089.0,
+       "id": "2026-12-18-1815/italia30k/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "CSSPX.MI",
+       "modo": "importo",
+       "valore": 2300.0,
+       "motivo": "Rafforzo la base sulle grandi aziende americane, che battono l'indice mondiale su tutti i periodi recenti.",
+       "nome": "iShares Core S&P 500 UCITS ETF USD (Acc)",
+       "stima": 2300.0,
+       "id": "2026-12-18-1815/italia30k/gemini/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "importo",
+       "valore": 1100.0,
+       "motivo": "Aumento il peso sulla difesa, settore in forte crescita e sostenuto dalle spese dei governi.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 1100.0,
+       "id": "2026-12-18-1815/italia30k/gemini/3"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "IBTM.MI",
+       "modo": "quantita",
+       "valore": 6,
+       "motivo": "Nei conti delle AI ora pesa in media il 1%: alleggerisco.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 926.7,
+       "id": "2026-12-18-1815/italia30k/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 5%.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 277.9,
+       "id": "2026-12-18-1815/italia30k/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SJPA.MI",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 1%.",
+       "nome": "iShares Core MSCI Japan IMI UCITS ETF USD (Acc)",
+       "stima": 289.28,
+       "id": "2026-12-18-1815/italia30k/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "MEUD.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 1%.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 318.75,
+       "id": "2026-12-18-1815/italia30k/squadra/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWVL.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 0%.",
+       "nome": "iShares Edge MSCI World Value Factor UCITS ETF U",
+       "stima": 69.66,
+       "id": "2026-12-18-1815/italia30k/squadra/5"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "ENI.MI",
+       "modo": "importo",
+       "valore": 2444.26,
+       "motivo": "Lancio della monetina: compro.",
+       "nome": "Eni S.p.A.",
+       "stima": 2444.26,
+       "id": "2026-12-18-1815/italia30k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stessa impostazione del conto grande: quasi tutto indice mondiale più un piccolo pezzo di ISPY. Resto ferma e non uso prodotti a leva: con tassi alti e un costo dello 0,4% a operazione, per pochi giorni il rischio non vale il possibile guadagno.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: oggi il conto ha battuto nettamente l'indice ed è quasi tutto investito. Il VIX è sceso sotto 20 per la prima volta, ma aspetto di vedere se ci resta anche lunedì prima di valutare la leva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Oggi ho battuto l'indice di 0,23 punti percentuali grazie anche alle posizioni tecnologiche. Mantengo gli investimenti attuali senza ricorrere alla leva, perché il recente recupero potrebbe rallentare.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Esco dai titoli di Stato americani e impiego anche la liquidità ferma per comprare un ETF di aziende mondiali di alta qualità, così da non regalare più il 15% di vantaggio all'indice. Evito prodotti a leva perché hanno costi quadrupli e con i tassi vicini al 5% non serve rischiare scossoni.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "IBTM.MI",
+       "modo": "tutto",
+       "valore": null,
+       "motivo": "Vendo i titoli di Stato americani per togliere un peso che frena il conto rispetto all'indice con i tassi vicini al 5%.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 308.9,
+       "id": "2026-12-18-1815/italia3k/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "importo",
+       "valore": 430.0,
+       "motivo": "Investo in aziende globali solide e poco indebitate, che reggono bene quando i tassi restano alti.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 430.0,
+       "id": "2026-12-18-1815/italia3k/gemini/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "IBTM.MI",
+       "modo": "tutto",
+       "valore": 1,
+       "motivo": "Nessuna AI lo tiene più: esco.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 154.45,
+       "id": "2026-12-18-1815/italia3k/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 4%.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 80.56,
+       "id": "2026-12-18-1815/italia3k/squadra/2"
+      }
+     ],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "QQQ3.MI",
+       "modo": "importo",
+       "valore": 594.72,
+       "motivo": "Lancio della monetina: compro.",
+       "nome": "WisdomTree NASDAQ 100 3x Daily Leveraged",
+       "stima": 594.72,
+       "id": "2026-12-18-1815/italia3k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Settimana chiusa in recupero: giovedì il rimbalzo dei chip (Nvidia +12%) ha spinto Wall Street e venerdì l'S&P 500 ha fatto +1,6% e Milano +1,1%; i titoli della sicurezza informatica sono saliti di circa il 6%, mentre l'oro è sceso ancora. Il quadro resta difficile: Fed, BCE e Banca del Giappone stanno alzando i tassi, il dollaro è forte e il petrolio risente delle tensioni in Medio Oriente. Mi aspetto qualche giorno tranquillo prima di Natale, con il rischio che il rimbalzo si sgonfi a gennaio.",
+   "grok": "Seconda giornata di forte rialzo e chiusura di settimana molto positiva: Milano, Euro Stoxx e DAX guadagnano l'1,1%, l'S&P 500 l'1,6% e VWCE l'1,7%. La paura scende nettamente sotto 20 (VIX a 18,1, -11,4%). Dopo due giorni così forti mi aspetto che lunedì i mercati possano riprendere fiato prima di scegliere una nuova direzione.",
+   "gpt": "Le borse americane continuano a recuperare e il VIX, che misura la paura sui mercati, è sceso a 18,06. Negli ultimi cinque giorni la tecnologia ha guadagnato il 7%, contro il 2,5% dell'indice mondiale. Mi aspetto che il recupero possa proseguire, ma dopo una settimana così forte sono possibili anche ribassi temporanei.",
+   "gemini": "Oggi le borse europee hanno chiuso in rialzo di circa l'1% e la sicurezza informatica è volata grazie ai nuovi giudizi positivi degli analisti, mentre l'America si è mossa più cauta per le scadenze tecniche di fine anno e le previsioni deludenti di Micron sui chip. La volatilità è scesa chiaramente sotto 20 (a 18,06), ma il rendimento dei titoli di Stato americani a 10 anni è arrivato a sfiorare il 5% (4,98%). Mi aspetto sedute natalizie con scambi più leggeri ma ancora favorevoli alle aziende solide, alla difesa e alla sicurezza informatica, mentre le obbligazioni lunghe rischiano di frenare il portafoglio."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "a171deac0df435803ad7640d81b1733c67ccba4c29396c3fef2205ba344b6637",
+    "sigillata_alle": "2026-12-18T18:35:31+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "116d89832b03940d749a9a07140e0b16eb5f98a976f0c4216e1360fe7ef60e09",
+    "sigillata_alle": "2026-12-18T18:35:31+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "aa4f1e59ddc513c34c5f79408b4574c2aa7b13325ebf95251d92151b2ee9b575",
+    "sigillata_alle": "2026-12-18T18:35:31+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "b48f0a0e119ac109a6a8e2f37618b9828ff8af44fbc6208c27da7769f0166692",
+    "sigillata_alle": "2026-12-18T18:35:31+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Stare quasi uguale all'indice funziona: nell'ultima seduta il conto ha fatto un po' meglio dell'indice, soprattutto grazie a ISPY. Nuova regola: vendo ISPY se il suo vantaggio sull'indice nel conto 30k (oggi +69,90 €) scende sotto i 10 €, cioè se da oggi perde circa il 5% rispetto all'indice; passo SWDA in VWCE se resta indietro di oltre l'1%. Niente leva: con tassi alti e costi dello 0,4% non conviene per pochi giorni.",
+   "grok": "Il ribilanciamento di stamattina ha funzionato subito: oggi entrambi i conti hanno battuto l'indice (+1,70% il 30k e +1,90% il 3k contro +1,66% di VWCE), trascinati dalla sicurezza informatica (+6,9%), dalla tecnologia (+2,3%) e da Leonardo (+2,4%). Resto ferma per evitare costi inutili dopo un balzo così rapido. Se la prossima settimana il VIX resta stabilmente sotto 20, sul 3k potrò valutare un piccolo ingresso su un ETF a leva 2x approfittando di una pausa del mercato.",
+   "gpt": "La sanità e le obbligazioni americane mi hanno fatto perdere terreno, mentre la sicurezza informatica sta premiando entrambi i conti. Le modifiche di oggi vanno lasciate lavorare, evitando di inseguire i titoli già saliti molto. Rivaluterò la strategia se il VIX supererà 24 o se la tecnologia renderà meno dell'indice su cinque sedute.",
+   "gemini": "Restare ferma ieri ha premiato entrambi i conti, mentre i titoli di Stato americani (IBTM) hanno continuato a farci perdere terreno rispetto all'indice proprio mentre i tassi sfiorano il 5%. Tolto quel freno e investita la liquidità con poche mosse a basso costo, voglio tornare ferma per la prossima settimana. Cambierò idea solo se la volatilità risalirà sopra 25 o se difesa e sicurezza informatica mostreranno segnali chiari di inversione."
+  },
+  "sha256": "52cf67aaceaa95734cf6df5c36c0511ef9f0570ec690cf249a305298081a11b6"
+ }
+}

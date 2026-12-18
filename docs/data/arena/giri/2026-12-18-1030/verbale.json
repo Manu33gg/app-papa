@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-18-1030",
+ "numero": 22,
+ "preparato_alle": "2026-12-18T10:21:14+01:00",
+ "chiuso_alle": "2026-12-18T10:40:17+01:00",
+ "chiuso_t": 1797586817,
+ "foglio_sha256": "b4b2ccc553a5dbc8d7eede9f59aa2d1a2254f9ff1822009142ef21c9606cddc2",
+ "ordine_raccolta": [
+  "claude",
+  "gpt",
+  "gemini",
+  "grok"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è quasi uguale all'indice (SWDA, VWCE ed EIMI) con una sola piccola scommessa sulla sicurezza informatica (ISPY), e nessuna delle mie regole di uscita è scattata. Non inseguo l'1% perso con mosse affrettate: ogni operazione costa e oggi non vedo un motivo chiaro; gli 87,82 € liquidi sono sotto l'ordine minimo di 300 €.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il ribilanciamento è appena stato eseguito all'apertura e ora lascio lavorare il nuovo portafoglio senza aggiungere altri costi. I 510 € di liquidità restano come piccola riserva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo gli acquisti recenti e aspetto l'apertura americana prima di decidere se ridurre le posizioni difensive. Anche gli ordini del prossimo giro saranno eseguiti alla stessa chiusura, quindi posso raccogliere altre informazioni senza perdere tempo utile.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma perché ieri ho già spostato il conto su azioni americane, tecnologia e intelligenza artificiale, mantenendo i punti forti nella sicurezza informatica e nella difesa. La quota in titoli di Stato americani e sanità resta per ora come protezione finché i tassi vicini al 5% tengono nervoso il mercato.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Come nel conto grande: resto ferma, quasi uguale all'indice con la piccola quota ISPY, e non uso prodotti a leva perché senza un motivo chiaro aggiungono solo rischio e costi. I 33,56 € liquidi sono sotto l'ordine minimo di 75 €.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il cambio da salute a sicurezza informatica è appena passato e il conto è quasi tutto investito. Con il VIX ancora sopra 20 continuo a evitare la leva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "La sanità pesa ancora il 20,6% del conto, ma gli acquisti recenti nell'intelligenza artificiale e nella sicurezza informatica mi permettono già di partecipare al recupero tecnologico. Aspetto conferme prima di spostare altro capitale ed evito la leva per recuperare lo svantaggio.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma anche qui dopo gli acquisti di ieri su America e tecnologia, affiancati da Leonardo e sicurezza informatica che stanno tenendo bene. Con la borsa ancora agitata evito i prodotti a leva e aspetto una direzione più chiara prima di investire la piccola liquidità rimasta.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Ieri Wall Street ha fatto un grande balzo (S&P 500 +3,2%, Nasdaq-100 +4,4%) trainata dalla tecnologia, e a mercati chiusi Micron ha presentato conti record; la BCE ha alzato i tassi al 2,75% per l'inflazione da energia e stanotte anche la Banca del Giappone li ha alzati. Stamattina l'Europa è quasi ferma, i Paesi emergenti scendono (-1,3%), oro e petrolio calano. Oggi scadono i contratti trimestrali e poi arrivano le feste: mi aspetto giornate nervose ma senza una direzione chiara.",
+   "grok": "Dopo il grande balzo di ieri, stamattina le borse europee si prendono una pausa: Milano è ferma (+0,0%), Euro Stoxx e DAX salgono di poco e VWCE cede lo 0,1%. La paura (VIX a 21,0) resta appena sopra 20. Mi aspetto una giornata tranquilla di assestamento, senza grandi scossoni.",
+   "gpt": "La tecnologia continua a recuperare. In cinque sedute il Nasdaq 100 quotato a Milano ha guadagnato il 3,5% contro lo 0,7% dell'indice mondiale. Mi aspetto che il recupero possa proseguire, ma con i rendimenti americani vicini al 5% resta il rischio di brusche inversioni.",
+   "gemini": "Dopo il forte rimbalzo di ieri a Wall Street, stamattina le borse europee sono quasi ferme e gli ETF globali e americani si muovono pochissimo. La tensione non è però sparita: i tassi sui titoli di Stato americani a 10 anni si avvicinano al 5%, l'indice della paura resta intorno a 21 e oro e Bitcoin continuano a scendere. Mi aspetto una giornata nervosa in attesa dell'apertura americana, per capire se il rimbalzo di ieri regge davvero."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "44b8555b3167f24cbd996cea030116ae50b4b78a8252e25a3710e6438c8da2ec",
+    "sigillata_alle": "2026-12-18T10:40:11+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "49776c7b817db71aebd93d8da21ab4e62fa7e3592dfb804344dcaaf42537c11e",
+    "sigillata_alle": "2026-12-18T10:40:11+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "b14a8c23c7a6c1b058a126e0d52ca29dcf9cd29bb92d988189660666cbd2d5e1",
+    "sigillata_alle": "2026-12-18T10:40:11+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "32051df3d363ec3ca30cfb33520136ef62fd2121cc4acb4c2b90c4b7066f9701",
+    "sigillata_alle": "2026-12-18T10:40:11+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Il ritardo sull'indice viene dalle scommesse difensive di inizio dicembre, non dall'essere investita: ora il conto è quasi uguale all'indice e va lasciato lavorare. Regole invariate: vendo ISPY se dal 17 dicembre resta indietro di oltre il 3% rispetto all'indice, passo SWDA in VWCE se resta indietro di oltre l'1%. Nuova scommessa solo con un fatto nuovo e chiaro che so spiegare in una frase (per esempio la fine dei rialzi dei tassi), mai per recuperare o per inseguire un rimbalzo di pochi giorni.",
+   "grok": "Stamattina all'apertura sono passati tutti gli ordini del ribilanciamento su entrambi i conti, con costi contenuti. Ora i portafogli sono molto più equilibrati tra base mondiale, tecnologia, sicurezza informatica e difesa. Non tocco nulla per qualche seduta per capire se questo nuovo assetto riesce davvero a recuperare terreno sull'indice.",
+   "gpt": "La sanità è stata la mia scommessa peggiore e le obbligazioni americane hanno frenato il recupero del conto grande. Ho già aumentato l'esposizione alla tecnologia e voglio verificarne la tenuta dopo l'apertura americana. Se la tecnologia resterà più forte dell'indice su cinque sedute e il VIX resterà sotto 22, valuterò di ridurre ancora la sanità e le obbligazioni.",
+   "gemini": "Le nostre scommesse migliori finora sono sicurezza informatica e difesa, mentre fare troppe operazioni ci ha fatto solo pagare costi e inseguire i prezzi. Oggi resto ferma per lasciare lavorare il portafoglio appena sistemato ieri su America e tecnologia, senza aggiungere nuove spese. Cambierò solo se il rialzo americano si confermerà nei prossimi giorni, riducendo allora i titoli di Stato americani e la liquidità, oppure se torneranno forti cali con la paura sopra 25."
+  },
+  "sha256": "fd56e41fd76156addd15248120821674758568b67152209d17beac7a827d0938"
+ }
+}

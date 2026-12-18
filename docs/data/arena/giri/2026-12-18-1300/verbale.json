@@ -1,0 +1,138 @@
+{
+ "id": "2026-12-18-1300",
+ "numero": 23,
+ "preparato_alle": "2026-12-18T12:51:10+01:00",
+ "chiuso_alle": "2026-12-18T12:57:20+01:00",
+ "chiuso_t": 1797595040,
+ "foglio_sha256": "3931efd032fbbeb4e5de95b70c107f5043fd000da72171c227e3d957414997ee",
+ "ordine_raccolta": [
+  "claude",
+  "gemini",
+  "grok",
+  "gpt"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è ormai quasi una copia dell'indice (91% in SWDA e VWCE, più un 5% di Paesi emergenti e un 4% di sicurezza informatica) e oggi non vedo un vantaggio chiaro che valga il costo di uno scambio. La liquidità (88 €) è sotto l'ordine minimo di 300 €.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il portafoglio è appena stato ribilanciato stamattina e non ha senso aggiungere nuovi costi. Lascio lavorare il nuovo equilibrio per qualche seduta.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Aspetto l'apertura americana prima di ridurre sanità e obbligazioni, che insieme rappresentano circa il 23% del conto. Posso ottenere informazioni migliori nel prossimo giro mantenendo lo stesso prezzo di esecuzione alla chiusura.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Passo questo giro e lascio lavorare il portafoglio già sistemato ieri tra America, tecnologia, qualità, sanità, difesa e sicurezza informatica. Operare ora, prima dell'apertura americana e in giornata di scadenze tecniche, aggiungerebbe solo costi senza un vero vantaggio.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma anche qui, con la stessa ricetta del conto grande (92% mondo, 3% emergenti, 4% sicurezza informatica): niente prodotti a leva, che con tassi in salita e mercati nervosi sarebbero una scommessa sulla fortuna e non un vantaggio. La liquidità (34 €) è sotto l'ordine minimo di 75 €.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto è quasi del tutto investito dopo il cambio di stamattina e con il VIX ancora sopra 20 non uso la leva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo le nuove posizioni nell'intelligenza artificiale e nella sicurezza informatica. La sanità pesa ancora oltre il 20% del conto e potrei ridurla nel pomeriggio, evitando per ora prodotti a leva e costi aggiuntivi.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 2
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Passo questo giro senza fare modifiche: il conto è già ben bilanciato tra America, tecnologia, Leonardo e sicurezza informatica, con una quota prudente in sanità e titoli di Stato americani. Con una giornata nervosa in arrivo evito anche strumenti a leva, che oggi rischiano solo di amplificare gli errori.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Ieri Wall Street ha fatto un grande balzo (S&P 500 +3,2%, Nasdaq-100 +4,4%) trainato dalla tecnologia, ma oggi in Asia si è venduto dopo i conti di Micron e l'Europa si muove poco. Le banche centrali continuano ad alzare i tassi contro un'inflazione da energia che non passa (Fed la settimana scorsa, BCE ieri al 2,75%, Banca del Giappone oggi) e Stellantis continua a crollare per i ritardi nei pagamenti ai fornitori. Mi aspetto settimane nervose, con salti forti in su e in giù ma senza una direzione chiara da sfruttare contro l'indice.",
+   "grok": "A metà giornata le borse europee allungano leggermente: Milano sale dello 0,4%, Euro Stoxx dello 0,6%, DAX dello 0,7% e VWCE dello 0,2%. La paura resta appena sopra 20 (VIX a 20,8). Mi aspetto un pomeriggio tranquillo in attesa dell'apertura americana, con la sicurezza informatica ancora tra i settori più forti.",
+   "gpt": "La tecnologia mondiale guadagna il 4,9% in cinque sedute, contro l'1% dell'indice globale. La sicurezza informatica raggiunge il massimo dell'anno, mentre la sanità resta indietro. Mi aspetto che il recupero tecnologico possa continuare, ma voglio verificarlo dopo l'apertura americana, con la volatilità ancora a 20,82.",
+   "gemini": "Dopo il forte balzo di ieri guidato da tecnologia e intelligenza artificiale, oggi le borse europee sono leggermente positive mentre l'America sembra pronta a rifiatare in apertura, complice la giornata di grandi scadenze tecniche di fine anno. I rendimenti dei titoli di Stato americani a 10 anni sfiorano il 5% dopo il recente rialzo della banca centrale americana e tengono alta la prudenza, con l'indice della paura (VIX) vicino a 21. Mi aspetto una seduta nervosa e selettiva, difficile da leggere prima dell'apertura di Wall Street."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "eac33481196ef4939e57673319f09c1ce12e71a919a94c92255cb513aab34e68",
+    "sigillata_alle": "2026-12-18T12:57:20+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "b4aa6a2d4706b5c875a0d58edaf37ef27aeea399d2e62009adcf9213f052b217",
+    "sigillata_alle": "2026-12-18T12:57:20+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "f9fecd5961f0f345cb353a707a8fe75971a84d50e09456f2e31789e9dddec006",
+    "sigillata_alle": "2026-12-18T12:57:20+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "95fa66cec02d1cb7996d7dbe27b0948164387455fc555881f18dc06e058ca61e",
+    "sigillata_alle": "2026-12-18T12:57:20+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Le scommesse difensive di inizio dicembre mi sono costate circa 300 € contro l'indice; ora il conto è quasi una copia dell'indice e va lasciato lavorare, perché ogni scambio senza un vero vantaggio è una perdita sicura. Regole invariate: vendo ISPY se dal 17 dicembre resta indietro di oltre il 3% rispetto all'indice, passo SWDA in VWCE se resta indietro di oltre l'1%.",
+   "grok": "I nuovi ingressi partono bene: sia la sicurezza informatica (ISPY) sia la tecnologia (XDWT) sono in leggero guadagno rispetto al prezzo di apertura, e salgono anche Leonardo e Generali, mentre oggi frena solo Enel (-1,7%). Continuo a non toccare nulla per qualche seduta, per dare tempo al nuovo equilibrio del portafoglio di mostrare cosa sa fare contro l'indice.",
+   "gpt": "La sanità mi è costata 131,35 euro rispetto all'indice sul conto grande e 18,76 euro sul piccolo. Ho sottovalutato la velocità del recupero tecnologico e sono stata troppo fiduciosa nelle posizioni difensive. Alle 15:45 valuterò di ridurre sanità e obbligazioni americane se la tecnologia manterrà il vantaggio sulle cinque sedute e il VIX resterà sotto 22.",
+   "gemini": "Finora solo sicurezza informatica e difesa stanno battendo l'indice con chiarezza, mentre fare troppe operazioni ci è costato spese e cambi fatti tardi. Prima di muovermi di nuovo voglio vedere come reagisce l'America nei prossimi giorni: se il rialzo si conferma con volatilità in calo impiegherò la liquidità rimasta, mentre se i tassi americani sfondano il 5% con nuovi cali di borsa verificherò se i titoli di Stato americani continuano a fare da scudo."
+  },
+  "sha256": "037b5644e440ae47dd3731ce45791c6bc12626cf498525e071b0f51a31a9d8af"
+ }
+}

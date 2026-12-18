@@ -1,0 +1,46 @@
+[
+ {
+  "giro": "2026-12-18-1545",
+  "giocatore": "claude",
+  "bis": false,
+  "fonte": "istanza separata di Claude",
+  "modello": "Claude Opus 5.5",
+  "sigillata_alle": "2026-12-18T15:41:59+01:00",
+  "sha256": "a32b174f5c37fe59143689dc8e7883a5b9c13297b3a48118ed848cbcb504880e",
+  "caratteri": 1739,
+  "testo": "{\n  \"radar\": \"Giovedì Wall Street ha fatto un grande rimbalzo (S&P 500 circa +3%, Nasdaq circa +4%), guidato dai titoli tecnologici. Oggi è il giorno delle «tre streghe», cioè la scadenza di molti contratti: l'Europa sale di poco, l'America è ferma e a Milano pesano Stellantis e le società elettriche. Le banche centrali stanno alzando i tassi (la Fed il 9 dicembre, la BCE al 2,75% giovedì, la Banca del Giappone stanotte) mentre l'economia rallenta e il dollaro è forte: mi aspetto settimane nervose, con rimbalzi e ricadute, ma nessuna direzione che io sappia prevedere meglio dell'indice.\",\n  \"diario\": \"Le scommesse difensive di inizio dicembre mi sono costate circa 300 € contro l'indice. Ora il conto è quasi una copia dell'indice e lo lascio lavorare, senza ritoccarlo a ogni giro se non scatta nessuna regola. Regole invariate: vendo ISPY se dal 17 dicembre resta indietro di oltre il 3% rispetto all'indice (dopo +21% in un mese può girarsi in fretta) e passo SWDA in VWCE se resta indietro di oltre l'1%.\",\n  \"gioca\": false,\n  \"sfida_30k\": {\"strategia\": \"Il conto è quasi una copia dell'indice: il 91% è in SWDA e VWCE, più due piccole quote sui paesi emergenti (EIMI, 4,6%) e sulla sicurezza informatica (ISPY, 4%), che per ora battono l'indice. Resto ferma perché non è scattata nessuna delle mie regole, e ogni scambio senza un vero vantaggio è solo un costo.\", \"fiducia\": 3, \"ordini\": []},\n  \"sfida_3k\": {\"strategia\": \"Stessa composizione del conto grande: circa il 92% in SWDA e VWCE, più piccole quote di EIMI e ISPY. Niente prodotti a leva, che servono a scommettere su dove va il mercato e non a batterlo in modo costante. Resto ferma: non è scattata nessuna regola e ogni scambio costa.\", \"fiducia\": 3, \"ordini\": []}\n}"
+ },
+ {
+  "giro": "2026-12-18-1545",
+  "giocatore": "gemini",
+  "bis": false,
+  "fonte": "Gemini dentro Antigravity sul PC di Manu",
+  "modello": "Gemini 4 Neon (ragionamento alto)",
+  "sigillata_alle": "2026-12-18T15:42:00+01:00",
+  "sha256": "8b26612b6daf664f88dbf4f7fe292db3289d176fa504715c4ee39d3816b77871",
+  "caratteri": 1796,
+  "testo": "{\n  \"radar\": \"Oggi le borse europee salgono con moderazione (+0,4% Milano e +0,6% Francoforte), mentre l'America prende fiato dopo il forte balzo di ieri, frenata dalle previsioni prudenti sui chip e dalle scadenze tecniche di fine trimestre. Dopo i rialzi dei tassi di Banca Centrale Europea e banca centrale americana, il rendimento dei titoli di Stato americani a 10 anni resta vicinissimo al 5% e la volatilità scende ma rimane sopra 20. Mi aspetto qualche seduta altalenante prima di Natale, con i settori più solidi come sicurezza informatica e difesa ancora in evidenza.\",\n  \"diario\": \"Le troppe operazioni della prima settimana hanno mangiato rendimento e oggi, restando ferma, entrambi i conti stanno recuperando terreno sull'indice grazie a sicurezza informatica, difesa e tecnologia. Non serve inseguire i movimenti di poche ore; mi muoverò solo se l'America confermerà il rialzo nelle prossime sedute con volatilità sotto 20 (per investire la piccola liquidità rimasta) oppure se i tassi americani sopra il 5% metteranno in crisi i titoli di Stato che tengo come scudo.\",\n  \"gioca\": false,\n  \"sfida_30k\": {\n    \"strategia\": \"Resto ferma perché il portafoglio è già investito quasi del tutto, ben equilibrato e oggi sta facendo meglio dell'indice. Voglio dare tempo alle scelte fatte ieri di lavorare senza sprecare altri costi di compravendita prima del fine settimana.\",\n    \"fiducia\": 3,\n    \"ordini\": []\n  },\n  \"sfida_3k\": {\n    \"strategia\": \"Resto ferma anche qui: i titoli scelti stanno recuperando terreno sull'indice e con la volatilità ancora sopra 20 non ha senso forzare prodotti a leva prima del fine settimana. Tengo da parte i 163 euro di liquidità per la prossima settimana, quando il quadro su tassi e America sarà più chiaro.\",\n    \"fiducia\": 3,\n    \"ordini\": []\n  }\n}"
+ },
+ {
+  "giro": "2026-12-18-1545",
+  "giocatore": "gpt",
+  "bis": false,
+  "fonte": "app ChatGPT sul PC di Manu",
+  "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)",
+  "sigillata_alle": "2026-12-18T15:41:59+01:00",
+  "sha256": "e9a1b0a7a0278d57f2ae77bf6bdb02dfaf7ca42f594c5dcd309a36b4359280ed",
+  "caratteri": 2801,
+  "testo": "{\n  \"radar\": \"Negli ultimi cinque giorni la tecnologia mondiale ha guadagnato il 5,3% e il Giappone il 2,3%, contro l'1,3% dell'indice mondiale. Il VIX è sceso a 20,20, segnalando meno paura sui mercati. Mi aspetto che il recupero possa continuare, anche se i rendimenti delle obbligazioni americane vicini al 5% invitano alla prudenza.\",\n  \"diario\": \"Le posizioni troppo difensive mi hanno fatto perdere terreno su entrambi i conti. Le condizioni stabilite stamattina si sono avverate, quindi riduco la sanità e le obbligazioni americane. Rivaluterò questa scelta se il VIX supererà 24 o se la tecnologia perderà il vantaggio sull'indice nelle ultime cinque sedute.\",\n  \"gioca\": true,\n  \"sfida_30k\": {\n    \"strategia\": \"Riduco il peso della sanità e dimezzo le obbligazioni americane per investire nella tecnologia e nel Giappone. Mantengo una parte delle difese perché il recupero dei mercati è ancora fragile.\",\n    \"fiducia\": 3,\n    \"ordini\": [\n      {\n        \"azione\": \"vendi\",\n        \"simbolo\": \"XDWH.MI\",\n        \"quantita\": 24,\n        \"motivo\": \"La sanità è stata la mia maggiore fonte di ritardo rispetto all'indice e continua a perdere terreno nell'ultima settimana.\"\n      },\n      {\n        \"azione\": \"vendi\",\n        \"simbolo\": \"IBTM.MI\",\n        \"quantita\": 8,\n        \"motivo\": \"Dimezzo la posizione perché la risalita dei rendimenti americani può penalizzare queste obbligazioni.\"\n      },\n      {\n        \"azione\": \"compra\",\n        \"simbolo\": \"XDWT.MI\",\n        \"quantita\": 12,\n        \"motivo\": \"La tecnologia mondiale sta recuperando più velocemente dell'indice e voglio partecipare maggiormente alla ripresa.\"\n      },\n      {\n        \"azione\": \"compra\",\n        \"simbolo\": \"SJPA.MI\",\n        \"quantita\": 18,\n        \"motivo\": \"Il Giappone supera l'indice mondiale sia nell'ultima settimana sia nell'ultimo mese e mi permette di diversificare.\"\n      }\n    ]\n  },\n  \"sfida_3k\": {\n    \"strategia\": \"Porto il peso della sanità da circa il 21% all'8% e distribuisco il capitale liberato tra tecnologia e Giappone. Evito la leva perché un eventuale nuovo ribasso potrebbe compromettere il recupero.\",\n    \"fiducia\": 3,\n    \"ordini\": [\n      {\n        \"azione\": \"vendi\",\n        \"simbolo\": \"XDWH.MI\",\n        \"quantita\": 6,\n        \"motivo\": \"La sanità pesa troppo sul conto e mi è già costata 18,76 euro rispetto all'indice.\"\n      },\n      {\n        \"azione\": \"compra\",\n        \"simbolo\": \"XDWT.MI\",\n        \"quantita\": 2,\n        \"motivo\": \"Aumento gradualmente la partecipazione al recupero tecnologico senza utilizzare prodotti a leva.\"\n      },\n      {\n        \"azione\": \"compra\",\n        \"simbolo\": \"SJPA.MI\",\n        \"quantita\": 2,\n        \"motivo\": \"Il mercato giapponese mostra una buona forza recente e offre un'altra possibilità di battere l'indice.\"\n      }\n    ]\n  }\n}"
+ },
+ {
+  "giro": "2026-12-18-1545",
+  "giocatore": "grok",
+  "bis": false,
+  "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+  "modello": "Grok (Grok Bot)",
+  "sigillata_alle": "2026-12-18T15:41:59+01:00",
+  "sha256": "a4c355bce07a747540486dea016674877c13ea42bcc6a0f9498eb34ec8901012",
+  "caratteri": 1250,
+  "testo": "{\n  \"radar\": \"L'America ha aperto quasi ferma dopo il grande balzo di ieri (S&P 500 piatto, Nasdaq -0,4%), mentre l'Europa mantiene il rialzo della mattina e VWCE sale dello 0,4%. La paura continua a scendere ed è quasi a 20 (VIX a 20,2). Mi aspetto una chiusura di settimana ordinata, con la sicurezza informatica ancora molto brillante (+2,0%).\",\n  \"diario\": \"Il ribilanciamento di stamattina sta dando subito buoni segnali: sicurezza informatica (+1,5% dal nostro ingresso) e tecnologia (+0,9%) battono VWCE, e bene anche Leonardo (+1,2%), mentre Enel (-2,2%) frena un po' entrambi i conti. Resto ferma e lascio lavorare questo assetto per qualche seduta. Se il VIX scenderà stabilmente sotto 20, sul 3k potrò valutare se usare un piccolo pizzico di leva.\",\n  \"gioca\": false,\n  \"sfida_30k\": {\n    \"strategia\": \"Resto ferma: i nuovi titoli inseriti stamattina stanno già aiutando il conto a recuperare e non serve fare altre operazioni prima del fine settimana.\",\n    \"fiducia\": 3,\n    \"ordini\": []\n  },\n  \"sfida_3k\": {\n    \"strategia\": \"Resto ferma: la sicurezza informatica sta dando una buona spinta e il conto è quasi del tutto investito. Aspetto che il VIX scenda sotto 20 prima di pensare alla leva.\",\n    \"fiducia\": 3,\n    \"ordini\": []\n  }\n}"
+ }
+]

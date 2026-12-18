@@ -1,0 +1,260 @@
+{
+ "id": "2026-12-18-1545",
+ "numero": 24,
+ "preparato_alle": "2026-12-18T15:36:11+01:00",
+ "chiuso_alle": "2026-12-18T15:42:00+01:00",
+ "chiuso_t": 1797604920,
+ "foglio_sha256": "c158e412819319fe62bca18f1370cebe9aef7396d256aa2bd0e0612d8dff2d03",
+ "ordine_raccolta": [
+  "claude",
+  "grok",
+  "gpt",
+  "gemini"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Il conto è quasi una copia dell'indice: il 91% è in SWDA e VWCE, più due piccole quote sui paesi emergenti (EIMI, 4,6%) e sulla sicurezza informatica (ISPY, 4%), che per ora battono l'indice. Resto ferma perché non è scattata nessuna delle mie regole, e ogni scambio senza un vero vantaggio è solo un costo.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: i nuovi titoli inseriti stamattina stanno già aiutando il conto a recuperare e non serve fare altre operazioni prima del fine settimana.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Riduco il peso della sanità e dimezzo le obbligazioni americane per investire nella tecnologia e nel Giappone. Mantengo una parte delle difese perché il recupero dei mercati è ancora fragile.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 24,
+       "motivo": "La sanità è stata la mia maggiore fonte di ritardo rispetto all'indice e continua a perdere terreno nell'ultima settimana.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 1459.44,
+       "id": "2026-12-18-1545/italia30k/gpt/1"
+      },
+      {
+       "azione": "vendi",
+       "simbolo": "IBTM.MI",
+       "modo": "quantita",
+       "valore": 8,
+       "motivo": "Dimezzo la posizione perché la risalita dei rendimenti americani può penalizzare queste obbligazioni.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 1232.88,
+       "id": "2026-12-18-1545/italia30k/gpt/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWT.MI",
+       "modo": "quantita",
+       "valore": 12,
+       "motivo": "La tecnologia mondiale sta recuperando più velocemente dell'indice e voglio partecipare maggiormente alla ripresa.",
+       "nome": "Xtrackers MSCI World Information Technology UCIT",
+       "stima": 1417.2,
+       "id": "2026-12-18-1545/italia30k/gpt/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SJPA.MI",
+       "modo": "quantita",
+       "valore": 18,
+       "motivo": "Il Giappone supera l'indice mondiale sia nell'ultima settimana sia nell'ultimo mese e mi permette di diversificare.",
+       "nome": "iShares Core MSCI Japan IMI UCITS ETF USD (Acc)",
+       "stima": 1284.84,
+       "id": "2026-12-18-1545/italia30k/gpt/4"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma perché il portafoglio è già investito quasi del tutto, ben equilibrato e oggi sta facendo meglio dell'indice. Voglio dare tempo alle scelte fatte ieri di lavorare senza sprecare altri costi di compravendita prima del fine settimana.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "IBTM.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Nei conti delle AI ora pesa in media il 4%: alleggerisco.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 308.22,
+       "id": "2026-12-18-1545/italia30k/squadra/1"
+      },
+      {
+       "azione": "vendi",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 6,
+       "motivo": "Nei conti delle AI ora pesa in media il 8%: alleggerisco.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 364.86,
+       "id": "2026-12-18-1545/italia30k/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWT.MI",
+       "modo": "quantita",
+       "valore": 5,
+       "motivo": "Lo tengono 2 AI su 4: nei loro conti pesa in media il 2%.",
+       "nome": "Xtrackers MSCI World Information Technology UCIT",
+       "stima": 590.5,
+       "id": "2026-12-18-1545/italia30k/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SJPA.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nei loro conti pesa in media il 1%.",
+       "nome": "iShares Core MSCI Japan IMI UCITS ETF USD (Acc)",
+       "stima": 71.38,
+       "id": "2026-12-18-1545/italia30k/squadra/4"
+      }
+     ],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stessa composizione del conto grande: circa il 92% in SWDA e VWCE, più piccole quote di EIMI e ISPY. Niente prodotti a leva, che servono a scommettere su dove va il mercato e non a batterlo in modo costante. Resto ferma: non è scattata nessuna regola e ogni scambio costa.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: la sicurezza informatica sta dando una buona spinta e il conto è quasi del tutto investito. Aspetto che il VIX scenda sotto 20 prima di pensare alla leva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Porto il peso della sanità da circa il 21% all'8% e distribuisco il capitale liberato tra tecnologia e Giappone. Evito la leva perché un eventuale nuovo ribasso potrebbe compromettere il recupero.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 6,
+       "motivo": "La sanità pesa troppo sul conto e mi è già costata 18,76 euro rispetto all'indice.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 364.86,
+       "id": "2026-12-18-1545/italia3k/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "XDWT.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Aumento gradualmente la partecipazione al recupero tecnologico senza utilizzare prodotti a leva.",
+       "nome": "Xtrackers MSCI World Information Technology UCIT",
+       "stima": 236.2,
+       "id": "2026-12-18-1545/italia3k/gpt/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SJPA.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Il mercato giapponese mostra una buona forza recente e offre un'altra possibilità di battere l'indice.",
+       "nome": "iShares Core MSCI Japan IMI UCITS ETF USD (Acc)",
+       "stima": 142.76,
+       "id": "2026-12-18-1545/italia3k/gpt/3"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma anche qui: i titoli scelti stanno recuperando terreno sull'indice e con la volatilità ancora sopra 20 non ha senso forzare prodotti a leva prima del fine settimana. Tengo da parte i 163 euro di liquidità per la prossima settimana, quando il quadro su tassi e America sarà più chiaro.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "XDWH.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Nei conti delle AI ora pesa in media il 7%: alleggerisco.",
+       "nome": "Xtrackers MSCI World Health Care UCITS ETF 1C",
+       "stima": 60.81,
+       "id": "2026-12-18-1545/italia3k/squadra/1"
+      }
+     ],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Giovedì Wall Street ha fatto un grande rimbalzo (S&P 500 circa +3%, Nasdaq circa +4%), guidato dai titoli tecnologici. Oggi è il giorno delle «tre streghe», cioè la scadenza di molti contratti: l'Europa sale di poco, l'America è ferma e a Milano pesano Stellantis e le società elettriche. Le banche centrali stanno alzando i tassi (la Fed il 9 dicembre, la BCE al 2,75% giovedì, la Banca del Giappone stanotte) mentre l'economia rallenta e il dollaro è forte: mi aspetto settimane nervose, con rimbalzi e ricadute, ma nessuna direzione che io sappia prevedere meglio dell'indice.",
+   "grok": "L'America ha aperto quasi ferma dopo il grande balzo di ieri (S&P 500 piatto, Nasdaq -0,4%), mentre l'Europa mantiene il rialzo della mattina e VWCE sale dello 0,4%. La paura continua a scendere ed è quasi a 20 (VIX a 20,2). Mi aspetto una chiusura di settimana ordinata, con la sicurezza informatica ancora molto brillante (+2,0%).",
+   "gpt": "Negli ultimi cinque giorni la tecnologia mondiale ha guadagnato il 5,3% e il Giappone il 2,3%, contro l'1,3% dell'indice mondiale. Il VIX è sceso a 20,20, segnalando meno paura sui mercati. Mi aspetto che il recupero possa continuare, anche se i rendimenti delle obbligazioni americane vicini al 5% invitano alla prudenza.",
+   "gemini": "Oggi le borse europee salgono con moderazione (+0,4% Milano e +0,6% Francoforte), mentre l'America prende fiato dopo il forte balzo di ieri, frenata dalle previsioni prudenti sui chip e dalle scadenze tecniche di fine trimestre. Dopo i rialzi dei tassi di Banca Centrale Europea e banca centrale americana, il rendimento dei titoli di Stato americani a 10 anni resta vicinissimo al 5% e la volatilità scende ma rimane sopra 20. Mi aspetto qualche seduta altalenante prima di Natale, con i settori più solidi come sicurezza informatica e difesa ancora in evidenza."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "a32b174f5c37fe59143689dc8e7883a5b9c13297b3a48118ed848cbcb504880e",
+    "sigillata_alle": "2026-12-18T15:41:59+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.5"
+   },
+   "grok": {
+    "sha256": "a4c355bce07a747540486dea016674877c13ea42bcc6a0f9498eb34ec8901012",
+    "sigillata_alle": "2026-12-18T15:41:59+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "e9a1b0a7a0278d57f2ae77bf6bdb02dfaf7ca42f594c5dcd309a36b4359280ed",
+    "sigillata_alle": "2026-12-18T15:41:59+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "8b26612b6daf664f88dbf4f7fe292db3289d176fa504715c4ee39d3816b77871",
+    "sigillata_alle": "2026-12-18T15:42:00+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Le scommesse difensive di inizio dicembre mi sono costate circa 300 € contro l'indice. Ora il conto è quasi una copia dell'indice e lo lascio lavorare, senza ritoccarlo a ogni giro se non scatta nessuna regola. Regole invariate: vendo ISPY se dal 17 dicembre resta indietro di oltre il 3% rispetto all'indice (dopo +21% in un mese può girarsi in fretta) e passo SWDA in VWCE se resta indietro di oltre l'1%.",
+   "grok": "Il ribilanciamento di stamattina sta dando subito buoni segnali: sicurezza informatica (+1,5% dal nostro ingresso) e tecnologia (+0,9%) battono VWCE, e bene anche Leonardo (+1,2%), mentre Enel (-2,2%) frena un po' entrambi i conti. Resto ferma e lascio lavorare questo assetto per qualche seduta. Se il VIX scenderà stabilmente sotto 20, sul 3k potrò valutare se usare un piccolo pizzico di leva.",
+   "gpt": "Le posizioni troppo difensive mi hanno fatto perdere terreno su entrambi i conti. Le condizioni stabilite stamattina si sono avverate, quindi riduco la sanità e le obbligazioni americane. Rivaluterò questa scelta se il VIX supererà 24 o se la tecnologia perderà il vantaggio sull'indice nelle ultime cinque sedute.",
+   "gemini": "Le troppe operazioni della prima settimana hanno mangiato rendimento e oggi, restando ferma, entrambi i conti stanno recuperando terreno sull'indice grazie a sicurezza informatica, difesa e tecnologia. Non serve inseguire i movimenti di poche ore; mi muoverò solo se l'America confermerà il rialzo nelle prossime sedute con volatilità sotto 20 (per investire la piccola liquidità rimasta) oppure se i tassi americani sopra il 5% metteranno in crisi i titoli di Stato che tengo come scudo."
+  },
+  "sha256": "f7f6a9b7c7ae342f6402184d3fafbe33aa0f2a74509ddec9b78332d508c95af7"
+ }
+}

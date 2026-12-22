@@ -4,6 +4,7 @@ import {today,months,rules,idOf} from './pagine.js';
 import {rounds} from './giri.js';
 import {market} from './mercato.js';
 import {account} from './scheda.js';
+import {forecasts} from './previsioni.js';
 import {shareStandings} from './condividi.js';
 import {h} from './ui.js';
 import {source,localURL,fixture,localGet,localSet,remoteURL,previous,fetchData,remember,documentsFor,SPENTO,scelto,previsto} from './sorgente.js';
@@ -90,16 +91,18 @@ function render(){
  for(const a of document.querySelectorAll('.pages a')){const on=a.hash==='#'+route||(a.hash==='#oggi'&&route.startsWith('conto/'));if(on)a.setAttribute('aria-current',route.startsWith('conto/')?'location':'page');else a.removeAttribute('aria-current')}
  if(!league){const t=h('h1',null,'Nessuna sfida disponibile');t.tabIndex=-1;view.append(t);return}
  players=roster(league);
+ $('#sfide').hidden=route==='previsioni';     // le previsioni sono le stesse per tutte e due le sfide
  if(route==='mesi')months(view,league,players);
  else if(route==='giri')rounds(view,league,players,data);
  else if(route==='mercato')market(view,league,players,data);
+ else if(route==='previsioni')forecasts(view,league,players,data);
  else if(route==='regole'){fileLinks(rules(view,league,data));connectForm()}
  else if(route.startsWith('conto/')){
   const p=players.find(p=>idOf(p)===route.slice(6));
   if(p)account(view,league,p,players,data);else{const a=h('a','back','‹ Torna alla classifica');a.href='#oggi';const t=h('h1',null,'Conto non disponibile in questa sfida');t.tabIndex=-1;view.append(a,t)}
  }else today(view,league,players,data,{share});
  const p=route.startsWith('conto/')&&players.find(p=>idOf(p)===route.slice(6));
- document.title='Arena AI · '+({mesi:'Mesi',giri:'Giri',regole:'Regole',mercato:'Mercato'}[route]||(p?p._label:'Oggi'));
+ document.title='Arena AI · '+({mesi:'Mesi',giri:'Giri',regole:'Regole',mercato:'Mercato',previsioni:'Previsioni'}[route]||(p?p._label:'Oggi'));
 }
 function repaint(){
  const y=window.scrollY,focus=document.activeElement;

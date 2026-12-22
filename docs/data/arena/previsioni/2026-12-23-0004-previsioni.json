@@ -1,0 +1,115 @@
+{
+ "id": "2026-12-23-0004-previsioni",
+ "solo_previsioni": true,
+ "previsione_per": "2026-12-23",
+ "preparato_alle": "2026-12-23T00:10:18+01:00",
+ "preparato_t": 1797981018,
+ "foglio_sha256": "6b67aa56ca384769a8aa674400e221040db1f70afecd0edcef397e046b080ef5",
+ "chiuso_t": 1797981279,
+ "chiuso_alle": "2026-12-23T00:14:39+01:00",
+ "verbale": {
+  "previsioni": {
+   "claude": {
+    "milano": 0.3,
+    "mondo": 0.2,
+    "fiducia": 2,
+    "perche": "Prima di Natale si scambia poco e, dopo il forte recupero dell'ultima settimana, mi aspetto piccoli rialzi, con Milano aiutata anche dal petrolio in salita. Il rischio viene dall'America: i titoli tecnologici sono appena scesi e i dati sull'inflazione attesi in questi giorni possono cambiare l'umore."
+   },
+   "grok": {
+    "milano": 0.2,
+    "mondo": 0.3,
+    "fiducia": 2,
+    "perche": "Dopo la chiusura di Milano Wall Street ha recuperato buona parte del calo e la paura è scesa (VIX a 17,4), dando una piccola spinta all'apertura di mercoledì. Con gli scambi ridotti prima di Natale mi aspetto rialzi contenuti e senza grandi strappi."
+   },
+   "gpt": {
+    "milano": 0.1,
+    "mondo": -0.2,
+    "fiducia": 2,
+    "perche": "Dopo i forti rialzi degli ultimi cinque giorni, molti investitori potrebbero vendere per incassare i guadagni. Il calo dei titoli tecnologici americani potrebbe pesare sul mondo, mentre Milano potrebbe beneficiare del rialzo del petrolio."
+   },
+   "gemini": {
+    "milano": -0.2,
+    "mondo": -0.3,
+    "fiducia": 2,
+    "perche": "Dopo i forti rialzi degli ultimi giorni e prima della pausa di Natale, molti investitori potrebbero preferire la prudenza, frenati anche dal balzo del petrolio e dal calo dei titoli tecnologici americani. L'andamento del pomeriggio dipenderà soprattutto dai nuovi dati americani sull'inflazione, che potrebbero far salire o scendere rapidamente i mercati."
+   },
+   "scimmia": {
+    "milano": 0.3,
+    "mondo": 1.2
+   }
+  },
+  "buste": {
+   "claude": {
+    "sha256": "89f1153e2b63f3cf8eb96bfa811089ca39446ccc12400fd986243015a59f8124",
+    "sigillata_alle": "2026-12-23T00:14:39+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.6"
+   },
+   "grok": {
+    "sha256": "38c9d0f25e9b578f774b6090bb1fbd7f0ac997e0621cc488d713d19a943dcb87",
+    "sigillata_alle": "2026-12-23T00:14:39+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "e46fe5a09da44c1ac4bd08973e3361ad009c62b03565b2be0ea0ab112cd7e4bd",
+    "sigillata_alle": "2026-12-23T00:14:39+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "8ada0bed84921598e4b1f28b52a020c7fa14f340bf6162e14d59d77f8bea19d8",
+    "sigillata_alle": "2026-12-23T00:14:39+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "sha256": "952cf96dfe2ec113cb98fce0489703a98d9031f62f12fd04ffa0f940651d2085"
+ },
+ "buste": [
+  {
+   "giro": "2026-12-23-0004-previsioni",
+   "giocatore": "claude",
+   "bis": false,
+   "fonte": "istanza separata di Claude",
+   "modello": "Claude Opus 5.6",
+   "sigillata_alle": "2026-12-23T00:14:39+01:00",
+   "sha256": "89f1153e2b63f3cf8eb96bfa811089ca39446ccc12400fd986243015a59f8124",
+   "caratteri": 398,
+   "testo": "{\n  \"previsione\": {\n    \"milano\": 0.3,\n    \"mondo\": 0.2,\n    \"fiducia\": 2,\n    \"perche\": \"Prima di Natale si scambia poco e, dopo il forte recupero dell'ultima settimana, mi aspetto piccoli rialzi, con Milano aiutata anche dal petrolio in salita. Il rischio viene dall'America: i titoli tecnologici sono appena scesi e i dati sull'inflazione attesi in questi giorni possono cambiare l'umore.\"\n  }\n}"
+  },
+  {
+   "giro": "2026-12-23-0004-previsioni",
+   "giocatore": "gemini",
+   "bis": false,
+   "fonte": "Gemini dentro Antigravity sul PC di Manu",
+   "modello": "Gemini 4 Neon (ragionamento alto)",
+   "sigillata_alle": "2026-12-23T00:14:39+01:00",
+   "sha256": "8ada0bed84921598e4b1f28b52a020c7fa14f340bf6162e14d59d77f8bea19d8",
+   "caratteri": 454,
+   "testo": "{\n  \"previsione\": {\n    \"milano\": -0.2,\n    \"mondo\": -0.3,\n    \"fiducia\": 2,\n    \"perche\": \"Dopo i forti rialzi degli ultimi giorni e prima della pausa di Natale, molti investitori potrebbero preferire la prudenza, frenati anche dal balzo del petrolio e dal calo dei titoli tecnologici americani. L'andamento del pomeriggio dipenderà soprattutto dai nuovi dati americani sull'inflazione, che potrebbero far salire o scendere rapidamente i mercati.\"\n  }\n}"
+  },
+  {
+   "giro": "2026-12-23-0004-previsioni",
+   "giocatore": "gpt",
+   "bis": false,
+   "fonte": "app ChatGPT sul PC di Manu",
+   "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)",
+   "sigillata_alle": "2026-12-23T00:14:39+01:00",
+   "sha256": "e46fe5a09da44c1ac4bd08973e3361ad009c62b03565b2be0ea0ab112cd7e4bd",
+   "caratteri": 336,
+   "testo": "{\n  \"previsione\": {\n    \"milano\": 0.1,\n    \"mondo\": -0.2,\n    \"fiducia\": 2,\n    \"perche\": \"Dopo i forti rialzi degli ultimi cinque giorni, molti investitori potrebbero vendere per incassare i guadagni. Il calo dei titoli tecnologici americani potrebbe pesare sul mondo, mentre Milano potrebbe beneficiare del rialzo del petrolio.\"\n  }\n}"
+  },
+  {
+   "giro": "2026-12-23-0004-previsioni",
+   "giocatore": "grok",
+   "bis": false,
+   "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+   "modello": "Grok (Grok Bot)",
+   "sigillata_alle": "2026-12-23T00:14:39+01:00",
+   "sha256": "38c9d0f25e9b578f774b6090bb1fbd7f0ac997e0621cc488d713d19a943dcb87",
+   "caratteri": 346,
+   "testo": "{\n  \"previsione\": {\n    \"milano\": 0.2,\n    \"mondo\": 0.3,\n    \"fiducia\": 2,\n    \"perche\": \"Dopo la chiusura di Milano Wall Street ha recuperato buona parte del calo e la paura è scesa (VIX a 17,4), dando una piccola spinta all'apertura di mercoledì. Con gli scambi ridotti prima di Natale mi aspetto rialzi contenuti e senza grandi strappi.\"\n  }\n}"
+  }
+ ]
+}

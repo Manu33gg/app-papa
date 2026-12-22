@@ -4,6 +4,7 @@ import {records,date,money,pct,format,num,str,dash,nice} from './dati.js';
 import {h,link,button,panel,empty,facts,ledger,details,change,vsPill,costante,shortHash,shortSymbol,actionTag,trustMeter,signOf,composition,allocBar,allocLegend,CLASSI,tag,areas,divergingBars} from './ui.js';
 import {renderChart} from './grafico.js';
 import {roleLabel} from './pagine.js';
+import {forecastOf} from './previsioni.js';
 
 const swatchOf=p=>{const e=h('span','swatch'+(p._index?' is-index':''));if(!p._index)e.style.background=p._line;return e};
 const kpi=(label,value,help,cls='',wide=false)=>h('div','kpi-card'+(wide?' kpi-wide':''),h('div','kpi-label',label),h('div','kpi-val '+cls,value),help?h('div','kpi-help',help):null);
@@ -189,6 +190,7 @@ export function account(view,l,p,players,data){
  const duo=h('div','duo');for(const x of [compositionPanel(l,p),mind(l,p)])if(x)duo.append(x);if(duo.children.length)view.append(duo);
  if(p._index){const box=panel('Come funziona l’indice');box.append(h('p','story','Con gli stessi soldi degli altri, il giocatore Indice ha comprato solo '+str(l.benchmark?.nome,'l’indice')+' il primo giorno e non lo tocca più: niente scelte, quasi niente costi. È il traguardo da battere.'));view.append(box)}
  const dec=decision(l,p);if(dec)view.append(dec);
+ const prev=forecastOf(p,data);if(prev)view.append(prev);
  if(records(p.ordini_in_attesa).length){const w=panel('Ordini in attesa','Partono '+str(l.prossima_esecuzione,'alla prossima apertura di borsa')+'.');w.append(pendingOrders(p,l.valuta));view.append(w)}
  view.append(positions(l,p,players),movements(l,p,players),extra(l,p));
 }

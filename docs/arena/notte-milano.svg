@@ -1,0 +1,173 @@
+<!-- Lo stadio e Milano di notte: disegno di ChatGPT per la pagina «Previsioni» (23/12/2026). -->
+<svg viewBox="0 0 600 218"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102039"/>
+      <stop offset=".68" stop-color="#203d67"/>
+      <stop offset="1" stop-color="#101a2d"/>
+    </linearGradient>
+
+    <radialGradient id="moon-glow">
+      <stop offset="0" stop-color="#ffe2a0" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="light-glow">
+      <stop offset="0" stop-color="#d5ebff" stop-opacity=".64"/>
+      <stop offset=".32" stop-color="#89bdff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#75a7ed" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3eaff" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#aacdff" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="da-sinistra">
+      <stop offset=".04" stop-color="#000"/>
+      <stop offset=".6" stop-color="#fff"/>
+    </linearGradient>
+
+    <linearGradient id="verso-il-basso" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".66" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+
+    <mask id="sfuma-lato" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="218"><rect width="600" height="218" fill="url(#da-sinistra)"/></mask>
+    <mask id="sfuma-sotto" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="218"><rect width="600" height="218" fill="url(#verso-il-basso)"/></mask>
+
+    <pattern id="lights" width="8" height="7"
+             patternUnits="userSpaceOnUse">
+      <rect x="1.2" y="1" width="5.6" height="4.5" rx="1"
+            fill="#d9edff"/>
+    </pattern>
+
+    <pattern id="crowd" width="23" height="13"
+             patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#8098bd"/>
+      <circle cx="14" cy="4" r="1.2" fill="#f3c874"/>
+      <circle cx="8" cy="9" r="1.2" fill="#6d8bb7"/>
+      <circle cx="21" cy="10" r=".9" fill="#cadbff"/>
+    </pattern>
+
+    <pattern id="windows" width="9" height="9"
+             patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="3" height="3" rx=".5"
+            fill="#f5d399" opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <g mask="url(#sfuma-lato)"><g mask="url(#sfuma-sotto)">
+  <rect width="600" height="218" fill="url(#night)"/>
+
+  <!-- Stelle e luna. -->
+
+  <g fill="#ccdeff">
+    <circle cx="221" cy="23" r="1" opacity=".6"/>
+    <circle cx="259" cy="47" r="1.4" opacity=".8"/>
+    <circle cx="293" cy="17" r=".9"/>
+    <circle cx="331" cy="34" r="1.4" opacity=".6"/>
+    <circle cx="371" cy="15" r="1"/>
+    <circle cx="404" cy="48" r="1.4" opacity=".7"/>
+    <circle cx="428" cy="23" r=".9"/>
+    <circle cx="510" cy="15" r="1.2" opacity=".7"/>
+    <circle cx="541" cy="32" r=".9"/>
+    <circle cx="576" cy="12" r="1.2"/>
+    <circle cx="493" cy="68" r="1"/>
+    <circle cx="344" cy="65" r=".9"/>
+  </g>
+
+  <circle cx="469" cy="46" r="67" fill="url(#moon-glow)"/>
+  <path d="M475 22a21 21 0 1 0 14 34 23 23 0 0 1-14-34Z"
+        fill="#ffda8b"/>
+
+  <path d="m384 35 1.5 4.5L390 41l-4.5 1.5L384 47l-1.5-4.5L378 41l4.5-1.5Z"
+        fill="#e1edff" opacity=".8"/>
+
+  <!-- Profilo della città. -->
+
+  <path d="M106 154V126h36v-14h28v8h24V97h19v30h17v-18h13v-9h9v-8h14v26h12V93h24v13h9v-3h17v-5h10v13h18V86h16v13h15v12h17V94h16V81h15v30h18V99h15v16h20V77h21v39h14V91h20v12h16V84h22v70Z"
+        fill="#182e4d"/>
+
+  <path d="M165 156V117h28v18h17v-12h13v-18h27v10h24v-9h9v-9h18v27h23v-13h26v16h21v-8h17v-17h11v15h13v-7h25v12h27v-19h23v3h21V94h18v17h12v-8h17V85h16v27h26v44Z"
+        fill="#10223d"/>
+
+  <g fill="url(#windows)">
+    <path d="M251 110h20v40h-20zM285 101h15v44h-15zM411 115h20v27h-20zM493 108h14v31h-14zM534 111h28v32h-28z"/>
+  </g>
+
+  <!-- Sagoma stilizzata del Duomo di Milano. -->
+
+  <g transform="translate(314 71)">
+    <path d="M0 74V48l4-8 4 8h4V35l4-9 4 9v5h5V28l4-10 4 10v6h6V21l4-9 4 9v5h5V10l4-10 4 10v16h5v-5l4-9 4 9v13h6v-6l4-10 4 10v12h5v-5l4-9 4 9v13h4l4-8 4 8v26Z"
+          fill="#3c5274" stroke="#597396" stroke-width="1"/>
+    <g stroke="#7990ae" stroke-width="1.2">
+      <path d="M4 41V31m12-5V15m13 4V8m14 5V2m13-3v-12m13 26V2m14 17V8m13 18V15m12 26V31"/>
+    </g>
+    <path d="M56-10v-8m-3 4h6" stroke="#ffd077" stroke-width="1.5"/>
+    <path d="M8 74V54l8-10 8 10v20m4 0V47l8-10 8 10v27m24 0V47l8-10 8 10v27m4 0V54l8-10 8 10v20"
+          fill="#1d3453" stroke="#6b81a2"/>
+    <path d="M46 74V52l10-13 10 13v22" fill="#192d49"/>
+    <circle cx="56" cy="31" r="6" fill="#203859" stroke="#8397b3"/>
+    <path d="M56 25v12m-6-6h12m-10-4 8 8m0-8-8 8"
+          stroke="#d3b67d" stroke-width=".8"/>
+    <path d="M0 63h112M4 47h104" stroke="#b3c5dc" opacity=".22"/>
+  </g>
+
+  <!-- Grattacieli contemporanei. -->
+
+  <g>
+    <path d="M441 146V91q13-8 24-19v74Z" fill="#223c5d"/>
+    <path d="M465 72V49m-3 29V64" stroke="#8ba1bc" stroke-width="1.5"/>
+    <path d="M445 95l16-10m-16 18 16-10m-16 18 16-10m-16 18 16-10m-16 18 16-10"
+          stroke="#7491b2" stroke-width="1.5" opacity=".7"/>
+    <path d="M481 146V87l17-4 6 63Z" fill="#2b4668"/>
+    <path d="M486 90v50m6-51 2 51m4-52 3 52"
+          stroke="#7e98ba" opacity=".6"/>
+  </g>
+
+  <!-- Fasci di luce dei riflettori. -->
+
+  <path d="M216 64h45l142 118H255Z" fill="url(#beam)"/>
+  <path d="M531 52h47L472 186H336Z" fill="url(#beam)"/>
+
+  <!-- Torre sinistra. -->
+
+  <g transform="translate(214 49) rotate(12 25 11)">
+    <path d="M19 20 8 116m22-96 2 96M17 35l14 19-17 20 18 20"
+          stroke="#5d7598" stroke-width="3" fill="none"/>
+    <rect x="-3" y="-3" width="54" height="26" rx="3" fill="#3c547b"/>
+    <rect width="48" height="21" rx="2" fill="url(#lights)"/>
+    <ellipse cx="24" cy="10" rx="60" ry="38" fill="url(#light-glow)"/>
+  </g>
+
+  <!-- Torre destra. -->
+
+  <g transform="translate(526 40) rotate(-13 27 13)">
+    <path d="m19 24-8 104m22-104 9 104M18 35l18 20-21 22 24 22-26 20"
+          stroke="#6781a6" stroke-width="3" fill="none"/>
+    <rect x="-3" y="-3" width="62" height="33" rx="3" fill="#4a648b"/>
+    <rect width="56" height="28" rx="2" fill="url(#lights)"/>
+    <ellipse cx="28" cy="14" rx="70" ry="44" fill="url(#light-glow)"/>
+  </g>
+
+  <!-- Tribuna, pubblico e bordo luminoso dello stadio. -->
+
+  <path d="M70 115Q325 198 600 113V218H70Z" fill="#0c172a"/>
+  <path d="M70 119Q325 202 600 117v39Q325 224 70 148Z"
+        fill="#203453"/>
+  <path d="M70 123Q325 206 600 121v31Q325 222 70 145Z"
+        fill="url(#crowd)" opacity=".8"/>
+  <path d="M70 115Q325 198 600 113" stroke="#8aa7ce"
+        stroke-width="3" fill="none"/>
+  <path d="M70 119Q325 202 600 117" stroke="#dce8f8"
+        stroke-width="1.2" fill="none" opacity=".75"/>
+  <path d="M70 135Q325 215 600 139" stroke="#f3bf5a"
+        stroke-width="1.5" fill="none" opacity=".8"/>
+  <path d="M70 150Q325 229 600 154" stroke="#5e81ae"
+        stroke-width="3" fill="none"/>
+  <path d="M150 177Q360 229 600 174v44H150Z" fill="#143044"/>
+  </g></g>
+</svg>

@@ -1,7 +1,7 @@
-const root=new URL('./',self.location.href),prefix='arena-ai:'+root.pathname+':',version=prefix+'17';
+const root=new URL('./',self.location.href),prefix='arena-ai:'+root.pathname+':',version=prefix+'18';
 const folder=new URL('../data/arena/',root);
 const fonts=['outfit-latin-600-normal','outfit-latin-700-normal','outfit-latin-800-normal','plus-jakarta-sans-latin-400-normal','plus-jakarta-sans-latin-500-normal','plus-jakarta-sans-latin-600-normal','plus-jakarta-sans-latin-700-normal','jetbrains-mono-latin-500-normal','jetbrains-mono-latin-600-normal','jetbrains-mono-latin-700-normal'].map(f=>'../fonts/'+f+'.woff2');
-const shell=['./','index.html','arena.css','arena.js','dati.js','ui.js','grafico.js','pagine.js','giri.js','mercato.js','scheda.js','condividi.js','sorgente.js','documenti-worker.js','../config.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png',...fonts];
+const shell=['./','index.html','arena.css','arena.js','dati.js','ui.js','grafico.js','pagine.js','giri.js','mercato.js','previsioni.js','scheda.js','condividi.js','sorgente.js','documenti-worker.js','../config.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','notte-milano.svg',...fonts];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(version);await c.addAll(shell.map(s=>new Request(new URL(s,root),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==version)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{

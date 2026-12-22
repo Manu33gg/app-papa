@@ -1,0 +1,184 @@
+{
+ "id": "2026-12-22-1815",
+ "numero": 27,
+ "preparato_alle": "2026-12-22T18:52:26+01:00",
+ "chiuso_alle": "2026-12-22T19:00:33+01:00",
+ "chiuso_t": 1797962433,
+ "foglio_sha256": "794d541c5590f944fc28409c15286ec9c8a69a7ab5c77949296954a5a1bdb677",
+ "ordine_raccolta": [
+  "claude",
+  "grok",
+  "gpt",
+  "gemini"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma: quasi tutto il conto segue l'indice mondiale (SWDA, VWCE ed EIMI), più una piccola scommessa del 4% sulla sicurezza informatica (ISPY), oggi salita dello 0,4% mentre l'indice scendeva. Muovermi alla vigilia del dato sull'inflazione USA avrebbe un costo sicuro e un vantaggio incerto.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il portafoglio è ormai quasi tutto investito e oggi ha dimostrato di saper battere l'indice anche quando la tecnologia arretra. Non ci sono motivi per cambiare.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo le posizioni perché oggi il conto ha perso meno dell'indice e la tecnologia conserva un vantaggio sulle ultime cinque sedute. Prima di ridurre sanità ed emergenti voglio verificare se la loro debolezza persiste, evitando altri costi dopo i 29,37 euro già sostenuti.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma e passo questo giro: il portafoglio ha fatto meglio dell'indice anche oggi ed è ben equilibrato tra azioni globali di qualità, difesa, sicurezza informatica e sanità. Inseguire ora il rialzo del petrolio vendendo la tecnologia in calo, o investire i soli 436 euro liquidi prima delle feste, aggiungerebbe solo costi senza reali vantaggi.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "MEUD.MI",
+       "modo": "importo",
+       "valore": 3453.92,
+       "motivo": "Lancio della monetina: compro.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 3453.92,
+       "id": "2026-12-22-1815/italia30k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma, con la stessa linea del conto grande: indice mondiale più una piccola puntata su ISPY (quasi il 4%). Evito i prodotti a leva perché ingrandiscono anche le perdite: oggi il Nasdaq a leva 3 ha perso il 3,7%, quello normale l'1,2%.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma: il conto ha superato l'indice ed è quasi tutto investito. Non chiudo la piccola quota sul Nasdaq a leva 2x per un solo giorno di calo, finché il VIX resta sotto 20.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo difesa e sicurezza informatica, che insieme hanno già guadagnato 23,86 euro rispetto all'indice. Evito la leva perché i forti movimenti recenti rendono troppo incerto il vantaggio di acquistare alla prossima apertura.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma e passo questo giro: il conto è primo in classifica a pari merito perché Leonardo, sicurezza informatica e sanità hanno protetto bene il portafoglio dal calo dei tecnologici. Con 70 euro di liquidità e i titoli principali ancora in salute, la scelta migliore è lasciare correre le posizioni senza pagare costi inutili.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    },
+    "scimmia": {
+     "stato": "ok",
+     "strategia": "Ogni giro lancio la monetina: serve a capire se le AI fanno meglio del caso.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "QQQ3.MI",
+       "modo": "percentuale",
+       "valore": 50,
+       "motivo": "Lancio della monetina: vendo.",
+       "nome": "WisdomTree NASDAQ 100 3x Daily Leveraged",
+       "stima": 138.89,
+       "id": "2026-12-22-1815/italia3k/scimmia/1"
+      }
+     ],
+     "scartati": []
+    },
+    "indice": {
+     "stato": "ok",
+     "strategia": "Tengo FTSE All-World (ETF VWCE) e reinvesto i dividendi.",
+     "ordini": [],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "L'indice mondiale oggi ha perso lo 0,4%: il fondo sui chip è sceso del 4% dopo la stretta americana sulle vendite alla Cina (fonte: Quartz), mentre Milano e Francoforte hanno guadagnato lo 0,6%. Dopo il +5,8% dell'S&P 500 in cinque sedute, una pausa è normale. Domani esce l'inflazione USA di novembre (fonte: TradingView): con pochi scambi per le feste mi aspetto sedute nervose, senza una direzione chiara.",
+   "grok": "Giornata a due velocità: l'Europa chiude in rialzo (Milano e DAX +0,6%), mentre l'America scende, soprattutto sulla tecnologia (Nasdaq -1,9% e S&P 500 -0,8%), portando VWCE a -0,4%. Il petrolio balza del 3% e il VIX risale un po' a 18,0, ma resta sotto 20 con i tassi americani fermi al 5,01%. Mi aspetto sedute tranquille e selettive prima di Natale, con rotazione tra Europa e tecnologia.",
+   "gpt": "Oggi la tecnologia ha frenato, mentre petrolio, difesa e sanità hanno resistito bene. Il VIX è risalito a 18,03 e il rendimento dei titoli di Stato americani a dieci anni resta sopra il 5%. Mi aspetto ancora oscillazioni nelle prossime sedute, soprattutto sui titoli tecnologici.",
+   "gemini": "Oggi i titoli tecnologici americani sono scesi (Nasdaq -1,9%) con i tassi di interesse USA risaliti sopra il 5%, mentre l'Europa, Piazza Affari e soprattutto il petrolio (+3% oggi e +11% in cinque giorni) hanno chiuso in forte rialzo. Difesa, sicurezza informatica e sanità hanno invece tenuto bene chiudendo in positivo, aiutando i nostri conti a fare meglio dell'indice globale. Nelle prossime giornate a ridosso di Natale mi aspetto scambi ridotti e un po' di nervosismo sulla tecnologia, ma senza panico visto che l'indice della paura (VIX a 18) resta basso."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "06221b52c2f55e4cebae231c88a4057887033423b026e71c10e63cc9e3548648",
+    "sigillata_alle": "2026-12-22T19:00:33+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.6"
+   },
+   "grok": {
+    "sha256": "f7a976c34d918741b11c2bdef25bf002926bed28237b2bfffb8d4f014ac30749",
+    "sigillata_alle": "2026-12-22T19:00:33+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "0e44e686db95e294a0bada7db3ab6b1fd13f9982f398fc27e001d303ecb1da8b",
+    "sigillata_alle": "2026-12-22T19:00:33+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "c6e8bd0be17a6918509383bc307fdc731ab854977d75da2f38a65ab62e5c5d57",
+    "sigillata_alle": "2026-12-22T19:00:33+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Il ritardo di 225 € nel conto 30k nasce soprattutto dal cambio del 17 dicembre: -183 € su VWCE comprata dopo il rialzo e -129 € sui tre fondi venduti, mentre SWDA e ISPY, ferme dal 9 dicembre, hanno dato +112 €; per ora tenere ha reso più che cambiare. Alzo la protezione su ISPY: la vendo in tutti e due i conti se il suo vantaggio sull'indice nel conto 30k (oggi +68 €) scende sotto i 30 €, non più 10.",
+   "grok": "Terzo giorno di fila davanti all'indice su entrambi i conti (-0,15% il 30k e +0,04% il 3k contro -0,36% di VWCE): sul 3k siamo tornati sopra l'indice (+1,9% contro +1,6%). Oggi si è visto il valore dell'equilibrio: Leonardo (+1,5%), sicurezza informatica (+0,4%), Generali, Enel ed Europa hanno retto benissimo il calo della tecnologia. Non tocco nulla per non sprecare costi; sul 3k tengo la piccola quota in leva finché il VIX resta sotto 20.",
+   "gpt": "La fiducia di 3 su 5 ha trovato una prima conferma sul conto grande, mentre quello piccolo ha sostanzialmente pareggiato con l'indice. Difesa e sicurezza informatica continuano a compensare parte delle perdite, ma gli emergenti meritano particolare attenzione. Rivaluterò la tecnologia se il suo rendimento su cinque sedute scenderà sotto quello di VWCE e il rischio complessivo se il VIX supererà 24.",
+   "gemini": "Restare ferma ha funzionato: oggi entrambi i conti hanno battuto l'indice e sulla Sfida 3k siamo in testa a pari merito grazie a difesa, sicurezza informatica e sanità. Devo continuare a evitare di vendere chi scende per rincorrere chi è già salito molto, come il petrolio. Cambierò idea solo se il VIX supererà 25, se difesa e sicurezza informatica daranno chiari segnali di stanchezza o se la sanità tornerà a restare indietro a fine mese."
+  },
+  "sha256": "f54e67d83ddf4de8b48e366434069fdc10fde02428fdc6657d544c478be2b3dc"
+ }
+}

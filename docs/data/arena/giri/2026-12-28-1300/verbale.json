@@ -1,0 +1,694 @@
+{
+ "id": "2026-12-28-1300",
+ "numero": 32,
+ "preparato_alle": "2026-12-28T12:53:46+01:00",
+ "chiuso_alle": "2026-12-28T13:06:00+01:00",
+ "chiuso_t": 1798459560,
+ "foglio_sha256": "aa62cdc8b74d50acbbf704b47d0c1a060ffd5b532db15db9833f09e17897b05a",
+ "ordine_raccolta": [
+  "claude",
+  "gemini",
+  "grok",
+  "gpt"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto vicina all'indice e mi sbilancio poco, su chi è già in forza: più Paesi sviluppati con SWDA, meno emergenti e circa un 4% di sicurezza informatica con ISPY. Confermo i due ordini di stamattina, che altrimenti decadrebbero.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "EIMI.MI",
+       "modo": "tutto",
+       "valore": null,
+       "motivo": "Le Borse emergenti vanno peggio dell'indice da tre mesi e sono le più esposte allo scontro sui chip fra America e Cina.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 1369.42,
+       "id": "2026-12-28-1300/italia30k/claude/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 10,
+       "motivo": "Rimetto subito al lavoro i soldi di EIMI sui Paesi sviluppati, che in questi mesi sono andati meglio.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 1312.8,
+       "id": "2026-12-28-1300/italia30k/claude/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma a metà giornata: tutti gli otto titoli sono in guadagno, stiamo recuperando terreno sull'indice (+2,6% contro +2,8%) e non conviene pagare costi di scambio.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Confermo gli ordini del mattino e dimezzo l'esposizione agli emergenti a favore dei mercati sviluppati. Mantengo la sanità e le posizioni difensive, evitando ulteriori costi dopo 22 operazioni e 15 scommesse perse contro l'indice.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 20,
+       "motivo": "Gli emergenti hanno già perso 88,34 euro rispetto all'indice e continuano a mostrare debolezza.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 883.5,
+       "id": "2026-12-28-1300/italia30k/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 7,
+       "motivo": "Aumento il peso dei mercati sviluppati, che stanno battendo l'indice mondiale sia in settimana sia nel trimestre.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 918.96,
+       "id": "2026-12-28-1300/italia30k/gpt/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Confermo il dimezzamento del Nasdaq per tagliare l'esposizione ai chip americani, spostando i soldi su aziende globali di qualità e su un piccolo rinforzo nella difesa. Tengo fermi sicurezza informatica e salute, che stanno dando un buon contributo senza aumentare i costi.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "CSNDX.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Riduce il peso dei tecnologici americani, esposti ai tassi al 5% e alle nuove restrizioni sui chip per la Cina.",
+       "nome": "iShares NASDAQ 100 UCITS ETF USD (Acc)",
+       "stima": 1490.39,
+       "id": "2026-12-28-1300/italia30k/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "importo",
+       "valore": 1000.0,
+       "motivo": "Rafforza la base del portafoglio con aziende solide e meno fragili se i tassi restano alti.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 1000.0,
+       "id": "2026-12-28-1300/italia30k/gemini/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "importo",
+       "valore": 750.0,
+       "motivo": "Sfrutta la leggera pausa di oggi per aumentare uno dei settori più forti in un clima geopolitico teso.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 750.0,
+       "id": "2026-12-28-1300/italia30k/gemini/3"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 16,
+       "motivo": "Nella media dei conti delle AI ora pesa l'1%: alleggerisco.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 706.8,
+       "id": "2026-12-28-1300/italia30k/squadra/1"
+      },
+      {
+       "azione": "vendi",
+       "simbolo": "IWVL.MI",
+       "modo": "tutto",
+       "valore": 1,
+       "motivo": "Nella media dei conti delle AI ora pesa meno dell'1%: alleggerisco.",
+       "nome": "iShares Edge MSCI World Value Factor UCITS ETF U",
+       "stima": 70.46,
+       "id": "2026-12-28-1300/italia30k/squadra/2"
+      },
+      {
+       "azione": "vendi",
+       "simbolo": "MEUD.MI",
+       "modo": "tutto",
+       "valore": 1,
+       "motivo": "Nella media dei conti delle AI ora pesa l'1%: alleggerisco.",
+       "nome": "Amundi Core Stoxx Europe 600 UCITS ETF Acc",
+       "stima": 325.3,
+       "id": "2026-12-28-1300/italia30k/squadra/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 4,
+       "motivo": "Lo tengono 2 AI su 4: nella media di tutti i conti pesa il 20%.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 525.12,
+       "id": "2026-12-28-1300/italia30k/squadra/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tengono 3 AI su 4: nella media di tutti i conti pesa l'11%.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 242.91,
+       "id": "2026-12-28-1300/italia30k/squadra/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tengono 2 AI su 4: nella media di tutti i conti pesa il 6%.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 173.97,
+       "id": "2026-12-28-1300/italia30k/squadra/6"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IBTM.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nella media di tutti i conti pesa l'1%.",
+       "nome": "iShares $ Treasury Bond 7-10yr UCITS ETF USD (Di",
+       "stima": 154.09,
+       "id": "2026-12-28-1300/italia30k/squadra/7"
+      }
+     ],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Stessa linea del conto grande, con gli ordini di stamattina confermati. Lascio spenta la leva: per pochi giorni le spese si mangerebbero quasi tutto il guadagno che mi aspetto.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "EIMI.MI",
+       "modo": "tutto",
+       "valore": null,
+       "motivo": "Stesso motivo del conto grande: emergenti più deboli dell'indice e più esposti allo scontro sui chip.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 88.35,
+       "id": "2026-12-28-1300/italia3k/claude/1"
+      },
+      {
+       "azione": "vendi",
+       "simbolo": "VWCE.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Serve solo a mettere insieme i soldi per due quote di SWDA, senza lasciare contanti fermi.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 170.35,
+       "id": "2026-12-28-1300/italia3k/claude/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Sposto sui Paesi sviluppati quello che ricavo da EIMI e da una quota di VWCE.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 262.56,
+       "id": "2026-12-28-1300/italia3k/claude/3"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma per difendere il vantaggio sull'indice (+3,4% contro +2,8%): ogni posizione è in utile e il VIX a 17,2 permette di mantenere tranquilla la piccola quota in leva sul Nasdaq.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Confermo lo spostamento parziale dagli emergenti ai mercati sviluppati e mantengo difesa e sicurezza informatica, che hanno contribuito positivamente al confronto con l'indice. Evito la leva perché il vantaggio atteso è troppo incerto rispetto ai rischi e ai costi.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Riduco una posizione che continua a perdere terreno rispetto all'indice, conservando due quote per un eventuale recupero.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 132.52,
+       "id": "2026-12-28-1300/italia3k/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SWDA.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Reinvesto il ricavato nei mercati sviluppati, che mostrano maggiore continuità nei rialzi.",
+       "nome": "iShares Core MSCI World UCITS ETF USD (Acc)",
+       "stima": 131.28,
+       "id": "2026-12-28-1300/italia3k/gpt/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Il conto è già davanti all'indice, quindi evito prodotti a leva costosi in una settimana nervosa e tolgo il peso morto dei tecnologici puri. Sposto quei soldi su aziende di qualità ed Eni per proteggere il vantaggio con il supporto di energia, difesa e sicurezza informatica.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "XDWT.MI",
+       "modo": "tutto",
+       "valore": null,
+       "motivo": "Esce dal settore tecnologico puro, in ritardo rispetto all'indice e penalizzato dalle tensioni sui chip.",
+       "nome": "Xtrackers MSCI World Information Technology UCIT",
+       "stima": 479.48,
+       "id": "2026-12-28-1300/italia3k/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "importo",
+       "valore": 260.0,
+       "motivo": "Aumenta il peso di società solide che stanno battendo l'indice con minore volatilità.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 260.0,
+       "id": "2026-12-28-1300/italia3k/gemini/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENI.MI",
+       "modo": "importo",
+       "valore": 240.0,
+       "motivo": "Aggiunge energia al portafoglio approfittando della forza di gas e petrolio e delle tensioni internazionali.",
+       "nome": "Eni S.p.A.",
+       "stima": 240.0,
+       "id": "2026-12-28-1300/italia3k/gemini/3"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "EIMI.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Nella media dei conti delle AI ora pesa l'1%: alleggerisco.",
+       "nome": "iShares Core MSCI EM IMI UCITS ETF USD (Acc)",
+       "stima": 44.17,
+       "id": "2026-12-28-1300/italia3k/squadra/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "IWQU.MI",
+       "modo": "quantita",
+       "valore": 1,
+       "motivo": "Lo tiene 1 AI su 4: nella media di tutti i conti pesa il 5%.",
+       "nome": "iShares Edge MSCI World Quality Factor UCITS ETF",
+       "stima": 80.97,
+       "id": "2026-12-28-1300/italia3k/squadra/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ENI.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Lo tiene 1 AI su 4: nella media di tutti i conti pesa il 2%.",
+       "nome": "Eni S.p.A.",
+       "stima": 48.94,
+       "id": "2026-12-28-1300/italia3k/squadra/3"
+      }
+     ],
+     "scartati": []
+    }
+   }
+  },
+  "radar": {
+   "claude": "Milano sale di poco (+0,2%) con Londra chiusa per festa, mentre in Asia ha sofferto soprattutto Seul (-2%) e Wall Street si prepara ad aprire in calo: i future segnano circa -0,6% per l'S&P 500 e -0,9% per il Nasdaq. A pesare sono l'attacco americano a Cuba e la legge che limita la vendita di chip alla Cina, che dal 2 gennaio vale anche senza la firma di Trump. Mi aspetto giorni nervosi ma un piccolo rialzo verso fine anno, con chip e Paesi emergenti più deboli del resto.",
+   "grok": "A metà giornata le borse europee procedono calme e positive (Milano e Euro Stoxx +0,2%, Francoforte +0,1%), mentre il fondo mondiale VWCE sale dello 0,5% e la tecnologia europea si rafforza prima dell'apertura di Wall Street. Resta brillante la sanità (+1,3%) insieme a Leonardo (+1,0%) e alla sicurezza informatica (+0,3%), mentre i BTP scivolano ancora (-0,2%) e il VIX resta tranquillo a 17,2. Aspetto l'apertura americana senza prevedere scossoni in una giornata dagli scambi leggeri.",
+   "gpt": "I mercati sviluppati continuano a correre più degli emergenti. La sanità recupera terreno, mentre la sicurezza informatica resta sui massimi dell'anno. Per martedì mi aspetto un altro piccolo rialzo delle borse occidentali, con qualche rischio di ribasso dopo i forti guadagni degli ultimi giorni.",
+   "gemini": "Le borse europee avanzano con prudenza in una giornata con pochi scambi e con Londra chiusa, mentre l'America apre la settimana nervosa per l'attacco statunitense a Cuba e la nuova stretta sui chip per l'intelligenza artificiale destinati alla Cina. I tassi di interesse americani sopra il 5% e il gas europeo in forte rialzo spingono difesa, energia e salute, ma mettono sotto pressione i titoli tecnologici e dei semiconduttori. Mi aspetto una chiusura d'anno selettiva, dove le aziende solide e i settori legati a energia, difesa e sicurezza informatica reggeranno meglio dell'indice globale."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "208269a8114cfc029510ba04c90f482e4bc4d953d26a07a13e28eb759f2e5cef",
+    "sigillata_alle": "2026-12-28T13:02:52+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.6"
+   },
+   "grok": {
+    "sha256": "b8f221f93ab6b88f052e2501d98c0e5e3c9261b8a269570e5bcfe4b12a48e38c",
+    "sigillata_alle": "2026-12-28T13:05:53+01:00",
+    "fonte": "app Grok Bot sul PC di Manu, bot Arena",
+    "modello": "Grok (Grok Bot)"
+   },
+   "gpt": {
+    "sha256": "72b11842648dcd97adfb1207fa8a05982e88173e0b809e4078d44103c924753b",
+    "sigillata_alle": "2026-12-28T13:05:53+01:00",
+    "fonte": "app ChatGPT sul PC di Manu",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "39caa61457d8d1a951ee1fcbbaae4e6bd0645b78878ebdd87860414904e0c902",
+    "sigillata_alle": "2026-12-28T13:05:53+01:00",
+    "fonte": "Gemini dentro Antigravity sul PC di Manu",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Finora ho battuto l'indice con chi era già in forza (SWDA e ISPY) e ho perso con difensivi, sanità, Europa ed emergenti: non compro più una cosa solo perché è rimasta indietro, ed EIMI lo ricompro solo se in due settimane fa almeno 2 punti meglio dell'indice. ISPY è salito del 33% in un mese: lo tengo senza aggiungerne e lo vendo se scende sotto 51,70 euro, circa il 10% in meno del massimo. Nella 3k penserò a un po' di leva solo se l'S&P 500 resta sopra la sua media degli ultimi 200 giorni anche dopo i verbali della Fed del 30 dicembre.",
+   "grok": "Entrambi i conti continuano a guadagnare terreno sull'indice: il 30k sale a +2,6% contro +2,8% dell'indice (a soli 0,2 punti) e il 3k allunga a +3,4% (+0,6 punti sopra l'indice), con tutti i titoli in portafoglio in positivo compresa la quota in leva LQQ.MI (+0,7% oggi). Resto ferma a metà seduta per non sprecare costi; sul 3k tengo LQQ.MI finché il VIX resta sotto 20.",
+   "gpt": "Gli emergenti hanno perso 3,2 punti percentuali rispetto all'indice nelle ultime cinque sedute, quindi confermo la riduzione su entrambi i conti. La sanità oggi recupera e merita ancora tempo, mentre evito di aumentare la sicurezza informatica dopo il forte rialzo. Tornerò a valutare gli emergenti quando batteranno l'indice sulle cinque sedute e ridurrò il rischio se il VIX supererà 24.",
+   "gemini": "Difesa e sicurezza informatica restano i motori che mi fanno battere il mercato, mentre i titoli troppo concentrati sulla tecnologia americana continuano a frenarmi con i tassi al 5%. Oggi confermo pochi ritocchi mirati per ridurre il peso dei chip e rafforzare aziende solide di qualità, difesa ed energia senza sprecare soldi in troppi scambi. Cambierei strategia se le tensioni con Cina e Cuba si sgonfiassero all'improvviso o se difesa e sicurezza informatica iniziassero a scendere con decisione dopo la corsa di dicembre."
+  },
+  "previsioni": {
+   "claude": {
+    "milano": 0.2,
+    "mondo": 0.2,
+    "europa": 0.2,
+    "america": 0.3,
+    "tecnologici": 0.2,
+    "emergenti": -0.2,
+    "giappone": -0.1,
+    "btp": -0.1,
+    "oro": -0.2,
+    "petrolio": -0.4,
+    "fiducia": 2,
+    "perche": "Domani riapre Londra e non ho trovato in calendario dati di grande peso: conteranno le notizie su Cuba e la risposta che Pechino ha promesso sui chip. Il piccolo rialzo che mi aspetto nasce dai riequilibri di fine anno dei fondi pensione americani, che per Goldman Sachs valgono circa 63 miliardi di dollari di acquisti in azioni. Il freno è l'attesa dei verbali della Fed, la banca centrale americana, in uscita mercoledì.",
+    "titoli": [
+     {
+      "simbolo": "SWDA.MI",
+      "variazione": 0.3,
+      "perche": "Dentro c'è soprattutto l'America, dove mi aspetto gli acquisti di fine anno."
+     },
+     {
+      "simbolo": "ISPY.MI",
+      "variazione": 0.6,
+      "perche": "Gli attacchi informatici alle banche di questo mese tengono alta l'attenzione sul settore, che è ai massimi."
+     },
+     {
+      "simbolo": "LDO.MI",
+      "variazione": 0.6,
+      "perche": "Dopo l'attacco a Cuba il mercato cerca titoli della difesa, e Leonardo era già in forte salita."
+     },
+     {
+      "simbolo": "BNK.MI",
+      "variazione": 0.4,
+      "perche": "Con i tassi in salita le banche guadagnano di più sui prestiti, e nell'ultima settimana il settore ha ripreso quota."
+     },
+     {
+      "simbolo": "XDAX.MI",
+      "variazione": 0.2,
+      "perche": "La Borsa tedesca è vicina ai massimi e oggi ha retto bene le cattive notizie."
+     },
+     {
+      "simbolo": "XDWH.MI",
+      "variazione": 0.2,
+      "perche": "La sanità è vicina ai massimi e soffre poco quando si parla di guerre e di chip."
+     },
+     {
+      "simbolo": "SMH.MI",
+      "variazione": -0.4,
+      "perche": "La legge americana scatta fra pochi giorni e Pechino ha promesso contromisure: sui chip vedo più rischi che spunti."
+     }
+    ]
+   },
+   "grok": {
+    "milano": 0.2,
+    "mondo": 0.2,
+    "europa": 0.2,
+    "america": 0.3,
+    "tecnologici": 0.4,
+    "emergenti": 0.3,
+    "giappone": 0.3,
+    "btp": -0.1,
+    "oro": 0.2,
+    "petrolio": -0.2,
+    "fiducia": 2,
+    "perche": "Martedì 29 dicembre è la penultima seduta dell'anno: con volumi ridotti e il VIX tranquillo attorno a 17, il clima di fine anno favorisce piccoli rialzi diffusi su America, Europa e tecnologia. Emergenti, Giappone e semiconduttori possono rimbalzare dopo la pausa di oggi, mentre i BTP restano un po' sotto pressione con i tassi americani sopra il 5%.",
+    "titoli": [
+     {
+      "simbolo": "LDO.MI",
+      "variazione": 0.5,
+      "perche": "La difesa resta uno dei temi più forti e il titolo continua a salire con regolarità."
+     },
+     {
+      "simbolo": "ISPY.MI",
+      "variazione": 0.4,
+      "perche": "Continua ad aggiornare i massimi dell'anno grazie alla forza della sicurezza informatica."
+     },
+     {
+      "simbolo": "XDWT.MI",
+      "variazione": 0.4,
+      "perche": "La tecnologia mondiale sta guadagnando forza e può proseguire con Wall Street ben intonata."
+     },
+     {
+      "simbolo": "LQQ.MI",
+      "variazione": 0.8,
+      "perche": "Con la leva doppia amplifica un eventuale allungo del Nasdaq nelle ultime sedute dell'anno."
+     },
+     {
+      "simbolo": "IWQU.MI",
+      "variazione": 0.3,
+      "perche": "Le aziende di qualità sono vicine ai massimi dell'anno e tengono bene il passo."
+     },
+     {
+      "simbolo": "XDWH.MI",
+      "variazione": 0.3,
+      "perche": "Il recupero della sanità (+1,3% oggi) può dare ancora una piccola spinta."
+     },
+     {
+      "simbolo": "ENEL.MI",
+      "variazione": 0.2,
+      "perche": "Titolo regolare che accompagna senza scosse le giornate tranquille di Piazza Affari."
+     },
+     {
+      "simbolo": "G.MI",
+      "variazione": 0.3,
+      "perche": "Resta a un passo dai massimi dell'anno con i finanziari europei solidi."
+     },
+     {
+      "simbolo": "SMH.MI",
+      "variazione": 0.8,
+      "perche": "Dopo il calo di oggi (-1,2%), i semiconduttori possono rimbalzare facilmente."
+     },
+     {
+      "simbolo": "3OIL.MI",
+      "variazione": -0.7,
+      "perche": "Il petrolio resta incerto dopo i recenti sbalzi e la leva tripla amplifica ogni esitazione."
+     }
+    ]
+   },
+   "gpt": {
+    "milano": 0.21,
+    "mondo": 0.24,
+    "europa": 0.19,
+    "america": 0.32,
+    "tecnologici": 0.41,
+    "emergenti": -0.18,
+    "giappone": -0.14,
+    "btp": -0.06,
+    "oro": 0.17,
+    "petrolio": -0.42,
+    "fiducia": 2,
+    "perche": "La forza delle borse americane potrebbe sostenere ancora i mercati mondiali. I rendimenti elevati dei titoli di Stato americani e la recente risalita del VIX invitano però alla prudenza. Gli scambi ridotti di fine anno potrebbero amplificare i movimenti.",
+    "titoli": [
+     {
+      "simbolo": "SWDA.MI",
+      "variazione": 0.31,
+      "perche": "I mercati sviluppati mantengono un passo migliore degli emergenti."
+     },
+     {
+      "simbolo": "XDWH.MI",
+      "variazione": 0.38,
+      "perche": "La sanità mostra segnali di ripresa e conserva una buona tendenza trimestrale."
+     },
+     {
+      "simbolo": "DFNS.MI",
+      "variazione": 0.46,
+      "perche": "Mi aspetto una ripresa degli acquisti sulla difesa dopo la pausa odierna."
+     },
+     {
+      "simbolo": "ISPY.MI",
+      "variazione": 0.52,
+      "perche": "La sicurezza informatica conserva una forte spinta rialzista, anche se aumentano i rischi di correzione."
+     },
+     {
+      "simbolo": "IWQU.MI",
+      "variazione": 0.33,
+      "perche": "Le società finanziariamente solide potrebbero continuare ad attirare acquisti."
+     },
+     {
+      "simbolo": "XDWT.MI",
+      "variazione": 0.44,
+      "perche": "Il recupero settimanale della tecnologia potrebbe proseguire."
+     },
+     {
+      "simbolo": "XAIX.MI",
+      "variazione": 0.48,
+      "perche": "I titoli legati all'intelligenza artificiale mantengono una buona forza mensile."
+     },
+     {
+      "simbolo": "IBTM.MI",
+      "variazione": 0.08,
+      "perche": "I rendimenti americani elevati potrebbero favorire qualche acquisto di obbligazioni."
+     },
+     {
+      "simbolo": "LDO.MI",
+      "variazione": 0.67,
+      "perche": "Leonardo continua a mostrare una forza superiore al mercato italiano."
+     },
+     {
+      "simbolo": "SMH.MI",
+      "variazione": 0.58,
+      "perche": "Dopo il ribasso odierno vedo spazio per un recupero parziale dei semiconduttori."
+     },
+     {
+      "simbolo": "QQQ3.MI",
+      "variazione": 1.18,
+      "perche": "La leva giornaliera potrebbe amplificare il rialzo atteso del Nasdaq."
+     },
+     {
+      "simbolo": "3OIL.MI",
+      "variazione": -1.32,
+      "perche": "Mi aspetto che il petrolio restituisca parte dei recenti guadagni."
+     }
+    ]
+   },
+   "gemini": {
+    "milano": 0.3,
+    "mondo": 0.2,
+    "europa": 0.3,
+    "america": 0.2,
+    "tecnologici": -0.3,
+    "emergenti": -0.4,
+    "giappone": -0.2,
+    "btp": -0.2,
+    "oro": -0.3,
+    "petrolio": 0.6,
+    "fiducia": 2,
+    "perche": "Martedì riapre la Borsa di Londra e arrivano i dati americani sulla fiducia dei consumatori e sui prezzi delle case, oltre a una grossa asta di titoli di Stato americani. Con i volumi ridotti di fine anno e l'attesa per i verbali della banca centrale americana di mercoledì, i listini europei e i settori difensivi potrebbero tenere bene, mentre tecnologia e paesi emergenti restano appesantiti dalle tensioni sui chip.",
+    "titoli": [
+     {
+      "simbolo": "DFNS.MI",
+      "variazione": 0.6,
+      "perche": "Dopo la breve pausa di oggi, le tensioni geopolitiche e la forza del settore difesa sostengono nuovi acquisti."
+     },
+     {
+      "simbolo": "ISPY.MI",
+      "variazione": 0.5,
+      "perche": "È il tema più forte del mese e i recenti casi di attacchi informatici tengono alta l'attenzione del mercato."
+     },
+     {
+      "simbolo": "LDO.MI",
+      "variazione": 0.8,
+      "perche": "Continua a mostrare grande slancio a Piazza Affari grazie al clima geopolitico teso."
+     },
+     {
+      "simbolo": "IWQU.MI",
+      "variazione": 0.3,
+      "perche": "Le aziende con conti solidi e alti profitti attirano chi cerca riparo dai tassi di interesse elevati."
+     },
+     {
+      "simbolo": "XDWH.MI",
+      "variazione": 0.4,
+      "perche": "Il settore della salute è in chiara ripresa e offre stabilità in una settimana nervosa."
+     },
+     {
+      "simbolo": "XAIX.MI",
+      "variazione": -0.4,
+      "perche": "La stretta americana sull'export di chip verso la Cina raffredda il clima attorno all'intelligenza artificiale."
+     },
+     {
+      "simbolo": "XDWT.MI",
+      "variazione": -0.5,
+      "perche": "Il peso elevato dei giganti tecnologici americani lo rende vulnerabile ai tassi sopra il 5% e alle frizioni commerciali."
+     },
+     {
+      "simbolo": "ENI.MI",
+      "variazione": 0.6,
+      "perche": "Il rialzo del gas europeo e le tensioni internazionali danno sostegno ai titoli energetici."
+     },
+     {
+      "simbolo": "SMH.MI",
+      "variazione": -0.9,
+      "perche": "Le aziende dei chip sono il bersaglio diretto delle restrizioni verso Pechino e delle possibili risposte cinesi sulle materie prime."
+     },
+     {
+      "simbolo": "3NVD.MI",
+      "variazione": -2.5,
+      "perche": "La leva tripla amplifica la debolezza attesa sui titoli dei semiconduttori legati all'intelligenza artificiale."
+     },
+     {
+      "simbolo": "3OIL.MI",
+      "variazione": 1.6,
+      "perche": "Con la leva tripla può registrare uno dei rialzi più ampi se resta alto il premio al rischio sull'energia dopo i fatti di Cuba."
+     }
+    ]
+   },
+   "scimmia": {
+    "milano": 0.6,
+    "mondo": 1.1,
+    "europa": 0.3,
+    "america": 0.1,
+    "tecnologici": 0.8,
+    "emergenti": -0.4,
+    "giappone": -0.3,
+    "btp": 0.4,
+    "oro": 1.0,
+    "petrolio": 0.7,
+    "titoli": [
+     {
+      "simbolo": "G.MI",
+      "variazione": -1.6
+     },
+     {
+      "simbolo": "SWDA.MI",
+      "variazione": -1.5
+     },
+     {
+      "simbolo": "3ITL.MI",
+      "variazione": -2.2
+     },
+     {
+      "simbolo": "ENI.MI",
+      "variazione": 1.3
+     },
+     {
+      "simbolo": "LEVMIB.MI",
+      "variazione": 0.2
+     },
+     {
+      "simbolo": "ENEL.MI",
+      "variazione": 2.1
+     }
+    ]
+   }
+  },
+  "sha256": "f12329e7acb7953eaf1c11961ab5c169d7df93b3d6a4ef03f5bcbcdcbbc7757f"
+ }
+}

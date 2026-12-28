@@ -94,13 +94,13 @@ function movesPanel(l,players,data){
  const rank={ai:0,squadra:1,casuale:2};
  items.sort((a,b)=>(num(b.m.t)??0)-(num(a.m.t)??0)||(rank[a.p.tipo]??3)-(rank[b.p.tipo]??3)||str(b.m.giro,'').localeCompare(str(a.m.giro,'')));
  const notes=records(l.novita).filter(n=>!n.giocatore&&str(n.testo,''));
- const box=panel('Ultime mosse','Gli acquisti e le vendite eseguiti, dal più recente, con il motivo scritto dall’AI.');
+ const box=panel('Ultime mosse','Gli acquisti e le vendite, dal più recente, con il motivo scritto dall’AI.');
  for(const n of notes)box.append(h('p','note is-warn',date(n.data,'short')+' · '+n.testo));
  if(!items.length){box.append(empty('Le mosse compariranno dopo le prime operazioni.'));return box}
  const ul=h('ul','moves');
  const show=limit=>{ul.replaceChildren(...items.slice(0,limit).map(({p,m})=>{
   const li=h('li','move',h('div','move-top',who(p),actionTag(m.tipo),h('b','move-what',nice(m.simbolo,data,m.nome)),h('span','move-amount num',money(m.controvalore,m.valuta||l.valuta))),
-   h('div','move-meta',h('span','num',format(m.quantita,3)+' × '+shortSymbol(m.simbolo)+' a '+money(m.prezzo,m.valuta||l.valuta)),h('span',null,'eseguito il '+date(m.data,'short')+(giroLabel(m.giro,m.data)?' · '+giroLabel(m.giro,m.data):''))));
+   h('div','move-meta',h('span','num',format(m.quantita,3)+' × '+shortSymbol(m.simbolo)+(m.provvisorio?' a circa ':' a ')+money(m.prezzo,m.valuta||l.valuta)),h('span',null,(m.provvisorio?'si esegue alla chiusura del ':'eseguito il ')+date(m.data,'short')+(giroLabel(m.giro,m.data)?' · '+giroLabel(m.giro,m.data):''))));
   if(str(m.motivo,''))li.append(h('p','move-why',m.motivo));
   return li;
  }))};

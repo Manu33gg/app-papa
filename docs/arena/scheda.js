@@ -19,7 +19,7 @@ function misura(o,ccy){
 function orderCards(items,ccy){
  const box=h('div','order-list');
  for(const o of items){
-  const when=[o.data_esecuzione&&date(o.data_esecuzione,'short'),num(o.quantita)!==null&&format(o.quantita,3)+(num(o.quantita)===1?' titolo':' titoli'),num(o.prezzo)!==null&&'a '+money(o.prezzo,o.valuta||ccy)].filter(Boolean).join(' · ');
+  const when=[o.data_esecuzione&&date(o.data_esecuzione,'short'),num(o.quantita)!==null&&format(o.quantita,3)+(num(o.quantita)===1?' titolo':' titoli'),num(o.prezzo)!==null&&(o.provvisorio?'a circa ':'a ')+money(o.prezzo,o.valuta||ccy)].filter(Boolean).join(' · ');
   box.append(h('div','order-card',h('div','order-top',h('span','order-name',actionTag(o.azione),h('strong',null,shortSymbol(o.simbolo)),h('span','muted',str(o.nome,''))),h('span','num strong',misura(o,ccy))),
    str(o.esito,'')?h('p','order-state',tag(o.esito,o.esito==='eseguito'?'is-good':'')):null,when?h('p','order-when',when):null,str(o.motivo,'')?h('p','order-motivo',o.motivo):null));
  }
@@ -158,7 +158,7 @@ function movements(l,p,players){
   const costs=[['commissione',m.commissione],['differenza di prezzo',m.costo_spread],['cambio',m.costo_cambio],['imposta',m.imposta]].filter(([,v])=>num(v));
   const amount=m.tipo==='dividendo'?money(m.netto,m.valuta||l.valuta)+' netti':money(m.controvalore,m.valuta||l.valuta);
   return h('div','hist-card',h('div','hist-top',h('span','order-name',actionTag(m.tipo),h('strong',null,nice(m.simbolo,players._data,m.nome)),h('span','muted',shortSymbol(m.simbolo))),h('span','num strong',amount)),
-   h('div','hist-meta',h('span',null,date(m.data,'day')),num(m.quantita)!==null?h('span',null,format(m.quantita,3)+' × '+money(m.prezzo??m.per_unita,m.valuta||l.valuta)):null,
+   h('div','hist-meta',h('span',null,date(m.data,'day')),m.provvisorio?h('span',null,'Si esegue alla chiusura: i numeri qui sono quelli del momento'):null,num(m.quantita)!==null?h('span',null,format(m.quantita,3)+' × '+money(m.prezzo??m.per_unita,m.valuta||l.valuta)):null,
     costs.length?h('span',null,'Costi '+costs.map(([k,v])=>k+' '+money(v,l.valuta)).join(', ')):null,num(m.liquidita)!==null?h('span',null,'Liquidità dopo '+money(m.liquidita,l.valuta)):null,
     num(m.guadagno)!==null?h('span',null,'Guadagno ',change(m.guadagno,l.valuta)):null),
    str(m.motivo,'')?h('p','hist-motivo',m.motivo):null);

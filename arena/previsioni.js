@@ -83,7 +83,7 @@ function grafico(g,m,players,alle){
  const max=Math.max(...righe.map(v=>Math.abs(num(v[m.id]))),vera===null?0:Math.abs(vera)),tetto=SCALE.find(x=>x>=max*1.08)||max*1.1,dove=v=>50+v/tetto*50;
  const testa=h('figcaption','prev-chart-header',h('h3','prev-market',icona(l.icona),str(m.nome)));
  testa.append(vera===null?h('span','prev-votes',...[['su',c.su],['giu',c.giu],['ferma',c.ferma]].filter(([,n])=>n).map(([k,n])=>h('span',CLASSE[k],icona(k),String(n))))
-  :h('span','prev-actual',h('i','prev-diamond'),vere.definitivo?'Vero':alle?'Alle '+alle:'Adesso',h('b',null,quanto(vera,2))));
+  :h('span','prev-actual',h('i','prev-diamond'),vere.definitivo?'Vero':'Ora',h('b',null,quanto(vera,2))));
  const plot=h('div','prev-plot',h('div','prev-axis')),punti=righe.map(v=>dove(num(v[m.id]))),nomi=etichette(punti);
  righe.forEach((v,i)=>{
   const p=giocatore(v,players),da=nomi[i],a=punti[i],pin=h('div','prev-pin',h('span','prev-pin-label',h('span','prev-pin-name',p._label||v.nome),h('span','prev-pin-value',quanto(v[m.id]))));

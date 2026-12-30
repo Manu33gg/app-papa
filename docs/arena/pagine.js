@@ -112,7 +112,7 @@ function tower(l,players,data,ctx){
    if(tot>0){const dots=h('span','month-dots');for(let i=0;i<Math.min(tot,12);i++)dots.append(h('span','month-dot'+(i<won?' is-won':'')));meta.append(h('span','meta-stat','Mesi ',h('strong',null,won+'/'+tot),dots))}
    meta.append(h('span','meta-stat ops-stat',h('strong',null,format(p.operazioni,0)),num(p.operazioni)===1?' operazione':' operazioni'));
   }
-  if(!p._index)meta.append(statusTags(p,data.giro));
+  if(!p._index&&!p._via)meta.append(statusTags(p,data.giro));
   const curva=Array.isArray(p.curva)&&p.curva.length>1;
   row.setAttribute('aria-label',(p._index?'Indice':(p._via?'Alla pari, ':'Posizione '+rank+', ')+p._label)+': '+money(p.valore,l.valuta)+', '+pct(p.rendimento_pct)+'. Apri il conto.');
   row.append(h('span','tower-color-bar'),h('div','tower-top',h('div','tower-identity',badge,name),money_),h('div','tower-bottom'+(p._via&&!curva?' is-solo':''),vsPill(p),meta,h('div','tower-right-meta',curva?sparkline(p,num(l.capitale)):null,h('span','row-chevron','›'))));
@@ -241,7 +241,7 @@ export function today(view,l,players,data,ctx){
  const board=h('div','arena-board'),host=h('div','chart-host');view.append(board);board.append(tower(l,players,data,ctx));
  if(starting){
   const box=panel('Ordini inseriti',(l.esecuzione_passata?'Partiti ':'Partono ')+str(l.prossima_esecuzione,'alla prossima apertura di borsa')+', al prezzo ufficiale. Titoli e andamento compaiono qui al primo aggiornamento.');
-  for(const p of players){if(p._index)continue;const coda=records(p.ordini_in_attesa),items=coda.length?coda:records(p.ultima_decisione?.ordini).filter(o=>o.provvisorio||o.esito==='in attesa'),ferma=!items.length&&p.ultima_decisione?.ferma;
+  for(const p of players){if(p._index)continue;const coda=records(p.ordini_in_attesa),decisi=records(p.ultima_decisione?.ordini).filter(o=>o.provvisorio||o.esito==='in attesa'),items=decisi.length>=coda.length?decisi:coda,ferma=!items.length&&p.ultima_decisione?.ferma;
    box.append(details('attesa-'+p._key,p._label+' · '+(ferma?'resta ferma':items.length===1?'1 ordine':items.length+' ordini'),ferma?h('p','story',str(p.ultima_decisione.commento,soldi?'Nessuna mossa la convinceva.':'Nessuna mossa le sembrava migliore dell’indice.')):pendingOrders({ordini_in_attesa:items},l.valuta)))}
   board.append(box);
  }else{const box=panel('Andamento dei conti','Guadagno in percentuale dalla partenza. Tocca un nome per isolarlo, tocca il grafico per leggere il giorno.');box.classList.add('chart-panel');box.append(host);board.append(box);renderChart(host,l,players,{memory:'oggi:'+l.id})}

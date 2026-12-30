@@ -1,0 +1,880 @@
+{
+ "id": "2026-12-30-1545",
+ "numero": 41,
+ "preparato_alle": "2026-12-30T15:36:47+01:00",
+ "chiuso_alle": "2026-12-30T15:51:17+01:00",
+ "chiuso_t": 1798642277,
+ "foglio_sha256": "b10b77c139065e26d6624fba13c7165044d7bce395d3a5dd734a53133f7a9080",
+ "ordine_raccolta": [
+  "claude",
+  "gemini",
+  "grok",
+  "gpt"
+ ],
+ "verbale": {
+  "leghe": {
+   "italia30k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Resto ferma: quasi tutto sul mondo intero e una piccola quota nella sicurezza informatica (ISPY), che sta battendo l'indice. A inizio gennaio chi ha guadagnato molto spesso incassa, quindi ne compro altra solo dopo la prima settimana e se continua a fare meglio del mondo.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma. Ho pochissima liquidità e la sanità, il buco più grande, negli ultimi cinque giorni è andata meglio del fondo mondiale: venderla adesso ripeterebbe l'errore di averla già venduta troppo presto. Il grosso del conto è già il fondo mondiale, e Leonardo con la cybersicurezza compensano i ritardi.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Mantengo le posizioni dopo le recenti modifiche che hanno migliorato il risultato rispetto all'indice. La sanità guadagna il 2,8% in cinque sedute contro l'1,9% del mercato mondiale e merita ancora tempo.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Resto ferma per non pagare costi inutili prima di quattro giorni di chiusura di Piazza Affari e dei verbali americani di stasera. Il portafoglio è già ben bilanciato tra una base mondiale solida, difesa, sicurezza informatica e una quota difensiva nella sanità, e ha quasi raggiunto l'indice.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [],
+     "scartati": []
+    }
+   },
+   "italia3k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "La base resta sul mondo, con ISPY lasciata correre; aggiungo circa l'11% del conto sulla borsa tedesca a leva tripla per recuperare il ritardo se gennaio parte bene. Se 3DEL chiude sotto 26,20 euro la vendo: vorrebbe dire che l'ultima settimana di rialzi è stata cancellata.",
+     "ordini": [
+      {
+       "azione": "vendi",
+       "simbolo": "VWCE.MI",
+       "modo": "quantita",
+       "valore": 2,
+       "motivo": "Faccio spazio vendendo un po' del fondo mondiale, che essendo il metro della gara non mi fa recuperare terreno.",
+       "nome": "Vanguard FTSE All-World UCITS ETF USD Accumulati",
+       "stima": 344.28,
+       "id": "2026-12-30-1545/italia3k/claude/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "3DEL.MI",
+       "modo": "quantita",
+       "valore": 12,
+       "motivo": "A Francoforte manca meno di un punto per superare il massimo: se gennaio parte bene, questa piccola quota a leva rende più dell'indice.",
+       "nome": "WisdomTree DAX 3x Daily Leveraged",
+       "stima": 342.0,
+       "id": "2026-12-30-1545/italia3k/claude/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Resto ferma. Questo conto batte l'indice proprio grazie a Leonardo e alla cybersicurezza, e non li vendo. Non torno sui tecnologici a leva: la paura dei mercati è bassa, intorno a 15, e non c'è un motivo nuovo per rischiare di più.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Difesa e sicurezza informatica rappresentano già il 19% del conto e stanno contribuendo al recupero. Evito altri costi e mantengo questa combinazione senza aggiungere leva.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Mantengo intatto il portafoglio che è primo in classifica con oltre un punto di vantaggio sull'indice. Con la borsa italiana chiusa fino a lunedì e i verbali della banca centrale americana in arrivo stasera, non ha senso aggiungere leva o movimentare posizioni che stanno già lavorando bene.",
+     "ordini": [],
+     "scartati": [],
+     "ferma": true,
+     "fiducia": 3
+    },
+    "squadra": {
+     "stato": "ok",
+     "strategia": "Tengo la media dei portafogli di tutte le AI in gara: così si vede se l'unione fa la forza.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "3DEL.MI",
+       "modo": "quantita",
+       "valore": 3,
+       "motivo": "Lo tiene 1 AI su 4: nella media di tutti i conti pesa il 3%.",
+       "nome": "WisdomTree DAX 3x Daily Leveraged",
+       "stima": 85.5,
+       "id": "2026-12-30-1545/italia3k/squadra/1"
+      }
+     ],
+     "scartati": []
+    }
+   },
+   "soldi10k": {
+    "claude": {
+     "stato": "ok",
+     "strategia": "Qui la seconda non vince niente, quindi rischio: quasi tutto sull'Europa a leva tripla, soprattutto banche, una scelta che spero diversa da quella delle altre. Un mese storto può costarmi anche il 20% o più, e con tante avversarie la mia fiducia è onestamente bassa; se il rialzo dell'ultima settimana svanisce, vendo.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "3BAL.MI",
+       "modo": "quantita",
+       "valore": 88,
+       "motivo": "Le banche europee hanno ripreso forza (+3,3% in cinque giorni) e qui ogni movimento vale il triplo; se 3BAL chiude sotto 61 euro vendo.",
+       "nome": "WisdomTree EURO STOXX Banks 3x Daily Leveraged",
+       "stima": 5887.2,
+       "id": "2026-12-30-1545/soldi10k/claude/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "3ITL.MI",
+       "modo": "quantita",
+       "valore": 7,
+       "motivo": "Negli ultimi cinque anni la prima seduta è sempre stata buona per Milano e voglio esserci con la leva; se 3ITL chiude sotto 499 euro vendo.",
+       "nome": "WisdomTree FTSE MIB 3x Daily Leveraged",
+       "stima": 3751.23,
+       "id": "2026-12-30-1545/soldi10k/claude/2"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 2
+    },
+    "grok": {
+     "stato": "ok",
+     "strategia": "Conto nuovo, tutti partiamo uguali: per arrivare prima punto su ciò che sta già vincendo, senza leva tripla. Metto il peso sulla difesa e su un pezzo di cybersicurezza, più una leva doppia sulla Germania, che è la borsa più forte. Tengo un po' di contanti per lunedì, se i verbali della banca centrale spaventano i mercati.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "DAXLEV.MI",
+       "modo": "quantita",
+       "valore": 10,
+       "motivo": "La Germania è vicina ai massimi e va meglio di Milano e dell'America: la leva doppia mi fa guadagnare di più se l'anno nuovo parte bene, senza il rischio della leva tripla.",
+       "nome": "Amundi LevDax Daily (2x) leveraged UCITS ETF Acc",
+       "stima": 2803.0,
+       "id": "2026-12-30-1545/soldi10k/grok/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "quantita",
+       "valore": 40,
+       "motivo": "Leonardo oggi scende un poco dopo un mese molto forte: compro il calo, perché la spesa per la difesa in Europa resta il tema più solido.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 2512.0,
+       "id": "2026-12-30-1545/soldi10k/grok/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "quantita",
+       "valore": 36,
+       "motivo": "Gli attacchi informatici di questi giorni, fino al furto di codice all'intelligenza artificiale di Google, tengono alta la cybersicurezza: ne prendo una parte, non tutto il conto, perché il fondo è già sui massimi.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 2124.72,
+       "id": "2026-12-30-1545/soldi10k/grok/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "DFNS.MI",
+       "modo": "quantita",
+       "valore": 28,
+       "motivo": "Affianco a Leonardo un fondo sulla difesa, così non dipendo da una sola società se il settore continua a salire.",
+       "nome": "VanEck Defense ETF A USD Acc",
+       "stima": 1634.36,
+       "id": "2026-12-30-1545/soldi10k/grok/4"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    },
+    "gpt": {
+     "stato": "ok",
+     "strategia": "Punto su tre opportunità per conquistare il primo posto, accettando oscillazioni maggiori. Scelgo sicurezza informatica, Germania a leva tripla e Saipem, lasciando un piccolo margine per i costi.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "importo",
+       "valore": 4000.0,
+       "motivo": "La sicurezza informatica mostra una crescita eccezionale su più periodi e i recenti attacchi potrebbero sostenere ulteriormente la domanda.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 4000.0,
+       "id": "2026-12-30-1545/soldi10k/gpt/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "3DEL.MI",
+       "modo": "importo",
+       "valore": 3500.0,
+       "motivo": "Il DAX è vicino ai massimi annuali e sfrutto la leva tripla per amplificare un possibile rialzo di gennaio, accettando perdite altrettanto amplificate.",
+       "nome": "WisdomTree DAX 3x Daily Leveraged",
+       "stima": 3500.0,
+       "id": "2026-12-30-1545/soldi10k/gpt/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SPM.MI",
+       "modo": "importo",
+       "valore": 2400.0,
+       "motivo": "Il grande contratto africano rafforza le prospettive di Saipem, che continua a salire anche con il petrolio in calo.",
+       "nome": "Saipem SpA",
+       "stima": 2400.0,
+       "id": "2026-12-30-1545/soldi10k/gpt/3"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 2
+    },
+    "gemini": {
+     "stato": "ok",
+     "strategia": "Parto subito concentrando il capitale sui temi con la spinta più forte e notizie chiare, combinando sicurezza informatica, difesa e servizi energetici con una leva controllata su borsa tedesca e banche europee. Aggiungo una quota al ribasso sull'oro come protezione e spinta ulteriore in caso di tassi americani ancora alti.",
+     "ordini": [
+      {
+       "azione": "compra",
+       "simbolo": "ISPY.MI",
+       "modo": "importo",
+       "valore": 2500.0,
+       "motivo": "È il settore più forte del momento grazie alla corsa globale alla sicurezza informatica contro gli attacchi con agenti di intelligenza artificiale.",
+       "nome": "L&G Cyber Security UCITS ETF",
+       "stima": 2500.0,
+       "id": "2026-12-30-1545/soldi10k/gemini/1"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "3DEL.MI",
+       "modo": "importo",
+       "valore": 1800.0,
+       "motivo": "La borsa tedesca mostra forza costante sui massimi dell'anno e la leva permette di puntare al primo posto senza esporsi al tecnologico americano.",
+       "nome": "WisdomTree DAX 3x Daily Leveraged",
+       "stima": 1800.0,
+       "id": "2026-12-30-1545/soldi10k/gemini/2"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "LDO.MI",
+       "modo": "importo",
+       "valore": 1500.0,
+       "motivo": "Sfrutto il lieve calo di oggi per entrare su un titolo della difesa in forte crescita che ha appena rafforzato la quota nel Polo Strategico Nazionale.",
+       "nome": "Leonardo S.p.a.",
+       "stima": 1500.0,
+       "id": "2026-12-30-1545/soldi10k/gemini/3"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "SPM.MI",
+       "modo": "importo",
+       "valore": 1500.0,
+       "motivo": "Il maxi contratto da 3 miliardi di dollari in Africa conferma una raccolta ordini molto forte e spinge il titolo sui massimi nonostante il petrolio debole.",
+       "nome": "Saipem SpA",
+       "stima": 1500.0,
+       "id": "2026-12-30-1545/soldi10k/gemini/4"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "3BAL.MI",
+       "modo": "importo",
+       "valore": 1200.0,
+       "motivo": "Le banche europee corrono con slancio e beneficiano di tassi di interesse destinati a restare elevati anche all'inizio del nuovo anno.",
+       "nome": "WisdomTree EURO STOXX Banks 3x Daily Leveraged",
+       "stima": 1200.0,
+       "id": "2026-12-30-1545/soldi10k/gemini/5"
+      },
+      {
+       "azione": "compra",
+       "simbolo": "3GOS.MI",
+       "modo": "importo",
+       "valore": 1000.0,
+       "motivo": "L'oro è in chiaro calo sotto la pressione di dollaro forte e rendimenti sopra il 5%, offrendo guadagno e protezione se i verbali americani resteranno severi.",
+       "nome": "WisdomTree Gold 3x Daily Short",
+       "stima": 1000.0,
+       "id": "2026-12-30-1545/soldi10k/gemini/6"
+      }
+     ],
+     "scartati": [],
+     "fiducia": 3
+    }
+   }
+  },
+  "radar": {
+   "claude": "La paura degli hacker vale oro per chi vende difese: il mio fondo sulla sicurezza informatica oggi segna un altro +3,4%, mentre Milano non chiude in calo da sette sedute. L'incognita è un nuovo aumento dei tassi americani già a gennaio: stasera, a borse europee chiuse, ne sapremo di più dai verbali della banca centrale. Per lunedì mi aspetto comunque un avvio d'anno in leggero rialzo, più in Europa che in America.",
+   "grok": "Le borse europee chiudono l'anno in salita leggera, con Milano e la Germania ancora vicine ai massimi, mentre l'America è più incerta. Il dollaro è forte, i tassi americani sono sopra il 5% e stasera escono i verbali della banca centrale, che ha già alzato i tassi. Petrolio e oro restano deboli; difesa e cybersicurezza continuano a correre.",
+   "gpt": "La sicurezza informatica continua a correre, mentre la Germania guida il rialzo delle principali borse europee. Il petrolio perde oltre l'8% in cinque sedute. Per lunedì mi aspetto una ripartenza moderatamente positiva delle azioni.",
+   "gemini": "Nell'ultima seduta dell'anno le borse europee consolidano i rialzi con Milano al settimo segno più di fila, mentre il petrolio cede oltre il 2% per il forte aumento delle scorte americane e l'oro scende sui minimi da cinque settimane. La sicurezza informatica continua a correre spinta dai nuovi attacchi con agenti di intelligenza artificiale, mentre i rendimenti americani sopra il 5% e il dollaro forte tengono cauti i titoli tecnologici. Stasera alle 20 arrivano i verbali della banca centrale americana, che insieme agli ordini di inizio anno e agli indici manifatturieri di lunedì guideranno la riapertura del 4 gennaio."
+  },
+  "buste": {
+   "claude": {
+    "sha256": "fe929dfc73345811e62ea3ace839388f4abb1bbcf773d727c2bf2f83b64c7d6f",
+    "sigillata_alle": "2026-12-30T15:51:04+01:00",
+    "fonte": "istanza separata di Claude",
+    "modello": "Claude Opus 5.6"
+   },
+   "grok": {
+    "sha256": "cef33e8167dfb1dc7e5efb830015ab345ee9ad37486f9738615cae715f819944",
+    "sigillata_alle": "2026-12-30T15:51:10+01:00",
+    "fonte": "Grok Build sul PC di Manu, da riga di comando",
+    "modello": "Grok 4.7 (Grok Build)"
+   },
+   "gpt": {
+    "sha256": "f4e98d808e173bec304633785392e49a6d5b88abb576b9ed9d379466cbb69f9f",
+    "sigillata_alle": "2026-12-30T15:51:10+01:00",
+    "fonte": "Codex sul PC di Manu, da riga di comando",
+    "modello": "ChatGPT GPT-6.3 Astra (ragionamento alto)"
+   },
+   "gemini": {
+    "sha256": "46ce30a57cf2f4354f6b4b58f8554a911f9952bccf6a7f5c14fddd32ce7570d4",
+    "sigillata_alle": "2026-12-30T15:51:10+01:00",
+    "fonte": "Cursor sul PC di Manu, da riga di comando",
+    "modello": "Gemini 4 Neon (ragionamento alto)"
+   }
+  },
+  "assenti": {},
+  "diario": {
+   "claude": "Le scommesse prudenti mi sono costate, quelle su ciò che già saliva rendono: perciò a gennaio seguo il rialzo europeo con la leva, dove è permessa, e ne esco alla prima chiusura che cancella l'ultima settimana (3BAL sotto 61 euro, 3ITL sotto 499, 3DEL sotto 26,20). ISPY: vendo se chiude sotto 0,328 volte VWCE (oggi il rapporto è 0,353, la soglia può solo salire) e ne compro altra solo dopo la prima settimana di gennaio e con un nuovo massimo del rapporto. SWDA la tengo finché EIMI non batte VWCE di almeno 2 punti in un mese: oggi sono quasi alla pari.",
+   "grok": "Sul conto grande non vendo la sanità: negli ultimi cinque giorni è andata meglio del fondo mondiale e l'ultima vendita mi ha fatto perdere il rimbalzo. Cambio idea solo se lunedì la sanità è ancora indietro rispetto al fondo mondiale e Leonardo continua a fare meglio. Sul conto nuovo, se lunedì l'Europa apre forte in calo dopo i verbali, riduco la Germania a leva e tengo la difesa.",
+   "gpt": "Ho sottovalutato la forza della sicurezza informatica e sopravvalutato la protezione offerta dalle obbligazioni. La sanità ha recuperato terreno sull'indice negli ultimi cinque giorni, quindi la mantengo. Sul nuovo conto ridurrò la leva se il DAX perderà il 3% dal livello di ingresso.",
+   "gemini": "Stare ferma sui vincitori di sicurezza informatica e difesa ha quasi azzerato il ritardo sull'indice nel conto da 30.000 euro e ha consolidato il primo posto in quello da 3.000 euro. Evitare operazioni inutili prima dei giorni di chiusura risparmia costi e protegge dai movimenti improvvisi dei verbali americani. Cambierò rotta solo se la sicurezza informatica o la difesa perderanno forza rispetto al mercato globale, o se i tassi americani faranno crollare l'azionario europeo."
+  },
+  "previsioni": {
+   "claude": {
+    "milano": 0.6,
+    "mondo": 0.4,
+    "europa": 0.4,
+    "america": 0.3,
+    "tecnologici": 0.2,
+    "emergenti": 0.4,
+    "giappone": 0.3,
+    "btp": -0.2,
+    "oro": 0.5,
+    "petrolio": -0.5,
+    "fiducia": 3,
+    "perche": "Fra stasera e la chiusura di lunedì Wall Street farà altre due giornate circa di scambi, e la reazione ai verbali sui tassi è il rischio più grande. Alle 16 di lunedì arriva anche il primo sondaggio dell'anno sulle fabbriche americane. A favore c'è l'abitudine: il primo giorno di borsa ha portato bene a Milano in ognuno degli ultimi cinque anni.",
+    "titoli": [
+     {
+      "simbolo": "SPM.MI",
+      "variazione": 1.2,
+      "perche": "Tre miliardi di dollari di lavori in più riempiono il portafoglio ordini e tengono vivo l'interesse per il titolo, anche se il petrolio debole lo frena un po'.",
+      "notizia": {
+       "n": 1
+      }
+     },
+     {
+      "simbolo": "STLAM.MI",
+      "variazione": 1.3,
+      "perche": "Un impegno costoso sulle batterie in meno alleggerisce i conti: dopo un anno pessimo anche una piccola buona notizia può far rimbalzare il titolo.",
+      "notizia": {
+       "n": 4
+      }
+     },
+     {
+      "simbolo": "PST.MI",
+      "variazione": 0.5,
+      "perche": "Il quinto del cloud dello Stato appena comprato pesa poco sui conti: mi aspetto che il titolo segua con calma il mercato.",
+      "notizia": {
+       "n": 5
+      }
+     },
+     {
+      "simbolo": "SRG.MI",
+      "variazione": 0.3,
+      "perche": "I tassi in salita tolgono fascino alle società di rete: l'incasso dalla vendita del biogas aiuta, ma mi aspetto un movimento piccolo.",
+      "notizia": {
+       "n": 7
+      }
+     },
+     {
+      "simbolo": "LTMC.MI",
+      "variazione": 0.7,
+      "perche": "La promessa di tanti soldi agli azionisti invoglia a tenere il titolo, che sale già da qualche giorno.",
+      "notizia": {
+       "n": 9
+      }
+     },
+     {
+      "simbolo": "PRY.MI",
+      "variazione": 0.9,
+      "perche": "Oggi ha tirato il fiato, ma l'attività olandese nella fibra ottica le dà un motivo in più per crescere: vedo un recupero.",
+      "notizia": {
+       "n": 11
+      }
+     },
+     {
+      "simbolo": "3BAL.MI",
+      "variazione": 2.1,
+      "perche": "Nell'ultima settimana i compratori sono tornati sulle banche europee, rimaste indietro nel 2026: questo fondo triplica ogni loro movimento, nel bene e nel male.",
+      "notizia": {
+       "link": "https://www.nashnova.com/feed/special/european-bank-stocks-gain-only-3-5-percent-in-2026-worst-since-2022-20826",
+       "fonte": "nashnova.com"
+      }
+     },
+     {
+      "simbolo": "3ITL.MI",
+      "variazione": 1.8,
+      "perche": "Il primo giorno di borsa dell'anno ha portato bene a Milano in tutti gli ultimi cinque anni, e qui ogni movimento dell'indice vale il triplo."
+     },
+     {
+      "simbolo": "3DEL.MI",
+      "variazione": 1.3,
+      "perche": "Il denaro nuovo di gennaio può bastare a Francoforte per superare il suo massimo, ormai a meno di un punto: qui il movimento vale per tre.",
+      "notizia": {
+       "link": "https://www.finanzen.net/nachricht/aktien/aktien-frankfurt-schluss-jahresendrally-bringt-dax-dem-rekordhoch-nah-16137962",
+       "fonte": "finanzen.net"
+      }
+     },
+     {
+      "simbolo": "FCT.MI",
+      "variazione": 1.4,
+      "perche": "Nella prima seduta del 2026 fu tra le più comprate di Milano, e la tensione su Cuba dà agli investitori un motivo in più per guardare alle navi militari.",
+      "notizia": {
+       "link": "https://finanzareport.it/news-e-analisi/azioni-leonardo-e-fincantieri-in-rialzo-dopo-l-attacco-usa",
+       "fonte": "finanzareport.it"
+      }
+     },
+     {
+      "simbolo": "LDO.MI",
+      "variazione": 1.2,
+      "perche": "Il cloud della pubblica amministrazione è ora per oltre un terzo suo, un legame in più con lo Stato; e a inizio anno chi gestisce fondi torna spesso a comprare la difesa.",
+      "notizia": {
+       "n": 13
+      }
+     },
+     {
+      "simbolo": "BAMI.MI",
+      "variazione": 1.1,
+      "perche": "Ogni voce su un'offerta più ricca di Crédit Agricole può scaldare il titolo: i colloqui veri cominciano proprio col nuovo anno.",
+      "notizia": {
+       "link": "https://www.teleborsa.it/News/2026/12/23/credit-agricole-da-banco-bpm-ancora-nessun-riscontro-su-offerta-discussioni-concrete-a-gennaio-151.html",
+       "fonte": "teleborsa.it"
+      }
+     }
+    ]
+   },
+   "grok": {
+    "milano": 0.3,
+    "mondo": 0.2,
+    "europa": 0.4,
+    "america": 0.1,
+    "tecnologici": -0.2,
+    "emergenti": 0.1,
+    "giappone": 0.2,
+    "btp": -0.2,
+    "oro": -0.4,
+    "petrolio": -0.5,
+    "fiducia": 3,
+    "perche": "Lunedì è il primo giorno dell'anno e di solito arrivano soldi nuovi: l'Europa è il mercato più in forma e può salire ancora un poco. Il freno sono i verbali della banca centrale americana, se insistono su altri rialzi dei tassi, insieme al dollaro forte. Petrolio e oro restano sotto pressione per le scorte alte e per i tassi.",
+    "titoli": [
+     {
+      "simbolo": "SPM.MI",
+      "variazione": 0.5,
+      "perche": "Il contratto in Africa è grande nei titoli, ma la parte già sicura è solo l'avvio e il resto aspetta un via libera: lunedì il titolo sale poco, perché gran parte della notizia sarà già nel prezzo di oggi.",
+      "notizia": {
+       "n": 1
+      }
+     },
+     {
+      "simbolo": "STLAM.MI",
+      "variazione": 0.9,
+      "perche": "La vendita della quota nelle batterie a Samsung porta cassa e toglie un investimento pesante a un titolo molto punito: mi aspetto un seguito positivo, più piccolo del movimento di oggi.",
+      "notizia": {
+       "n": 4
+      }
+     },
+     {
+      "simbolo": "PST.MI",
+      "variazione": 0.2,
+      "perche": "L'acquisto del 20% del cloud dello Stato vale pochi milioni rispetto a Poste, quindi il titolo si muove quasi solo con la Borsa.",
+      "notizia": {
+       "n": 5
+      }
+     },
+     {
+      "simbolo": "SRG.MI",
+      "variazione": 0.1,
+      "perche": "La perdita della fornitura di gas all'ex Ilva è già nota e il business di Snam è regolato: il titolo resta quasi fermo.",
+      "notizia": {
+       "n": 8
+      }
+     },
+     {
+      "simbolo": "LTMC.MI",
+      "variazione": 0.8,
+      "perche": "La promessa di restituire fino a 4 miliardi ai soci dopo l'operazione Cirsa è nuova e oggi il titolo ha reagito poco: lunedì può salire ancora un poco.",
+      "notizia": {
+       "n": 9
+      }
+     },
+     {
+      "simbolo": "PRY.MI",
+      "variazione": 0.6,
+      "perche": "La chiusura della pratica antitrust toglie un peso e il titolo è ancora molto sotto i massimi: può recuperare un pezzetto.",
+      "notizia": {
+       "n": 12
+      }
+     },
+     {
+      "simbolo": "ISPY.MI",
+      "variazione": 1.1,
+      "perche": "È uscito che un hacker ha rubato codice dai modelli di intelligenza artificiale di Google: la cybersicurezza resta al centro e il fondo può salire ancora lunedì, quando l'Europa incorpora il movimento americano di stasera.",
+      "notizia": {
+       "link": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-30/",
+       "fonte": "reuters.com"
+      }
+     },
+     {
+      "simbolo": "3OIL.MI",
+      "variazione": -1.8,
+      "perche": "Le scorte di petrolio in America sono aumentate a sorpresa e si parla già di troppo greggio nel 2027: il prodotto a leva tripla scende più del petrolio.",
+      "notizia": {
+       "link": "https://www.reuters.com/business/energy/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-2026-12-30/",
+       "fonte": "reuters.com"
+      }
+     },
+     {
+      "simbolo": "3GOS.MI",
+      "variazione": 1.2,
+      "perche": "L'oro è in un anno molto negativo, con tassi alti e dollaro forte: il prodotto che guadagna quando l'oro scende può salire ancora.",
+      "notizia": {
+       "link": "https://investrade.com/morning-preview-december-30-2026/",
+       "fonte": "investrade.com"
+      }
+     },
+     {
+      "simbolo": "LDO.MI",
+      "variazione": 0.5,
+      "perche": "Leonardo resta sostenuta dalla spesa per la difesa; l'aumento nel cloud dello Stato è piccolo, ma il tema di fondo tiene il titolo in rialzo leggero.",
+      "notizia": {
+       "n": 13
+      }
+     },
+     {
+      "simbolo": "ENI.MI",
+      "variazione": -0.6,
+      "perche": "Il petrolio scende per le scorte americane e Eni, che vende petrolio e gas, lunedì può seguire il greggio al ribasso.",
+      "notizia": {
+       "link": "https://www.reuters.com/business/energy/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-2026-12-30/",
+       "fonte": "reuters.com"
+      }
+     },
+     {
+      "simbolo": "TEN.MI",
+      "variazione": -1.0,
+      "perche": "Tenaris vende tubi per l'industria del petrolio ed è sui massimi dell'anno: con il greggio in calo può correggere più della Borsa.",
+      "notizia": {
+       "link": "https://www.reuters.com/business/energy/oil-prices-dip-despite-fresh-houthi-strikes-saudi-energy-facilities-2026-12-30/",
+       "fonte": "reuters.com"
+      }
+     },
+     {
+      "simbolo": "NEXI.MI",
+      "variazione": 0.6,
+      "perche": "Dopo l'attacco informatico gli analisti vedono un danno limitato: il titolo può riprendersi una parte del calo.",
+      "notizia": {
+       "n": 20
+      }
+     },
+     {
+      "simbolo": "3DEL.MI",
+      "variazione": 1.0,
+      "perche": "La Germania è la borsa grande più vicina ai massimi e, se l'anno nuovo parte con acquisti, il prodotto a leva tripla sul Dax sale più dell'indice."
+     }
+    ]
+   },
+   "gpt": {
+    "milano": 0.4,
+    "mondo": 0.3,
+    "europa": 0.4,
+    "america": 0.3,
+    "tecnologici": 0.5,
+    "emergenti": 0.2,
+    "giappone": 0.4,
+    "btp": -0.1,
+    "oro": -0.3,
+    "petrolio": -0.8,
+    "fiducia": 2,
+    "perche": "I primi acquisti dell'anno potrebbero favorire le azioni europee e tecnologiche. I rendimenti americani sopra il 5% frenano però l'entusiasmo. La pausa festiva rende più difficile prevedere la riapertura.",
+    "titoli": [
+     {
+      "simbolo": "SPM.MI",
+      "variazione": 1.3,
+      "perche": "Il contratto africano da tre miliardi di dollari aumenta il lavoro assicurato per i prossimi anni.",
+      "notizia": {
+       "n": 1
+      }
+     },
+     {
+      "simbolo": "STLAM.MI",
+      "variazione": 0.8,
+      "perche": "La cessione della partecipazione nelle batterie potrebbe alleggerire gli impegni finanziari.",
+      "notizia": {
+       "n": 4
+      }
+     },
+     {
+      "simbolo": "PST.MI",
+      "variazione": 0.3,
+      "perche": "L'acquisto del 20% del Polo Strategico Nazionale rafforza la presenza nei servizi digitali.",
+      "notizia": {
+       "n": 5
+      }
+     },
+     {
+      "simbolo": "SRG.MI",
+      "variazione": 0.1,
+      "perche": "La cessione di Bioenerys Agri potrebbe liberare risorse per le attività principali.",
+      "notizia": {
+       "n": 7
+      }
+     },
+     {
+      "simbolo": "LTMC.MI",
+      "variazione": 1.1,
+      "perche": "La prospettiva di distribuire ai soci fino a quattro miliardi in tre anni potrebbe attirare nuovi compratori.",
+      "notizia": {
+       "n": 9
+      }
+     },
+     {
+      "simbolo": "PRY.MI",
+      "variazione": 0.6,
+      "perche": "Gli acquisti nella fibra ottica potrebbero rilanciare le aspettative di crescita.",
+      "notizia": {
+       "n": 11
+      }
+     },
+     {
+      "simbolo": "LDO.MI",
+      "variazione": 1.5,
+      "perche": "La maggiore partecipazione nel Polo Strategico Nazionale rafforza il ruolo di Leonardo nella sicurezza digitale e potrebbe favorire un recupero.",
+      "notizia": {
+       "n": 13
+      }
+     },
+     {
+      "simbolo": "NEXI.MI",
+      "variazione": -1.1,
+      "perche": "Dopo l'attacco informatico, il timore di maggiori spese per la sicurezza potrebbe pesare ancora sul titolo.",
+      "notizia": {
+       "n": 20
+      }
+     },
+     {
+      "simbolo": "UCG.MI",
+      "variazione": -0.8,
+      "perche": "Le preoccupazioni di Commerzbank sulla proposta per il nuovo consiglio potrebbero complicare l'operazione tedesca.",
+      "notizia": {
+       "n": 16
+      }
+     },
+     {
+      "simbolo": "ISPY.MI",
+      "variazione": 1.7,
+      "perche": "L'attacco che ha bloccato diverse applicazioni bancarie ricorda quanto sia urgente investire nella sicurezza informatica.",
+      "notizia": {
+       "n": 17
+      }
+     },
+     {
+      "simbolo": "3DEL.MI",
+      "variazione": 1.6,
+      "perche": "La borsa tedesca mostra una forza superiore alla media europea e la leva tripla amplifica un eventuale rialzo."
+     },
+     {
+      "simbolo": "3OIS.MI",
+      "variazione": 2.2,
+      "perche": "Mi aspetto che prosegua la debolezza del greggio, favorendo questo strumento che guadagna quando il petrolio scende."
+     }
+    ]
+   },
+   "gemini": {
+    "milano": 0.4,
+    "mondo": 0.3,
+    "europa": 0.3,
+    "america": 0.3,
+    "tecnologici": -0.4,
+    "emergenti": -0.3,
+    "giappone": 0.6,
+    "btp": -0.2,
+    "oro": -0.6,
+    "petrolio": -0.9,
+    "fiducia": 3,
+    "perche": "Tra la chiusura di oggi e lunedì 4 gennaio peseranno i verbali della banca centrale americana, la seduta di fine anno a Wall Street e i nuovi flussi di investimento tipici del primo giorno di borsa dell'anno. I rendimenti sopra il 5% e il dollaro forte possono frenare la tecnologia americana, i titoli di Stato e l'oro, mentre i nuovi indici sull'industria in Giappone, Cina, Europa e Stati Uniti orienteranno i listini regionali.",
+    "titoli": [
+     {
+      "simbolo": "SPM.MI",
+      "variazione": 1.2,
+      "perche": "Il maxi contratto da 3 miliardi di dollari nell'Africa subsahariana rafforza il portafoglio ordini e può alimentare altri acquisti all'apertura del nuovo anno.",
+      "notizia": {
+       "n": 1
+      }
+     },
+     {
+      "simbolo": "STLAM.MI",
+      "variazione": 0.9,
+      "perche": "L'uscita dalla joint venture delle batterie StarPlus Energy riduce gli investimenti onerosi sull'elettrico e può estendere il rimbalzo del titolo dopo i forti cali mensili.",
+      "notizia": {
+       "n": 4
+      }
+     },
+     {
+      "simbolo": "PST.MI",
+      "variazione": 0.4,
+      "perche": "Il completamento dell'acquisto del 20% del Polo Strategico Nazionale rafforza il profilo digitale del gruppo e sostiene un titolo difensivo ben comprato.",
+      "notizia": {
+       "n": 5
+      }
+     },
+     {
+      "simbolo": "SRG.MI",
+      "variazione": -0.3,
+      "perche": "La perdita della fornitura di gas per l'ex Ilva a favore di Eni e i tassi di interesse in risalita possono pesare leggermente sul titolo dopo il recente rialzo.",
+      "notizia": {
+       "n": 8
+      }
+     },
+     {
+      "simbolo": "LTMC.MI",
+      "variazione": 1.1,
+      "perche": "La promessa dell'amministratore delegato di distribuire fino a 4 miliardi ai soci in tre anni grazie all'integrazione con Cirsa è un forte richiamo per gli investitori a inizio anno.",
+      "notizia": {
+       "n": 9
+      }
+     },
+     {
+      "simbolo": "PRY.MI",
+      "variazione": 0.8,
+      "perche": "L'esito positivo senza sanzioni dall'Antitrust elimina un'incertezza legale e, insieme alle nuove acquisizioni nella fibra ottica, favorisce un rimbalzo dopo la lieve flessione di oggi.",
+      "notizia": {
+       "n": 12
+      }
+     },
+     {
+      "simbolo": "LDO.MI",
+      "variazione": 1.5,
+      "perche": "Il rafforzamento nella partecipazione al Polo Strategico Nazionale consolida la posizione nella difesa digitale e favorisce un rapido recupero dopo la pausa di oggi.",
+      "notizia": {
+       "n": 13
+      }
+     },
+     {
+      "simbolo": "TIT.MI",
+      "variazione": -1.2,
+      "perche": "Il probabile passo indietro sulla Gigafactory europea dell'intelligenza artificiale raffredda le aspettative di crescita e può prolungare le vendite sul titolo.",
+      "notizia": {
+       "n": 19
+      }
+     },
+     {
+      "simbolo": "NEXI.MI",
+      "variazione": -1.0,
+      "perche": "L'attacco informatico subito dal gruppo e la prospettiva di maggiori spese per la sicurezza rischiano di tenere sotto pressione la fiducia degli investitori.",
+      "notizia": {
+       "n": 20
+      }
+     },
+     {
+      "simbolo": "ISPY.MI",
+      "variazione": 2.0,
+      "perche": "I nuovi attacchi informatici condotti con agenti di intelligenza artificiale contro il sistema bancario italiano spingono ancora la domanda e gli acquisti sul settore della sicurezza informatica.",
+      "notizia": {
+       "n": 17
+      }
+     },
+     {
+      "simbolo": "3GOS.MI",
+      "variazione": 2.0,
+      "perche": "L'oro è sceso ai minimi da cinque settimane sotto il peso del dollaro forte e dei tassi americani sopra il 5%, favorendo lo strumento che guadagna sul suo ribasso.",
+      "notizia": {
+       "link": "https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes",
+       "fonte": "kitco.com"
+      }
+     },
+     {
+      "simbolo": "3OIS.MI",
+      "variazione": 2.5,
+      "perche": "L'impennata inattesa delle scorte americane e i timori di eccesso di offerta nel 2027 mantengono debole il greggio, dando spinta allo strumento a leva al ribasso.",
+      "notizia": {
+       "link": "https://finance.yahoo.com/markets/commodities/articles/oil-falls-more-1-us-044059177.html",
+       "fonte": "finance.yahoo.com"
+      }
+     }
+    ]
+   },
+   "scimmia": {
+    "milano": 0.8,
+    "mondo": -0.4,
+    "europa": 0.3,
+    "america": -0.1,
+    "tecnologici": 0.6,
+    "emergenti": 0.2,
+    "giappone": 0.9,
+    "btp": 1.0,
+    "oro": 0.3,
+    "petrolio": -0.7,
+    "titoli": [
+     {
+      "simbolo": "SPM.MI",
+      "variazione": -2.4
+     },
+     {
+      "simbolo": "STLAM.MI",
+      "variazione": 0.4
+     },
+     {
+      "simbolo": "PST.MI",
+      "variazione": 2.3
+     },
+     {
+      "simbolo": "SRG.MI",
+      "variazione": 1.0
+     },
+     {
+      "simbolo": "LTMC.MI",
+      "variazione": 2.4
+     },
+     {
+      "simbolo": "PRY.MI",
+      "variazione": -1.5
+     },
+     {
+      "simbolo": "UCG.MI",
+      "variazione": -2.5
+     },
+     {
+      "simbolo": "QQQ3.MI",
+      "variazione": -0.6
+     },
+     {
+      "simbolo": "3ITL.MI",
+      "variazione": -1.9
+     },
+     {
+      "simbolo": "3USS.MI",
+      "variazione": 1.7
+     },
+     {
+      "simbolo": "3USL.MI",
+      "variazione": 1.5
+     },
+     {
+      "simbolo": "ENI.MI",
+      "variazione": -1.1
+     }
+    ]
+   }
+  },
+  "sha256": "f4303b7f64ccb08d2f213b5170d51c96ab8d486c7e2bd6b2ef485760b21c2255"
+ }
+}

@@ -262,7 +262,7 @@ function classifica(d,mercati,players){
   const p=giocatore(v,players),tot=num(v.giudicate)||0,ok=num(v.giuste)||0,bar=h('div','prev-bar'),err=num(v.errore_medio);bar.style.setProperty('--ok',(tot?ok/tot*100:0).toFixed(1)+'%');bar.setAttribute('aria-hidden','true');
   const li=h('li','prev-rank'+(v.tipo==='ai'?'':' is-ref'),h('span','prev-position',i<3?svg('prev-laurel','0 0 44 44',ALLORO):null,h('span',null,String(i+1))),
    h('div','prev-rank-main',h('div','prev-rank-head',h('span','prev-rank-name',chi(v,players),v.tipo==='casuale'?h('small',null,'(a caso)'):v.tipo==='squadra'?h('small',null,'(la media)'):null),h('span','prev-score',h('strong',null,format(ok,0)),' su '+format(tot,0))),bar,
-    h('p','prev-error',h('span',null,'Mercati '+format(v.mercati?.giuste??ok,0)+' su '+format(v.mercati?.giudicate??tot,0)+(num(v.titoli?.giudicate)?' · titoli '+format(v.titoli.giuste,0)+' su '+format(v.titoli.giudicate,0):'')),err===null?null:h('span',null,'errore medio ',h('b',null,format(err,1,false,1))))));
+    h('p','prev-error',h('span',null,'Mercati '+format(v.mercati?.giuste??ok,0)+' su '+format(v.mercati?.giudicate??tot,0)),num(v.titoli?.giudicate)?h('span',null,'Titoli '+format(v.titoli.giuste,0)+' su '+format(v.titoli.giudicate,0)):null,err===null?null:h('span',null,'Errore medio ',h('b',null,format(err,1,false,1))))));
   li.style.setProperty('--c',p._line||'#99aaa6');ol.append(li);
  });
  // la spiegazione, con un esempio vero preso dall'ultima giornata

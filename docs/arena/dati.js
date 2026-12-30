@@ -67,7 +67,7 @@ export function roster(l){
 }
 function grayish(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mx-mn<.12&&(mx+mn)/2>.6}
 /** Il nome semplice di un titolo («Azioni di tutto il mondo»), dalla tabella che pubblica la gara; se manca, il nome lungo. */
-export function nice(symbol,data,fallback=''){return str(data?.nomi?.[symbol],str(fallback,String(symbol||'').replace(/\.MI$/,'')))}
+export function nice(symbol,data,fallback=''){return str(data?.nomi?.[symbol],str(fallback,String(symbol||'').replace(/\.MI$/,''))).replace(/ per (\d)/g,' per $1')}
 export function dot(p){const e=stage('span',null,'dot');e.style.background=p._raw;e.setAttribute('aria-hidden','true');return e}
 export function table(heads,rows,cls=''){
  const wrap=stage('div',null,'scroller');wrap.tabIndex=0;

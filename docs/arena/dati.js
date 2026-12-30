@@ -48,7 +48,8 @@ function readable(hex){
 /** «Chi fa più soldi»: la sfida in cui l'indice non conta e vince chi ha più soldi sul conto. */
 export const perSoldi=l=>l?.obiettivo==='soldi';
 export function roster(l){
- const rows=records(l.giocatori).map(p=>({...p})),soldi=perSoldi(l);
+ // finché gli ordini della partenza non sono eseguiti nessuna ha ancora comprato niente: tutte hanno i soldi dell'inizio
+ const soldi=perSoldi(l),via=soldi&&l.fase==='partenza',rows=records(l.giocatori).map(p=>({...p,...(via?{valore:num(l.capitale),rendimento_pct:0,rendimento_lordo_pct:0,costi_pagati:0,operazioni:0}:{})}));
  const ref=p=>p.tipo==='benchmark'||p.id==='indice'||p.id==='benchmark';
  if(!soldi&&!rows.some(ref)&&l.benchmark&&typeof l.benchmark==='object'){
   rows.push({id:'indice',tipo:'benchmark',nome:'Indice',rendimento_pct:l.benchmark.rendimento_pct});
@@ -61,9 +62,9 @@ export function roster(l){
   const n=num(p.rendimento_pct);
   return {...p,_key:String(i),_index:ref(p),_raw:raw,_line:readable(raw),_label:str(p.nome,ref(p)?'Indice':'Giocatore '+(i+1)),
     _role:str(p.modello,'').replace(/\s*\([^)]*\)/g,'').trim(),
-    _soldi:soldi,_via:soldi&&l.fase==='partenza',_gap:soldi?null:num(p.vs_benchmark_pct)??(n!==null&&benchmark!==null?n-benchmark:null),
+    _soldi:soldi,_via:via,_gap:soldi?null:num(p.vs_benchmark_pct)??(n!==null&&benchmark!==null?n-benchmark:null),
     _gapEuro:num(p.valore)!==null&&benchValue!==null&&!ref(p)?num(p.valore)-benchValue:null};
- }).sort((a,b)=>(num(b.valore)??-Infinity)-(num(a.valore)??-Infinity));
+ }).sort((a,b)=>(num(b.valore)??-Infinity)-(num(a.valore)??-Infinity)||(via?a._label.localeCompare(b._label):0));
 }
 function grayish(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mx-mn<.12&&(mx+mn)/2>.6}
 /** Il nome semplice di un titolo («Azioni di tutto il mondo»), dalla tabella che pubblica la gara; se manca, il nome lungo. */

@@ -1295,6 +1295,9 @@ html[data-contrast="high"] .prev-sky { display: none; }
   /* la torre: la curva sempre a destra, le etichette a sinistra */
   .tower-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
   .tower-bottom > .vs-pill { grid-column: 1 / -1; justify-self: start; }
+  .tower-bottom > .tower-right-meta { grid-column: 2; }
+  .tower-bottom.is-solo > .vs-pill { grid-column: 1; }
+  .tower-bottom.is-solo > .tower-left-meta:not(:has(.tag)) { display: none; }
   .tower-left-meta { display: flex; flex-wrap: wrap; gap: 5px; }
   .tower-left-meta .month-dots { display: none; }
   .tower-left-meta :is(.day-pill, .tag) { padding-inline: 8px; }

@@ -101,20 +101,21 @@ function tower(l,players,data,ctx){
  for(const p of players){
   if(!p._index)rank++;
   const row=link(accountHref(p),'tower-row'+(p._index?' is-benchmark':'')+(p.tipo==='squadra'||p.tipo==='casuale'?' is-reference':''));row.setAttribute('role','listitem');row.style.setProperty('--player-color',p._index?'#cbd5e1':p._line);
-  const badge=h('span','pos-badge '+(p._index?'pos-ref':rank<=3?'pos-'+rank:''),p._index?'IND':String(rank));
+  const badge=h('span','pos-badge '+(p._index||p._via?'pos-ref':rank<=3?'pos-'+rank:''),p._index?'IND':p._via?'=':String(rank));
   const ref=p.tipo==='squadra'||p.tipo==='casuale';
   const name=h('span','player-name-box',h('span','player-name-line',h('span','player-name',p._index?'Indice':p._label),ref?h('span','ref-tag','confronto'):null,costante(p)?costBadge():null),h('span','player-role',roleLabel(p,l)));
   const money_=h('span','tower-numbers',h('span','tower-value',money(p.valore,l.valuta)),h('span','tower-return '+signOf(p.rendimento_pct),pct(p.rendimento_pct)),change(num(p.valore)!==null&&num(l.capitale)!==null?num(p.valore)-num(l.capitale):null,l.valuta,'tower-cash'));
   const meta=h('div','tower-left-meta'),day=p.analisi?.oggi;
   if(day&&num(day.pct)!==null)meta.append(h('span','day-pill '+signOf(day.pct),'oggi '+pct(day.pct)));
-  if(!p._index){
+  if(!p._index&&!p._via){
    const tot=num(p.mesi_totali)||0,won=num(p.mesi_battuti)||0;
    if(tot>0){const dots=h('span','month-dots');for(let i=0;i<Math.min(tot,12);i++)dots.append(h('span','month-dot'+(i<won?' is-won':'')));meta.append(h('span','meta-stat','Mesi ',h('strong',null,won+'/'+tot),dots))}
    meta.append(h('span','meta-stat ops-stat',h('strong',null,format(p.operazioni,0)),num(p.operazioni)===1?' operazione':' operazioni'));
-   meta.append(statusTags(p,data.giro));
   }
-  row.setAttribute('aria-label',(p._index?'Indice':'Posizione '+rank+', '+p._label)+': '+money(p.valore,l.valuta)+', '+pct(p.rendimento_pct)+'. Apri il conto.');
-  row.append(h('span','tower-color-bar'),h('div','tower-top',h('div','tower-identity',badge,name),money_),h('div','tower-bottom',vsPill(p),meta,h('div','tower-right-meta',sparkline(p,num(l.capitale)),h('span','row-chevron','›'))));
+  if(!p._index)meta.append(statusTags(p,data.giro));
+  const curva=Array.isArray(p.curva)&&p.curva.length>1;
+  row.setAttribute('aria-label',(p._index?'Indice':(p._via?'Alla pari, ':'Posizione '+rank+', ')+p._label)+': '+money(p.valore,l.valuta)+', '+pct(p.rendimento_pct)+'. Apri il conto.');
+  row.append(h('span','tower-color-bar'),h('div','tower-top',h('div','tower-identity',badge,name),money_),h('div','tower-bottom'+(p._via&&!curva?' is-solo':''),vsPill(p),meta,h('div','tower-right-meta',curva?sparkline(p,num(l.capitale)):null,h('span','row-chevron','›'))));
   tower.append(row);
  }
  if(!players.length)tower.append(empty('Nessun conto disponibile.'));

@@ -31,7 +31,7 @@ function header(l,p,players){
  const rivals=players.filter(x=>!x._index),rank=rivals.indexOf(p)+1;
  const pill=h('span','drawer-color-pill');pill.style.background=p._index?'repeating-linear-gradient(180deg,#cbd5e1 0 8px,transparent 8px 13px)':p._line;
  const title=h('h1','drawer-title',p._index?'Indice':p._label);title.tabIndex=-1;
- const sub=(p._index?'':rank+'° in classifica · ')+roleLabel(p,l);
+ const sub=(p._index?'':p._via?'alla pari con le altre · ':rank+'° in classifica · ')+roleLabel(p,l);
  const box=h('section','account-head',h('div','drawer-head-info',pill,h('div',null,h('p','eyebrow','Il conto · '+str(l.nome)),title,h('p','drawer-subtitle',sub))));
  const badges=h('div','account-badges',vsPill(p,true),costante(p)?h('span','badge-costante','★ Costante'):null,num(p.violazioni)>0?h('span','violation-pill','⚠ '+format(p.violazioni,0)+(p.violazioni==1?' giorno senza operazioni valide':' giorni senza operazioni valide')):null);
  const big=h('div','account-money',h('span','account-value num',money(p.valore,l.valuta)),h('span','account-change',change(num(p.valore)-num(l.capitale),l.valuta),change(p.rendimento_pct,'%')));
@@ -51,7 +51,7 @@ function numbers(l,p){
 // L'analisi del conto: oggi, giorni buoni e cattivi, quanto segue l'indice, quanto è concentrato, quanto si muove e quanto costa.
 // I numeri li calcola il programma della gara (arena/analisi.py), uguali per tutti.
 function analysis(l,p,players){
- const a=p.analisi;if(!a||typeof a!=='object')return null;
+ const a=p.analisi;if(!a||typeof a!=='object'||p._via)return null;
  const data=players._data,o=a.oggi,c=a.concentrazione,v=a.vendite,f=a.fermo,bench=players.find(x=>x._index),contrib=records(a.contributi);
  const box=panel('Come sta andando','Il conto in parole semplici: oggi, i giorni buoni e cattivi, le mosse riuscite e quelle sbagliate.');
  const tiles=[];

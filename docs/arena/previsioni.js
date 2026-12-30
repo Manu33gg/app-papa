@@ -176,7 +176,7 @@ function duello(g,d,players,data,alle){
  const card=h('article','tt-card'+(finito?' is-done':'')),max=Math.max(...righe.map(x=>Math.abs(num(x.t.variazione))),vero===null?0:Math.abs(vero),.3),tetto=SCALE.find(x=>x>=max*1.08)||max*1.1,dove=v=>(50+v/tetto*50).toFixed(2)+'%';
  const conta=k=>righe.filter(x=>versoDi(x.t.variazione)===k).length;
  card.append(h('div','tt-head',h('div','tt-company',h('h3',null,nome),nome.toUpperCase()===shortSymbol(d.simbolo)?null:h('small',null,shortSymbol(d.simbolo))),
-  q&&!finito&&g.stato!=='oggi'?h('div','tt-quote',h('b','num',money(q.prezzo,q.valuta||'EUR')),num(q.oggi_pct)===null?null:h('small',null,'nell’ultima seduta ',h('span','num '+(CLASSE[versoDi(q.oggi_pct)]||''),quanto(q.oggi_pct)))):null));
+  q&&!finito&&g.stato!=='oggi'?h('div','tt-quote',h('b','num',money(q.prezzo,q.valuta||'EUR')),num(q.oggi_pct)===null?null:h('small',null,(records(data.leghe).some(l=>l.provvisorio&&l.provvisorio.data===data.mercato?.data)?'oggi ':'nell’ultima seduta '),h('span','num '+(CLASSE[versoDi(q.oggi_pct)]||''),quanto(q.oggi_pct)))):null));
  const fonti=records(d.notizie).map(n=>fonte(n)).filter(Boolean);
  if(str(d.in_breve,'')||fonti.length)card.append(h('p','tt-news',str(d.in_breve,'')?d.in_breve+' ':null,...fonti.slice(0,2)));
  if(vero!==null){

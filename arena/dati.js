@@ -47,9 +47,11 @@ function readable(hex){
 }
 /** «Chi fa più soldi»: la sfida in cui l'indice non conta e vince chi ha più soldi sul conto. */
 export const perSoldi=l=>l?.obiettivo==='soldi';
+/** Sulla linea di partenza: la borsa non ha ancora eseguito i primi ordini, quindi tutte hanno i soldi dell'inizio. */
+export const allaPartenza=l=>l?.fase==='partenza'&&(!!l.provvisorio||!records(l.giocatori).some(p=>records(p.movimenti).length));
 export function roster(l){
  // finché gli ordini della partenza non sono eseguiti nessuna ha ancora comprato niente: tutte hanno i soldi dell'inizio
- const soldi=perSoldi(l),via=soldi&&l.fase==='partenza',rows=records(l.giocatori).map(p=>({...p,...(via?{valore:num(l.capitale),rendimento_pct:0,rendimento_lordo_pct:0,costi_pagati:0,operazioni:0}:{})}));
+ const soldi=perSoldi(l),via=soldi&&allaPartenza(l),rows=records(l.giocatori).map(p=>({...p,...(via?{valore:num(l.capitale),rendimento_pct:0,rendimento_lordo_pct:0,costi_pagati:0,operazioni:0}:{})}));
  const ref=p=>p.tipo==='benchmark'||p.id==='indice'||p.id==='benchmark';
  if(!soldi&&!rows.some(ref)&&l.benchmark&&typeof l.benchmark==='object'){
   rows.push({id:'indice',tipo:'benchmark',nome:'Indice',rendimento_pct:l.benchmark.rendimento_pct});

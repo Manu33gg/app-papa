@@ -309,7 +309,7 @@ export function forecastTeaser(data,players=[]){
  const a=link('#previsioni','prev-teaser'),frasi=g?grandi(mercati).map(m=>h('span',null,nodi(pensano(g.consenso?.[m.id],m)))):[h('span',null,nodi(andata(ieri,grandi(mercati))))];
  const sfida=g?scontro(g,players):null,altri=g?detti(g,mercati).length-2:0,titoli=g?new Set(records(g.fatte).filter(v=>v.tipo==='ai').flatMap(v=>records(v.titoli).map(t=>t.simbolo))).size:0;
  a.append(h('span','prev-teaser-text',h('span','prev-teaser-title',icona('calendario'),h('span',null,g?'Previsioni '+perQuando(g):'Com’è andata '+ieri.quando)),h('span','prev-teaser-lead',frasi),
-  sfida?h('span','prev-teaser-duel',icona('spade'),h('span',null,'Lo scontro più acceso: ',h('b',null,nice(sfida.d.simbolo,data,sfida.d.simbolo)),'. ',nomeAi(sfida.alta.p),' dice ',h('b','num '+CLASSE[versoDi(sfida.alta.t.variazione)],quanto(sfida.alta.t.variazione)),', ',nomeAi(sfida.bassa.p),' ',h('b','num '+CLASSE[versoDi(sfida.bassa.t.variazione)],quanto(sfida.bassa.t.variazione)),'.')):null,
+  sfida?h('span','prev-teaser-duel',icona('spade'),h('span',null,'Lo scontro più acceso: ',h('b',null,nice(sfida.d.simbolo,data,sfida.d.simbolo)),'. ',...[[sfida.alta,' dice ',', '],[sfida.bassa,' ','.']].flatMap(([x,in_mezzo,fine])=>[h('span','insieme',nomeAi(x.p),in_mezzo,h('b','num '+CLASSE[versoDi(x.t.variazione)],quanto(x.t.variazione)),fine.trim()),' ']))):null,
   altri>0?h('span','prev-teaser-last','E dentro altri '+altri+' mercati'+(titoli?' e '+titoli+' titoli di Piazza Affari':'')+', AI per AI.'):null,
   ieri&&g?h('span','prev-teaser-last',maiuscola(ieri.quando)+': '+minuscola(chiHaIndovinato(ieri)[0]||'')):null),h('span','row-chevron','›'));
  return a;

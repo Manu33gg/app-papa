@@ -28,10 +28,10 @@ function orderCards(items,ccy){
 export function pendingOrders(p,ccy){const items=records(p.ordini_in_attesa);return items.length?orderCards(items,ccy):empty('Nessun ordine in attesa.')}
 
 function header(l,p,players){
- const rivals=players.filter(x=>!x._index),rank=rivals.indexOf(p)+1;
+ const rivals=players.filter(x=>!x._index);
  const pill=h('span','drawer-color-pill');pill.style.background=p._index?'repeating-linear-gradient(180deg,#cbd5e1 0 8px,transparent 8px 13px)':p._line;
  const title=h('h1','drawer-title',p._index?'Indice':p._label);title.tabIndex=-1;
- const sub=(p._index?'':p._via?'alla pari con le altre · ':rank+'° in classifica · ')+roleLabel(p,l);
+ const sub=(p._index?'':p._via?'alla pari con le altre · ':p._posto?p._posto+'° in classifica · ':'')+roleLabel(p,l);
  const box=h('section','account-head',h('div','drawer-head-info',pill,h('div',null,h('p','eyebrow','Il conto · '+str(l.nome)),title,h('p','drawer-subtitle',sub))));
  const badges=h('div','account-badges',vsPill(p,true),costante(p)?h('span','badge-costante','★ Costante'):null,num(p.violazioni)>0?h('span','violation-pill','⚠ '+format(p.violazioni,0)+(p.violazioni==1?' giorno senza operazioni valide':' giorni senza operazioni valide')):null);
  const big=h('div','account-money',h('span','account-value num',money(p.valore,l.valuta)),h('span','account-change',change(num(p.valore)-num(l.capitale),l.valuta),change(p.rendimento_pct,'%')));

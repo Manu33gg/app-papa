@@ -67,6 +67,7 @@ export function change(value,metric,cls='chg'){
 export function vsPill(p){
  if(p._soldi){
   if(p._via)return h('span','vs-pill is-ref','Sulla linea di partenza');
+  if(p.tipo==='casuale'&&!(p.movimenti||[]).length)return h('span','vs-pill is-ref','Non ha ancora comprato');
   const d=num(p.distacco);if(d===null)return h('span','vs-pill is-ref','—');
   return d<.005?h('span','vs-pill is-first','★ '+(p.tipo==='casuale'?'Davanti a tutte, a caso':'In testa')):h('span','vs-pill is-ref','A ',h('span','num',money(d,p.valuta||'EUR')),' dalla prima');
  }

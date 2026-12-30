@@ -97,11 +97,9 @@ function tower(l,players,data,ctx){
  const share=button(null,'share-btn',()=>ctx.share(l,players));share.append(shareIcon(),h('span',null,'Condividi'));share.setAttribute('aria-label','Condividi la classifica come immagine');
  const box=panel('Classifica','La torre dei tempi, in ordine di valore. Tocca un conto per vedere titoli, ordini e ragionamenti.',share);
  const tower=h('div','timing-tower');tower.setAttribute('role','list');
- let rank=0;
  for(const p of players){
-  if(!p._index)rank++;
   const row=link(accountHref(p),'tower-row'+(p._index?' is-benchmark':'')+(p.tipo==='squadra'||p.tipo==='casuale'?' is-reference':''));row.setAttribute('role','listitem');row.style.setProperty('--player-color',p._index?'#cbd5e1':p._line);
-  const badge=h('span','pos-badge '+(p._index||p._via?'pos-ref':rank<=3?'pos-'+rank:''),p._index?'IND':p._via?'=':String(rank));
+  const badge=h('span','pos-badge '+(p._via||!p._posto?'pos-ref':p._posto<=3?'pos-'+p._posto:''),p._index?'IND':p._via?'=':p._posto?String(p._posto):'–');
   const ref=p.tipo==='squadra'||p.tipo==='casuale';
   const name=h('span','player-name-box',h('span','player-name-line',h('span','player-name',p._index?'Indice':p._label),ref?h('span','ref-tag','confronto'):null,costante(p)?costBadge():null),h('span','player-role',roleLabel(p,l)));
   const money_=h('span','tower-numbers',h('span','tower-value',money(p.valore,l.valuta)),h('span','tower-return '+signOf(p.rendimento_pct),pct(p.rendimento_pct)),change(num(p.valore)!==null&&num(l.capitale)!==null?num(p.valore)-num(l.capitale):null,l.valuta,'tower-cash'));
@@ -115,7 +113,7 @@ function tower(l,players,data,ctx){
   if(!p._index&&!p._via)meta.append(statusTags(p,data.giro));
   const curva=Array.isArray(p.curva)&&p.curva.length>1; // senza curva e senza etichette (i primi giorni) la freccia sta accanto alla pillola
   const sola=!curva&&!meta.querySelector('.day-pill,.meta-stat:not(.ops-stat),.tag');
-  row.setAttribute('aria-label',(p._index?'Indice':(p._via?'Alla pari, ':'Posizione '+rank+', ')+p._label)+': '+money(p.valore,l.valuta)+', '+pct(p.rendimento_pct)+'. Apri il conto.');
+  row.setAttribute('aria-label',(p._index?'Indice':(p._via?'Alla pari, ':p._posto?'Posizione '+p._posto+', ':'Fuori gara, ')+p._label)+': '+money(p.valore,l.valuta)+', '+pct(p.rendimento_pct)+'. Apri il conto.');
   row.append(h('span','tower-color-bar'),h('div','tower-top',h('div','tower-identity',badge,name),money_),h('div','tower-bottom'+(sola?' is-solo':''),vsPill(p),meta,h('div','tower-right-meta',curva?sparkline(p,num(l.capitale)):null,h('span','row-chevron','›'))));
   tower.append(row);
  }

@@ -23,7 +23,7 @@ export function roleLabel(p,l){
 /** «deciso al giro delle 13:00» oppure, se il giro era di un altro giorno, «deciso il 15 dic alle 18:15». */
 function giroLabel(id,day){
  const m=/^(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})$/.exec(str(id,''));if(!m)return '';
- const ora=Number(m[2])+':'+m[3];return m[1]===day?'deciso al giro delle '+ora:'deciso il '+date(m[1],'short')+' alle '+ora;
+ const ora=Number(m[2])+':'+m[3];return m[1]===day?'deciso al giro delle '+ora:'deciso il '+date(m[1],'short')+' alle '+ora;
 }
 
 /** Quanto manca al prossimo giro, in parole. */
@@ -105,7 +105,7 @@ function tower(l,players,data,ctx){
   const ref=p.tipo==='squadra'||p.tipo==='casuale';
   const name=h('span','player-name-box',h('span','player-name-line',h('span','player-name',p._index?'Indice':p._label),ref?h('span','ref-tag','confronto'):null,costante(p)?costBadge():null),h('span','player-role',roleLabel(p,l)));
   const money_=h('span','tower-numbers',h('span','tower-value',money(p.valore,l.valuta)),h('span','tower-return '+signOf(p.rendimento_pct),pct(p.rendimento_pct)),change(num(p.valore)!==null&&num(l.capitale)!==null?num(p.valore)-num(l.capitale):null,l.valuta,'tower-cash'));
-  const meta=h('div','tower-left-meta',vsPill(p)),day=p.analisi?.oggi;
+  const meta=h('div','tower-left-meta'),day=p.analisi?.oggi;
   if(day&&num(day.pct)!==null)meta.append(h('span','day-pill '+signOf(day.pct),'oggi '+pct(day.pct)));
   if(!p._index){
    const tot=num(p.mesi_totali)||0,won=num(p.mesi_battuti)||0;
@@ -114,7 +114,7 @@ function tower(l,players,data,ctx){
    meta.append(statusTags(p,data.giro));
   }
   row.setAttribute('aria-label',(p._index?'Indice':'Posizione '+rank+', '+p._label)+': '+money(p.valore,l.valuta)+', '+pct(p.rendimento_pct)+'. Apri il conto.');
-  row.append(h('span','tower-color-bar'),h('div','tower-top',h('div','tower-identity',badge,name),money_),h('div','tower-bottom',meta,h('div','tower-right-meta',sparkline(p,num(l.capitale)),h('span','row-chevron','›'))));
+  row.append(h('span','tower-color-bar'),h('div','tower-top',h('div','tower-identity',badge,name),money_),h('div','tower-bottom',vsPill(p),meta,h('div','tower-right-meta',sparkline(p,num(l.capitale)),h('span','row-chevron','›'))));
   tower.append(row);
  }
  if(!players.length)tower.append(empty('Nessun conto disponibile.'));
@@ -156,7 +156,7 @@ function hitsPanel(l,players,data){
  const good=all.filter(x=>num(x.c.euro)>0).slice(0,3),bad=all.filter(x=>num(x.c.euro)<0).slice(-3).reverse();
  if(!good.length&&!bad.length)return null;
  const box=panel('Colpi migliori e cantonate','I titoli che hanno fatto guadagnare e perdere di più alle AI dall’inizio della gara (in conto, venduti e dividendi).');
- const row=({p,c})=>h('li','hit',h('span','hit-name',h('b',null,nice(c.simbolo,data,c.nome)),h('small',null,swatch(p),' '+p._label+' · '+shortSymbol(c.simbolo)+(c.in_conto===false?' · venduto':' · in conto'))),change(c.euro,l.valuta));
+ const row=({p,c})=>h('li','hit',h('span','hit-name',h('b',null,nice(c.simbolo,data,c.nome)),h('small',null,swatch(p),' '+p._label+' · '+shortSymbol(c.simbolo)+(c.in_conto===false?' · venduto':' · in conto'))),change(c.euro,l.valuta));
  box.append(h('div','movers',good.length?h('div',null,h('h3',null,'I colpi migliori'),h('ul','hit-list',good.map(row))):null,bad.length?h('div',null,h('h3',null,'Le cantonate'),h('ul','hit-list',bad.map(row))):null));
  return box;
 }
@@ -211,7 +211,7 @@ function playPanel(l,players,data){
  const giri=records(data.giri).filter(g=>giaInGara(g,l));if(!giri.length)return null;
  const ais=players.filter(p=>p.tipo==='ai');if(!ais.length)return null;
  const box=panel('Quanto giocano','A ogni giro ogni AI viene chiamata e decide se giocare o passare: anche giocare poco è una scelta. Un quadretto per giro, dal più vecchio al più recente.');
- const legend=h('p','strip-legend',h('span','sq is-ordini'),' ordini ',h('span','sq is-ferma'),' ferma ',h('span','sq is-assente'),' assente ',h('span','sq is-fuori'),' non chiamata');
+ const legend=h('p','strip-legend',...[['ordini','ordini'],['ferma','ferma'],['assente','assente'],['fuori','non chiamata']].map(([c,x])=>h('span','strip-key',h('span','sq is-'+c),x)));
  box.append(legend);
  for(const p of ais){
   const strip=h('div','strip');strip.setAttribute('role','img');

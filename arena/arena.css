@@ -1259,6 +1259,7 @@ html[data-contrast="high"] .prev-sky { display: none; }
 .readout-items .readout-chip { gap: 5px; padding: 3px 7px; }
 .readout-items :is(.readout-name, .readout-val) { font-size: .86rem; white-space: nowrap; }
 .readout-items .readout-val { letter-spacing: -.05em; }
+.readout-items .readout-chip { min-height: 44px; }
 .tt-line::after { background: var(--c, var(--move)); }
 
 @media (max-width: 719px) {
@@ -1267,5 +1268,48 @@ html[data-contrast="high"] .prev-sky { display: none; }
   .panel-header > .link-btn { margin-top: -8px; }
 }
 /* testo molto grande su schermi stretti: le parole lunghe vanno a capo invece di allargare la pagina */
-.panel b, .panel strong, .panel h3 { overflow-wrap: anywhere; }
+.panel b, .panel strong, .panel h3 { overflow-wrap: break-word; }
+.prev-pick-name b, .tt-company h3 { overflow-wrap: anywhere; }
 .num, .chg, .prev-number, .tt-tip, .cs-money, .cs-total { overflow-wrap: normal; }
+.score .vs-pill, .score .badge-costante { align-self: flex-start; }
+
+/* Stesse cose alla stessa altezza: etichetta, numero e nota delle caselle sono allineati fra una casella e l'altra */
+.mini-kpi { justify-content: flex-start; }
+.mini-kpi-label { align-self: end; }
+@supports (grid-template-rows: subgrid) {
+  .beat-kpis > .mini-kpi, .market-stats > .mini-kpi { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; row-gap: 4px; }
+}
+.market-stats .mini-kpi-value { overflow-wrap: normal; }
+/* le dritte di ognuna: nome, quante giuste e soldi, in colonna */
+.prev-sum { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(4.1rem, auto); gap: 8px; align-items: center; width: 100%; }
+.prev-sum > b, .prev-sum > small { white-space: nowrap; text-align: right; }
+.panel .prev-error { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 2px 16px; }
+.prev-error > span { white-space: nowrap; }
+.strip-key { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; white-space: nowrap; }
+.strip-key .sq { margin: 0; }
+@media (max-width: 719px) {
+  /* chi batte il mercato: etichette uguali, su due colonne, con i punti a destra */
+  .beat-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.1rem), 1fr)); }
+  .winner-chip { min-height: 48px; padding: 8px 10px; gap: 5px; flex-wrap: wrap; font-size: .86rem; }
+  .winner-chip .chip-delta { margin-left: auto; white-space: nowrap; font-size: .78rem; }
+  /* la torre: la curva sempre a destra, le etichette a sinistra */
+  .tower-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .tower-bottom > .vs-pill { grid-column: 1 / -1; justify-self: start; }
+  .tower-left-meta { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tower-left-meta .month-dots { display: none; }
+  .tower-left-meta :is(.day-pill, .tag) { padding-inline: 8px; }
+  .tower-right-meta { gap: 8px; }
+  /* le mosse: chi, che cosa ha fatto e quanto sulla prima riga; il titolo sempre sotto */
+  .move-top > .move-amount { order: 1; }
+  .move-top > .move-what { order: 2; flex: 1 0 100%; }
+}
+@media (max-width: 420px) {
+  .tower-row .sparkline-svg { width: 56px; }
+}
+@media (max-width: 380px) {
+  .winner-chip { min-height: 44px; padding: 4px 12px; }
+  .prev-board-table tbody th b { font-size: .78rem; }
+  .market-stats .mini-kpi { padding: 8px; }
+  .readout-items .readout-chip { gap: 3px; padding: 3px 5px; }
+  .readout-items :is(.readout-name, .readout-val) { font-size: .78rem; }
+}

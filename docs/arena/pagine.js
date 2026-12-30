@@ -1,5 +1,5 @@
 // Le pagine «Oggi», «Mesi» e «Regole». Disegno «Stadio di notte» di Gemini; testi e dati della gara di Claude.
-import {records,list,str,date,format,num,money,pct,nice,perSoldi} from './dati.js';
+import {records,list,str,date,format,num,money,pct,nice,perSoldi,allaPartenza} from './dati.js';
 import {h,link,button,panel,pageTitle,empty,swatch,who,change,vsPill,statusTags,costante,sparkline,facts,details,shortHash,shortSymbol,actionTag,trustMeter,signOf,accountHref,idOf,composition,allocBar,tag,titolo,cifre} from './ui.js';
 import {renderChart} from './grafico.js';
 import {pendingOrders} from './scheda.js';
@@ -65,7 +65,7 @@ const nomeCorsa=p=>{const e=h('span','cs-name',p._label);e.style.setProperty('--
 const giornoFine=iso=>{const t=date(iso,'long').split(' ');return [t[0].toLowerCase(),t[1]]};
 /** Il riquadro in testa alla pagina: chi è prima, quanto distano le altre, la tappa del mese. */
 function corsa(l,players,data){
- const ccy=l.valuta,cap=num(l.capitale)||0,via=l.fase==='partenza',val=p=>via?cap:num(p.valore)??cap,ai=players.filter(p=>p.tipo==='ai').sort((a,b)=>val(b)-val(a)),fuori=players.filter(p=>p.tipo==='casuale');
+ const ccy=l.valuta,cap=num(l.capitale)||0,via=allaPartenza(l),val=p=>via?cap:num(p.valore)??cap,ai=players.filter(p=>p.tipo==='ai').sort((a,b)=>val(b)-val(a)),fuori=players.filter(p=>p.tipo==='casuale');
  const box=h('section','panel cs-panel'),t=titolo('Chi fa più soldi?','moneta','h1');t.tabIndex=-1;
  box.append(h('div','panel-header',h('div','panel-head-text',t,h('p','panel-sub','Si parte con ',h('b','cs-n',euro(cap,ccy)),' finti a testa. Vince chi ha più soldi: l’indice non conta.'))));
  if(!ai.length){box.append(h('p','note','Si parte con il prossimo giro: '+str(data.prossimo_giro,'fra poco').toLowerCase()+'.'));return box}
@@ -83,7 +83,7 @@ function corsa(l,players,data){
    riga.style.setProperty('--c',p._line);riga.style.setProperty('--at',(pari?0:Math.max(4,100-d/scala*100)).toFixed(2)+'%');riga.setAttribute('aria-label',p._label+': '+money(val(p),ccy)+(pari?', alla pari':', a '+money(d,ccy)+' dalla prima')+'. Apri il conto.');race.append(riga);
   }
  }
- for(const p of fuori){const riga=link(accountHref(p),'cs-out',h('span','cs-pair',nomeCorsa(p),h('strong','cs-money',euro(val(p),ccy,cent&&!pari))),h('span','cs-note',val(p)>top+.004&&!pari?'Gioca a caso, fuori gara. Per ora ha più soldi di tutte: non è bravura, è fortuna.':'Gioca a caso, fuori gara.'));riga.setAttribute('aria-label',p._label+', fuori gara: '+money(val(p),ccy)+'. Apri il conto.');race.append(riga)}
+ for(const p of fuori){const riga=link(accountHref(p),'cs-out',h('span','cs-pair',nomeCorsa(p),h('strong','cs-money',euro(val(p),ccy,cent&&!pari))),h('span','cs-note',!pari&&!records(p.movimenti).length?'Gioca a caso, fuori gara. Compra alla prossima apertura di borsa.':val(p)>top+.004&&!pari?'Gioca a caso, fuori gara. Per ora ha più soldi di tutte: non è bravura, è fortuna.':'Gioca a caso, fuori gara.'));riga.setAttribute('aria-label',p._label+', fuori gara: '+money(val(p),ccy)+'. Apri il conto.');race.append(riga)}
  const tappa=records(l.tappe).find(x=>x.in_corso);
  if(tappa){const [g,n]=giornoFine(tappa.fine),vince=(via?[]:list(tappa.vince)).map(id=>ai.find(p=>p.id===id)).filter(Boolean),mese=date(tappa.mese,'month').split(' ')[0].toLowerCase();
   race.append(h('div','cs-stage',h('div',null,h('h2','cs-month','Tappa di '+mese),h('p','cs-date','Finisce '+g+' ',h('b','cs-n',n),': la vince chi guadagna di più nel mese.'),
@@ -113,9 +113,10 @@ function tower(l,players,data,ctx){
    meta.append(h('span','meta-stat ops-stat',h('strong',null,format(p.operazioni,0)),num(p.operazioni)===1?' operazione':' operazioni'));
   }
   if(!p._index&&!p._via)meta.append(statusTags(p,data.giro));
-  const curva=Array.isArray(p.curva)&&p.curva.length>1;
+  const curva=Array.isArray(p.curva)&&p.curva.length>1; // senza curva e senza etichette (i primi giorni) la freccia sta accanto alla pillola
+  const sola=!curva&&!meta.querySelector('.day-pill,.meta-stat:not(.ops-stat),.tag');
   row.setAttribute('aria-label',(p._index?'Indice':(p._via?'Alla pari, ':'Posizione '+rank+', ')+p._label)+': '+money(p.valore,l.valuta)+', '+pct(p.rendimento_pct)+'. Apri il conto.');
-  row.append(h('span','tower-color-bar'),h('div','tower-top',h('div','tower-identity',badge,name),money_),h('div','tower-bottom'+(p._via&&!curva?' is-solo':''),vsPill(p),meta,h('div','tower-right-meta',curva?sparkline(p,num(l.capitale)):null,h('span','row-chevron','›'))));
+  row.append(h('span','tower-color-bar'),h('div','tower-top',h('div','tower-identity',badge,name),money_),h('div','tower-bottom'+(sola?' is-solo':''),vsPill(p),meta,h('div','tower-right-meta',curva?sparkline(p,num(l.capitale)):null,h('span','row-chevron','›'))));
   tower.append(row);
  }
  if(!players.length)tower.append(empty('Nessun conto disponibile.'));
@@ -242,8 +243,9 @@ export function today(view,l,players,data,ctx){
  if(starting){
   const box=panel('Ordini inseriti',(l.esecuzione_passata?'Partiti ':'Partono ')+str(l.prossima_esecuzione,'alla prossima apertura di borsa')+', al prezzo ufficiale. Titoli e andamento compaiono qui al primo aggiornamento.');
   for(const p of players){if(p._index)continue;const coda=records(p.ordini_in_attesa),decisi=records(p.ultima_decisione?.ordini).filter(o=>o.provvisorio||o.esito==='in attesa'),items=decisi.length>=coda.length?decisi:coda,ferma=!items.length&&p.ultima_decisione?.ferma;
+   if(!items.length&&records(p.movimenti).length)continue; // ha già comprato: lo dicono le ultime mosse
    box.append(details('attesa-'+p._key,p._label+' · '+(ferma?'resta ferma':items.length===1?'1 ordine':items.length+' ordini'),ferma?h('p','story',str(p.ultima_decisione.commento,soldi?'Nessuna mossa la convinceva.':'Nessuna mossa le sembrava migliore dell’indice.')):pendingOrders({ordini_in_attesa:items},l.valuta)))}
-  board.append(box);
+  if(box.querySelector('details'))board.append(box);
  }else{const box=panel('Andamento dei conti','Guadagno in percentuale dalla partenza. Tocca un nome per isolarlo, tocca il grafico per leggere il giorno.');box.classList.add('chart-panel');box.append(host);board.append(box);renderChart(host,l,players,{memory:'oggi:'+l.id})}
  const mkt=marketToday(l,data);if(mkt)view.append(mkt);
  view.append(movesPanel(l,players,data));

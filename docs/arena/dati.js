@@ -45,10 +45,12 @@ function readable(hex){
  if(lum<135){const target=lum<48?218:153;const factor=(target-lum)/(255-lum);rgb=rgb.map(n=>Math.round(n+(255-n)*factor))}
  return 'rgb('+rgb.join(',')+')';
 }
+/** «Chi fa più soldi»: la sfida in cui l'indice non conta e vince chi ha più soldi sul conto. */
+export const perSoldi=l=>l?.obiettivo==='soldi';
 export function roster(l){
- const rows=records(l.giocatori).map(p=>({...p}));
+ const rows=records(l.giocatori).map(p=>({...p})),soldi=perSoldi(l);
  const ref=p=>p.tipo==='benchmark'||p.id==='indice'||p.id==='benchmark';
- if(!rows.some(ref)&&l.benchmark&&typeof l.benchmark==='object'){
+ if(!soldi&&!rows.some(ref)&&l.benchmark&&typeof l.benchmark==='object'){
   rows.push({id:'indice',tipo:'benchmark',nome:'Indice',rendimento_pct:l.benchmark.rendimento_pct});
  }
  const benchmark=num(l.benchmark?.rendimento_pct)??num(rows.find(ref)?.rendimento_pct),benchValue=num(rows.find(ref)?.valore);
@@ -59,7 +61,7 @@ export function roster(l){
   const n=num(p.rendimento_pct);
   return {...p,_key:String(i),_index:ref(p),_raw:raw,_line:readable(raw),_label:str(p.nome,ref(p)?'Indice':'Giocatore '+(i+1)),
     _role:str(p.modello,'').replace(/\s*\([^)]*\)/g,'').trim(),
-    _gap:num(p.vs_benchmark_pct)??(n!==null&&benchmark!==null?n-benchmark:null),
+    _soldi:soldi,_via:soldi&&l.fase==='partenza',_gap:soldi?null:num(p.vs_benchmark_pct)??(n!==null&&benchmark!==null?n-benchmark:null),
     _gapEuro:num(p.valore)!==null&&benchValue!==null&&!ref(p)?num(p.valore)-benchValue:null};
  }).sort((a,b)=>(num(b.valore)??-Infinity)-(num(a.valore)??-Infinity));
 }

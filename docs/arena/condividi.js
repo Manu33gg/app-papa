@@ -1,6 +1,6 @@
 // «Condividi»: la classifica della sfida diventa un'immagine 1080×1350 (il formato delle foto di WhatsApp).
 // Parte solo quando papà tocca il tasto: niente invii automatici.
-import {num,str,money,pct,format,date} from './dati.js';
+import {num,str,money,pct,format,date,perSoldi} from './dati.js';
 
 const W=1080,H=1350,FONTS=['800 64px Outfit','700 40px Outfit','500 28px "Plus Jakarta Sans"','700 28px "Plus Jakarta Sans"','700 36px "JetBrains Mono"','600 26px "JetBrains Mono"'];
 const inApp=()=>!!(window.Android&&typeof Android.shareImage==='function');
@@ -24,9 +24,9 @@ export async function drawStandings(l,players,data){
  g.textBaseline='alphabetic';g.fillStyle='#f5b942';g.font='700 28px "Plus Jakarta Sans", sans-serif';
  g.fillText(('Arena AI · '+str(l.nome,'Sfida')).toUpperCase(),M,y);
  g.textAlign='right';g.fillStyle='#bcc8dc';g.font='500 28px "Plus Jakarta Sans", sans-serif';g.fillText(date(data.aggiornato,'time'),W-M,y);g.textAlign='left';
- y+=78;g.fillStyle='#f5f8fd';g.font='800 64px Outfit, sans-serif';g.fillText('Chi batte il mercato?',M,y);
+ y+=78;g.fillStyle='#f5f8fd';g.font='800 64px Outfit, sans-serif';g.fillText(perSoldi(l)?'Chi fa più soldi?':'Chi batte il mercato?',M,y);
  // la frase del giorno, nel riquadro verde (o rosso se nessuno batte l'indice)
- const rivals=players.filter(p=>!p._index),beat=rivals.filter(p=>num(p._gap)>.005).length;
+ const rivals=players.filter(p=>!p._index),beat=perSoldi(l)||rivals.filter(p=>num(p._gap)>.005).length;
  g.font='700 34px Outfit, sans-serif';const lines=wrap(g,str(l.riassunto?.frase,''),W-2*M-56,3);
  const boxH=lines.length?lines.length*46+44:0;y+=34;
  if(boxH){round(g,M,y,W-2*M,boxH,24);g.fillStyle=beat?'rgba(46,229,157,.12)':'rgba(255,107,107,.12)';g.fill();g.lineWidth=2;g.strokeStyle=beat?'rgba(46,229,157,.45)':'rgba(255,107,107,.45)';g.stroke();
@@ -48,6 +48,7 @@ export async function drawStandings(l,players,data){
   g.fillStyle='#f5f8fd';g.font='700 40px Outfit, sans-serif';g.fillText(fit(g,p._index?'Indice':p._label,420),nx,y+rowH/2-4);
   g.font='600 26px "JetBrains Mono", monospace';
   if(p._index){g.fillStyle='#cbd5e1';g.font='500 26px "Plus Jakarta Sans", sans-serif';g.fillText('il traguardo da battere',nx,y+rowH/2+32)}
+  else if(p._soldi){const d=num(p.distacco)||0;g.fillStyle=d<.005?'#f5b942':'#bcc8dc';g.font='600 26px "Plus Jakarta Sans", sans-serif';g.fillText(d<.005?'in testa':'a '+money(d,l.valuta)+' dalla prima',nx,y+rowH/2+32)}
   else{const n=num(p._gap);g.fillStyle=n>0?'#7ef7c2':n<0?'#ff9c9c':'#cbd5e1';g.fillText((n>0?'▲ +':n<0?'▼ ':'')+format(n,2,false,2).replace('−','')+' punti sull’indice',nx,y+rowH/2+32)}
   g.textAlign='right';g.fillStyle='#f5f8fd';g.font='700 36px "JetBrains Mono", monospace';g.fillText(money(p.valore,l.valuta),right,y+rowH/2-4);
   const r=num(p.rendimento_pct);g.fillStyle=r>0?'#7ef7c2':r<0?'#ff9c9c':'#cbd5e1';g.font='700 28px "JetBrains Mono", monospace';g.fillText(pct(r),right,y+rowH/2+32);g.textAlign='left';

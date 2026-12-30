@@ -32,8 +32,8 @@ export function marketToday(l,data){
  const up=mov.filter(t=>t.oggi_pct>0).length;
  const stat=(label,value,sub)=>h('div','mini-kpi',h('span','mini-kpi-label',label),value,sub?h('span','mini-kpi-sub is-text',sub):null);
  box.append(h('div','market-stats',
-  bench?stat('L’indice oggi',h('span','mini-kpi-value '+signOf(bench.oggi_pct),pct(bench.oggi_pct)),'in una settimana '+pct(bench.settimana_pct)):null,
-  mib?stat('Borsa di Milano oggi',h('span','mini-kpi-value '+signOf(mib.oggi_pct),pct(mib.oggi_pct)),'indice FTSE MIB'):null,
+  bench?stat('L’indice oggi',h('span','mini-kpi-value num '+signOf(bench.oggi_pct),pct(bench.oggi_pct)),'in una settimana '+pct(bench.settimana_pct)):null,
+  mib?stat('Borsa di Milano oggi',h('span','mini-kpi-value num '+signOf(mib.oggi_pct),pct(mib.oggi_pct)),'indice FTSE MIB'):null,
   stat('Titoli in salita oggi',h('span','mini-kpi-value',up+' su '+mov.length),up*2>=mov.length?'più su che giù':'più giù che su')));
  const normal=mov.filter(t=>t.classe!=='leva'&&t.classe!=='ribasso').sort((a,b)=>b.oggi_pct-a.oggi_pct);
  const row=t=>h('li','mover',h('span','mover-name',h('b',null,nice(t.simbolo,data,t.nome)),h('small',null,shortSymbol(t.simbolo))),trend(t.corsa,64,22),pctCell(t.oggi_pct));

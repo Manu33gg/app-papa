@@ -44,7 +44,7 @@ export function renderChart(host,league,players,opts={}){
  // un solo elenco di nomi: i bottoni sopra il grafico danno il valore del giorno e, toccati, isolano quel conto
  const tools=opts.compact?null:h('div','chart-tools');
  const mode=(label,on)=>{const b=h('button','mode-btn',label);b.type='button';b.setAttribute('aria-pressed',String(on));return b};
- const allBtn=tools&&mode('Tutti',!onlyAi),aiBtn=tools&&mode('Solo le AI e l’indice',onlyAi);
+ const allBtn=tools&&mode('Tutti',!onlyAi),aiBtn=tools&&mode(m.series.some(s=>s.bench)?'Solo le AI e l’indice':'Solo le AI',onlyAi);
  if(tools){allBtn.onclick=()=>{onlyAi=false;isolated=null;keep();draw()};aiBtn.onclick=()=>{onlyAi=true;isolated=null;keep();draw()};tools.append(allBtn,aiBtn)}
  host.append(...[tools,readout,stage].filter(Boolean));
  const keep=()=>{if(memory){if(isolated)chosen.set(memory,isolated);else chosen.delete(memory);if(onlyAi)chosen.set(memory+':ai',1);else chosen.delete(memory+':ai')}};

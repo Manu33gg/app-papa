@@ -1,10 +1,11 @@
 // Le pagine «Oggi», «Mesi» e «Regole». Disegno «Stadio di notte» di Gemini; testi e dati della gara di Claude.
-import {records,list,str,date,format,num,money,pct,nice} from './dati.js';
-import {h,link,button,panel,pageTitle,empty,swatch,who,change,vsPill,statusTags,costante,sparkline,facts,details,shortHash,shortSymbol,actionTag,trustMeter,signOf,accountHref,idOf,composition,allocBar,tag} from './ui.js';
+import {records,list,str,date,format,num,money,pct,nice,perSoldi} from './dati.js';
+import {h,link,button,panel,pageTitle,empty,swatch,who,change,vsPill,statusTags,costante,sparkline,facts,details,shortHash,shortSymbol,actionTag,trustMeter,signOf,accountHref,idOf,composition,allocBar,tag,titolo,cifre} from './ui.js';
 import {renderChart} from './grafico.js';
 import {pendingOrders} from './scheda.js';
 import {marketToday} from './mercato.js';
 import {forecastTeaser} from './previsioni.js';
+import {giaInGara} from './giri.js';
 
 export {idOf};
 const refName=l=>str(l.benchmark?.nome,'l’indice');
@@ -12,7 +13,7 @@ const shareIcon=()=>{const s=document.createElementNS('http://www.w3.org/2000/sv
 
 export function roleLabel(p,l){
  if(p._index)return refName(l)+' · il traguardo da battere';
- if(p.tipo==='casuale')return 'Compra e vende a caso: è il controllo';
+ if(p.tipo==='casuale')return perSoldi(l)?'Compra e vende a caso: è fuori gara':'Compra e vende a caso: è il controllo';
  if(p.tipo==='squadra')return 'La media dei conti delle AI';
  const m=str(p._role,str(p.modello,'')),chi={grok:'xAI',claude:'Anthropic',gpt:'OpenAI',gemini:'Google'}[String(p.id||'').toLowerCase()];
  // «Grok» sotto «Grok» non dice niente: meglio dire chi l'ha fatta
@@ -46,7 +47,7 @@ function hero(l,players,data){
  }
  main.append(h('p','beat-note','«Davanti all’indice» vuol dire guadagnare di più, o perdere di meno, di chi ha messo tutti i soldi su '+refName(l)+'.'));
  const leader=rivals[0],cd=countdown(data.prossimo_giro_t),ais=rivals.filter(p=>p.tipo==='ai'),behind=ais.filter(p=>!(num(p._gap)>.005)),bestAi=ais[0];
- const kpi=(label,value,sub,cls='')=>h('div','mini-kpi',h('span','mini-kpi-label',label),h('span','mini-kpi-value',value),sub?h('span','mini-kpi-sub '+cls,sub):null);
+ const kpi=(label,value,sub,cls='')=>h('div','mini-kpi',h('span','mini-kpi-label',label),h('span','mini-kpi-value'+(cifre(value)?' num':''),value),sub?h('span','mini-kpi-sub '+cls,sub):null);
  card.append(main,h('div','beat-kpis',
   kpi('In testa',leader?leader._label:'—',leader?h('span',null,pct(leader.rendimento_pct),bestAi&&bestAi!==leader?h('span','kpi-sub-line','Prima AI: '+bestAi._label+' ',h('span',signOf(bestAi.rendimento_pct),pct(bestAi.rendimento_pct))):null):'',signOf(leader?.rendimento_pct)),
   kpi('L’indice dall’inizio',bench?pct(bench.rendimento_pct):pct(l.benchmark?.rendimento_pct),bench?money(bench.valore,l.valuta):refName(l),signOf(bench?.rendimento_pct)),
@@ -54,6 +55,42 @@ function hero(l,players,data){
   kpi('Prossimo giro',cd?cd.charAt(0).toUpperCase()+cd.slice(1):'—',str(data.prossimo_giro,''),'is-text')
  ));
  return card;
+}
+
+// ---- «Chi fa più soldi»: la corsa. Disegno di GPT, scelto fra quelli di GPT, Gemini e Grok (30/12/2026); dati e adattamento di Claude.
+const POSTI=['','1ª','2ª','3ª','4ª','5ª','6ª'],SCALE_EURO=[1,2,5,10,20,50,100,200,300,400,500,750,1000,1500,2000,3000,4000,5000,7500,10000,20000,50000];
+/** «10.240 €» senza i centesimi, tranne quando servono per vedere una differenza. */
+const euro=(v,ccy,cent=false)=>{const n=num(v);return n===null?'—':cent||Math.abs(n)<10&&n!==0?money(n,ccy):format(Math.round(n),0)+' '+(ccy==='EUR'?'€':ccy)};
+const nomeCorsa=p=>{const e=h('span','cs-name',p._label);e.style.setProperty('--c',p._line);return e};
+const giornoFine=iso=>{const t=date(iso,'long').split(' ');return [t[0].toLowerCase(),t[1]]};
+/** Il riquadro in testa alla pagina: chi è prima, quanto distano le altre, la tappa del mese. */
+function corsa(l,players,data){
+ const ccy=l.valuta,cap=num(l.capitale)||0,via=l.fase==='partenza',val=p=>via?cap:num(p.valore)??cap,ai=players.filter(p=>p.tipo==='ai').sort((a,b)=>val(b)-val(a)),fuori=players.filter(p=>p.tipo==='casuale');
+ const box=h('section','panel cs-panel'),t=titolo('Chi fa più soldi?','moneta','h1');t.tabIndex=-1;
+ box.append(h('div','panel-header',h('div','panel-head-text',t,h('p','panel-sub','Si parte con ',h('b','cs-n',euro(cap,ccy)),' finti a testa. Vince chi ha più soldi: l’indice non conta.'))));
+ if(!ai.length){box.append(h('p','note','Si parte con il prossimo giro: '+str(data.prossimo_giro,'fra poco').toLowerCase()+'.'));return box}
+ const top=val(ai[0]),prime=ai.filter(p=>top-val(p)<.005),pari=prime.length===ai.length,ultima=top-val(ai.at(-1)),cent=ultima<30;
+ const race=h('div','cs-race'+(pari?' cs-start':'')),guadagno=top-cap;
+ race.append(h('div','cs-hero',pari?h('strong','cs-equal','Tutte alla pari'):h('div','cs-lead',h('span','cs-place','1ª'),h('strong','cs-leader',prime.map((p,i)=>[i?' e ':null,nomeCorsa(p)]))),
+  h('strong','cs-total',euro(top,ccy,cent&&!pari)),h('p','cs-change',pari&&Math.abs(guadagno)<.005?'A testa, sulla linea di partenza.':[change(guadagno,ccy,'cs-n chg'),' dalla partenza'])));
+ const dietro=ai.filter(p=>!prime.includes(p)||pari);
+ if(dietro.length){
+  const scala=SCALE_EURO.find(x=>x>=ultima*1.15)||ultima*1.15||1;
+  race.append(h('h2','cs-heading',pari?'Distacco dalla prima':'Distacco da chi è in testa'));
+  for(const p of dietro){
+   const d=top-val(p),riga=link(accountHref(p),'cs-row',h('span','cs-pair',h('span','cs-runner',pari?null:h('span','cs-rank',POSTI[1+ai.filter(x=>val(x)>val(p)+.004).length]||''),nomeCorsa(p)),h('strong','cs-money',euro(val(p),ccy,cent&&!pari))),
+    h('span','cs-track',h('span','cs-line'),h('span','cs-gap',pari?'0 €':'−'+euro(d,ccy,cent))));
+   riga.style.setProperty('--c',p._line);riga.style.setProperty('--at',(pari?0:Math.max(4,100-d/scala*100)).toFixed(2)+'%');riga.setAttribute('aria-label',p._label+': '+money(val(p),ccy)+(pari?', alla pari':', a '+money(d,ccy)+' dalla prima')+'. Apri il conto.');race.append(riga);
+  }
+ }
+ for(const p of fuori){const riga=link(accountHref(p),'cs-out',h('span','cs-pair',nomeCorsa(p),h('strong','cs-money',euro(val(p),ccy,cent&&!pari))),h('span','cs-note',val(p)>top+.004&&!pari?'Gioca a caso, fuori gara. Per ora ha più soldi di tutte: non è bravura, è fortuna.':'Gioca a caso, fuori gara.'));riga.setAttribute('aria-label',p._label+', fuori gara: '+money(val(p),ccy)+'. Apri il conto.');race.append(riga)}
+ const tappa=records(l.tappe).find(x=>x.in_corso);
+ if(tappa){const [g,n]=giornoFine(tappa.fine),vince=(via?[]:list(tappa.vince)).map(id=>ai.find(p=>p.id===id)).filter(Boolean),mese=date(tappa.mese,'month').split(' ')[0].toLowerCase();
+  race.append(h('div','cs-stage',h('div',null,h('h2','cs-month','Tappa di '+mese),h('p','cs-date','Finisce '+g+' ',h('b','cs-n',n),': la vince chi guadagna di più nel mese.'),
+   h('p','cs-front',vince.length?['In testa ',...vince.flatMap((p,i)=>[i?' e ':null,nomeCorsa(p)])]:'Nessuna è ancora in vantaggio.'))))}
+ box.append(race);
+ const stato=l.fase==='partenza'?str(l.riassunto?.frase,''):l.provvisorio?'Borsa aperta: valori provvisori delle '+str(l.provvisorio.alle,'')+'.':'';if(stato)box.append(h('p','note',stato));
+ return box;
 }
 
 function tower(l,players,data,ctx){
@@ -141,7 +178,7 @@ function movesWorthPanel(l,players){
 function mindsPanel(l,players){
  const ais=players.filter(p=>p.tipo==='ai');
  if(!ais.length)return null;
- const box=panel('La testa delle AI','Quanto si fida di sé ognuna e quante scommesse sta vincendo contro l’indice: ogni titolo è confrontato con gli stessi soldi messi nell’indice lo stesso giorno.');
+ const soldi=perSoldi(l),box=panel('La testa delle AI',soldi?'Quanto è sicura ognuna di guadagnare più delle altre nelle prossime cinque sedute, e che cosa si è scritta per il giro dopo.':'Quanto si fida di sé ognuna e quante scommesse sta vincendo contro l’indice: ogni titolo è confrontato con gli stessi soldi messi nell’indice lo stesso giorno.');
  const grid=h('div','minds');
  for(const p of ais){
   const d=p.ultima_decisione||{},b=p.consapevolezza?.bilancio,card=link(accountHref(p),'mind');
@@ -150,10 +187,11 @@ function mindsPanel(l,players){
    const tot=num(b.totali),bar=h('div','bets-bar');bar.setAttribute('aria-hidden','true');
    for(const [k,cls] of [['vinte','won'],['pari','even'],['perse','lost']]){const n=num(b[k])||0;if(n){const s=h('span',cls);s.style.flex=String(n);bar.append(s)}}
    card.append(bar,h('p','mind-bets',format(b.vinte,0)+(b.vinte===1?' vinta':' vinte')+' · '+format(b.perse,0)+(b.perse===1?' persa':' perse')+(num(b.pari)?' · '+format(b.pari,0)+' pari':'')+' su '+format(tot,0)+' · ',change(b.vantaggio,l.valuta),' sull’indice'));
-  }else card.append(h('p','mind-bets','Ancora nessuna scommessa contro l’indice.'));
+  }else if(soldi)card.append(h('p','mind-bets',vsPill(p)));
+  else card.append(h('p','mind-bets','Ancora nessuna scommessa contro l’indice.'));
   const state=d.ferma?'Ferma in questo giro':records(d.ordini).length?records(d.ordini).length+(records(d.ordini).length===1?' ordine nell’ultimo giro':' ordini nell’ultimo giro'):str(d.esito,'');
   if(state)card.append(h('p','mind-state',state));
-  if(str(d.diario,''))card.append(h('blockquote','mind-quote','«'+d.diario+'»'));
+  if(str(d.diario,''))card.append(h('blockquote','mind-quote',h('span',null,'«'+d.diario+'»')));
   grid.append(card);
  }
  box.append(grid);return box;
@@ -170,7 +208,7 @@ function radarPanel(players,data){
 
 /** La striscia dei giri: un quadretto per giro, pieno se l'AI ha mandato ordini. */
 function playPanel(l,players,data){
- const giri=records(data.giri);if(!giri.length)return null;
+ const giri=records(data.giri).filter(g=>giaInGara(g,l));if(!giri.length)return null;
  const ais=players.filter(p=>p.tipo==='ai');if(!ais.length)return null;
  const box=panel('Quanto giocano','A ogni giro ogni AI viene chiamata e decide se giocare o passare: anche giocare poco è una scelta. Un quadretto per giro, dal più vecchio al più recente.');
  const legend=h('p','strip-legend',h('span','sq is-ordini'),' ordini ',h('span','sq is-ferma'),' ferma ',h('span','sq is-assente'),' assente ',h('span','sq is-fuori'),' non chiamata');
@@ -192,18 +230,18 @@ function playPanel(l,players,data){
 
 export function today(view,l,players,data,ctx){
  const waiting=l.fase==='attesa'||(!l.fase&&data.in_attesa),starting=l.fase==='partenza';
- view.append(hero(l,players,data));
+ const soldi=perSoldi(l);view.append(soldi?corsa(l,players,data):hero(l,players,data));
  if(waiting){
-  const box=panel('Come si parte');const ol=h('ol','steps');for(const s of ['Ogni concorrente riceve un conto con soldi finti.','A ogni giro sceglie quali titoli comprare o vendere, oppure resta fermo.','Ogni mese si confronta il guadagno con quello dell’indice.'])ol.append(h('li',null,s));
-  box.append(ol,link('?prova=esempio','primary','Guarda un esempio'));view.append(box);return;
+  const box=panel('Come si parte');const ol=h('ol','steps');for(const s of ['Ogni concorrente riceve un conto con soldi finti.','A ogni giro sceglie quali titoli comprare o vendere, oppure resta fermo.',soldi?'Vince chi ha più soldi. Ogni mese è una tappa: la vince chi in quel mese ha guadagnato di più.':'Ogni mese si confronta il guadagno con quello dell’indice.'])ol.append(h('li',null,s));
+  box.append(ol);if(!soldi)box.append(link('?prova=esempio','primary','Guarda un esempio'));view.append(box);return;
  }
- const prev=forecastTeaser(data);if(prev)view.append(prev);
+ const prev=forecastTeaser(data,players);if(prev)view.append(prev);
  const jumps=h('nav','jump-bar');jumps.setAttribute('aria-label','Vai a una parte della pagina');view.append(jumps);
  const board=h('div','arena-board'),host=h('div','chart-host');view.append(board);board.append(tower(l,players,data,ctx));
  if(starting){
   const box=panel('Ordini inseriti',(l.esecuzione_passata?'Partiti ':'Partono ')+str(l.prossima_esecuzione,'alla prossima apertura di borsa')+', al prezzo ufficiale. Titoli e andamento compaiono qui al primo aggiornamento.');
-  for(const p of players){if(p._index)continue;const items=records(p.ordini_in_attesa),ferma=!items.length&&p.ultima_decisione?.ferma;
-   box.append(details('attesa-'+p._key,p._label+' · '+(ferma?'resta ferma':items.length===1?'1 ordine':items.length+' ordini'),ferma?h('p','story',str(p.ultima_decisione.commento,'Nessuna mossa le sembrava migliore dell’indice.')):pendingOrders(p,l.valuta)))}
+  for(const p of players){if(p._index)continue;const coda=records(p.ordini_in_attesa),items=coda.length?coda:records(p.ultima_decisione?.ordini).filter(o=>o.provvisorio||o.esito==='in attesa'),ferma=!items.length&&p.ultima_decisione?.ferma;
+   box.append(details('attesa-'+p._key,p._label+' · '+(ferma?'resta ferma':items.length===1?'1 ordine':items.length+' ordini'),ferma?h('p','story',str(p.ultima_decisione.commento,soldi?'Nessuna mossa la convinceva.':'Nessuna mossa le sembrava migliore dell’indice.')):pendingOrders({ordini_in_attesa:items},l.valuta)))}
   board.append(box);
  }else{const box=panel('Andamento dei conti','Guadagno in percentuale dalla partenza. Tocca un nome per isolarlo, tocca il grafico per leggere il giorno.');box.classList.add('chart-panel');box.append(host);board.append(box);renderChart(host,l,players,{memory:'oggi:'+l.id})}
  const mkt=marketToday(l,data);if(mkt)view.append(mkt);
@@ -219,7 +257,27 @@ export function today(view,l,players,data,ctx){
  if(!jumps.children.length)jumps.remove();
 }
 
+/** «Le tappe» di «Chi fa più soldi»: quanto ha guadagnato ogni conto in ogni mese e chi ha vinto. */
+function stages(view,l,players){
+ view.append(pageTitle('Le tappe',str(l.nome),'Ogni mese è una tappa: la vince l’AI che in quel mese ha guadagnato di più. I conti non si azzerano mai.'));
+ const rows=records(l.tappe).sort((a,b)=>str(b.mese).localeCompare(str(a.mese))),ai=players.filter(p=>p.tipo==='ai'),box=panel('Tappa per tappa','I numeri grandi sono i soldi guadagnati o persi nel mese; sotto, la percentuale. La stella è di chi ha vinto la tappa, o la sta vincendo.');
+ if(!rows.length){box.append(empty('La prima tappa comincia con il primo giro.'));view.append(box);return}
+ const t=h('table','heatmap-table'),tr=t.createTHead().insertRow(),body=t.createTBody();tr.append(h('th',null,'Conto'));
+ for(const m of rows){const th=h('th',null,h('span','hm-month-label',date(m.mese,'month')),m.dal?h('small','hm-from','dal '+date(m.dal,'short')):null,m.in_corso?h('small','hm-live','in corso'):null);th.scope='col';tr.append(th)}
+ for(const p of players){const r=body.insertRow(),th=h('th',null,link(accountHref(p),'hm-name',who(p)));th.scope='row';r.append(th);
+  for(const m of rows){const v=m.giocatori?.[p.id],n=num(v?.euro);if(n===null){r.append(h('td',null,'—'));continue}
+   const vince=list(m.vince).includes(p.id),up=n>=0,a=(.14+Math.min(1,Math.abs(num(v.pct)||0)/8)*.4).toFixed(2),td=h('td',(up?'hm-cell-up':'hm-cell-down')+(vince?' is-win':''),h('span','hm-cell-val',(vince?'★ ':'')+(n>0?'+':'')+money(n,l.valuta)),h('span','hm-cell-diff',pct(v.pct)));
+   td.style.background=up?`rgba(22,185,118,${a})`:`rgba(225,65,75,${a})`;r.append(td)}
+ }
+ box.append(h('div','heatmap-scroll',t));view.append(box);
+ const chiuse=rows.filter(m=>!m.in_corso),sum=panel('Tappe vinte',chiuse.length?'Si conta solo a mese finito.':'La prima tappa si decide '+(rows[0]?.fine?date(rows[0].fine,'long').toLowerCase():'a fine mese')+': qui si vedrà chi l’ha vinta.'),grid=h('div','month-scores');
+ for(const p of ai){const won=chiuse.filter(m=>list(m.vince).includes(p.id)).length,dots=h('span','month-dots');for(const m of [...chiuse].reverse().slice(-12))dots.append(h('span','month-dot'+(list(m.vince).includes(p.id)?' is-won':'')));
+  grid.append(h('div','score',who(p),h('b','num',won+' su '+chiuse.length),dots,vsPill(p)))}
+ sum.append(grid);view.append(sum);
+}
+
 export function months(view,l,players){
+ if(perSoldi(l)){stages(view,l,players);return}
  view.append(pageTitle('Mese per mese',str(l.nome),'Ogni mese si confronta il guadagno di ogni conto con quello dell’indice. Verde: sopra l’indice. Rosso: sotto.'));
  const rows=records(l.mensile).sort((a,b)=>str(b.mese).localeCompare(str(a.mese))),rivals=players.filter(p=>!p._index);
  const box=panel('La mappa di calore','I numeri grandi sono il guadagno del mese; sotto, quanti punti sopra o sotto l’indice.',h('span','heatmap-legend',h('span','hm-pill hm-pill-up','▲ Sopra'),h('span','hm-pill hm-pill-down','▼ Sotto')));

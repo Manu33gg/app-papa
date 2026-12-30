@@ -14,8 +14,37 @@ export const arrow=v=>{const n=num(v);return n===null||Math.abs(n)<.005?'':n>0?'
 export const idOf=p=>str(p.id,p._key);
 export const accountHref=p=>'#conto/'+encodeURIComponent(idOf(p));
 
+// ---- le icone dell'app, tutte dello stesso tratto, e i titoli dei riquadri, tutti fatti allo stesso modo
+const NS='http://www.w3.org/2000/svg';
+const ICONE={
+ banca:'M2.5 8 12 3l9.5 5v1H2.5ZM5 11v7m4.7-7v7m4.6-7v7M19 11v7M3.5 18h17M2 21h20',
+ mondo:'M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M7.7 12a4.3 9.5 0 1 0 8.6 0a4.3 9.5 0 1 0-8.6 0M2.5 12h19M4.6 6.5c4.9 2 9.9 2 14.8 0M4.6 17.5c4.9-2 9.9-2 14.8 0',
+ su:'M5 19 19 5M6 5h13v13',giu:'m5 5 14 14M6 19h13V6',ferma:'M3 12h18m-6-6 6 6-6 6',
+ si:'m4 12 5 5L20 6',no:'m6 6 12 12M18 6 6 18',
+ calendario:'M6 5h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM7 3v4m10-4v4M3 10h18M7 14h2m4 0h3m-9 3h2',
+ storia:'M3 11a9 9 0 1 1 2.4 7M3 4v7h7M12 7v5l3.5 2',
+ coppa:'M6.5 3h11v5a5.5 5.5 0 0 1-11 0ZM12 14v4m-5 3h10m-8-3h6v3H9ZM6.5 5H3v2a5 5 0 0 0 5 5m9.5-7H21v2a5 5 0 0 1-5 5',
+ info:'M2.5 12a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0M12 11v6m0-10h.01',
+ spade:'M4 4h4l11 11m-3 3 5-5m-3 3 3 3M20 4h-4L5 15m3 3-5-5m3 3-3 3',
+ testa:'M9 3h6a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-1l-4 3v-3H9a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM8.5 9h7M8.5 12.5h4.5',
+ podio:'M9 21V6h6v15M3 21v-9h6M15 14h6v7M2 21h20',linea:'M3 3v18h18M6.5 15l4-5 4 3 6-8',scambio:'M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4',
+ bersaglio:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 12h.01',bilancia:'M12 4v16M7.5 20h9M4.5 7h15M4.5 7 2 13a3 3 0 0 0 5 0ZM19.5 7 17 13a3 3 0 0 0 5 0Z',
+ radar:'M12 12 19 5M12 3a9 9 0 1 0 9 9M12 7.5a4.5 4.5 0 1 0 4.5 4.5',quadretti:'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z',busta:'M3 6h18v12H3ZM3.5 7l8.5 6.5L20.5 7',
+ bandiera:'M5 21V4h13l-3 4.5L18 13H5',torta:'M11 4a8.5 8.5 0 1 0 9 9h-9ZM15 3.2A9 9 0 0 1 20.8 9H15Z',lista:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
+ libro:'M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0 0 4h14v-4M9 7.5h7',lucchetto:'M5 11h14v10H5ZM8 11V7a4 4 0 0 1 8 0v4M12 15v2.5',polso:'M2.5 12H7l3-7 4 14 3-7h4.5',
+ numeri:'M5 3h14v18H5ZM8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01',orologio:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3.5 2',
+ moneta:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M15.5 8.6a4.4 4.4 0 1 0 0 6.8M7.5 11h5.2M7.5 13.2h5.2'};
+export function svg(cls,box,d,extra={}){const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('viewBox',box);s.setAttribute('class',cls);s.setAttribute('aria-hidden','true');p.setAttribute('d',d);
+ for(const [k,v] of Object.entries(extra))(k==='preserveAspectRatio'?s:p).setAttribute(k,v);s.append(p);return s}
+export const icona=nome=>svg('prev-icon','0 0 24 24',ICONE[nome]);
+const ICONA_DI=[[/^Classifica/,'podio'],[/^(Andamento|Il conto (contro|e le))/,'linea'],[/^La borsa/,'banca'],[/^(Ultime mosse|Movimenti)/,'scambio'],[/^Colpi/,'bersaglio'],[/^Le mosse/,'bilancia'],[/^La testa/,'testa'],[/^Il radar/,'radar'],
+ [/^(Quanto giocano|La mappa)/,'quadretti'],[/^(Ordini|L.ultima decisione)/,'busta'],[/^(Come si parte|Tappa per)/,'bandiera'],[/^(Dove investono|Com.è fatto)/,'torta'],[/^Accordi/,'spade'],[/^(I titoli|Titoli)/,'lista'],[/^(Le parole|Regole)/,'libro'],
+ [/^(Mesi battuti|Tappe vinte)/,'coppa'],[/^Come funziona/,'info'],[/^Controlla/,'lucchetto'],[/^Come sta/,'polso'],[/^I numeri/,'numeri'],[/^Chi fa più/,'moneta']];
+/** Il titolo di un riquadro: icona d'oro e nome. L'icona si sceglie dal nome; senza una sua, quella del calendario (i giorni della pagina Giri). */
+export function titolo(nome,ico,tag='h2'){return h(tag,'panel-title',h('span','title-icon',icona(ico||(ICONA_DI.find(([r])=>r.test(nome))||[0,'calendario'])[1])),h('span',null,nome))}
+
 export function panel(title,sub,...extra){
- const s=h('section','panel'),head=h('div','panel-header'),text=h('div','panel-head-text',h('h2','panel-title',title));
+ const s=h('section','panel'),head=h('div','panel-header'),text=h('div','panel-head-text',titolo(title));
  if(sub)text.append(h('p','panel-sub',sub));head.append(text,...extra);s.append(head);return s;
 }
 export function pageTitle(title,kicker,sub){
@@ -26,14 +55,22 @@ export const empty=text=>h('p','empty',text);
 export function swatch(p,cls='swatch'){const e=h('span',cls+(p?._index?' is-index':''));if(!p?._index)e.style.background=p?._line||'#99aaa6';e.setAttribute('aria-hidden','true');return e}
 export function who(p,cls='who'){return h('span',cls,swatch(p),h('span',null,p._label))}
 
+/** Vero per un valore da scrivere con le cifre a larghezza fissa: «+0,39%», «30.935,54 €». Parole e conteggi («3 su 4») restano nel carattere dei titoli. */
+export const cifre=v=>/^[+−-]?[\d.]+(,\d+)?\s?(%|€)?$/.test(typeof v==='string'?v.trim():v?.textContent?.trim()??'');
+
 /** Valore con segno e colore: «metric» è '%', 'pt' o una valuta. */
 export function change(value,metric,cls='chg'){
  const n=num(value),text=n===null?dash:metric==='%'?pct(n):metric==='pt'?points(n):(n>0?'+':'')+money(n,metric);
  return h('span',cls+' '+signOf(n),text);
 }
-/** «▲ 0,40 punti davanti all’indice (+118 €)»: lo scarto dall'indice in punti percentuali e in euro. */
+/** «▲ 0,40 punti davanti all’indice (+118 €)»: lo scarto dall'indice in punti percentuali e in euro. In «Chi fa più soldi»: quanto manca alla prima. */
 export function vsPill(p){
- if(p._index)return h('span','vs-pill is-ref','Traguardo da battere');
+ if(p._soldi){
+  if(p._via)return h('span','vs-pill is-ref','Sulla linea di partenza');
+  const d=num(p.distacco);if(d===null)return h('span','vs-pill is-ref','—');
+  return d<.005?h('span','vs-pill is-first','★ '+(p.tipo==='casuale'?'Davanti a tutte, a caso':'In testa')):h('span','vs-pill is-ref','A ',h('span','num',money(d,p.valuta||'EUR')),' dalla prima');
+ }
+ if(p._index)return h('span','vs-pill is-ref','Il traguardo');
  const n=num(p._gap);if(n===null)return h('span','vs-pill is-ref','—');
  const e=num(p._gapEuro),even=Math.abs(n)<.005;
  return h('span','vs-pill '+(even?'is-ref':n>0?'is-up':'is-down'),even?'Pari con l’indice':arrow(n)+format(Math.abs(n),2,false,2)+(n>0?' punti davanti all’indice':' punti dietro l’indice'),
@@ -46,7 +83,7 @@ export function statusTags(p,giro){
  const missed=records(giro?.assenti).some(x=>x.giocatore===p.id);
  if(missed)box.append(tag('Assente in questo giro','is-bad'));
  if(records(p.ordini_in_attesa).length)box.append(tag('Ordini in attesa','is-wait'));
- else if(!missed&&p.ultima_decisione?.ferma)box.append(tag('Ferma in questo giro'));
+ else if(!missed&&p.ultima_decisione?.ferma){const f=tag('Ferma');f.title='In questo giro è rimasta ferma';box.append(f)}
  return box;
 }
 export function costante(p){const t=num(p.mesi_totali),w=num(p.mesi_battuti);return !p._index&&t>=3&&w!==null&&w/t>=.6}

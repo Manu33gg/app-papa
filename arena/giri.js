@@ -1,6 +1,6 @@
 // La pagina «Giri»: il diario della gara, giro per giro. Chi ha giocato, chi è rimasto fermo, chi mancava e perché;
 // toccando un giro si apre il suo verbale con la strategia e gli ordini di ogni AI.
-import {records,str,date,format,num,money} from './dati.js';
+import {records,str,date,format,num,money,perSoldi} from './dati.js';
 import {h,link,panel,pageTitle,empty,who,swatch,tag,facts,details,actionTag,trustMeter,shortSymbol,accountHref} from './ui.js';
 import {countdown} from './pagine.js';
 import {source,fixture} from './sorgente.js';
@@ -22,6 +22,8 @@ function misura(o,ccy){
  if(num(o.valore)!==null)return format(o.valore,3)+(num(o.valore)===1?' titolo':' titoli');
  return '';
 }
+/** La sfida era già cominciata a quel giro? («Chi fa più soldi» è nata il 30 dicembre 2026, le altre due l'8.) */
+export const giaInGara=(g,l)=>records(g.giocatori).some(x=>x.ordini&&typeof x.ordini==='object'&&l.id in x.ordini);
 function detailBody(box,g,v,l,players){
  box.replaceChildren();
  const leghe=v?.verbale?.leghe||{},per=leghe[l.id]||{},nomi=Object.fromEntries(players.map(p=>[p.id,p]));
@@ -34,7 +36,7 @@ function detailBody(box,g,v,l,players){
   if(str(x.strategia,''))card.append(h('p','story',x.strategia));
   const ordini=records(x.ordini);
   if(ordini.length){const ul=h('ul','round-orders');for(const o of ordini)ul.append(h('li',null,h('div','round-order-top',actionTag(o.azione),h('b',null,shortSymbol(o.simbolo)),h('span','muted',str(o.nome,'')),h('span','num',misura(o,l.valuta))),str(o.motivo,'')?h('p','order-motivo',o.motivo):null));card.append(ul)}
-  else if(x.ferma)card.append(h('p','muted','Resta ferma: nessuna mossa le sembrava migliore dell’indice.'));
+  else if(x.ferma)card.append(h('p','muted',perSoldi(l)?'Resta ferma: nessuna mossa la convinceva.':'Resta ferma: nessuna mossa le sembrava migliore dell’indice.'));
   for(const s of records(x.scartati))card.append(h('p','note is-warn','Ordine scartato dal programma: '+str(s.motivo,'motivo non indicato')+'.'));
   box.append(card);
  }
@@ -46,6 +48,7 @@ function detailBody(box,g,v,l,players){
 
 /** La cronaca di un giro in una frase: «Gemini manda 3 ordini; Claude, GPT e Grok restano ferme; GPT era assente.» */
 function story(g,l,players){
+ if(!giaInGara(g,l))return 'Questa sfida non era ancora cominciata.';
  const name=x=>players.find(y=>y.id===x.giocatore)?._label||str(x.nome,x.giocatore),ais=records(g.giocatori).filter(x=>{const p=players.find(y=>y.id===x.giocatore);return !p||p.tipo==='ai'});
  const played=ais.filter(x=>x.esito==='ordini'&&num(x.ordini?.[l.id])>0),still=ais.filter(x=>(x.esito==='ferma'||(x.esito==='ordini'&&!num(x.ordini?.[l.id])))),away=ais.filter(x=>x.esito==='assente');
  const join=xs=>xs.map(name).join(', ').replace(/, ([^,]*)$/,' e $1');
@@ -76,7 +79,7 @@ export function rounds(view,l,players,data){
   const g=e.g,chips=h('span','round-chips');
   for(const x of records(g.giocatori)){
    const p=players.find(y=>y.id===x.giocatore),n=num(x.ordini?.[l.id])||0,altrove=Object.entries(x.ordini||{}).some(([k,v])=>k!==l.id&&v>0);
-   const text=x.esito==='ordini'?(n?n+(n===1?' ordine':' ordini'):altrove?'solo nell’altra sfida':'ferma'):ESITI[x.esito]||x.esito;
+   const text=x.esito==='ordini'?(n?n+(n===1?' ordine':' ordini'):altrove?'solo nelle altre sfide':'ferma'):ESITI[x.esito]||x.esito;
    chips.append(h('span','round-chip is-'+(x.esito==='ordini'&&!n?'ferma':x.esito),p?swatch(p):null,h('span',null,(p?p._label:str(x.nome,x.giocatore))+' · '+text)));
   }
   const summary=h('span','round-summary',h('span','round-time',str(g.orario,'sera')),h('span','round-title','Giro '+format(g.numero,0)+(g.fascia==='giorno'?' · a borsa aperta':' · della sera')),h('span','round-story',story(g,l,players)),chips);

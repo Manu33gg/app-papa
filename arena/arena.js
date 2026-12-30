@@ -1,4 +1,4 @@
-import {records,date,format,str,roster} from './dati.js';
+import {records,date,format,str,roster,perSoldi} from './dati.js';
 import {releaseChart} from './grafico.js';
 import {today,months,rules,idOf} from './pagine.js';
 import {rounds} from './giri.js';
@@ -51,8 +51,8 @@ function tabs(){
  leagues.forEach((l,i)=>{
   const id=leagueId(l,i),on=id===selected;if(on)league=l;
   const sub=str(l.sottotitolo,''),leva=/anche a leva/i.test(sub)?'Anche a leva':/senza leva/i.test(sub)?'Senza leva':'';
-  const b=h('button','league-tab',h('span','league-tab-top',h('span','league-tab-name',str(l.nome,'Sfida '+(i+1))),h('span','league-tab-cap',format(l.capitale,0)+' '+(l.valuta==='EUR'?'€':str(l.valuta,'')))),
-   h('span','league-tab-desc',['contro '+str(l.benchmark?.nome,'l’indice'),leva].filter(Boolean).join(' · ')));
+  const soldi=perSoldi(l),b=h('button','league-tab'+(soldi?' is-soldi':''),h('span','league-tab-top',h('span','league-tab-name',str(l.nome,'Sfida '+(i+1))),h('span','league-tab-cap',format(l.capitale,0)+' '+(l.valuta==='EUR'?'€':str(l.valuta,'')))),
+   h('span','league-tab-desc',[soldi?'vince chi ne ha di più, l’indice non conta':'contro '+str(l.benchmark?.nome,'l’indice'),leva].filter(Boolean).join(' · ')));
   b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(on));b.dataset.league=id;
   b.onclick=()=>{if(selected===id)return;selected=id;localSet('arena-sfida',id);render();$('#leagues [aria-selected=true]')?.focus({preventScroll:true})};
   bar.append(b);
@@ -91,7 +91,7 @@ function render(){
  for(const a of document.querySelectorAll('.pages a')){const on=a.hash==='#'+route||(a.hash==='#oggi'&&route.startsWith('conto/'));if(on)a.setAttribute('aria-current',route.startsWith('conto/')?'location':'page');else a.removeAttribute('aria-current')}
  if(!league){const t=h('h1',null,'Nessuna sfida disponibile');t.tabIndex=-1;view.append(t);return}
  players=roster(league);
- $('#sfide').hidden=route==='previsioni';     // le previsioni sono le stesse per tutte e due le sfide
+ $('#sfide').hidden=route==='previsioni';     // le previsioni sono le stesse per tutte le sfide
  if(route==='mesi')months(view,league,players);
  else if(route==='giri')rounds(view,league,players,data);
  else if(route==='mercato')market(view,league,players,data);

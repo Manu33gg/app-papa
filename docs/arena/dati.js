@@ -57,7 +57,7 @@ export function roster(l){
   rows.push({id:'indice',tipo:'benchmark',nome:'Indice',rendimento_pct:l.benchmark.rendimento_pct});
  }
  const benchmark=num(l.benchmark?.rendimento_pct)??num(rows.find(ref)?.rendimento_pct),benchValue=num(rows.find(ref)?.valore);
- return rows.map((p,i)=>{
+ const fila=rows.map((p,i)=>{
   let raw=/^#[0-9a-f]{6}$/i.test(p.colore)?p.colore:'#99aaa6';
   // un colore quasi bianco o grigio si confonde con l'Indice (grigio chiaro tratteggiato): sul tema scuro lo si cambia
   if(!ref(p)&&grayish(raw))raw='#f472b6';
@@ -66,7 +66,10 @@ export function roster(l){
     _role:str(p.modello,'').replace(/\s*\([^)]*\)/g,'').trim(),
     _soldi:soldi,_via:via,_gap:soldi?null:num(p.vs_benchmark_pct)??(n!==null&&benchmark!==null?n-benchmark:null),
     _gapEuro:num(p.valore)!==null&&benchValue!==null&&!ref(p)?num(p.valore)-benchValue:null};
- }).sort((a,b)=>(num(b.valore)??-Infinity)-(num(a.valore)??-Infinity)||(via?a._label.localeCompare(b._label):0));
+ }).sort((a,b)=>(soldi?(a.tipo==='casuale')-(b.tipo==='casuale'):0)||(num(b.valore)??-Infinity)-(num(a.valore)??-Infinity)||(via?a._label.localeCompare(b._label):0));
+ // il posto in classifica: in «Chi fa più soldi» la Scimmia è fuori gara, quindi sta in fondo e senza numero
+ let posto=0;for(const p of fila)p._posto=p._index||(soldi&&p.tipo==='casuale')?null:++posto;
+ return fila;
 }
 function grayish(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mx-mn<.12&&(mx+mn)/2>.6}
 /** Il nome semplice di un titolo («Azioni di tutto il mondo»), dalla tabella che pubblica la gara; se manca, il nome lungo. */

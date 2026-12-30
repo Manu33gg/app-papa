@@ -33,22 +33,20 @@ export async function drawStandings(l,players,data){
   g.fillStyle='#f5f8fd';lines.forEach((t,i)=>g.fillText(t,M+28,y+54+i*46));y+=boxH}
  // la torre dei tempi
  y+=30;const rows=players.slice(0,8),gapY=12,avail=H-y-118,rowH=Math.min(112,Math.floor((avail-gapY*(rows.length-1))/Math.max(1,rows.length)));
- let rank=0;
  for(const p of rows){
-  if(!p._index)rank++;
   const col=p._index?'#cbd5e1':p._line;
   round(g,M,y,W-2*M,rowH,20);g.fillStyle=p._index?'rgba(148,163,184,.14)':'#111b2e';g.fill();
   if(p._index){g.setLineDash([12,8]);g.lineWidth=2.5;g.strokeStyle='rgba(203,213,225,.55)';g.stroke();g.setLineDash([])}else{g.lineWidth=1.5;g.strokeStyle='rgba(255,255,255,.09)';g.stroke()}
   g.save();round(g,M,y,W-2*M,rowH,20);g.clip();g.fillStyle=col;g.fillRect(M,y,10,rowH);g.restore();
-  const bx=M+30,by=y+(rowH-60)/2,medal=!p._index&&!p._via&&rank<=3?[['#ffe08a','#e29d20'],['#f1f5f9','#94a3b8'],['#f0b688','#b56a36']][rank-1]:null;
+  const bx=M+30,by=y+(rowH-60)/2,medal=p._posto&&!p._via&&p._posto<=3?[['#ffe08a','#e29d20'],['#f1f5f9','#94a3b8'],['#f0b688','#b56a36']][p._posto-1]:null;
   round(g,bx,by,p._index?76:60,60,14);
   if(medal){const gr=g.createLinearGradient(bx,by,bx+60,by+60);gr.addColorStop(0,medal[0]);gr.addColorStop(1,medal[1]);g.fillStyle=gr}else g.fillStyle=p._index?'rgba(203,213,225,.22)':'rgba(255,255,255,.08)';
-  g.fill();g.fillStyle=medal?'#090d16':'#f5f8fd';g.textAlign='center';g.font=(p._index?'800 24px':'800 32px')+' Outfit, sans-serif';g.fillText(p._index?'IND':p._via?'=':String(rank),bx+(p._index?38:30),by+(p._index?39:42));g.textAlign='left';
+  g.fill();g.fillStyle=medal?'#090d16':'#f5f8fd';g.textAlign='center';g.font=(p._index?'800 24px':'800 32px')+' Outfit, sans-serif';g.fillText(p._index?'IND':p._via?'=':p._posto?String(p._posto):'–',bx+(p._index?38:30),by+(p._index?39:42));g.textAlign='left';
   const nx=bx+(p._index?96:82),right=W-M-28;
   g.fillStyle='#f5f8fd';g.font='700 40px Outfit, sans-serif';g.fillText(fit(g,p._index?'Indice':p._label,420),nx,y+rowH/2-4);
   g.font='600 26px "JetBrains Mono", monospace';
   if(p._index){g.fillStyle='#cbd5e1';g.font='500 26px "Plus Jakarta Sans", sans-serif';g.fillText('il traguardo da battere',nx,y+rowH/2+32)}
-  else if(p._soldi){const d=num(p.distacco)||0;g.fillStyle=d<.005?'#f5b942':'#bcc8dc';g.font='600 26px "Plus Jakarta Sans", sans-serif';g.fillText(d<.005?'in testa':'a '+money(d,l.valuta)+' dalla prima',nx,y+rowH/2+32)}
+  else if(p._soldi){const d=num(p.distacco)||0;g.fillStyle=p._posto&&d<.005?'#f5b942':'#bcc8dc';g.font='600 26px "Plus Jakarta Sans", sans-serif';g.fillText(!p._posto?'fuori gara':d<.005?'in testa':'a '+money(d,l.valuta)+' dalla prima',nx,y+rowH/2+32)}
   else{const n=num(p._gap);g.fillStyle=n>0?'#7ef7c2':n<0?'#ff9c9c':'#cbd5e1';g.fillText((n>0?'▲ +':n<0?'▼ ':'')+format(n,2,false,2).replace('−','')+' punti sull’indice',nx,y+rowH/2+32)}
   g.textAlign='right';g.fillStyle='#f5f8fd';g.font='700 36px "JetBrains Mono", monospace';g.fillText(money(p.valore,l.valuta),right,y+rowH/2-4);
   const r=num(p.rendimento_pct);g.fillStyle=r>0?'#7ef7c2':r<0?'#ff9c9c':'#cbd5e1';g.font='700 28px "JetBrains Mono", monospace';g.fillText(pct(r),right,y+rowH/2+32);g.textAlign='left';

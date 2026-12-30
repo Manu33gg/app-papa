@@ -1316,3 +1316,5 @@ html[data-contrast="high"] .prev-sky { display: none; }
   .readout-items .readout-chip { gap: 3px; padding: 3px 5px; }
   .readout-items :is(.readout-name, .readout-val) { font-size: .78rem; }
 }
+/* nome e numero restano sulla stessa riga */
+.insieme { white-space: nowrap; }

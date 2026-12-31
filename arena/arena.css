@@ -748,6 +748,21 @@ button.readout-chip:hover { border-color: var(--border-strong); background: var(
 .hit-name small .swatch { display: inline-block; width: 8px; height: 8px; vertical-align: middle; }
 .agree { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-row); }
 .holders.left { justify-content: flex-end; }
+/* «Questa settimana» e le date dei prossimi mesi: il giorno, il fatto, la frase che lo spiega */
+.agenda { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 8px; }
+.agenda-voce { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; background: var(--bg-row); }
+.agenda-voce.is-oggi { border-color: var(--border-gold); }
+.agenda-voce b { font-family: var(--font-display); line-height: 1.3; }
+.agenda-quando { font-size: .86rem; font-weight: 700; color: var(--accent-gold); }
+.agenda-perche { font-size: .86rem; color: var(--text-secondary); }
+html[data-contrast="high"] .agenda-voce:not(.is-oggi) { border-color: var(--border-strong); }
+.panel.agenda-panel .agenda + h3 { margin-top: 20px; }
+.note.agenda-nota { margin: 0; }
+.agenda.is-mese { gap: 0 20px; }
+.is-mese > .agenda-voce { padding: 8px 0; border-width: 1px 0 0; border-radius: 0; border-color: var(--border-subtle); background: none; }
+details.panel.agenda-mesi { margin: 0; border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-panel-end) 100%); }
+details.agenda-mesi > summary { padding: 0 44px 0 0; }
+details.agenda-mesi > :not(summary) { margin: 12px 0 0; }
 /* Dove investono: la barra con le percentuali scritte sotto */
 .invest-bar { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .invest-text { margin: 0; font-size: .78rem; color: var(--text-secondary); line-height: 1.35; }
@@ -1127,6 +1142,81 @@ html[data-contrast="high"] .prev-sky { display: none; }
 .prev-teaser-duel .tt-name { gap: 4px; }
 .prev-teaser-duel .is-pos { color: var(--accent-green-text); }
 .prev-teaser-duel .is-neg { color: var(--accent-red-text); }
+/* Tu contro le AI (31/12/2026): la domanda con i due tasti in ogni testa a testa, il riquadro del confronto, la fascia che invita in «Oggi» */
+.tu-riga { margin: 0 0 12px; padding: 12px; border: 1px solid var(--border-gold); border-radius: var(--radius-sm); background: var(--bg-panel-2); }
+.tu-domanda { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.12rem; font-weight: 800; line-height: 1.25; }
+.tu-tasti { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.6rem, 1fr)); gap: 8px; /* col testo molto grande i due tasti vanno uno sotto l'altro */ }
+.tu-tasto { --verso: var(--accent-green); --verso-testo: var(--accent-green-text); --verso-bordo: var(--accent-green-border); min-width: 0; min-height: var(--tap-min); padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--verso-bordo); border-radius: var(--radius-pill); background: var(--bg-chart); color: var(--verso-testo); font-family: var(--font-display); font-size: 1.12rem; font-weight: 800; cursor: pointer; transition: background-color .16s ease, border-color .16s ease, transform .12s ease; }
+.tu-tasto.is-giu { --verso: var(--accent-red); --verso-testo: var(--accent-red-text); --verso-bordo: var(--accent-red-border); }
+.tu-tasto:hover { border-color: var(--verso); }
+.tu-tasto:active { transform: scale(.98); }
+.tu-tasto .prev-icon { stroke-width: 2.6; }
+.tu-tasto[aria-pressed="true"] { background: var(--verso); border-color: var(--verso); color: var(--bg-deep); }
+.tu-riga.is-detta .tu-tasto[aria-pressed="false"] { border-color: var(--border-strong); background: transparent; color: var(--text-secondary); }
+.tu-nota { margin: 8px 0 0; font-size: .86rem; line-height: 1.4; color: var(--text-secondary); }
+.tu-riga.is-chiusa { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; border-color: transparent; background: var(--tint); }
+.tu-riga.is-chiusa p { margin: 0; line-height: 1.4; }
+.tu-riga.is-chiusa b { font-family: var(--font-display); }
+.tu-riga.is-si { background: var(--accent-green-bg); }
+.tu-riga .prev-mark { width: 32px; height: 32px; }
+.tu-riga .prev-mark .prev-icon { width: 20px; height: 20px; }
+.tu-verso { display: grid; place-items: center; flex: none; width: 32px; height: 32px; color: var(--text-secondary); }
+.tu-verso.is-su { color: var(--accent-green-text); }
+.tu-verso.is-giu { color: var(--accent-red-text); }
+.tt-caption + .tu-riga.is-chiusa { margin: 0 0 12px; }
+.tu-lead { margin: 12px 0 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.tu-seguito { margin: 4px 0 0; }
+.tu-ballo { margin: 16px 0 0; padding: 12px; border-radius: var(--radius-sm); background: var(--accent-gold-soft); }
+.tu-ballo p { margin: 0; line-height: 1.45; }
+.tu-ballo p + p { margin-top: 8px; }
+.tu-ballo b { font-family: var(--font-display); }
+.tu-serie { flex: 1 1 100%; margin: 0; line-height: 1.45; }
+.tu-serie b { font-family: var(--font-display); white-space: nowrap; }
+.tu-privato { margin: 12px 0 0; font-size: .78rem; line-height: 1.45; color: var(--text-muted); }
+.tu-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tu-detto .link-btn { margin: 0; }
+.tu-table th:first-child, .tu-table td:first-child { padding-left: 12px; }
+.tu-table th:last-child, .tu-table td:last-child { padding-right: 12px; }
+.tu-table tbody th { font-weight: 400; }
+.tu-table .is-tu > * { background: var(--accent-gold-soft); border-top-color: transparent; }
+.tu-table .is-tu > :first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.tu-table .is-tu > :last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.tu-table .is-tu + tr > * { border-top-color: transparent; }
+.tu-table .is-tu .tt-name { font-weight: 800; }
+.tu-table td.is-num { font-family: var(--font-display); white-space: nowrap; }
+.tu-table td b { font-size: 1.3rem; }
+.tu-table td small { font-size: .86rem; color: var(--text-secondary); }
+.tu-manda { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+.tu-manda .share-btn { flex: 1 1 14rem; justify-content: center; font-size: 1.12rem; }
+.tu-manda details.more { flex: 1 1 16rem; margin: 0; border-color: transparent; background: none; }
+.tu-manda details.more > summary { min-height: 44px; padding: 4px 40px 4px 12px; font-size: .86rem; color: var(--text-secondary); }
+.tu-campo { display: flex; flex-direction: column; gap: 8px; font-size: .86rem; }
+.tu-campo input { width: 100%; min-height: var(--tap-min); padding: 0 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-chart); color: var(--text-primary); font: inherit; font-size: 1rem; }
+.tu-invito { display: flex; align-items: stretch; gap: 4px; border: 1px solid var(--border-gold); border-radius: var(--radius-md); background: var(--accent-gold-soft); }
+.tu-invito-link { flex: 1; min-width: 0; min-height: var(--tap-min); display: flex; align-items: center; gap: 12px; padding: 8px 0 8px 12px; border-radius: inherit; line-height: 1.35; text-decoration: none; }
+.tu-invito-link > span:nth-of-type(1) { flex: 1; min-width: 0; }
+.tu-invito-link .prev-icon { color: var(--accent-gold); }
+.tu-invito-link b { font-family: var(--font-display); font-weight: 700; color: var(--accent-gold); }
+.tu-chiudi { flex: none; width: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: inherit; background: none; color: var(--text-secondary); cursor: pointer; }
+.tu-chiudi:hover { color: var(--text-primary); background: var(--tint); }
+@media (min-width: 960px) {
+  .tu-corpo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 28px; align-items: start; }
+  .tu-corpo > .tu-table { grid-column: 2; grid-row: 1 / span 2; }
+  .tu-corpo > :not(.tu-table) { grid-column: 1; }
+}
+.notice { width: max-content; /* i messaggi lunghi usano la larghezza dello schermo, non metà */ }
+/* La testa della scheda sugli schermi stretti: se la parola più lunga del nome non ci sta di fianco al prezzo, il prezzo va sotto (prima «Stellantis»
+   si spezzava a metà); «scende» e «sale» si fermano ai due lati dello zero e non si sovrappongono */
+.tt-head { flex-wrap: wrap; gap: 4px 12px; }
+.tt-company { flex: 1 1 min-content; }
+.panel .tt-company h3 { overflow-wrap: break-word; }
+.tt-quote { margin-left: auto; }
+@media (max-width: 480px) {
+  .tt-axis span { width: 50%; padding-inline: 5px; white-space: nowrap; }
+  .tt-axis span:nth-child(1) { direction: rtl; }
+}
+html[data-contrast="high"] .tu-riga, html[data-contrast="high"] .tu-invito { border: 1px solid var(--border-strong); }
+html[data-contrast="high"] .tu-tasto { border-color: var(--verso); }
 /* Chi fa più soldi: la corsa */
 .cs-panel .cs-n { font-family: var(--font-mono); font-weight: 700; }
 .cs-race { display: grid; gap: 0; }
@@ -1164,6 +1254,7 @@ html[data-contrast="high"] .prev-sky { display: none; }
 .cs-front .cs-name { color: var(--text-primary); }
 .vs-pill.is-first { background: var(--accent-gold-soft); border-color: var(--border-gold); color: var(--accent-gold); }
 .heatmap-table .is-win { box-shadow: inset 0 0 0 2px var(--accent-gold); }
+.heatmap-table .is-win .hm-cell-val { white-space: nowrap; }        /* dalla seconda tappa le colonne si stringono: la stella resta accanto alla cifra */
 .hm-from { display: block; font-size: .78rem; font-weight: 500; color: var(--text-muted); }
 .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 @media (min-width: 720px) {
@@ -1318,3 +1409,139 @@ html[data-contrast="high"] .prev-sky { display: none; }
 }
 /* nome e numero restano sulla stessa riga */
 .insieme { white-space: nowrap; }
+
+/* ==========================================================================
+   «Bravura o fortuna?» (31/12/2026): la nuvola delle mille scimmie, i sosia, il tempo che serve, le previsioni contro la moneta.
+   Tutto il resto (riquadri, corsie, tabelle, etichette) è quello delle altre pagine.
+   ========================================================================== */
+.fort-posto { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.fort-dado { stroke-width: 2.2; }
+.fort-figura { margin: 0; }
+.panel.fort-panel > h3 { margin-top: 24px; }
+.fort-stage { overflow: hidden; }
+.fort-svg { display: block; width: 100%; height: auto; }
+.fort-spente, .fort-accese { fill: none; stroke-linecap: round; }
+.fort-spente { stroke: #51607a; }
+.fort-accese { stroke: #cfdaeb; }
+.fort-asse { stroke: var(--border-strong); stroke-width: 1; }
+.fort-griglia { stroke: var(--border-subtle); stroke-width: 1; }
+.fort-griglia.is-mezzo { stroke: var(--border-strong); }
+.fort-filo { fill: none; stroke-width: 2; stroke-linecap: round; }
+.fort-filo.is-indice { stroke: var(--accent-silver); stroke-dasharray: 6 5; }
+.fort-perno { stroke: var(--bg-chart); stroke-width: 2; }
+.fort-mira { stroke: var(--accent-gold); stroke-width: 2; pointer-events: none; }
+.fort-tacca { fill: var(--text-muted); font-family: var(--font-mono); font-weight: 500; paint-order: stroke; stroke: var(--bg-chart); stroke-width: 5px; stroke-linejoin: round; }
+.fort-tacca.is-zero { fill: var(--text-primary); font-weight: 700; }
+.fort-etichetta { fill: var(--text-primary); font-family: var(--font-sans); font-weight: 700; }
+.fort-nome { position: absolute; top: 8px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: max(48px, 2.6rem); padding: 0; border: 0; border-bottom: 3px solid var(--c); border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: none; color: var(--text-primary); font-family: var(--font-display); font-size: .86rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.fort-nome .num { font-size: .86rem; }
+button.fort-nome { cursor: pointer; }
+button.fort-nome:hover, button.fort-nome[aria-pressed="true"] { background: var(--tint-2); }
+.fort-piede { position: absolute; transform: translateX(-50%); font-family: var(--font-display); font-size: .78rem; line-height: 1.35rem; color: var(--text-secondary); white-space: nowrap; background: var(--bg-chart); padding: 0 4px; }
+.fort-piede .num { color: var(--text-primary); }
+.fort-didascalia { min-height: 2.8em; }
+.fort-giorni .chart-readout { margin-top: 8px; }
+.fort-corsie { padding: 4px 12px 8px; border-radius: var(--radius-sm); background: var(--bg-chart); }
+.tt-lane.fort-corsia { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; min-height: 0; padding: 8px 0 6px; }
+.fort-corsia .tt-line { grid-column: 1 / -1; }
+.fort-scala { display: grid; grid-template-columns: 1fr auto 1fr; font-size: .78rem; color: var(--text-muted); }
+.fort-scala > :last-child { justify-self: end; }
+.fort-reso details.more { margin-top: 8px; background: var(--bg-row); }
+.fort-reso-testa { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.fort-reso-testa b { font-family: var(--font-display); }
+.fort-reso details.more > p { margin-top: 8px; font-size: .86rem; line-height: 1.45; color: var(--text-secondary); }
+.fort-tabella th + *, .fort-tabella td + * { padding-left: 10px; }
+.fort-tabella tbody td.is-num { font-family: var(--font-sans); font-size: .86rem; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.fort-tabella tbody td b { font-size: 1rem; }
+.fort-tabella tbody td small { display: inline-block; white-space: nowrap; }
+.fort-scettici { display: flex; flex-direction: column; gap: 16px; padding: 12px; border-radius: var(--radius-sm); background: var(--bg-chart); }
+.fort-riga-testa { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.fort-scettico small { font-size: .86rem; color: var(--text-secondary); }
+.fort-gettoni { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; max-width: 27rem; margin: 8px 0; }
+.fort-gettoni i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--border-strong); }
+.fort-gettoni .is-pieno { background: var(--c); border-color: var(--c); }
+.fort-gettoni .is-mezzo { background: linear-gradient(90deg, var(--c) var(--pieno), transparent var(--pieno)); border-color: var(--c); }
+.fort-prime { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding: 12px; border-radius: var(--radius-sm); background: var(--bg-chart); }
+.fort-striscia { position: relative; height: 16px; margin-top: 4px; border-radius: 4px; background: var(--tint-2); overflow: hidden; }
+.fort-striscia i { position: absolute; top: 0; bottom: 0; min-width: 2px; background: var(--c); }
+.fort-prime-date { margin-top: -6px; font-size: .78rem; color: var(--text-muted); }
+.fort-piu { color: var(--accent-gold); }
+.kpi-grid.fort-carte { grid-template-columns: 1fr; margin-top: 12px; }
+@media (min-width: 900px) { .kpi-grid.fort-carte { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+.fort-carte .kpi-val .is-word { color: var(--text-primary); }
+html[data-contrast="high"] .fort-spente { stroke: #6d7d98; }
+html[data-contrast="high"] .fort-accese { stroke: #ffffff; }
+/* «Promesse» nella scheda del conto e «Che cosa è cambiato» nelle Regole (4 gennaio 2027): stessi riquadri e stesse etichette del resto */
+.pr-counts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0 0; color: var(--text-secondary); }
+.panel.pr-panel > h3 { margin-top: 20px; }
+.pr-count b { font-size: 1.12rem; color: var(--text-primary); }
+.pr-count.is-pos b { color: var(--accent-green-text); }
+.pr-count.is-neg b { color: var(--accent-red-text); }
+.pr-rule { margin: 4px 0 0; font-size: .86rem; color: var(--text-secondary); }
+.pr-track { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.pr-end { flex: 0 0 auto; min-width: 3.2em; font-size: .78rem; color: var(--text-secondary); }
+.pr-end:last-child { text-align: right; }
+.pr-road { position: relative; flex: 1; height: 8px; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--accent-red-border) 0 var(--zero), var(--accent-green-border) var(--zero) 100%); }
+.pr-road.no-loss { background: linear-gradient(90deg, var(--tint-2) 0 var(--zero), var(--accent-green-border) var(--zero) 100%); }
+.pr-road.no-gain { background: linear-gradient(90deg, var(--accent-red-border) 0 var(--zero), var(--tint-2) var(--zero) 100%); }
+.pr-zero { position: absolute; top: -3px; bottom: -3px; left: var(--zero); width: 2px; background: var(--text-muted); }
+.pr-now { position: absolute; top: 50%; left: var(--now); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--text-primary); border: 3px solid var(--bg-chart); }
+.pr-now.is-pos { background: var(--accent-green); }
+.pr-now.is-neg { background: var(--accent-red); }
+.pr-story, .pr-days, .pr-changes { list-style: none; margin: 8px 0 0; padding: 0; }
+.pr-event { padding: 12px 0; border-top: 1px solid var(--border-subtle); }
+.pr-event-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.pr-event-text, .pr-event-why { margin: 4px 0 0; font-size: .86rem; color: var(--text-secondary); }
+.pr-event-why { color: var(--text-primary); }
+.pr-day { padding: 12px 0 4px; border-top: 1px solid var(--border-subtle); }
+.pr-day h3 { margin: 0; }
+.pr-change { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 8px 0; }
+.pr-change .tag { justify-self: start; }
+.pr-change p { margin: 0; line-height: 1.5; }
+.note + .decision-quote { margin-top: 12px; }
+.prev-error .prev-self { white-space: normal; }
+.prev-su100 { margin-left: 4px; font-size: .86rem; color: var(--text-secondary); }
+@media (max-width: 480px) { .pr-change { grid-template-columns: 1fr; } }
+/* Il racconto in cima a «Oggi»: si legge o si ascolta. Sul telefono il tasto prende tutta la riga e il testo molto grande si taglia, così la classifica resta vicina; sul PC ogni capoverso è una colonna */
+.racconto-tasti { display: flex; flex-wrap: wrap; gap: 8px; }
+.racconto-tasti:not(:has(> :not([hidden]))) { display: none; }
+.racconto-voce { gap: 10px; }
+.racconto-tasti .prev-icon { width: 1.4rem; height: 1.4rem; stroke-width: 2; }
+.racconto-voce.is-on { background: var(--accent-gold-soft); border-color: var(--border-gold); color: var(--accent-gold); }
+.racconto-testo { line-height: 1.5; color: var(--text-primary); overflow-wrap: break-word; }
+.racconto-testo p { margin: 0; }
+.racconto-testo p + p { margin-top: 10px; }
+.racconto-frase { border-radius: 4px; transition: background-color .2s; }
+.racconto-frase.is-letta { background: var(--accent-gold-soft); box-shadow: 0 0 0 3px var(--accent-gold-soft); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (min-width: 1024px) {
+  .racconto-testo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; }
+  .racconto-testo p + p { margin-top: 0; }
+}
+@media (max-width: 719px) {
+  .racconto-tasti { flex: 1 1 100%; }
+  .racconto-voce { flex: 1 1 auto; }
+  .racconto-testo.clamp { display: -webkit-box; -webkit-line-clamp: 18; -webkit-box-orient: vertical; overflow: hidden; }
+  html[data-font-scale="large"] .racconto-testo.clamp { -webkit-line-clamp: 14; }
+  html[data-font-scale="xlarge"] .racconto-testo.clamp { -webkit-line-clamp: 11; }
+}
+/* «Qualcosa non va?», in fondo a «Regole» */
+.segnala > .primary { margin-top: 0; }
+.segnala-testo { display: block; width: 100%; margin-top: 12px; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-deep); color: var(--text-primary); font: inherit; }
+/* ==========================================================================
+   La corsa (31/12/2026): il riquadro nella pagina Oggi, con l'anteprima e i passi per la TV. La pagina a tutto schermo ha il suo foglio (corsa/corsa.css).
+   ========================================================================== */
+.corsa-porta { position: relative; display: block; height: clamp(230px, 62vw, 330px); overflow: hidden; border: 1px solid var(--border-gold); border-radius: var(--radius-md); background: linear-gradient(180deg, var(--bg-chart) 0%, var(--bg-panel-2) 56%, #0f3a66 56.5%, var(--bg-chart) 100%); text-decoration: none; isolation: isolate; }
+.corsa-anteprima { position: absolute; top: 0; left: 0; z-index: -1; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+.corsa-anteprima.is-pronta { opacity: 1; }
+.corsa-via { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); gap: 10px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 0 0 6px rgba(6, 10, 18, .35); }
+.corsa-via .prev-icon { width: 1.4rem; height: 1.4rem; fill: currentColor; stroke: none; }
+.corsa-porta:hover .corsa-via { background: var(--gold-light); }
+.corsa-porta:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 3px; }
+.tv-titolo { margin-left: 10px; }
+#guarda-tv summary .prev-icon { color: var(--accent-gold); }
+.tv-passi { margin-block: 4px 16px !important; }
+.tv-apri { display: flex; justify-content: center; text-align: center; }
+.tv-altro { margin-top: 16px !important; }
+.tv-indirizzo { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-chart); font-family: var(--font-mono); font-size: 1rem; font-weight: 700; color: var(--gold-light); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.tv-copia { width: auto; margin-top: 0; }
+.tv-esito { align-self: center; font-size: .86rem; font-weight: 600; color: var(--accent-green-text); }

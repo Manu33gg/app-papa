@@ -42,6 +42,10 @@
   "stagioni": [
    "primavera"
   ],
+  "periodo": [
+   "03-25",
+   "05-31"
+  ],
   "soggetto": "Glicine in fiore sui tetti",
   "speciale": null,
   "palette": [
@@ -96,6 +100,10 @@
   "stagioni": [
    "estate"
   ],
+  "periodo": [
+   "06-10",
+   "08-31"
+  ],
   "soggetto": "Campo di girasoli",
   "speciale": null,
   "palette": [
@@ -114,6 +122,10 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
   "soggetto": "Vigna d'autunno sulle colline",
   "speciale": null,
   "palette": [
@@ -131,6 +143,10 @@
   "meteo": "sereno",
   "stagioni": [
    "autunno"
+  ],
+  "periodo": [
+   "09-22",
+   "12-10"
   ],
   "soggetto": "Fiume e ponte nella luce d'autunno",
   "speciale": null,
@@ -186,6 +202,10 @@
   "stagioni": [
    "primavera"
   ],
+  "periodo": [
+   "03-01",
+   "04-30"
+  ],
   "soggetto": "Colle in fiore, cielo velato",
   "speciale": null,
   "palette": [
@@ -221,6 +241,10 @@
   "meteo": "velato",
   "stagioni": [
    "autunno"
+  ],
+  "periodo": [
+   "09-22",
+   "12-10"
   ],
   "soggetto": "Borgo collinare nella foschia",
   "speciale": null,
@@ -312,6 +336,10 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
   "soggetto": "Viale alberato d'autunno",
   "speciale": null,
   "palette": [
@@ -402,6 +430,10 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
   "soggetto": "Fontana sotto la pioggia d'autunno",
   "speciale": null,
   "palette": [
@@ -419,6 +451,10 @@
   "meteo": "temporale",
   "stagioni": [
    "estate"
+  ],
+  "periodo": [
+   "06-01",
+   "08-31"
   ],
   "soggetto": "Campo di grano, temporale lontano",
   "speciale": null,
@@ -455,6 +491,10 @@
   "meteo": "nebbia",
   "stagioni": [
    "autunno"
+  ],
+  "periodo": [
+   "09-22",
+   "12-10"
   ],
   "soggetto": "Ponte con lampioni nella nebbia",
   "speciale": null,
@@ -528,6 +568,7 @@
   "stagioni": [
    "primavera"
   ],
+  "solo_stagione": true,
   "soggetto": "Terrazza col gelsomino e luna",
   "speciale": null,
   "palette": [
@@ -1260,6 +1301,11 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
+  "solo_stagione": true,
   "soggetto": "Viale d'autunno con lampioni",
   "speciale": null,
   "palette": [
@@ -1368,6 +1414,10 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
   "soggetto": "Lago d'autunno, barca di legno",
   "speciale": null,
   "palette": [
@@ -1403,6 +1453,10 @@
   "meteo": "nuvoloso",
   "stagioni": [
    "autunno"
+  ],
+  "periodo": [
+   "09-22",
+   "12-10"
   ],
   "soggetto": "Vigne d'autunno e borgo lontano",
   "speciale": null,
@@ -1494,6 +1548,7 @@
   "stagioni": [
    "inverno"
   ],
+  "solo_stagione": true,
   "soggetto": "Baita illuminata nella neve",
   "speciale": null,
   "palette": [
@@ -1512,6 +1567,11 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
+  "solo_stagione": true,
   "soggetto": "Pontile sul lago con lampione",
   "speciale": null,
   "palette": [
@@ -1671,7 +1731,9 @@
   "file": "98-sera-interno-spettacolo-arena.jpg",
   "momento": "sera",
   "meteo": "interno",
-  "stagioni": [],
+  "stagioni": [
+   "estate"
+  ],
   "soggetto": "Cinema all'aperto con lucine, sera",
   "speciale": null,
   "palette": [

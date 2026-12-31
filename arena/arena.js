@@ -6,15 +6,26 @@ import {market} from './mercato.js';
 import {account} from './scheda.js';
 import {forecasts} from './previsioni.js';
 import {shareStandings} from './condividi.js';
+import {segnala} from './segnala.js';
 import {h} from './ui.js';
 import {source,localURL,fixture,localGet,localSet,remoteURL,previous,fetchData,remember,documentsFor,SPENTO,scelto,previsto} from './sorgente.js';
 
 const $=s=>document.querySelector(s),view=$('#view'),root=document.documentElement;
 const SCALE=['small','normal','large','xlarge'];
-let data,serialized='',league,players=[],selected=localGet('arena-sfida'),worker,offline=false,running=false,queued=false,noticeTimer,sharing=false;
+let data,serialized='',corsa=null,sotto='oggi',league,players=[],selected=localGet('arena-sfida'),worker,offline=false,running=false,queued=false,noticeTimer,sharing=false;
 const leagueId=(l,i)=>str(l.id,'lega-'+i);
 function toast(text){clearTimeout(noticeTimer);$('#notice').textContent=text;noticeTimer=setTimeout(()=>$('#notice').textContent='',4000)}
+document.addEventListener('arena:avviso',e=>toast(e.detail));     // i messaggi brevi delle altre pagine
 function current(){try{return decodeURIComponent(location.hash.slice(1))||'oggi'}catch{return 'oggi'}}
+// «#corsa»: la gara in 3D si apre sopra l'app, a tutto schermo; sotto resta la pagina di prima, allo stesso punto. Il codice arriva solo adesso.
+const pagina=()=>current()==='corsa'?sotto:(sotto=current());
+async function apriLaCorsa(daQui){
+ if(corsa||!data)return;const mia=corsa={chiudi(){},aggiorna(){}},chiudi=()=>{if(daQui)history.back();else location.replace('#oggi')};
+ try{const {apriCorsa}=await import('./corsa/corsa.js');if(corsa!==mia)return;
+  const aperta=await apriCorsa({data,sfida:selected,suChiudi:chiudi,suSfida:id=>{selected=id;localSet('arena-sfida',id);render()}});
+  if(corsa===mia)corsa=aperta;else aperta.chiudi();
+ }catch{if(corsa===mia){corsa=null;toast('La corsa non si apre. Controlla la connessione e riprova.');if(current()==='corsa')chiudi()}}
+}
 
 // ---- lettura: grandezza del testo e contrasto (restano salvati sul telefono)
 function aspect(){document.dispatchEvent(new Event('arena:aspetto'))}
@@ -87,22 +98,22 @@ async function share(l,list){
 }
 function render(){
  worker?.terminate();view.querySelectorAll('.chart-host').forEach(releaseChart);
- const route=current();tabs();foot();view.replaceChildren();
+ const route=pagina();tabs();foot();view.replaceChildren();
  for(const a of document.querySelectorAll('.pages a')){const on=a.hash==='#'+route||(a.hash==='#oggi'&&route.startsWith('conto/'));if(on)a.setAttribute('aria-current',route.startsWith('conto/')?'location':'page');else a.removeAttribute('aria-current')}
  if(!league){const t=h('h1',null,'Nessuna sfida disponibile');t.tabIndex=-1;view.append(t);return}
  players=roster(league);
  $('#sfide').hidden=route==='previsioni';     // le previsioni sono le stesse per tutte le sfide
- if(route==='mesi')months(view,league,players);
+ if(route==='mesi')months(view,league,players,data);
  else if(route==='giri')rounds(view,league,players,data);
  else if(route==='mercato')market(view,league,players,data);
  else if(route==='previsioni')forecasts(view,league,players,data);
- else if(route==='regole'){fileLinks(rules(view,league,data));connectForm()}
+ else if(route==='regole'){fileLinks(rules(view,league,data));connectForm();view.append(segnala(data,league,toast))}
  else if(route.startsWith('conto/')){
   const p=players.find(p=>idOf(p)===route.slice(6));
   if(p)account(view,league,p,players,data);else{const a=h('a','back','‹ Torna alla classifica');a.href='#oggi';const t=h('h1',null,'Conto non disponibile in questa sfida');t.tabIndex=-1;view.append(a,t)}
- }else today(view,league,players,data,{share});
+ }else today(view,league,players,data,{share,toast});
  const p=route.startsWith('conto/')&&players.find(p=>idOf(p)===route.slice(6));
- document.title='Arena AI · '+({mesi:'Mesi',giri:'Giri',regole:'Regole',mercato:'Mercato',previsioni:'Previsioni'}[route]||(p?p._label:'Oggi'));
+ if(!corsa)document.title='Arena AI · '+({mesi:'Mesi',giri:'Giri',regole:'Regole',mercato:'Mercato',previsioni:'Previsioni'}[route]||(p?p._label:'Oggi'));
 }
 function repaint(){
  const y=window.scrollY,focus=document.activeElement;
@@ -126,13 +137,16 @@ async function refresh(manual=false){
    if(!fixture&&source.href!==localURL.href){try{const dentro=(await fetchData(localURL)).j;if(!best||quando(dentro)>quando(best))best=dentro}catch{}}
    if(!best)throw Error();packet={j:best,offline:true}}
   const raw=JSON.stringify(packet.j),changed=raw!==serialized,had=!!data;
-  offline=packet.offline;data=packet.j;if(!offline&&changed)remember(data);
+  offline=packet.offline;data=packet.j;if(!offline&&changed)remember(data);if(changed)corsa?.aggiorna(data);
   if(changed){serialized=raw;had?repaint():render();if(had&&!offline)toast('Dati aggiornati.')}else{foot();if(manual)toast(offline?'Senza rete: restano i dati di prima.':'I dati sono già aggiornati.')}
  }catch{offline=true;foot();if(!data){const t=h('h1',null,'Dati non disponibili');view.replaceChildren(t,h('p','empty','Controlla la connessione e premi Aggiorna.'))}}
  finally{running=false;$('#refresh').removeAttribute('aria-busy');if(queued){queued=false;void refresh()}}
 }
 $('#refresh').onclick=()=>refresh(true);
-window.addEventListener('hashchange',()=>{if(!data)return;render();window.scrollTo(0,0);view.querySelector('h1')?.focus({preventScroll:true})});
+window.addEventListener('hashchange',()=>{
+ if(!data)return;if(current()==='corsa'){void apriLaCorsa(true);return}
+ if(corsa){corsa.chiudi();corsa=null;if(current()===sotto)return}     // chiusa la corsa si torna alla pagina di prima, dov'era
+ render();window.scrollTo(0,0);view.querySelector('h1')?.focus({preventScroll:true})});
 $('.skip-link').onclick=e=>{e.preventDefault();$('#content').focus();$('#content').scrollIntoView()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
 window.addEventListener('online',()=>refresh());window.addEventListener('offline',()=>{offline=true;foot()});
@@ -140,7 +154,7 @@ setInterval(()=>{if(!document.hidden)refresh()},300000);setInterval(()=>{if(data
 new ResizeObserver(()=>document.body.style.setProperty('--footer',($('#foot').offsetHeight+18)+'px')).observe($('#foot'));
 new ResizeObserver(()=>document.body.style.setProperty('--topbar',(getComputedStyle($('#top')).position==='sticky'?$('#top').offsetHeight:0)+'px')).observe($('#top'));
 const cached=previous();if(cached){data=cached;serialized=JSON.stringify(data);offline=!navigator.onLine;render()}
-await refresh();
+await refresh();if(current()==='corsa')void apriLaCorsa(false);
 // Quando arriva una versione nuova dell'app (il service worker nuovo prende il controllo) lo si dice subito, con il tasto per caricarla.
 if('serviceWorker' in navigator&&!(window.Android&&typeof Android.shareImage==='function')){
  const had=!!navigator.serviceWorker.controller;

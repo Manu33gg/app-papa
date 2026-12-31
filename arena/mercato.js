@@ -1,6 +1,6 @@
 // La pagina «Mercato»: i titoli che le AI possono comprare, quanto sono cambiati e chi li ha in conto;
 // dove investe ogni conto; le parole della borsa spiegate semplici. Più il riquadro «La borsa di oggi» per la pagina Oggi.
-import {records,str,num,date,format,money,pct,nice} from './dati.js';
+import {records,str,num,date,format,money,pct,nice,quale} from './dati.js';
 import {h,link,button,panel,pageTitle,empty,swatch,who,signOf,shortSymbol,CLASSI,AREE,areas,composition,allocBar,details,accountHref} from './ui.js';
 
 const ORDINE=['azioni','etf_azioni','obbligazioni','oro','materie','monetario','cripto','leva','ribasso','altro'];
@@ -25,16 +25,16 @@ function holders(t,l,players){
 /** «La borsa di oggi» per la pagina Oggi: indice, Borsa di Milano, titoli in salita, i migliori e i peggiori. */
 export function marketToday(l,data){
  const all=titoli(data,l),m=data.mercato;if(!all.length)return null;
- const live=l.provvisorio&&l.provvisorio.data===m?.data;
+ const live=l.provvisorio&&l.provvisorio.data===m?.data,oggi=quale(m?.data)==='oggi'?' oggi':'';
  const box=panel(live?'La borsa di oggi, seduta in corso':'La borsa di '+(m?.data?date(m.data,'long').toLowerCase():'oggi'),
   live?'Prezzi di circa 20 minuti fa'+(l.provvisorio.alle?' (alle '+l.provvisorio.alle+')':'')+' per i titoli che le AI possono comprare: possono ancora cambiare.':'Com’è andata la seduta per i titoli che le AI possono comprare.',link('#mercato','share-btn','Tutti i titoli ›'));
  const bench=all.find(t=>t.indice),mib=records(m?.titoli).find(t=>/^FTSEMIB/.test(t.simbolo)),mov=all.filter(t=>num(t.oggi_pct)!==null);
  const up=mov.filter(t=>t.oggi_pct>0).length;
  const stat=(label,value,sub)=>h('div','mini-kpi',h('span','mini-kpi-label',label),value,sub?h('span','mini-kpi-sub is-text',sub):null);
  box.append(h('div','market-stats',
-  bench?stat('L’indice oggi',h('span','mini-kpi-value num '+signOf(bench.oggi_pct),pct(bench.oggi_pct)),'in una settimana '+pct(bench.settimana_pct)):null,
-  mib?stat('Borsa di Milano oggi',h('span','mini-kpi-value num '+signOf(mib.oggi_pct),pct(mib.oggi_pct)),'indice FTSE MIB'):null,
-  stat('Titoli in salita oggi',h('span','mini-kpi-value',up+' su '+mov.length),up*2>=mov.length?'più su che giù':'più giù che su')));
+  bench?stat('L’indice'+oggi,h('span','mini-kpi-value num '+signOf(bench.oggi_pct),pct(bench.oggi_pct)),'in una settimana '+pct(bench.settimana_pct)):null,
+  mib?stat('Borsa di Milano'+oggi,h('span','mini-kpi-value num '+signOf(mib.oggi_pct),pct(mib.oggi_pct)),'indice FTSE MIB'):null,
+  stat('Titoli in salita'+oggi,h('span','mini-kpi-value',up+' su '+mov.length),up*2>=mov.length?'più su che giù':'più giù che su')));
  const normal=mov.filter(t=>t.classe!=='leva'&&t.classe!=='ribasso').sort((a,b)=>b.oggi_pct-a.oggi_pct);
  const row=t=>h('li','mover',h('span','mover-name',h('b',null,nice(t.simbolo,data,t.nome)),h('small',null,shortSymbol(t.simbolo))),trend(t.corsa,64,22),pctCell(t.oggi_pct));
  if(normal.length>=6)box.append(h('div','movers',h('div',null,h('h3',null,'I migliori'),h('ul','mover-list',normal.slice(0,3).map(row))),h('div',null,h('h3',null,'I peggiori'),h('ul','mover-list',normal.slice(-3).reverse().map(row)))));
@@ -117,7 +117,7 @@ export function market(view,l,players,data){
     rows.append(h('div','market-row'+(t.indice?' is-index':''),
      h('span','market-name',h('b',null,nice(t.simbolo,data,t.nome)),h('small',null,shortSymbol(t.simbolo)+' · '+t.nome),t.indice?h('span','tag is-good','l’indice da battere'):null),
      h('span','market-price num',money(t.prezzo,t.valuta||l.valuta)),
-     h('span','market-cell',h('small',null,'oggi'),pctCell(t.oggi_pct)),h('span','market-cell',h('small',null,'settimana'),pctCell(t.settimana_pct)),h('span','market-cell',h('small',null,'dall’inizio'),pctCell(t.dall_inizio_pct)),
+     h('span','market-cell',h('small',null,quale(data.mercato?.data)),pctCell(t.oggi_pct)),h('span','market-cell',h('small',null,'settimana'),pctCell(t.settimana_pct)),h('span','market-cell',h('small',null,'dall’inizio'),pctCell(t.dall_inizio_pct)),
      trend(t.corsa),holders(t,l,players)));
    }
    const d=details('gruppo-'+k,h('span','group-title',CLASSI[k][0],h('small',null,items.length+(items.length===1?' titolo':' titoli')+(held?' · '+held+' in conto':''))),rows);

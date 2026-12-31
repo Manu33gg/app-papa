@@ -16,7 +16,8 @@ export function salutoCarta(d,prefs){
  const festa=prefs.auguri!==false&&augurioFesta(d.data,d.momento);if(festa)return festa;
  if(d.momento!=='sera')return d.saluto;
  if(['Buonasera','Buonanotte'].includes(prefs.salutoSera))return prefs.salutoSera;
- const {ora,minuti}=oraRoma();return ora*60+minuti<1290?'Buonasera':'Buonanotte';
+ // passata la mezzanotte la cartolina della sera resta «Buonanotte» (l'ora ricomincia da zero)
+ const {iso,ora,minuti}=oraRoma();return d.data===iso&&ora*60+minuti<1290?'Buonasera':'Buonanotte';
 }
 export function rapidoOra(d,prefs,inApp){
  if(!inApp||!prefs.rapido)return false;

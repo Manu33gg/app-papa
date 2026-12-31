@@ -29,7 +29,10 @@ function wrap(g,s,max){
  }
  return lines;
 }
-function fitted(g,s,box,size,face,color,align='left',italic=false){let lines,step;for(;size>=11;size--){g.font=(italic?'italic ':'')+size+'px '+face;lines=wrap(g,s,box.w);step=size*1.22;if(lines.length*step<=box.h)break}g.textAlign=align;g.fillStyle=color;const x=box.x+(align==='center'?box.w/2:0);let y=box.y+(box.h-lines.length*step)/2+size;for(const l of lines){g.fillText(l,x,y);y+=step}return{lines,size,base:y-step,width:Math.max(0,...lines.map(l=>g.measureText(l).width))}}
+// versi: il testo è una rima; se scrivendo un po' più piccolo (mai sotto i 34 punti) ogni verso sta su una riga, non si spezza («… è partito adesso un / treno»)
+function fitted(g,s,box,size,face,color,align='left',italic=false,versi=false){const font=n=>{g.font=(italic?'italic ':'')+n+'px '+face};let lines,step;for(;size>=11;size--){font(size);lines=wrap(g,s,box.w);step=size*1.22;if(lines.length*step<=box.h)break}
+ const quanti=s.split('\n').length;if(versi&&lines.length>quanti){let n=size;do{font(--n)}while(n>34&&wrap(g,s,box.w).length>quanti);const interi=wrap(g,s,box.w);if(n>=34&&interi.length===quanti){lines=interi;size=n;step=n*1.22}else font(size)}
+ g.textAlign=align;g.fillStyle=color;const x=box.x+(align==='center'?box.w/2:0);let y=box.y+(box.h-lines.length*step)/2+size;for(const l of lines){g.fillText(l,x,y);y+=step}return{lines,size,base:y-step,width:Math.max(0,...lines.map(l=>g.measureText(l).width))}}
 function cover(g,img,x,y,w,h,fy=.5){const k=Math.max(w/img.width,h/img.height);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(img,x+(w-img.width*k)/2,y+(h-img.height*k)*fy,img.width*k,img.height*k);g.restore()}
 // Icona del meteo disegnata dal codice WMO (idea di Grok): la carta esce uguale su ogni telefono, senza emoji.
 export function meteoIcona(g,codice,x,y,s,scuro=false){const n=Number(codice)||0,tipo=n===0?'sole':n<=2?'velato':n===3?'nuvola':n<=48?'nebbia':(n>=71&&n<=77)||n===85||n===86?'neve':n>=95?'temporale':'pioggia';const nube=scuro?'#e4e9f1':'#9fb0c2',bordo=scuro?'#c3ccd9':'#7f91a6';g.save();g.translate(x,y);g.lineCap='round';
@@ -67,7 +70,7 @@ if(model==='cartolina'){g.save();g.beginPath();g.roundRect(56,panelY,W-112,panel
 if(night&&img){g.save();g.beginPath();g.roundRect(55,panelY,W-110,panelH,10);g.clip();g.filter='blur(16px)';g.drawImage(canvas,0,0,W,H);g.filter='none';block(g,'rgba(17,28,52,.72)',55,panelY,W-110,panelH);g.restore()}else if(night)block(g,'#192a40df',55,panelY,W-110,panelH);
 const left=model==='manifesto'?75:96,inner=W-left*2;
 const top=panelY+39;small(g,(dedication||c.titolo).toLocaleUpperCase('it-IT'),left,top+24,Math.min(26,inner/Math.max(1,(dedication||c.titolo).length)*1.44),color);
-fitted(g,message.replace(/'/g,'’'),{x:left,y:top+45,w:inner,h:1190-top-56},model==='manifesto'?80:54,model==='polaroid'?'"Caveat", "Segoe Print", cursive,"Comic Sans MS",Georgia,serif':serif,color,'left',model==='polaroid');
+fitted(g,message.replace(/'/g,'’'),{x:left,y:top+45,w:inner,h:1190-top-56},model==='manifesto'?80:54,model==='polaroid'?'"Caveat", "Segoe Print", cursive,"Comic Sans MS",Georgia,serif':serif,color,'left',model==='polaroid',message.includes('\n')&&!message.includes('\n— '));
 path(g,[[left,1196],[W-left,1196]],night?'#e7d8b979':'#6570587d',2);
 const mt=d.meteo&&(d.momento==='sera'?d.meteo.domani:d.meteo.oggi);const meta=[d.santo&&d.santo.principale,mt&&(d.meteo.citta+(d.momento==='sera'?' domani ':'   ')+mt.min+'–'+mt.max+' °C')].filter(Boolean).join('   ·   ');const icona=mt&&mt.codice!=null;const riga=fitted(g,meta,{x:left,y:1205,w:inner-(icona?58:0),h:44},31,sans,color);if(icona&&riga){const s=Math.round(riga.size*1.45);meteoIcona(g,mt.codice,riga.lines.length===1?left+riga.width+14:left+inner-s,riga.base-riga.size*.92-(s-riga.size)/2,s,night)}
 if(signature)fitted(g,signature,{x:left,y:1246,w:inner,h:36},25,serif,color,'left',true);g.restore()}

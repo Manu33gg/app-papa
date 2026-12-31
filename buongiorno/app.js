@@ -9,10 +9,10 @@ const normDati=u=>{u=(u||'').trim();if(!u)return'';u=u.replace(/\/+$/,'').replac
 const datiRemoti=(()=>{let u='';try{u=localStorage.getItem('buongiorno-dati')||''}catch{}return u==='nessuno'?'':normDati(u)||normDati(window.APP_CONFIG&&APP_CONFIG.datiBuongiorno)})();
 const inApp=!!(window.Android&&typeof Android.shareImage==='function');
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],localRoot=new URL('../data/buongiorno/',location.href),dataRoot=datiRemoti?new URL(datiRemoti):localRoot,key='buongiorno-papa-v1';
-const icons={dice:'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8.5 8.5h.01 M15.5 8.5h.01 M12 12h.01 M8.5 15.5h.01 M15.5 15.5h.01',move:'M12 3v18 M3 12h18 M9 6l3-3 3 3 M9 18l3 3 3-3 M6 9l-3 3 3 3 M18 9l3 3-3 3',cycle:'M3 9a9 9 0 0 1 15-4l2 2 M20 3v5h-5 M21 15a9 9 0 0 1-15 4l-2-2 M4 21v-5h5',card:'M3 5h18v14H3z M6 15l4-4 3 3 2-2 3 3',book:'M5 3h14v18H5z M3 7h4 M3 12h4 M3 17h4 M10 9h6 M10 13h5',archive:'M3 4h18v5H3z M5 10v10h14V10 M9 13h6',settings:'M4 6h7 M15 6h5 M4 12h2 M10 12h10 M4 18h10 M18 18h2 M11 3v6 M7 9v6 M15 15v6',menu:'M3 6h18 M3 12h18 M3 18h18',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',user:'M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M4 20c0-8 16-8 16 0',send:'M21 11.6a9 9 0 0 1-13.2 8L3 21l1.4-4.6A9 9 0 1 1 21 11.6z M8.1 7.3c-.9.4-.8 2.4.4 4.1 1.5 2.1 4.3 4.6 6.3 4 1.1-.3 1.7-1.6 1.4-2l-2-1-1 1c-1.2-.5-2.7-1.9-3.1-3l.7-.9-.9-2.2z',copy:'M8 8h12v13H8z M16 5V3H4v13h1',download:'M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5',award:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M9 12l-2 8 5-3 5 3-2-8',image:'M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M15.5 9.5h.01'};
+const icons={dice:'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z M8.5 8.5h.01 M15.5 8.5h.01 M12 12h.01 M8.5 15.5h.01 M15.5 15.5h.01',move:'M12 3v18 M3 12h18 M9 6l3-3 3 3 M9 18l3 3 3-3 M6 9l-3 3 3 3 M18 9l3 3-3 3',cycle:'M3 9a9 9 0 0 1 15-4l2 2 M20 3v5h-5 M21 15a9 9 0 0 1-15 4l-2-2 M4 21v-5h5',card:'M3 5h18v14H3z M6 15l4-4 3 3 2-2 3 3',book:'M5 3h14v18H5z M3 7h4 M3 12h4 M3 17h4 M10 9h6 M10 13h5',archive:'M3 4h18v5H3z M5 10v10h14V10 M9 13h6',settings:'M4 6h7 M15 6h5 M4 12h2 M10 12h10 M4 18h10 M18 18h2 M11 3v6 M7 9v6 M15 15v6',menu:'M3 6h18 M3 12h18 M3 18h18',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',user:'M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M4 20c0-8 16-8 16 0',send:'M21 11.6a9 9 0 0 1-13.2 8L3 21l1.4-4.6A9 9 0 1 1 21 11.6z M8.1 7.3c-.9.4-.8 2.4.4 4.1 1.5 2.1 4.3 4.6 6.3 4 1.1-.3 1.7-1.6 1.4-2l-2-1-1 1c-1.2-.5-2.7-1.9-3.1-3l.7-.9-.9-2.2z',copy:'M8 8h12v13H8z M16 5V3H4v13h1',download:'M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5',award:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M9 12l-2 8 5-3 5 3-2-8',image:'M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M15.5 9.5h.01',film:'M3 6h12v12H3z M15 10.5l6-3.5v10l-6-3.5'};
 const svg=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
 all('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',svg(e.dataset.icon)));
-const basePrefs={firma:'',modello:'auto',size:'1',contrast:false,libreria:true,tema:'vario',testi:'misto',salutoSera:'auto',auguri:true,rapido:false,disposizione:'classica'};let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}let prefs={...basePrefs,...saved.prefs,libreria:true},contacts=saved.contacts||[],votes=saved.votes||{};
+const basePrefs={firma:'',modello:'auto',size:'1',contrast:false,libreria:true,tema:'vario',testi:'misto',salutoSera:'auto',auguri:true,rapido:false,disposizione:'classica'};let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}let prefs={...basePrefs,...saved.prefs,libreria:true},contacts=Array.isArray(saved.contacts)?saved.contacts:[],votes=saved.votes instanceof Object?saved.votes:{};
 // Dalla versione 1.3 il tema di partenza è «un po' di tutto»: chi aveva «treni» (era l'unica scelta di partenza) passa al nuovo una volta sola.
 if(!(saved.v>=13)&&prefs.tema==='treni')prefs.tema='vario';prefs.tema=temaValido(prefs.tema);
 let today,d,leader={},librerie={treni:[],sfondi:[],vignette:[]},index=0,model,recipient='',occasion='',editing='',revision=0,ready=Promise.resolve(),currentFile='oggi.json',busy=false;
@@ -84,9 +84,9 @@ function dedication(){return person()&&(person().dedica||occasion)?'Per '+person
 let renderedPhoto='',renderedGreeting='';
 function accessible(greeting){
  const t=cardWords(d);
- const parts=model==='papa'?[greeting,t.date,t.weather,dedication(),t.saint,words(),t.name&&'Oggi nasceva',t.name,t.bio,prefs.firma]:
+ const parts=model==='papa'?[greeting,t.date,t.weather,dedication(),t.saint,words(),t.name&&'Oggi nasceva: '+[t.name,t.bio].filter(Boolean).join(', '),prefs.firma]:
  [greeting,d.etichetta_giorno,dedication()||cardTitle(),words(),d.santo?.principale,t.weather&&d.meteo?.citta,t.weather,prefs.firma];
- return parts.filter(Boolean).join('. ');
+ return parts.filter(Boolean).map(x=>/[.!?…:»]$/.test(x.trim())?x.trim():x.trim()+'.').join(' ');
 }
 function refreshCanvas(){
  const rev=++revision,selected=c(),cardModel=model,options=fotoDisponibili(),keyFoto=chiaveSfondo();
@@ -102,6 +102,8 @@ function refreshCanvas(){
    }
   }
   if(rev!==revision)return;
+  // le lettere rare dei nomi (Čechov, da Kęty) stanno in un file a parte: si aspetta al massimo tre secondi
+  const nomi=cardWords(d);await Promise.race([document.fonts.load('700 48px Lora',nomi.name+nomi.saint).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);if(rev!==revision)return;
   const greeting=salutoCarta(d,prefs),canvas=$('#card');renderedPhoto=foto;renderedGreeting=greeting;
   // la sera di San Silvestro i fuochi nel cielo, se la foto è all'aperto
   const fuochi=d.data.endsWith('12-31')&&d.momento==='sera'&&!/interno|candela|lucine/.test(foto);
@@ -112,11 +114,11 @@ function refreshCanvas(){
   $('#loading').hidden=true;
  })();return ready;
 }
-function update(){const selected=c();$('#story').textContent=cardTitle();$('#verse').textContent=words();$('#by').textContent=cap(selected.autore)+' · '+cap(selected.tipo);const badge=$('#winner');badge.replaceChildren();if(selected.id===d.vincitore){badge.innerHTML=svg('award');badge.append((d.gara&&(d.gara.giudici||[]).length)?'Scelta della giuria':'Testo del giorno')}else badge.textContent='Proposta '+(index+1);if(occasion||scritti.has(draftKey())){badge.textContent='Dedica personale';$('#by').textContent=person()?.nome||'Per tutti'}editWords();$('#position').textContent='Carta '+(index+1)+' di '+d.candidati.length;all('.model').forEach(b=>b.setAttribute('aria-pressed',String(b.value===model)));$('#bg').disabled=model==='manifesto'||fotoDisponibili().length<2;$('#dado').disabled=$('#muovi').disabled=false;$('#chi').disabled=model!=='papa'||!(Array.isArray(d.nati)&&d.nati.length>1);$('#next').disabled=d.candidati.length<2;$('#sent').hidden=!sent(entryKey());$('#recipient').value=recipient;showDuels();refreshCanvas()}
+function update(){const selected=c();$('#story').textContent=cardTitle();$('#verse').textContent=words();$('#by').textContent=cap(selected.autore)+' · '+cap(selected.tipo);const badge=$('#winner');badge.replaceChildren();if(selected.id===d.vincitore){badge.innerHTML=svg('award');badge.append((d.gara&&(d.gara.giudici||[]).length)?'Scelta della giuria':'Testo del giorno')}else badge.textContent='Proposta '+(index+1);if(occasion||scritti.has(draftKey())){badge.textContent='Dedica personale';$('#by').textContent=person()?.nome||'Per tutti'}editWords();$('#position').textContent='Carta '+(index+1)+' di '+d.candidati.length;all('.model').forEach(b=>b.setAttribute('aria-pressed',String(b.value===model)));$('#bg').disabled=model==='manifesto'||fotoDisponibili().length<2;$('#dado').disabled=$('#muovi').disabled=$('#video').disabled=false;$('#chi').disabled=model!=='papa'||!(Array.isArray(d.nati)&&d.nati.length>1);$('#next').disabled=d.candidati.length<2;$('#sent').hidden=!sent(entryKey());$('#recipient').value=recipient;showDuels();refreshCanvas()}
 function choose(i,reset=true){index=(i+d.candidati.length)%d.candidati.length;if(reset)model=autoModel();update()}
 for(const [v,label] of Object.entries(names)){const b=create('button',null,'model');b.value=v;const pic=create('canvas');pic.setAttribute('aria-hidden','true');thumbnail(pic,v);b.append(pic,label);b.onclick=()=>{if(d){model=v;update()}};$('#models').append(b)}
 $('#bg').onclick=async()=>{const key=chiaveSfondo();sceltaSfondo.set(key,(sceltaSfondo.get(key)||0)+1);await refreshCanvas();say('Foto: '+nomeSfondo(renderedPhoto,librerie)+'.')};
-$('#next').onclick=()=>choose(index+1,false);
+$('#next').onclick=()=>{choose(index+1,false);say('Frase cambiata: '+words().split('\n')[0])};
 let start,presa=null,attesa=false;
 const puntoCarta=e=>{const r=$('#card').getBoundingClientRect(),k=$('#card').width/r.width;return [(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
 $('#card').addEventListener('pointerdown',e=>{
@@ -151,7 +153,7 @@ $('#caso').onclick=()=>{const altre=Object.keys(PRESET).filter(k=>k!==prefs.disp
 $('#dado').onclick=async()=>{
  if(!d)return;const n=d.candidati.length;
  if(n>1){let i;do{i=Math.floor(Math.random()*n)}while(i===index);index=i}
- if(Array.isArray(d.nati)&&d.nati.length>1){let k;do{k=Math.floor(Math.random()*d.nati.length)}while(k===natoIndice);natoIndice=k;d.nato=d.nati[k]}
+ const nati=(d.nati||[]).filter(x=>!x.fondo);if(nati.length>1){let k;do{k=Math.floor(Math.random()*nati.length)}while(k===natoIndice);natoIndice=k;d.nato=nati[k]}
  const quante=fotoDisponibili().length;if(quante>1)sceltaSfondo.set(chiaveSfondo(),Math.floor(Math.random()*quante));
  update();await ready;say('Cartolina nuova, scelta a caso.');
 };
@@ -203,15 +205,31 @@ async function exportCard(share){
  }catch{say('Impossibile preparare la cartolina. Riprova.')}finally{busy=false}
 }
 $('#share').onclick=()=>exportCard(true);$('#download').onclick=()=>exportCard(false);$('#copy').onclick=async()=>{const s=accessible(salutoCarta(d,prefs));try{await navigator.clipboard.writeText(s);say('Testo copiato.')}catch{const t=create('textarea');t.value=s;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();say(ok?'Testo copiato.':'Copia non disponibile in questo browser.')}};
-let loadId=0;
+// «Fai un video»: la stessa cartolina che si muove per otto secondi, preparata sul telefono (video.js, che si carica solo a questo tocco).
+// Il tasto compare a cartolina pronta, solo dove il browser sa fare un MP4; mai nelle APK, che le immagini le mandano per conto loro.
+async function mostraVideo(){if(window.Android)return;try{const {strade}=await import('./video-codec.js');$('#video').hidden=!(await strade()).length}catch{/* senza tasto si manda l'immagine */}}
+$('#video').onclick=async()=>{
+ if(busy||!d)return;busy=true;
+ try{
+  if(sposta){sposta=false;scelto='';aggiornaBarra();ridisegna()}
+  if(salutoCarta(d,prefs)!==renderedGreeting)refreshCanvas();
+  let frame;do{frame=ready;await frame}while(frame!==ready);
+  const edition=entryKey(),{apriVideo}=await import('./video.js');
+  await apriVideo({...ultimo,layout:disposizione()},{occasione:occasion,carta:$('#card'),nome:[renderedGreeting.replace(/!/g,'').replace(/ /g,'-'),d.data].join('-'),dire:say,scarica:download,
+   icone:{invia:svg('send'),salva:svg('download')},mandata:()=>{markSent(edition);if(entryKey()===edition)$('#sent').hidden=false}});
+ }catch(err){console.error(err);say('Il video non si apre. Manda la cartolina come sempre.')}finally{busy=false}
+};
+let loadId=0,fattaPer='',ultimoTocco=0;
+const momentoAdesso=()=>{const a=oraRoma();return a.iso+'-'+momentoDi(a.ora)};
+for(const e of ['pointerdown','keydown','input'])document.addEventListener(e,()=>{ultimoTocco=Date.now()},{capture:true,passive:true});
 const prepareAssets=async()=>{
  const fonts=['400 48px Lora','600 48px Lora','700 48px Lora','italic 400 48px Lora','italic 600 48px Lora','600 48px Caveat','400 48px Playball'];
- [leader,librerie]=await Promise.all([json('classifica.json').catch(()=>({})),caricaLibrerie([localRoot,dataRoot]),Promise.all(fonts.map(f=>document.fonts.load(f)))]);
+ [leader,librerie]=await Promise.all([json('classifica.json').catch(()=>({})),caricaLibrerie([localRoot,dataRoot]),Promise.all(fonts.map(f=>document.fonts.load(f).catch(()=>{})))]);      // meglio la cartolina con un altro carattere che nessuna cartolina
  if(librerie.vignette.some(v=>!v.tema))for(const sel of all('select[name="tema"]'))if(![...sel.options].some(o=>o.value==='paesaggi')){sel.add(new Option('Solo paesaggi','paesaggi'),sel.options[2]||null);if(prefs.tema==='paesaggi')sel.value='paesaggi'}
 };
 const assets=prepareAssets();
 async function reloadEdition(){
- const id=++loadId;await assets;if(id!==loadId)return;const edition=await caricaEdizione();if(id!==loadId)return;
+ const id=++loadId;await assets;if(id!==loadId)return;fattaPer=momentoAdesso();const edition=await caricaEdizione();if(id!==loadId)return;
  today=edition;activate(today,'oggi.json');renderArchive();await ready;
 }
 applyPrefs();route();
@@ -220,8 +238,22 @@ const first=welcome(prefs,inApp,async values=>{
 });
 try{
  await reloadEdition();
- const aggiornaSaluto=()=>{if(!document.hidden&&d&&salutoCarta(d,prefs)!==renderedGreeting)refreshCanvas()};
- document.addEventListener('visibilitychange',aggiornaSaluto);setInterval(aggiornaSaluto,60000);
+ // Il telefono tiene l'app aperta per giorni: quando arriva la sera o cambia il giorno la cartolina si rifà da sola.
+ // Mai sotto le dita di papà: si aspettano due minuti senza tocchi e, se sta spostando i testi, che abbia finito.
+ let rifaccio=false;
+ const controllaOra=async()=>{
+  if(document.hidden||!d||busy||rifaccio)return;
+  if(!fixture&&fattaPer!==momentoAdesso()&&!sposta&&Math.abs(Date.now()-ultimoTocco)>120000){
+   rifaccio=true;$('#loading').hidden=false;$('#share').disabled=$('#download').disabled=true;
+   try{await reloadEdition();say(today.momento==='sera'?'È pronta la cartolina della sera.':'È pronta la cartolina di oggi.')}
+   catch(err){console.error(err);refreshCanvas()}
+   finally{rifaccio=false}
+   return;
+  }
+  if(salutoCarta(d,prefs)!==renderedGreeting)refreshCanvas();
+ };
+ document.addEventListener('visibilitychange',controllaOra);setInterval(controllaOra,60000);
  if(!first&&!fixture&&(!location.hash||location.hash==='#carta')&&rapidoOra(d,prefs,inApp))await exportCard(true);
+ mostraVideo();
  if('serviceWorker' in navigator&&!inApp)navigator.serviceWorker.register('./sw.js').catch(()=>say('Modalità offline non disponibile.'));
 }catch(err){console.error(err);$('#loading').hidden=false;$('#loading').textContent='Carta non disponibile. Riapri la pagina per riprovare.'}

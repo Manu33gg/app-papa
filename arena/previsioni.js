@@ -6,6 +6,7 @@
 // corsie di ChatGPT, un tasto solo per i perché come nel disegno di Gemini.
 import {records,list,num,str,format,date,nice,money} from './dati.js';
 import {h,link,button,panel,empty,swatch,details,shortSymbol,svg,icona,titolo as titoloPanel} from './ui.js';
+import {rispostaTu,riquadroTu,tuInBreve} from './tu.js';
 
 const ALLORO='M18 38C4 34 1 20 8 9M26 38c14-4 17-18 10-29M7 15 5 9m2 6 4-5M5 22l-4-5m4 5 5-5M7 29l-5-3m5 3 3-6M12 35l-6-1m6 1 1-6m24-14 2-6m-2 6-4-5m6 12 4-5m-4 5-5-5m3 12 5-3m-5 3-3-6m-2 12 6-1m-6 1-1-6';
 
@@ -38,7 +39,7 @@ export function pensano(c,m){
   const q=num(c[k])||0;if(q<=n/2)continue;
   return [{t:(q===n?(n===1?'L’unica AI che ha risposto vede ':n===2?'Tutte e due le AI vedono ':'Tutte e '+parola(n)+' le AI vedono '):maiuscola(parola(q))+' AI su '+parola(n)+' vedono ')+l.nome+' '},{t,k},{t:'.'}];
  }
- const p=[['su','su'],['giu','giù'],['ferma','ferma']].filter(([k])=>num(c[k])>0).map(([k,t])=>({t:parola(c[k])+' '+t,k}));
+ const p=[['su','su'],['giu','giù'],['ferma',l.ferme]].filter(([k])=>num(c[k])>0).map(([k,t])=>({t:parola(c[k])+' '+t,k}));
  return [{t:maiuscola(l.su)+' sono divise: '},...p.flatMap((x,i)=>i?[{t:i===p.length-1?' e ':', '},x]:[x]),{t:'.'}];
 }
 /** «Milano è salita dello 0,6%, le borse del mondo sono scese dello 0,4%.» */
@@ -98,7 +99,8 @@ function grafico(g,m,players,alle){
 }
 const grafici=(g,mercati,players,alle,cls='')=>h('div','prev-charts '+cls,mercati.map(m=>grafico(g,m,players,alle)));
 
-function fiducia(v){const n=num(v);if(!(n>=1&&n<=5))return null;return h('span','prev-confidence',...[1,2,3,4,5].map(i=>h('i',i<=n?'on':'')),h('span','prev-sr','fiducia '+format(n,0)+' su 5'))}
+function fiducia(v,prob){const q=num(prob);if(q!==null)return h('span','prev-confidence',...[10,30,50,70,90].map(x=>h('i',q>=x?'on':'')),h('span','num prev-su100',format(q,0)+'%'));
+ const n=num(v);if(!(n>=1&&n<=5))return null;return h('span','prev-confidence',...[1,2,3,4,5].map(i=>h('i',i<=n?'on':'')),h('span','prev-sr','fiducia '+format(n,0)+' su 5'))}
 /** Tutti i mercati, una riga per mercato e una colonna per AI. Prima: verde su, rosso giù. Dopo: il risultato vero e la spunta di chi ha indovinato. */
 function tabellone(g,mercati,players){
  const chiesti=detti(g,mercati),fatte=records(g.fatte),giudicata=!!g.finita,vivo=!giudicata&&chiesti.some(m=>num(g.veri?.[m.id]?.pct)!==null);
@@ -141,7 +143,7 @@ function listaTitoli(titoli,suoi,data){
 function schede(g,players,data){
  const righe=records(g.fatte).filter(v=>v.tipo==='ai');if(!righe.length)return null;
  return h('div','prev-cards',righe.map(v=>{
-  const p=giocatore(v,players),titoli=dritte(v,g),f=fiducia(v.fiducia),card=h('article','prev-card',h('div','prev-card-head',h('h3',null,chi(v,players)),f?h('span','prev-trust','Fiducia',f):null),str(v.perche,'')?h('p','prev-why',v.perche):null);
+  const p=giocatore(v,players),titoli=dritte(v,g),f=fiducia(v.fiducia,v.probabilita),card=h('article','prev-card',h('div','prev-card-head',h('h3',null,chi(v,players)),f?h('span','prev-trust','Fiducia',f):null),str(v.perche,'')?h('p','prev-why',v.perche):null);
   if(titoli.length)card.append(h('p','prev-card-sub',sfidanti(g).size?'Le sue dritte':'I titoli che ha scelto'),listaTitoli(titoli,inConto(v.giocatore,data),data));
   card.style.setProperty('--c',p._line||'#99aaa6');return card}));
 }
@@ -184,6 +186,7 @@ function duello(g,d,players,data,alle){
   card.append(h('div','tt-result'+(finito?'':' is-live'),h('span','tt-real',finito?'Risultato vero':alle?'Alle '+alle:'Adesso'),h('strong','tt-value',quanto(vero,1)),
    primi.length?h('span','tt-verdict',finito?(primi.length>1?'Vincono ':'Vince '):(primi.length>1?'Per ora le più vicine: ':'Per ora la più vicina: '),primi.flatMap((x,i)=>[i?' e ':null,nomeAi(x.p),x.v.tipo==='casuale'?' (a caso)':null]),dist===null?null:', a '+PUNTI(dist)):null));
  }
+ const tua=rispostaTu(g,d,nome,data);if(tua&&vero!==null)card.append(tua);
  const corsie=h('div','tt-lanes');
  corsie.append(h('div','tt-axis',h('span',null,'scende'),h('span',null,'sale')));
  for(const x of righe){
@@ -192,7 +195,7 @@ function duello(g,d,players,data,alle){
   if(storto)riga.append(h('span','prev-sr','verso sbagliato'));if(storto)riga.classList.add('is-wrong');corsie.append(riga);
  }
  corsie.setAttribute('role','group');corsie.setAttribute('aria-label',nome+': '+[conta('su')&&conta('su')+' in su',conta('giu')&&conta('giu')+' in giù',conta('ferma')&&conta('ferma')+' ferma'].filter(Boolean).join(', '));
- card.append(corsie,h('p','tt-caption',disaccordo(righe)));
+ card.append(corsie,h('p','tt-caption',disaccordo(righe)));if(tua&&vero===null)card.append(tua);
  const perche=righe.filter(x=>str(x.t.perche,'')||x.t.notizia);
  if(perche.length)card.append(details('tt-'+g.per+'-'+shortSymbol(d.simbolo),'Perché la pensano così',h('ul','tt-whys',perche.map(x=>{const viste=new Set(records(d.notizie).map(n=>n.link)),f=x.t.notizia&&!viste.has(x.t.notizia.link)?fonte(x.t.notizia):null,li=h('li','tt-why',h('p',null,nomeAi(x.p),h('b','num '+(CLASSE[versoDi(x.t.variazione)]||''),quanto(x.t.variazione))),h('p',null,str(x.t.perche,''),f?[' ',f]:null));li.style.setProperty('--c',x.p._line||'#99aaa6');return li})),
   caso?h('p','tt-monkey','La Scimmia, che tira a caso, dice ',h('b','num',quanto(caso.t.variazione)),'.'):null));
@@ -262,7 +265,7 @@ function classifica(d,mercati,players){
   const p=giocatore(v,players),tot=num(v.giudicate)||0,ok=num(v.giuste)||0,bar=h('div','prev-bar'),err=num(v.errore_medio);bar.style.setProperty('--ok',(tot?ok/tot*100:0).toFixed(1)+'%');bar.setAttribute('aria-hidden','true');
   const li=h('li','prev-rank'+(v.tipo==='ai'?'':' is-ref'),h('span','prev-position',i<3?svg('prev-laurel','0 0 44 44',ALLORO):null,h('span',null,String(i+1))),
    h('div','prev-rank-main',h('div','prev-rank-head',h('span','prev-rank-name',chi(v,players),v.tipo==='casuale'?h('small',null,'(a caso)'):v.tipo==='squadra'?h('small',null,'(la media)'):null),h('span','prev-score',h('strong',null,format(ok,0)),' su '+format(tot,0))),bar,
-    h('p','prev-error',h('span',null,'Mercati '+format(v.mercati?.giuste??ok,0)+' su '+format(v.mercati?.giudicate??tot,0)),num(v.titoli?.giudicate)?h('span',null,'Titoli '+format(v.titoli.giuste,0)+' su '+format(v.titoli.giudicate,0)):null,err===null?null:h('span',null,'Errore medio ',h('b',null,format(err,1,false,1))))));
+    h('p','prev-error',h('span',null,'Mercati '+format(v.mercati?.giuste??ok,0)+' su '+format(v.mercati?.giudicate??tot,0)),num(v.titoli?.giudicate)?h('span',null,'Titoli '+format(v.titoli.giuste,0)+' su '+format(v.titoli.giudicate,0)):null,err===null?null:h('span',null,'Errore medio ',h('b',null,format(err,1,false,1))),v.si_dava?h('span','prev-self','Pensava di prenderne '+format(v.si_dava.su_100,0)+' su 100, ne ha prese '+format(v.si_dava.vere_su_100,0)):null)));
   li.style.setProperty('--c',p._line||'#99aaa6');ol.append(li);
  });
  // la spiegazione, con un esempio vero preso dall'ultima giornata
@@ -293,10 +296,11 @@ export function forecasts(view,l,players,data){
   const tt=testaATesta(giorni[0],players,data,''),conti=duelliEDritte(d,players);if(tt)view.append(tt);
   view.append(h('div','duo',comeEAndata(giorni[0],mercati,players,data),h('div','stack',classifica(d,mercati,players),conti)));
  }else view.append(h('section','panel prev-panel',titoloPanel('Chi ci azzecca di più','coppa'),h('p','story','Il primo giudizio arriva la sera di '+attese.at(-1).quando+', a borsa chiusa. Da allora qui si vede chi ha indovinato e, giorno dopo giorno, chi ci azzecca di più.')));
+ const tu=riquadroTu(data,players),duelli=view.querySelector('.tt-panel');if(tu)duelli?duelli.before(tu):view.querySelector('.prev-panel').after(tu);
  if(attese.length)view.append(unaPerUna(attese[0],players,data));
  const s=storico(d,mercati,players);if(s)view.append(s);
  const barra=h('nav','jump-bar');barra.setAttribute('aria-label','Vai a una parte della pagina');
- for(const [nome,sel] of [['Tutti i mercati','.prev-hero .prev-board-table'],['Testa a testa','.tt-panel'],['Com’è andata','.prev-andata'],['Chi ci azzecca di più','.prev-board'],['Duelli e dritte','.tt-summary'],['Una per una','.prev-cards']]){
+ for(const [nome,sel] of [['Tutti i mercati','.prev-hero .prev-board-table'],['Tu contro le AI','.tu-panel'],['Testa a testa','.tt-panel'],['Com’è andata','.prev-andata'],['Chi ci azzecca di più','.prev-board'],['Duelli e dritte','.tt-summary'],['Una per una','.prev-cards']]){
   const dove=view.querySelector(sel);if(!dove)continue;const meta=dove.classList.contains('prev-board-table')||dove.classList.contains('prev-common')?dove.closest('.prev-board-scroll')?.previousElementSibling?.previousElementSibling||dove.previousElementSibling:dove.closest('.panel');
   barra.append(button(nome,'jump-btn',()=>meta.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})))}
  if(barra.children.length>1)view.querySelector('.prev-panel')?.after(barra);
@@ -311,7 +315,7 @@ export function forecastTeaser(data,players=[]){
  a.append(h('span','prev-teaser-text',h('span','prev-teaser-title',icona('calendario'),h('span',null,g?'Previsioni '+perQuando(g):'Com’è andata '+ieri.quando)),h('span','prev-teaser-lead',frasi),
   sfida?h('span','prev-teaser-duel',icona('spade'),h('span',null,'Lo scontro più acceso: ',h('b',null,nice(sfida.d.simbolo,data,sfida.d.simbolo)),'. ',...[[sfida.alta,' dice ',', '],[sfida.bassa,' ','.']].flatMap(([x,in_mezzo,fine])=>[h('span','insieme',nomeAi(x.p),in_mezzo,h('b','num '+CLASSE[versoDi(x.t.variazione)],quanto(x.t.variazione)),fine.trim()),' ']))):null,
   altri>0?h('span','prev-teaser-last','E dentro altri '+altri+' mercati'+(titoli?' e '+titoli+' titoli di Piazza Affari':'')+', AI per AI.'):null,
-  ieri&&g?h('span','prev-teaser-last',maiuscola(ieri.quando)+': '+minuscola(chiHaIndovinato(ieri)[0]||'')):null),h('span','row-chevron','›'));
+  ieri&&g?h('span','prev-teaser-last',maiuscola(ieri.quando)+': '+minuscola(chiHaIndovinato(ieri)[0]||'')):null,tuInBreve(data,players)),h('span','row-chevron','›'));
  return a;
 }
 

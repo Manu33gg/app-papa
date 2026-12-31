@@ -43,6 +43,15 @@ function flow(g,text,width,max,limit,style,maxRows=Infinity,balanced=false){
  }
  return {lines:[text.replace(/\s+/g,' ')],size:1,step:2,h:2,style};
 }
+// Il nome del santo, su due righe se è lungo: non si spezza dopo «San» o «Santa» («Domani: San / Corrado Confalonieri»), ma nel punto buono più vicino
+const TITOLO=/(^|\s)(San|Sant[aeio]|Beat[aeio])$/;
+function santo(g,text,max){
+ const b=flow(g,text,800,max,125,'700',2,true);
+ if(b.lines.length<2||!TITOLO.test(b.lines[0]))return b;
+ font(g,b.size,b.style);const p=text.split(' '),larga=r=>Math.max(...r.map(s=>g.measureText(s).width));
+ const righe=p.slice(1).map((_,i)=>[p.slice(0,i+1).join(' '),p.slice(i+1).join(' ')]).filter(r=>!TITOLO.test(r[0])).sort((x,y)=>larga(x)-larga(y))[0];
+ return righe&&larga(righe)<=800?{...b,lines:righe}:b;
+}
 function renderLines(g,block,y,color){font(g,block.size,block.style);g.fillStyle=color;block.lines.forEach((s,i)=>g.fillText(s,W/2,y+block.step*(i+.5)))}
 function gradient(g,y,h,stops){const grad=g.createLinearGradient(0,y,0,y+h);stops.forEach(([at,c])=>grad.addColorStop(at,c));return grad}
 function gold(g){const a=g.createLinearGradient(60,0,1020,0);['#A77529','#E8C97A','#B8862F','#F0DB96','#AD7D2E'].forEach((c,i)=>a.addColorStop(i/4,c));return a}
@@ -63,40 +72,56 @@ function landscape(g,night){
  for(let i=0;i<4;i++){g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,910+i*70+Math.sin(x/(134+i*31)+i)*36+Math.sin(x/260+i)*35);g.lineTo(W,H);g.fillStyle=(night?['#516078','#434f68','#34465b','#25384a']:['#c4b695','#a0aa8c','#80957c','#637d67'])[i];g.fill()}
 }
 // I fuochi di San Silvestro: scoppi d'oro, rossi e chiari nel cielo sopra i riquadri. Sempre uguali, così la cartolina non cambia riaprendola.
-function fuochiInCielo(g){
+// Le misure si calcolano una volta sola: ogni scoppio ha i suoi raggi (angolo, lunghezza, spessore, punta) e le sue faville (dove, luce, grandezza).
+export const SCOPPI=(()=>{
  let h=2027;const caso=()=>((h=Math.imul(h,1664525)+1013904223>>>0)/4294967296);
- const scoppi=[[214,652,182,'255,205,105',46],[858,640,196,'255,118,92',48],[540,604,118,'255,238,196',36],[392,742,66,'255,160,196',22],[676,748,58,'150,214,255',20]];
- g.save();g.globalCompositeOperation='lighter';g.lineCap='round';
- for(const [x,y,r,c,n] of scoppi){
-  const alone=g.createRadialGradient(x,y,0,x,y,r*1.25);alone.addColorStop(0,`rgba(${c},.34)`);alone.addColorStop(.45,`rgba(${c},.1)`);alone.addColorStop(1,`rgba(${c},0)`);
-  g.fillStyle=alone;g.fillRect(x-r*1.3,y-r*1.3,r*2.6,r*2.6);
-  for(let i=0;i<n;i++){
-   const a=i/n*Math.PI*2+caso()*.09,l=r*(.7+caso()*.34),cade=l*.16,x1=x+Math.cos(a)*l,y1=y+Math.sin(a)*l+cade,x0=x+Math.cos(a)*l*.24,y0=y+Math.sin(a)*l*.24;
-   const scia=g.createLinearGradient(x0,y0,x1,y1);scia.addColorStop(0,`rgba(${c},0)`);scia.addColorStop(.7,`rgba(${c},.55)`);scia.addColorStop(1,`rgba(${c},.95)`);
-   g.strokeStyle=scia;g.lineWidth=2.1+caso()*1.5;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x+Math.cos(a)*l*.66,y+Math.sin(a)*l*.62,x1,y1);g.stroke();
-   g.fillStyle='rgba(255,250,232,.95)';g.beginPath();g.arc(x1,y1,2.2+caso()*2.4,0,Math.PI*2);g.fill();
-  }
-  for(let i=0;i<n*.8;i++){const a=caso()*Math.PI*2,l=r*caso()*.95;g.fillStyle=`rgba(${c},${(.35+caso()*.5).toFixed(2)})`;g.beginPath();g.arc(x+Math.cos(a)*l,y+Math.sin(a)*l+l*.1,1+caso()*1.9,0,Math.PI*2);g.fill()}
+ return [[214,652,182,'255,205,105',46],[858,640,196,'255,118,92',48],[540,604,118,'255,238,196',36],[392,742,66,'255,160,196',22],[676,748,58,'150,214,255',20]].map(([x,y,r,c,n])=>{
+  const raggi=[],faville=[];
+  for(let i=0;i<n;i++)raggi.push([i/n*Math.PI*2+caso()*.09,r*(.7+caso()*.34),2.1+caso()*1.5,2.2+caso()*2.4]);
+  for(let i=0;i<n*.8;i++)faville.push([caso()*Math.PI*2,r*caso()*.95,(.35+caso()*.5).toFixed(2),1+caso()*1.9]);
+  return {x,y,r,c,raggi,faville};
+ });
+})();
+// Uno scoppio aperto del tutto è quello della cartolina ferma; il video lo fa crescere e spegnere: apre = quanto sono lunghi i raggi (0-1),
+// luce = quanto si vede, cuore = da dove cominciano le scie (0,24: quasi dal centro), punte = grandezza dei puntini in cima ai raggi.
+export function scoppia(g,{x,y,r,c,raggi,faville},apre=1,luce=1,cuore=.24,punte=1){
+ if(!(apre>0&&luce>0))return;
+ const prima=g.globalAlpha;g.globalAlpha=prima*luce;
+ const alone=g.createRadialGradient(x,y,0,x,y,r*1.25);alone.addColorStop(0,`rgba(${c},.34)`);alone.addColorStop(.45,`rgba(${c},.1)`);alone.addColorStop(1,`rgba(${c},0)`);
+ g.fillStyle=alone;g.fillRect(x-r*1.3,y-r*1.3,r*2.6,r*2.6);
+ for(const [a,lungo,spesso,punta] of raggi){
+  const l=lungo*apre,cade=l*.16,x1=x+Math.cos(a)*l,y1=y+Math.sin(a)*l+cade,x0=x+Math.cos(a)*l*cuore,y0=y+Math.sin(a)*l*cuore;
+  const scia=g.createLinearGradient(x0,y0,x1,y1);scia.addColorStop(0,`rgba(${c},0)`);scia.addColorStop(.7,`rgba(${c},.55)`);scia.addColorStop(1,`rgba(${c},.95)`);
+  g.strokeStyle=scia;g.lineWidth=spesso;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x+Math.cos(a)*l*.66,y+Math.sin(a)*l*.62,x1,y1);g.stroke();
+  g.fillStyle='rgba(255,250,232,.95)';g.beginPath();g.arc(x1,y1,punta*punte,0,Math.PI*2);g.fill();
  }
- g.restore();
+ for(const [a,lungo,chiara,grande] of faville){const l=lungo*apre;g.fillStyle=`rgba(${c},${chiara})`;g.beginPath();g.arc(x+Math.cos(a)*l,y+Math.sin(a)*l+l*.1,grande,0,Math.PI*2);g.fill()}
+ g.globalAlpha=prima;
 }
+function fuochiInCielo(g){g.save();g.globalCompositeOperation='lighter';g.lineCap='round';for(const s of SCOPPI)scoppia(g,s);g.restore()}
 // layout: {preset, blocchi}. «preset» è la disposizione dei riquadri (vedi DISPOSIZIONI); «blocchi» = {id: {dx, dy, s}} dice di quanto
 // papà ha spostato a mano (in punti della cartolina, 1080×1920) e ingrandito ogni testo, partendo da dove lo mette la disposizione.
 // mark: {scelto} disegna i contorni tratteggiati mentre si spostano i testi (mai nell'immagine da mandare).
 // Dopo il disegno canvas._blocchi elenca i riquadri: {id, x, y, w, h} com'è ora e {bx, by, bw, bh} dov'è di suo.
+// strato: lo usa il video (scena.js) per avere ogni parte su un foglio suo. Prima di ogni parte ('foto', con la cornice in cui è messa, 'veli',
+// 'fuochi' e poi i riquadri, con le loro misure) gli si chiede la tela su cui disegnarla. Senza strato si disegna tutto sulla stessa tela, come sempre.
 export const BLOCCHI={saluto:'Saluto',data:'Data',meteo:'Meteo',santo:'Santo',frase:'Frase',nato:'Oggi nasceva',dedica:'Dedica',firma:'Firma'};
 export const DISPOSIZIONI={classica:'Classica: tutto in basso','alto':'Tutto in alto, foto libera in basso','frase-alto':'Frase in alto','nato-alto':'«Oggi nasceva» in alto',foglietti:'Foglietti appoggiati'};
-export function drawPapa(canvas,{d,img,message,dedication='',signature='',contrast=false,layout={},mark=null},meteoIcona){
- const g=canvas.getContext('2d'),night=d.momento==='sera',t=cardWords(d);g.save();g.textAlign='center';g.textBaseline='middle';
+export function drawPapa(canvas,{d,img,message,dedication='',signature='',contrast=false,layout={},mark=null,strato=null},meteoIcona){
+ const tela=canvas.getContext('2d'),foglio=(parte,misure)=>{if(strato)g=strato(parte,misure)};
+ let g=tela;const night=d.momento==='sera',t=cardWords(d);g.save();g.textAlign='center';g.textBaseline='middle';
  // Impagina dal basso: conserva prima i versi scritti, poi compatta i pannelli
  // soltanto se sottrarrebbero spazio al soggetto fotografico al centro.
  const bottom=H-(signature?100:70),verses=message.split('\n').length;
  let saint,poem,name,bio,poemH,saintH,bornH,bornGap,saintGap,saintPad,bornTop,start;
  for(let level=0;level<=12;level++){
   const factor=1-level*.026;
-  saint=flow(g,t.saint,800,Math.round(61*factor),125,'700',2,true);
+  saint=santo(g,t.saint,Math.round(61*factor));
   name=flow(g,t.name,884,Math.round(85*factor),110,'700',1);
-  bio=flow(g,t.bio,888,Math.round(40*factor),107,'400',2);
+  // mai sotto i 34 punti (con dedica e firma insieme scendeva a 28); su due righe solo se su una non ci sta, e allora divise a metà:
+  // «cantante e attore cinematografico / italiano» lasciava una parola sola
+  bio=flow(g,t.bio,888,Math.max(34,Math.round(40*factor)),107,'400',1);
+  if(bio.size<34)bio=flow(g,t.bio,888,Math.max(34,Math.round(40*factor)),107,'400',2,true);
   const ceiling=Math.round(50*factor),room=Math.round(300*factor);
   poem=flow(g,message,906,ceiling,room,'italic 400',Infinity,true);
   if(verses>1&&poem.lines.length>verses){
@@ -125,17 +150,18 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
  // nei «foglietti» i riquadri sono un filo più piccoli e appena ruotati, come biglietti appoggiati sulla foto
  const posa=pre==='foglietti'?{santo:{r:-.022,s:.93,dx:-30},frase:{r:.016,s:.95,dx:18},nato:{r:-.012,s:.95,dx:-10},dedica:{r:.02,s:.95,dx:24}}:{};
  // La foto si ingrandisce un poco dal basso quando i pannelli salgono, così il treno resta visibile sopra i riquadri.
- if(img){const zoom=Math.min(1.2,Math.max(1,(H-(start-25))/(H*.38))),k=Math.max(W/img.width,H/img.height)*zoom,w=img.width*k,h=img.height*k;g.drawImage(img,(W-w)/2,zoom>1?H-h:(H-h)/2,w,h)}else landscape(g,night);
+ if(img){const zoom=Math.min(1.2,Math.max(1,(H-(start-25))/(H*.38))),k=Math.max(W/img.width,H/img.height)*zoom,w=img.width*k,h=img.height*k,x=(W-w)/2,y=zoom>1?H-h:(H-h)/2;foglio('foto',{cornice:{x,y,w,h}});g.drawImage(img,x,y,w,h)}else{foglio('foto');landscape(g,night)}
 
+ foglio('veli');
  g.fillStyle=gradient(g,0,710,[[0,night?'rgba(10,18,44,.86)':'rgba(255,250,240,.9)'],[.56,night?'rgba(10,18,44,.69)':'rgba(255,250,240,.74)'],[1,night?'rgba(10,18,44,0)':'rgba(255,250,240,0)']]);g.fillRect(0,0,W,710);
  g.fillStyle=gradient(g,980,940,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.28)']]);g.fillRect(0,980,W,940);
- if(d.fuochi)fuochiInCielo(g);
+ if(d.fuochi){foglio('fuochi');fuochiInCielo(g)}
  // Ogni testo è un blocco: senza layout resta dov'è sempre stato, altrimenti si sposta e si ingrandisce attorno al proprio centro.
  const boxes=[];
  const blocco=(id,x,y,w,h,draw)=>{
   const o=layout?.blocchi?.[id]||{},q=posa[id]||{},dx=(+o.dx||0)+(q.dx||0),dy=+o.dy||0,cx=x+w/2,cy=y+h/2;
   const s=Math.max(.6,Math.min(1.6,(W-24)/w,(H-24)/h,(+o.s||1)*(q.s||1)));      // ingrandito mai oltre i bordi della cartolina
-  g.save();g.translate(cx+dx,cy+dy);if(q.r)g.rotate(q.r);g.scale(s,s);g.translate(-cx,-cy);draw(Math.abs(+o.dx||0)+Math.abs(dy)>24);g.restore();
+  foglio(id,{x:cx+dx-w*s/2,y:cy+dy-h*s/2,w:w*s,h:h*s,r:q.r||0});g.save();g.translate(cx+dx,cy+dy);if(q.r)g.rotate(q.r);g.scale(s,s);g.translate(-cx,-cy);draw(Math.abs(+o.dx||0)+Math.abs(dy)>24);g.restore();
   boxes.push({id,x:cx+dx-w*s/2,y:cy+dy-h*s/2,w:w*s,h:h*s,bx:x,by:y,bw:w,bh:h});
  };
  // un testo senza riquadro (saluto, data, firma) portato fuori dal suo velo si legge male: gli si mette dietro un velo suo
@@ -155,6 +181,7 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
   blocco('santo',(W-sw)/2,y,sw,saintH,()=>{plate(g,y,sw,saintH,contrast);renderLines(g,saint,y+saintPad+2,ink)})}
  if(dedication){const y=Y.dedica;blocco('dedica',80,y-38,920,76,()=>pill(g,dedication,y,53,red,'#fbf3df',script,920))}
  if(signature)blocco('firma',80,H-88,920,78,moved=>{if(moved)velo(90,H-86,900,74);g.save();g.shadowColor=moved&&!night?'transparent':'#19130e';g.shadowBlur=7;g.shadowOffsetY=2;single(g,'— '+signature,H-49,44,920,moved&&!night?ink:light,'400',script);g.restore()});
+ g=tela;
  if(mark){
   g.save();g.strokeStyle='#ffd35c';g.shadowColor='#0009';g.shadowBlur=6;
   for(const b of boxes){const on=b.id===mark.scelto;g.setLineDash(on?[]:[16,14]);g.lineWidth=on?7:3;g.globalAlpha=on?1:.75;rounded(g,b.x-7,b.y-7,b.w+14,b.h+14,24);g.stroke()}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="it" data-font-scale="normal" data-contrast="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060a12">
+<meta name="description" content="Arena AI sulla TV del salotto: la corsa, la classifica, le ultime mosse e le previsioni, senza toccare niente.">
+<title>Arena AI · TV</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tv.min.css">
+<script src="../../config.js"></script>
+<!-- Il codice si scrive in tv.js e tv.css; qui si carica la versione per i browser delle TV, fatta con strumenti/costruisci_tv.sh. -->
+<script src="riserve.js"></script>
+<script type="module" src="tv.min.js"></script>
+</head>
+<body>
+<div id="tv" class="tv"><p class="tv-attesa" id="attesa">Accendo i riflettori…</p></div>
+<noscript><p class="tv-attesa">Per vedere l’Arena serve un browser con JavaScript acceso.</p></noscript>
+<script nomodule>document.getElementById('attesa').textContent='Il browser di questa TV è troppo vecchio. Apri l’Arena sul telefono e trasmetti lo schermo alla TV.';</script>
+</body>
+</html>

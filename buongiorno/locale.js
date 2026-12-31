@@ -92,6 +92,7 @@ export function festaMobile(iso) {
   for (const [n, nome] of DA_PASQUA) if (isoDi(sposta(p, n)) === iso) return nome;
   const natale = new Date(Date.UTC(anno, 11, 25, 12)), primaAvvento = sposta(natale, -(natale.getUTCDay() || 7) - 21);
   if (isoDi(sposta(primaAvvento, -7)) === iso) return 'Cristo Re dell’universo';
+  if (isoDi(primaAvvento) === iso) return 'Prima domenica di Avvento';
   // Santa Famiglia: la domenica dopo Natale; se Natale è di domenica, il 30 dicembre
   if (isoDi(sposta(natale, natale.getUTCDay() ? 7 - natale.getUTCDay() : 5)) === iso) return 'Santa Famiglia di Nazaret';
   // Battesimo del Signore: la domenica dopo l'Epifania
@@ -142,7 +143,8 @@ async function aggiornabile(file, remoto, iso) {
     }).catch(() => { /* senza rete si resta con la copia che c'è */ });
   }
   // la copia scaricata vale dal giorno dopo: così la cartolina di oggi non cambia a metà giornata
-  return nuova && dal < iso ? nuova : dentro;
+  // (basta che sia un altro giorno: se quel giorno l'orologio del telefono era avanti, «dal» è nel futuro)
+  return nuova && dal !== iso ? nuova : dentro;
 }
 
 // Parole che seguono «Santi…» ma non sono nomi di persona.
@@ -182,12 +184,14 @@ export function santoDi(iso, almanacco) {
   if (!santi.length) return { principale: null, altri: [], nomi: [], fonte: null };
   return { principale: santi[0], altri: santi.slice(1, 6), nomi, fonte: 'calendario' };
 }
+/** Le voci «fondo» dell'almanacco (nomi che dividono) non aprono mai la cartolina: si vedono solo con «Altro personaggio», per ultime. */
+const cheAprono = nati => { const a = nati.filter(n => !n.fondo); return a.length ? a : nati; };
 /**
  * «Oggi nasceva»: i personaggi più famosi del giorno, dal più noto (l'ordine è già nell'almanacco); le persone di quel giorno ruotano
  * di anno in anno e di sera tocca alla successiva, così le due cartoline dello stesso giorno non ripetono il personaggio.
  */
 export function natoDi(iso, almanacco, momento = 'mattina') {
-  const nati = (almanacco?.giorni?.[iso.slice(5)] || {}).nati || [];
+  const nati = cheAprono((almanacco?.giorni?.[iso.slice(5)] || {}).nati || []);
   if (!nati.length) return null;
   // il più noto per primo: l'annata va da dicembre a novembre e parte da dicembre 2026, poi a rotazione
   const annata = Number(iso.slice(0, 4)) + (iso.slice(5, 7) === '12' ? 1 : 0) - 2027 + (momento === 'sera' ? 1 : 0);
@@ -196,23 +200,38 @@ export function natoDi(iso, almanacco, momento = 'mattina') {
 }
 /** Tutti i personaggi famosi del giorno, a partire da quello della cartolina: l'app li fa scorrere con «Altro personaggio». */
 export function natiDi(iso, almanacco, momento = 'mattina') {
-  const nati = (almanacco?.giorni?.[iso.slice(5)] || {}).nati || [], primo = natoDi(iso, almanacco, momento);
+  const tutti = (almanacco?.giorni?.[iso.slice(5)] || {}).nati || [], nati = cheAprono(tutti), primo = natoDi(iso, almanacco, momento);
   if (!primo) return [];
   const da = Math.max(0, nati.findIndex(n => n.nome === primo.nome));
-  return nati.map((_, i) => nati[(da + i) % nati.length]).map(n => ({ nome: n.nome, anno: n.anno, professione: n.professione, morto: n.morto ?? null }));
+  return [...nati.map((_, i) => nati[(da + i) % nati.length]), ...tutti.filter(n => !nati.includes(n))]
+    .map(n => ({ nome: n.nome, anno: n.anno, professione: n.professione, morto: n.morto ?? null, ...(n.fondo ? { fondo: true } : {}) }));
 }
 async function meteo(iso, citta) {
   try {
     const domani = isoDi(sposta(giorno(iso), 1));
     const r = await conLimite(`https://api.open-meteo.com/v1/forecast?latitude=${citta.lat}&longitude=${citta.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Europe%2FRome&start_date=${iso}&end_date=${domani}`);
-    const g = i => { const c = Number(r.daily.weather_code[i]) || 0, [descrizione, emoji] = WMO[c] || ['Variabile', '🌤️'];
-      return { min: Math.round(r.daily.temperature_2m_min[i]), max: Math.round(r.daily.temperature_2m_max[i]), descrizione, emoji, codice: c }; };
-    return { citta: citta.nome, oggi: g(0), domani: g(1), alba: r.daily.sunrise[0].slice(-5), tramonto: r.daily.sunset[0].slice(-5) };
+    // una risposta a metà (valori vuoti) non deve diventare «sereno • 0° / 0°C»: il giorno che manca resta senza meteo
+    const g = i => { const [c, min, max] = [r.daily.weather_code?.[i], r.daily.temperature_2m_min?.[i], r.daily.temperature_2m_max?.[i]];
+      if (![c, min, max].every(Number.isFinite)) return null;
+      const [descrizione, emoji] = WMO[c] || ['Variabile', '🌤️'];
+      return { min: Math.round(min), max: Math.round(max), descrizione, emoji, codice: c }; };
+    const primo = g(0), dopo = g(1), ora = x => x?.[0]?.slice(-5) || null;
+    return primo || dopo ? { citta: citta.nome, oggi: primo, domani: dopo, alba: ora(r.daily.sunrise), tramonto: ora(r.daily.sunset) } : null;
   } catch { return null; }
 }
 
-// Quante rime uscite si ricordano (mattine e sere insieme): con più di cento rime per momento, una rima non torna prima di due mesi.
-const RIME_RICORDATE = 120;
+// Una frase già uscita riposa trecento giorni: passano davanti quelle mai uscite, poi le altre dalla più vecchia alla più recente.
+const GIORNI_DI_RIPOSO = 300, FRASI_RICORDATE = 2 * GIORNI_DI_RIPOSO + 20;
+/** Quanto hanno riposato le frasi già uscite: 0 = uscita oggi, 0,5 = da centocinquanta giorni. La cartolina di adesso non conta: riaprendo l'app la frase resta la stessa. */
+function riposi(usate, iso, momento) {
+  const oggi = Date.parse(iso), out = new Map();
+  for (const u of usate) {
+    if (u.d === iso + momento || out.has(u.k)) continue;     // la prima che si incontra è l'uscita più recente
+    const giorni = Math.max(0, (oggi - Date.parse(String(u.d).slice(0, 10))) / 86400000);
+    if (giorni < GIORNI_DI_RIPOSO) out.set(u.k, giorni / GIORNI_DI_RIPOSO);
+  }
+  return out;
+}
 
 function rngDa(seme) {
   let h = 2166136261;
@@ -220,48 +239,75 @@ function rngDa(seme) {
   return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
 }
 
-/** Le chiavi dei giorni speciali di una data, dalla più importante: Pasqua e Pasquetta, il giorno fisso (MM-GG), poi le altre feste mobili. */
+// Longitudine del Sole con la formula breve dell'Almanacco astronomico: sbaglia di un quarto d'ora al massimo, e qui basta sapere il giorno.
+const longitudineSole = ms => {
+  const n = ms / 86400000 - 10957.5, g = (357.528 + 0.9856003 * n) * Math.PI / 180;
+  return (280.46 + 0.9856474 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) % 360;
+};
+/** La stagione che comincia in una data, oppure null: equinozi e solstizi cambiano giorno da un anno all'altro (nel 2027 l'autunno arriva il 23 settembre). */
+export function stagioneCheComincia(iso) {
+  const mese = iso.slice(5, 7);
+  if (!['03', '06', '09', '12'].includes(mese)) return null;
+  // la mezzanotte di Roma: un'ora prima di Greenwich a marzo e a dicembre, due a giugno e a settembre
+  const inizio = Date.parse(iso + 'T00:00:00Z') - (mese === '06' || mese === '09' ? 2 : 1) * 3600000;
+  const [prima, dopo] = [inizio, inizio + 86400000].map(ms => Math.floor(longitudineSole(ms) / 90));
+  return prima === dopo ? null : ['primavera', 'estate', 'autunno', 'inverno'][dopo];
+}
+/** Le chiavi dei giorni speciali di una data, dalla più importante: Pasqua e Pasquetta, il giorno fisso (MM-GG), poi le altre feste mobili, l'inizio di una stagione e il venerdì 17. */
 export function giorniSpeciali(iso) {
   const d = giorno(iso), anno = d.getUTCFullYear(), p = pasqua(anno), e = n => isoDi(sposta(p, n)) === iso, out = [];
   if (e(0)) out.push('pasqua');
   if (e(1)) out.push('pasquetta');
   out.push(iso.slice(5));
   if (e(-7)) out.push('palme');
+  if (e(-52)) out.push('giovedi-grasso');
+  if (e(-2)) out.push('venerdi-santo');
   if (e(-47)) out.push('carnevale');
   const maggio = new Date(Date.UTC(anno, 4, 1, 12));
   if (isoDi(sposta(maggio, ((7 - maggio.getUTCDay()) % 7) + 7)) === iso) out.push('mamma');
   // il cambio dell'ora si annuncia il sabato sera
   if (isoDi(sposta(d, 1)) === isoDi(ultimaDomenica(anno, 3))) out.push('ora-legale');
   if (isoDi(sposta(d, 1)) === isoDi(ultimaDomenica(anno, 10))) out.push('ora-solare');
+  const nuova = stagioneCheComincia(iso);
+  if (nuova) out.push(nuova);
+  if (d.getUTCDay() === 5 && d.getUTCDate() === 17) out.push('venerdi-17');
   return out;
 }
+/**
+ * La frase che smentisce il cielo della cartolina («stelle a migliaia» sopra la foto del temporale) o il calendario (i ciliegi in fiore a giugno):
+ * m = tempi adatti, no = tempi in cui stona, mesi = mesi in cui è vera. Si guarda il tempo di oggi (cat) e quello scritto sulla carta, che di sera
+ * è quello di domani. Si scarta dopo aver messo in ordine le frasi: così le altre giornate restano come prima.
+ */
+const stona = (x, cat, carta, mese) => !!((x.m && carta && !x.m.includes(carta)) || (x.no && [cat, carta].some(t => t && x.no.includes(t))) || (x.mesi && !x.mesi.includes(mese)));
 /** Le rime adatte a oggi (stagione, meteo, giorno), in ordine stabile per tutta la giornata; quelle uscite da poco vanno in coda. */
-export function scegliRime(rime, { iso, momento, stagione: stag, meteo: cat, giorno: nomeGiorno }, usate = []) {
+export function scegliRime(rime, { iso, momento, stagione: stag, meteo: cat, carta = null, giorno: nomeGiorno }, usate = []) {
   const adatte = (rime?.[momento] || []).filter(r => r && r.t && (!r.s || r.s.includes(stag)) && (!r.m || (cat && r.m.includes(cat))) && (!r.g || r.g.includes(nomeGiorno)));
-  const rng = rngDa(iso + momento + 'rime'), chiave = t => t.slice(0, 48);
-  // contano le ultime RIME_RICORDATE uscite dei giorni scorsi: quella di oggi no, così riaprendo l'app la rima resta la stessa
-  const recenti = usate.filter(u => u.d !== iso + momento).slice(0, RIME_RICORDATE).map(u => u.k);
+  const rng = rngDa(iso + momento + 'rime'), riposo = riposi(usate, iso, momento);
   const peso = r => 1 + (r.s ? 1.5 : 0) + (r.m ? 2.5 : 0) + (r.g ? 2 : 0);
-  const ordinate = adatte.map(r => [Math.pow(rng(), 1 / peso(r)) - (recenti.includes(chiave(r.t)) ? 1 : 0), r.t]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  // le mai uscite hanno un punteggio da 0 a 1, le altre sotto zero: più hanno riposato, più salgono; chi smentisce il cielo o il mese non esce
+  const ordinate = adatte.map(r => { const caso = Math.pow(rng(), 1 / peso(r)), gia = riposo.get(r.t.slice(0, 48)); return [gia === undefined ? caso : gia - 1, r]; })
+    .filter(x => !stona(x[1], cat, carta, iso.slice(5, 7))).sort((a, b) => b[0] - a[0]).map(x => x[1].t);
   const speciale = giorniSpeciali(iso).map(k => rime?.speciali?.[k]?.[momento]).find(Boolean);
   return [...(speciale ? [speciale] : []), ...ordinate].slice(0, 6);
 }
 
 /**
  * Proverbi e aforismi adatti a oggi (momento, stagione, mese, meteo, giorno, feste), in ordine stabile per tutta la giornata;
- * quelli usciti da poco vanno in coda, quelli legati alla data di oggi passano davanti. Ogni voce: {testo, tipo, chiave}.
+ * quelli usciti da poco vanno in coda, quelli legati alla data di oggi passano davanti (una volta sola: se è uscito al mattino, la sera tocca a un altro).
+ * Ogni voce: {testo, tipo, chiave}.
  * Sulla cartolina non c'è nessun titolo sopra la frase (papà non vuole «Aforisma», «Proverbio» e simili).
  */
-export function scegliDetti(detti, { iso, momento, stagione: stag, meteo: cat, giorno: nomeGiorno, tema = null }, usati = []) {
+export function scegliDetti(detti, { iso, momento, stagione: stag, meteo: cat, carta = null, giorno: nomeGiorno, tema = null }, usati = []) {
   const feste = giorniSpeciali(iso), mese = iso.slice(5, 7);
   const tutti = [...(detti?.proverbi || []).map(x => ({ ...x, tipo: 'proverbio' })), ...(detti?.aforismi || []).map(x => ({ ...x, tipo: 'aforisma' }))];
   const adatti = tutti.filter(x => x && x.t && (!x.mo || x.mo === momento) && (!x.s || x.s.includes(stag)) && (!x.m || (cat && x.m.includes(cat)))
     && (!x.g || x.g.includes(nomeGiorno)) && (!x.mesi || x.mesi.includes(mese)) && (!x.d || x.d.some(k => feste.includes(k))));
-  const rng = rngDa(iso + momento + 'detti'), chiave = t => t.slice(0, 48);
-  const recenti = usati.filter(u => u.d !== iso + momento).slice(0, RIME_RICORDATE).map(u => u.k);
+  const rng = rngDa(iso + momento + 'detti'), chiave = t => t.slice(0, 48), riposo = riposi(usati, iso, momento);
   const peso = x => 1 + (x.mesi ? 2 : 0) + (x.s ? 1.5 : 0) + (x.m ? 2.5 : 0) + (x.g ? 2 : 0) + (x.mo ? 0.5 : 0);
-  // gli aforismi del mestiere del personaggio del giorno (tm) passano davanti, se non sono usciti da poco
-  return adatti.map(x => [Math.pow(rng(), 1 / peso(x)) + (x.d ? 2 : recenti.includes(chiave(x.t)) ? -1 : tema && x.tm === tema ? 1.2 : 0), x]).sort((a, b) => b[0] - a[0]).map(o => o[1])
+  // gli aforismi del mestiere del personaggio del giorno (tm) passano davanti, se non sono usciti da poco; il detto della data di oggi (d) apre la prima
+  // cartolina: se la mattina è già uscito, la sera no
+  return adatti.map(x => { const caso = Math.pow(rng(), 1 / peso(x)), gia = riposo.get(chiave(x.t)); return [gia === undefined ? caso + (x.d ? 2 : tema && x.tm === tema ? 1.2 : 0) : gia - 1, x]; })
+    .filter(o => !stona(o[1], cat, carta, mese)).sort((a, b) => b[0] - a[0]).map(o => o[1])
     .map(x => ({ testo: x.a ? `${x.t}\n— ${x.a}` : x.t, tipo: x.tipo, chiave: chiave(x.t) }));
 }
 
@@ -289,15 +335,16 @@ export async function edizioneLocale(riserva, { quando = new Date(), citta, mome
   const base = { autore: 'riserva', immagine: null, punteggio: null, voti: {}, commento: '' };
   let candidati = [];
   if (!classico) {
-    const memoria = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
-    const ricorda = (k, chiave, lista) => { try { localStorage.setItem(k, JSON.stringify([{ k: chiave, d: iso + momento }, ...lista.filter(u => u.d !== iso + momento)].slice(0, RIME_RICORDATE + 1))); } catch { /* ok */ } };
+    const memoria = k => { try { const l = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(l) ? l.filter(u => u && u.k) : []; } catch { return []; } };
+    const ricorda = (k, chiave, lista) => { try { localStorage.setItem(k, JSON.stringify([{ k: chiave, d: iso + momento }, ...lista.filter(u => u.d !== iso + momento)].slice(0, FRASI_RICORDATE))); } catch { /* ok */ } };
     // la foto che aprirà la cartolina: se è un treno apre una rima dei treni, altrimenti un proverbio o un aforisma
     let apre = null;
     try { apre = typeof foto === 'function' ? foto({ data: iso, momento, meteo: met, nato, candidati: [] }) : null; } catch { /* si decide col calendario */ }
     const conTreni = tema === 'treni' || (tema === 'vario' && (apre ? /^treni\//.test(apre) : giroDelGiorno(iso, momento) === 'treni'));
     // nel giorno delle scene (o quando la foto è una scena) la frase si lega al mestiere del personaggio di «Oggi nasceva»
     const temaScena = tema === 'vario' && !conTreni && (/-interno-/.test(apre || '') || giroDelGiorno(iso, momento) === 'scene') ? temaDelNato(nato && nato.professione) : null;
-    const contesto = { iso, momento, stagione: stag, meteo: met ? categoriaMeteo(met.oggi.codice) : null, giorno: nomeGiorno, tema: temaScena };
+    const tempo = x => (x ? categoriaMeteo(x.codice) : null);
+    const contesto = { iso, momento, stagione: stag, meteo: tempo(met?.oggi), carta: momento === 'sera' ? tempo(met?.domani) : null, giorno: nomeGiorno, tema: temaScena };
     const usate = memoria('buongiorno-rime-usate'), usati = memoria('buongiorno-detti-usati');
     const speciale = giorniSpeciali(iso).some(k => rime?.speciali?.[k]?.[momento]);
     const rimeDelGiorno = scegliRime(rime, contesto, usate).map(testo => ({ testo, tipo: 'rima', chiave: testo.slice(0, 48) }));
@@ -324,7 +371,7 @@ export async function edizioneLocale(riserva, { quando = new Date(), citta, mome
   if (!candidati.length) {
     const testi = (riserva?.[momento] || []).filter(t => ['tutte', stag].includes(t.stagione || 'tutte') && ['tutti', nomeGiorno].includes(t.giorno || 'tutti'));
     let usati = [];
-    try { usati = JSON.parse(localStorage.getItem('buongiorno-riserva-usati') || '[]'); } catch { /* memoria non disponibile */ }
+    try { const l = JSON.parse(localStorage.getItem('buongiorno-riserva-usati') || '[]'); if (Array.isArray(l)) usati = l; } catch { /* memoria non disponibile */ }
     const rng = rngDa(iso + momento), mescolati = testi.map(t => [rng(), t]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const freschi = mescolati.filter(t => !usati.includes(t.titolo)), scelti = [...freschi, ...mescolati].filter((t, i, a) => a.indexOf(t) === i).slice(0, 4);
     try { localStorage.setItem('buongiorno-riserva-usati', JSON.stringify([...scelti.slice(0, 1).map(t => t.titolo), ...usati.filter(u => u !== scelti[0]?.titolo)].slice(0, 24))); } catch { /* ok */ }

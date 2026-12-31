@@ -2,25 +2,29 @@
 // Parte solo quando papà tocca il tasto: niente invii automatici.
 import {num,str,money,pct,format,date,perSoldi} from './dati.js';
 
-const W=1080,H=1350,FONTS=['800 64px Outfit','700 40px Outfit','500 28px "Plus Jakarta Sans"','700 28px "Plus Jakarta Sans"','700 36px "JetBrains Mono"','600 26px "JetBrains Mono"'];
+export const W=1080,H=1350,FONTS=['800 64px Outfit','700 40px Outfit','500 28px "Plus Jakarta Sans"','700 28px "Plus Jakarta Sans"','700 36px "JetBrains Mono"','600 26px "JetBrains Mono"'];
 const inApp=()=>!!(window.Android&&typeof Android.shareImage==='function');
-function round(g,x,y,w,hh,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+hh,r);g.arcTo(x+w,y+hh,x,y+hh,r);g.arcTo(x,y+hh,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function wrap(g,text,maxW,maxLines){
- const words=String(text).split(/\s+/),lines=[];let line='';
+export function round(g,x,y,w,hh,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+hh,r);g.arcTo(x+w,y+hh,x,y+hh,r);g.arcTo(x,y+hh,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+export function wrap(g,text,maxW,maxLines){
+ const words=String(text).split(/[^\S\u00a0]+/),lines=[];let line='';     // «10.000 €» non si divide mai
  for(const w of words){const t=line?line+' '+w:w;if(g.measureText(t).width<=maxW)line=t;else{if(line)lines.push(line);line=w}}
  if(line)lines.push(line);
  if(lines.length>maxLines){lines.length=maxLines;let last=lines[maxLines-1];while(last&&g.measureText(last+'…').width>maxW)last=last.slice(0,-1);lines[maxLines-1]=last.replace(/[\s,.;:]+$/,'')+'…'}
  return lines;
 }
-function fit(g,text,maxW){let t=String(text);if(g.measureText(t).width<=maxW)return t;while(t&&g.measureText(t+'…').width>maxW)t=t.slice(0,-1);return t+'…'}
+export function fit(g,text,maxW){let t=String(text);if(g.measureText(t).width<=maxW)return t;while(t&&g.measureText(t+'…').width>maxW)t=t.slice(0,-1);return t+'…'}
 
-export async function drawStandings(l,players,data){
+/** Il foglio vuoto con lo sfondo «stadio di notte» e i caratteri pronti, uguale per tutte le immagini da mandare. */
+export async function foglio(){
  try{await Promise.race([Promise.all(FONTS.map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch{}
  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
- // sfondo: stadio di notte
  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1425');bg.addColorStop(.5,'#070c17');bg.addColorStop(1,'#05080f');g.fillStyle=bg;g.fillRect(0,0,W,H);
  for(const [x,y,rx,col] of [[180,-40,620,'rgba(76,141,246,.22)'],[900,-60,560,'rgba(245,185,66,.18)'],[540,40,700,'rgba(46,229,157,.07)']]){const r=g.createRadialGradient(x,y,0,x,y,rx);r.addColorStop(0,col);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,W,H)}
- const M=64;let y=92;
+ return {c,g};
+}
+
+export async function drawStandings(l,players,data){
+ const {c,g}=await foglio(),M=64;let y=92;
  g.textBaseline='alphabetic';g.fillStyle='#f5b942';g.font='700 28px "Plus Jakarta Sans", sans-serif';
  g.fillText(('Arena AI · '+str(l.nome,'Sfida')).toUpperCase(),M,y);
  g.textAlign='right';g.fillStyle='#bcc8dc';g.font='500 28px "Plus Jakarta Sans", sans-serif';g.fillText(date(data.aggiornato,'time'),W-M,y);g.textAlign='left';
@@ -58,9 +62,12 @@ export async function drawStandings(l,players,data){
  return c;
 }
 
-/** Disegna e condivide (o salva) l'immagine; say() mostra un messaggio breve. */
+/** Disegna e condivide (o salva) la classifica; say() mostra un messaggio breve. */
 export async function shareStandings(l,players,data,say){
- const c=await drawStandings(l,players,data),name='arena-'+str(l.id,'sfida')+'-'+str(data.aggiornato,'').slice(0,10)+'.png';
+ await manda(await drawStandings(l,players,data),'arena-'+str(l.id,'sfida')+'-'+str(data.aggiornato,'').slice(0,10)+'.png',str(l.nome,''),say,'Immagine della classifica scaricata.');
+}
+/** Apre la condivisione del telefono con l'immagine `c`; dove non c'è, la scarica e lo dice con `fatto`. */
+export async function manda(c,name,titolo,say,fatto){
  if(inApp()){
   const b64=c.toDataURL('image/png').split(',')[1],esito=Android.shareImage(b64,name,'');
   if(esito&&!/^(errore|error|annullat|cancel|false)/i.test(String(esito)))return;
@@ -69,7 +76,7 @@ export async function shareStandings(l,players,data,say){
  }
  const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob){say('Immagine non disponibile.');return}
  const file=new File([blob],name,{type:'image/png'});
- if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Arena AI · '+str(l.nome,'')});return}catch(e){if(e?.name==='AbortError')return}}
+ if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Arena AI · '+titolo});return}catch(e){if(e?.name==='AbortError')return}}
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
- say('Immagine della classifica scaricata.');
+ say(fatto);
 }

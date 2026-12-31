@@ -31,6 +31,10 @@ export function date(v,kind='day'){
  const t=new Intl.DateTimeFormat('it-IT',{...options,timeZone:'Europe/Rome'}).format(d);
  return kind==='long'||kind==='month'?t.charAt(0).toUpperCase()+t.slice(1):t;
 }
+const GIORNO=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'});
+/** «oggi» se la seduta è di oggi (ora di Roma), altrimenti il giorno («mer») o, se è lontana, la data («23 dic»): a borsa chiusa la variazione non è di oggi. */
+export const quale=giorno=>{const g=String(giorno||'').slice(0,10),oggi=GIORNO.format(new Date());if(!g||g===oggi)return 'oggi';
+ const d=new Date(g+'T12:00:00Z');return Date.parse(oggi)-Date.parse(g)<6*864e5?new Intl.DateTimeFormat('it-IT',{weekday:'short',timeZone:'UTC'}).format(d):date(g,'short')};
 export const stage=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 export function action(text,fn){const b=stage('button',text);b.type='button';b.onclick=fn;return b}
 export function stat(label,value){const e=stage('div',null,'stat');e.append(stage('span',label),stage('strong',value));return e}

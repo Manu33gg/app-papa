@@ -5,6 +5,7 @@
 // Con il tema «un po' di tutto» (quello di partenza) paesaggi, treni e scene vanno a turno: papà non vuole sempre i treni.
 // Tutto è deterministico: stesso giorno, stesso meteo e stessa carta danno la stessa foto.
 // Le foto uscite da poco passano in fondo al loro gruppo, così la stessa non torna due volte di fila.
+import { giorniSpeciali } from './locale.js';
 
 const VICINI = {
   sereno: ['velato'], velato: ['sereno', 'nuvoloso'], nuvoloso: ['velato'], pioggia: ['temporale', 'nuvoloso'],
@@ -34,13 +35,29 @@ export function stagioni(iso) {
   return [...new Set([astro, cal])];
 }
 
-const natale = iso => { const md = iso.slice(5); return md >= '12-08' || md <= '01-06'; };
+// Le foto delle feste (campo «speciale» nell'elenco): in quei giorni aprono la cartolina, qualunque sia il turno. I giorni sono le chiavi di
+// giorniSpeciali. Quella di Natale, dall'8 dicembre alla Befana, può uscire anche come una foto qualsiasi (non dal 21 al 23, così alla vigilia
+// è fresca); le altre fuori dalla loro festa non escono.
+const FOTO_FESTE = {
+  natale: ['12-24', '12-25', '12-26'], sansilvestro: ['12-31'], capodanno: ['01-01'], befana: ['01-06'], valentino: ['02-14'], carnevale: ['carnevale'],
+  donna: ['03-08'], papa: ['03-19'], pasqua: ['pasqua'], pasquetta: ['pasquetta'], mamma: ['mamma'], ferragosto: ['08-15'], defunti: ['11-02'],
+};
+/** Una foto di festa quel giorno: 2 = apre la cartolina, 1 = può uscire come le altre, 0 = non esce. */
+export function fotoDiFesta(speciale, iso) {
+  if ((FOTO_FESTE[speciale] || []).some(k => giorniSpeciali(iso).includes(k))) return 2;
+  const md = iso.slice(5);
+  return speciale === 'natale' && ((md >= '12-08' && md <= '12-20') || md >= '12-27' || md <= '01-06') ? 1 : 0;
+}
 
 // Il giro del tema «un po' di tutto»: un giorno una scena del personaggio, un giorno un paesaggio, un giorno un treno (di sera si sfasa di uno).
 const GIRO = ['treni', 'scene', 'paesaggi'];
-/** Che cosa tocca alla cartolina di quel giorno: 'treni', 'scene' oppure 'paesaggi'. */
+// Due giorni in cui un treno allegro stonerebbe: il Giorno della Memoria e il 2 agosto (la stazione di Bologna). Al suo posto un paesaggio.
+const SENZA_TRENI = ['01-27', '08-02'];
+/** Che cosa tocca alla cartolina di quel giorno: 'treni', 'scene' oppure 'paesaggi'. La sera di San Silvestro niente interni: nel cielo ci sono i fuochi. */
 export function giroDelGiorno(iso, momento = 'mattina') {
-  return GIRO[(((giorni1970(iso) + (momento === 'sera' ? 1 : 0)) % 3) + 3) % 3];
+  const tocca = GIRO[(((giorni1970(iso) + (momento === 'sera' ? 1 : 0)) % 3) + 3) % 3], md = iso.slice(5);
+  const no = SENZA_TRENI.includes(md) ? 'treni' : md === '12-31' && momento === 'sera' ? 'scene' : '';
+  return tocca === no ? 'paesaggi' : tocca;
 }
 
 const TEMI_NATO = [
@@ -103,6 +120,9 @@ export function meteoDellaCarta(d) {
 
 // Dopo tante uscite una foto è «riposata» quanto una mai uscita (così accorciare la memoria non cambia l'ordine).
 const RIPOSO = 90;
+// Le uscite di sei giorni, tra mattine e sere: una foto di questa settimana torna solo se non c'è altro di adatto.
+const SETTIMANA = 13;
+const diQuestaSettimana = (foto, recenti) => recenti.slice(0, SETTIMANA).includes(foto);
 
 /**
  * Mette a turno un gruppo di foto: prima quelle mai uscite, poi quelle uscite da più tempo; il peso fa tornare più spesso le più adatte.
@@ -110,29 +130,31 @@ const RIPOSO = 90;
  */
 function aTurno(lista, percorso, d, recenti, peso = () => 1) {
   const n = lista.length, g = giorni1970(d.data);
-  const riposo = x => { const i = recenti.indexOf(percorso(x)); return (i < 0 || i > RIPOSO ? RIPOSO : i) * peso(x); };
+  const riposo = x => { const i = recenti.indexOf(percorso(x)); return (i < 0 || i > RIPOSO ? RIPOSO : i) * peso(x) - (i >= 0 && i < SETTIMANA ? RIPOSO : 0); };
   return lista.map((x, k) => ({ x, e: riposo(x), r: (((k - g) % n) + n) % n })).sort((a, b) => b.e - a.e || a.r - b.r).map(o => o.x);
 }
 
 /** Senza previsioni vanno bene le foto «neutre»: niente neve, nebbia o temporali a caso. */
 const SENZA_METEO = { sereno: 0, velato: 0, nuvoloso: 1 };
-const GRAN_FESTA = ['12-24', '12-25', '12-26'];
 
 /**
  * Foto di treni per la carta: {lista, scelte}. Le prime «scelte» sono quelle adatte a meteo e stagione, messe a turno.
  * Se le foto giuste sono meno di tre entrano nel giro quelle del meteo vicino (stessa stagione) e, di sera, quelle del meteo giusto
- * in un'altra stagione: di notte la stagione si vede poco. Seguono tutte le altre, dalla più adatta.
+ * in un'altra stagione: di notte la stagione si vede poco, tranne nelle foto segnate «solo_stagione» (il viale con le foglie gialle, la baita
+ * nella neve, il gelsomino fiorito), che restano nella loro. Le stagioni qui sopra si toccano per qualche settimana: le foto in cui la natura dice
+ * il mese (gli alberi in fiore, il glicine, i girasoli, le foglie rosse) hanno anche un «periodo» [dal, al] in MM-GG, e fuori di lì non escono
+ * (il 15 giugno 2027 uscivano gli alberi in fiore, il 1° settembre con trenta gradi la vigna rossa). Seguono tutte le altre, dalla più adatta.
  * La foto di Natale apre la carta solo il 24, 25 e 26 dicembre; negli altri giorni delle feste è una foto come le altre.
  */
 function ordinaTreni(treni, d, recenti = [], cartella = 'treni') {
-  const giorno = meteoDellaCarta(d), cat = giorno ? categoriaMeteo(giorno.codice) : null, st = stagioni(d.data), feste = natale(d.data);
-  const granFesta = GRAN_FESTA.includes(d.data.slice(5));
-  const adatti = treni.filter(t => t && t.file && t.momento === d.momento && (t.speciale !== 'natale' || feste));
+  const giorno = meteoDellaCarta(d), cat = giorno ? categoriaMeteo(giorno.codice) : null, st = stagioni(d.data), md = d.data.slice(5);
+  const adatti = treni.filter(t => t && t.file && t.momento === d.momento && (!t.speciale || fotoDiFesta(t.speciale, d.data)));
   const voto = t => {
-    if (t.speciale === 'natale' && granFesta) return -1;
+    if (t.speciale && fotoDiFesta(t.speciale, d.data) === 2) return -1;
     // le scene d'interno («interno») vanno bene con qualsiasi tempo
     const meteo = t.meteo === 'interno' ? 0 : cat ? (t.meteo === cat ? 0 : (VICINI[cat] || []).includes(t.meteo) ? 2 : 5) : (SENZA_METEO[t.meteo] ?? 4);
-    const stagione = !(t.stagioni || []).length || t.stagioni.some(s => st.includes(s)) ? 0 : 3;
+    const fuori = t.periodo && (md < t.periodo[0] || md > t.periodo[1]);
+    const stagione = fuori ? 6 : !(t.stagioni || []).length || t.stagioni.some(s => st.includes(s)) ? 0 : t.solo_stagione ? 6 : 3;
     return meteo + stagione;
   };
   const votati = adatti.map(t => ({ t, v: voto(t) }));
@@ -200,12 +222,16 @@ export function opzioniSfondo(d, i, librerie, prefs = {}, recenti = []) {
     const riserva = !paesaggi.lista.length && [null, 'sereno', 'velato'].includes(cat) ? classici : vuoto;
     const vedute = paesaggi.lista.length ? paesaggi : riserva;
     const giro = giroDelGiorno(d.data, d.momento);
-    const turno = giro === 'treni' ? [treni, vedute, scene] : giro === 'scene' ? [scene, vedute, treni] : [vedute, treni, scene];
+    const turno = giro === 'treni' ? [treni, vedute, scene] : giro === 'scene' ? [scene, vedute, treni] : SENZA_TRENI.includes(d.data.slice(5)) ? [vedute, scene, treni] : [vedute, treni, scene];
     // tocca al primo gruppo che ha una foto adatta al tempo di oggi (o del tempo vicino); se nessuno ce l'ha, al primo che ha foto.
     // Un gruppo che oggi ha una sola foto adatta, già uscita nell'ultima settimana, cede il turno: meglio cambiare soggetto che ripetersi.
     // (vale due settimane: 28 uscite tra mattine e sere; piuttosto si accetta la foto del tempo giusto in un'altra stagione)
-    const appenaUscita = g => g.scelte <= 1 && recenti.slice(0, 28).includes(g.lista[0]);
-    const adatto = turno.find(g => g.minimo <= 2 && !appenaUscita(g)) || turno.find(g => g.minimo <= 3 && !appenaUscita(g))
+    // Lo stesso se la sua foto migliore è di questa settimana (31 dicembre 2026: provando tutto il 2027 una foto tornava dopo sei giorni 33 volte).
+    const appenaUscita = g => (g.scelte <= 1 && recenti.slice(0, 28).includes(g.lista[0])) || diQuestaSettimana(g.lista[0], recenti);
+    // Nei giorni di festa apre il gruppo che ha la foto della festa, qualunque sia il turno; mai la stessa foto della volta prima
+    const ultima = g => { const i = recenti.indexOf(g.lista[0]); return i < 0 ? RIPOSO : i; };
+    const diFesta = turno.filter(g => g.minimo < 0 && ultima(g) > 2).sort((a, b) => ultima(b) - ultima(a))[0];
+    const adatto = diFesta || turno.find(g => g.minimo <= 2 && !appenaUscita(g)) || turno.find(g => g.minimo <= 3 && !appenaUscita(g))
       || turno.find(g => g.minimo <= 2) || turno.find(g => g.lista.length) || vuoto;
     ordine = [adatto, ...turno.filter(g => g !== adatto), ...(vedute === classici ? [] : [classici])];
   }

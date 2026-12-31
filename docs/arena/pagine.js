@@ -1,11 +1,16 @@
 // Le pagine «Oggi», «Mesi» e «Regole». Disegno «Stadio di notte» di Gemini; testi e dati della gara di Claude.
-import {records,list,str,date,format,num,money,pct,nice,perSoldi,allaPartenza} from './dati.js';
+import {records,list,str,date,format,num,money,pct,nice,perSoldi,allaPartenza,quale} from './dati.js';
 import {h,link,button,panel,pageTitle,empty,swatch,who,change,vsPill,statusTags,costante,sparkline,facts,details,shortHash,shortSymbol,actionTag,trustMeter,signOf,accountHref,idOf,composition,allocBar,tag,titolo,cifre} from './ui.js';
 import {renderChart} from './grafico.js';
 import {pendingOrders} from './scheda.js';
 import {marketToday} from './mercato.js';
 import {forecastTeaser} from './previsioni.js';
+import {invitoTu} from './tu.js';
 import {giaInGara} from './giri.js';
+import {settimana} from './appuntamenti.js';
+import {cambiamenti} from './promesse.js';
+import {racconto} from './racconto.js';
+import {racePanel} from './corsa/riquadro.js';
 
 export {idOf};
 const refName=l=>str(l.benchmark?.nome,'l’indice');
@@ -84,10 +89,12 @@ function corsa(l,players,data){
   }
  }
  for(const p of fuori){const riga=link(accountHref(p),'cs-out',h('span','cs-pair',nomeCorsa(p),h('strong','cs-money',euro(val(p),ccy,cent&&!pari))),h('span','cs-note',!pari&&!records(p.movimenti).length?'Gioca a caso, fuori gara. Compra alla prossima apertura di borsa.':val(p)>top+.004&&!pari?'Gioca a caso, fuori gara. Per ora ha più soldi di tutte: non è bravura, è fortuna.':'Gioca a caso, fuori gara.'));riga.setAttribute('aria-label',p._label+', fuori gara: '+money(val(p),ccy)+'. Apri il conto.');race.append(riga)}
- const tappa=records(l.tappe).find(x=>x.in_corso);
- if(tappa){const [g,n]=giornoFine(tappa.fine),vince=(via?[]:list(tappa.vince)).map(id=>ai.find(p=>p.id===id)).filter(Boolean),mese=date(tappa.mese,'month').split(' ')[0].toLowerCase();
-  race.append(h('div','cs-stage',h('div',null,h('h2','cs-month','Tappa di '+mese),h('p','cs-date','Finisce '+g+' ',h('b','cs-n',n),': la vince chi guadagna di più nel mese.'),
-   h('p','cs-front',vince.length?['In testa ',...vince.flatMap((p,i)=>[i?' e ':null,nomeCorsa(p)])]:'Nessuna è ancora in vantaggio.'))))}
+ // la tappa in corso; dopo l'ultima chiusura del mese, chi l'ha vinta e quando comincia la prossima
+ const tappe=records(l.tappe),tappa=tappe.find(x=>x.in_corso)||tappe.at(-1);
+ if(tappa){const [g,n]=giornoFine(tappa.fine),vince=(via?[]:list(tappa.vince)).map(id=>ai.find(p=>p.id===id)).filter(Boolean),mese=date(tappa.mese,'month').split(' ')[0].toLowerCase(),nomi=vince.flatMap((p,i)=>[i?' e ':null,nomeCorsa(p)]),finita=!tappa.in_corso;
+  race.append(h('div','cs-stage',h('div',null,h('h2','cs-month','Tappa di '+mese),
+   finita?h('p','cs-date','È finita '+g+' ',h('b','cs-n',n),tappa.dopo?'. La prossima comincia '+date(tappa.dopo.dal,'long').toLowerCase()+'.':'.'):h('p','cs-date','Finisce '+g+' ',h('b','cs-n',n),': la vince chi guadagna di più nel mese.'),
+   h('p','cs-front',finita?(vince.length?[vince.length>1?'L’hanno vinta alla pari ':'L’ha vinta ',...nomi]:'Tutte alla pari: non l’ha vinta nessuna.'):vince.length?['In testa ',...nomi]:'Nessuna è ancora in vantaggio.'))))}
  box.append(race);
  const stato=l.fase==='partenza'?str(l.riassunto?.frase,''):l.provvisorio?'Borsa aperta: valori provvisori delle '+str(l.provvisorio.alle,'')+'.':'';if(stato)box.append(h('p','note',stato));
  return box;
@@ -104,7 +111,7 @@ function tower(l,players,data,ctx){
   const name=h('span','player-name-box',h('span','player-name-line',h('span','player-name',p._index?'Indice':p._label),ref?h('span','ref-tag','confronto'):null,costante(p)?costBadge():null),h('span','player-role',roleLabel(p,l)));
   const money_=h('span','tower-numbers',h('span','tower-value',money(p.valore,l.valuta)),h('span','tower-return '+signOf(p.rendimento_pct),pct(p.rendimento_pct)),change(num(p.valore)!==null&&num(l.capitale)!==null?num(p.valore)-num(l.capitale):null,l.valuta,'tower-cash'));
   const meta=h('div','tower-left-meta'),day=p.analisi?.oggi;
-  if(day&&num(day.pct)!==null)meta.append(h('span','day-pill '+signOf(day.pct),'oggi '+pct(day.pct)));
+  if(day&&num(day.pct)!==null)meta.append(h('span','day-pill '+signOf(day.pct),quale(day.data)+' '+pct(day.pct)));
   if(!p._index&&!p._via){
    const tot=num(p.mesi_totali)||0,won=num(p.mesi_battuti)||0;
    if(tot>0){const dots=h('span','month-dots');for(let i=0;i<Math.min(tot,12);i++)dots.append(h('span','month-dot'+(i<won?' is-won':'')));meta.append(h('span','meta-stat','Mesi ',h('strong',null,won+'/'+tot),dots))}
@@ -182,7 +189,7 @@ function mindsPanel(l,players){
  const grid=h('div','minds');
  for(const p of ais){
   const d=p.ultima_decisione||{},b=p.consapevolezza?.bilancio,card=link(accountHref(p),'mind');
-  card.append(h('div','mind-head',who(p),trustMeter(d.fiducia)));
+  card.append(h('div','mind-head',who(p),trustMeter(d.fiducia,d.probabilita)));
   if(b&&num(b.totali)>0){
    const tot=num(b.totali),bar=h('div','bets-bar');bar.setAttribute('aria-hidden','true');
    for(const [k,cls] of [['vinte','won'],['pari','even'],['perse','lost']]){const n=num(b[k])||0;if(n){const s=h('span',cls);s.style.flex=String(n);bar.append(s)}}
@@ -210,7 +217,8 @@ function radarPanel(players,data){
 function playPanel(l,players,data){
  const giri=records(data.giri).filter(g=>giaInGara(g,l));if(!giri.length)return null;
  const ais=players.filter(p=>p.tipo==='ai');if(!ais.length)return null;
- const box=panel('Quanto giocano','A ogni giro ogni AI viene chiamata e decide se giocare o passare: anche giocare poco è una scelta. Un quadretto per giro, dal più vecchio al più recente.');
+ const tagliati=(num(data.calendario?.giri)||0)>records(data.giri).length&&giri.length===records(data.giri).length;      // l'app riceve solo gli ultimi giri della gara
+ const box=panel('Quanto giocano','A ogni giro ogni AI viene chiamata e decide se giocare o passare: anche giocare poco è una scelta. Un quadretto per giro, dal più vecchio al più recente'+(tagliati?', per gli ultimi '+giri.length+' giri.':'.'));
  const legend=h('p','strip-legend',...[['ordini','ordini'],['ferma','ferma'],['assente','assente'],['fuori','non chiamata']].map(([c,x])=>h('span','strip-key',h('span','sq is-'+c),x)));
  box.append(legend);
  for(const p of ais){
@@ -222,7 +230,7 @@ function playPanel(l,players,data){
    const sq=h('span','sq is-'+esito);sq.title=date(g.data,'short')+(g.orario?' '+g.orario:'')+': '+({ordini:n+(n===1?' ordine':' ordini'),ferma:'ferma',assente:'assente',violazione:'violazione',fuori:'non chiamata'}[esito]||esito);strip.append(sq);
   }
   strip.setAttribute('aria-label',p._label+': ordini in '+fatti+' giri su '+chiamata);
-  const testo='Chiamata a '+chiamata+(chiamata===1?' giro':' giri')+': ordini in '+fatti+(assente?', assente in '+assente:'')+', ferma negli altri.';
+  const testo=(tagliati?'Negli ultimi '+chiamata+' giri a cui è stata chiamata':'Chiamata a '+chiamata+(chiamata===1?' giro':' giri'))+': ordini in '+fatti+(assente?', assente in '+assente:'')+', ferma negli altri.';
   box.append(h('div','strip-row',h('div','strip-head',who(p),h('b','strip-count',fatti+' su '+chiamata)),strip,h('p','strip-text',testo)));
  }
  return box;
@@ -230,6 +238,8 @@ function playPanel(l,players,data){
 
 export function today(view,l,players,data,ctx){
  const waiting=l.fase==='attesa'||(!l.fase&&data.in_attesa),starting=l.fase==='partenza';
+ const invito=waiting?null:invitoTu(data,players);if(invito)view.append(invito);
+ const breve=racconto(data,ctx);if(breve)view.append(breve);
  const soldi=perSoldi(l);view.append(soldi?corsa(l,players,data):hero(l,players,data));
  if(waiting){
   const box=panel('Come si parte');const ol=h('ol','steps');for(const s of ['Ogni concorrente riceve un conto con soldi finti.','A ogni giro sceglie quali titoli comprare o vendere, oppure resta fermo.',soldi?'Vince chi ha più soldi. Ogni mese è una tappa: la vince chi in quel mese ha guadagnato di più.':'Ogni mese si confronta il guadagno con quello dell’indice.'])ol.append(h('li',null,s));
@@ -237,25 +247,34 @@ export function today(view,l,players,data,ctx){
  }
  const prev=forecastTeaser(data,players);if(prev)view.append(prev);
  const jumps=h('nav','jump-bar');jumps.setAttribute('aria-label','Vai a una parte della pagina');view.append(jumps);
- const board=h('div','arena-board'),host=h('div','chart-host');view.append(board);board.append(tower(l,players,data,ctx));
+ const board=h('div','arena-board'),host=h('div','chart-host'),side=h('div','stack'),race=racePanel(l,players,data);view.append(board);board.append(tower(l,players,data,ctx),side);if(race)side.append(race);
  if(starting){
   const box=panel('Ordini inseriti',(l.esecuzione_passata?'Partiti ':'Partono ')+str(l.prossima_esecuzione,'alla prossima apertura di borsa')+', al prezzo ufficiale. Titoli e andamento compaiono qui al primo aggiornamento.');
   for(const p of players){if(p._index)continue;const coda=records(p.ordini_in_attesa),decisi=records(p.ultima_decisione?.ordini).filter(o=>o.provvisorio||o.esito==='in attesa'),items=decisi.length>=coda.length?decisi:coda,ferma=!items.length&&p.ultima_decisione?.ferma;
    if(!items.length&&records(p.movimenti).length)continue; // ha già comprato: lo dicono le ultime mosse
    box.append(details('attesa-'+p._key,p._label+' · '+(ferma?'resta ferma':items.length===1?'1 ordine':items.length+' ordini'),ferma?h('p','story',str(p.ultima_decisione.commento,soldi?'Nessuna mossa la convinceva.':'Nessuna mossa le sembrava migliore dell’indice.')):pendingOrders({ordini_in_attesa:items},l.valuta)))}
-  if(box.querySelector('details'))board.append(box);
- }else{const box=panel('Andamento dei conti','Guadagno in percentuale dalla partenza. Tocca un nome per isolarlo, tocca il grafico per leggere il giorno.');box.classList.add('chart-panel');box.append(host);board.append(box);renderChart(host,l,players,{memory:'oggi:'+l.id})}
+  if(box.querySelector('details'))side.append(box);
+ }else{const box=panel('Andamento dei conti','Guadagno in percentuale dalla partenza. Tocca un nome per isolarlo, tocca il grafico per leggere il giorno.');box.classList.add('chart-panel');box.append(host);side.append(box);renderChart(host,l,players,{memory:'oggi:'+l.id})}
+ if(!side.children.length)side.remove();
  const mkt=marketToday(l,data);if(mkt)view.append(mkt);
+ const sett=settimana(data);if(sett)view.append(sett);
  view.append(movesPanel(l,players,data));
  const hits=hitsPanel(l,players,data);if(hits)view.append(hits);
  const worth=movesWorthPanel(l,players);if(worth)view.append(worth);
  const duo=h('div','duo');for(const x of [mindsPanel(l,players),radarPanel(players,data)])if(x)duo.append(x);if(duo.children.length)view.append(duo);
  const play=playPanel(l,players,data);if(play)view.append(play);
  // la barra «vai a»: un tasto per ogni parte lunga della pagina (scorre senza cambiare pagina)
- const parts=[['Classifica','.timing-tower'],['Grafico','.chart-panel'],['La borsa','.market-stats'],['Ultime mosse','.moves'],['Le AI','.minds'],['Quanto giocano','.strip-row']];
+ const parts=[['Classifica','.timing-tower'],['La corsa','.corsa-panel'],['Grafico','.chart-panel'],['La borsa','.market-stats'],['Questa settimana','.agenda'],['Ultime mosse','.moves'],['Le AI','.minds'],['Quanto giocano','.strip-row']];
  for(const [label,sel] of parts){const target=view.querySelector(sel)?.closest('.panel');if(!target)continue;
   jumps.append(button(label,'jump-btn',()=>{target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});target.querySelector('h2')?.setAttribute('tabindex','-1');target.querySelector('h2')?.focus({preventScroll:true})}))}
  if(!jumps.children.length)jumps.remove();
+}
+
+/** Il posto di «Bravura o fortuna?» (fortuna.js): resta vuoto e nascosto finché non arrivano il suo programma e i suoi dati, letti solo adesso. */
+export function bravuraOFortuna(l,players,data,p=null){
+ const posto=h('div','fort-posto');posto.hidden=true;
+ import('./fortuna.js').then(m=>m.riempi(posto,l,players,data,p)).catch(()=>{});
+ return posto;
 }
 
 /** «Le tappe» di «Chi fa più soldi»: quanto ha guadagnato ogni conto in ogni mese e chi ha vinto. */
@@ -277,8 +296,8 @@ function stages(view,l,players){
  sum.append(grid);view.append(sum);
 }
 
-export function months(view,l,players){
- if(perSoldi(l)){stages(view,l,players);return}
+export function months(view,l,players,data){
+ if(perSoldi(l)){stages(view,l,players);view.append(bravuraOFortuna(l,players,data));return}
  view.append(pageTitle('Mese per mese',str(l.nome),'Ogni mese si confronta il guadagno di ogni conto con quello dell’indice. Verde: sopra l’indice. Rosso: sotto.'));
  const rows=records(l.mensile).sort((a,b)=>str(b.mese).localeCompare(str(a.mese))),rivals=players.filter(p=>!p._index);
  const box=panel('La mappa di calore','I numeri grandi sono il guadagno del mese; sotto, quanti punti sopra o sotto l’indice.',h('span','heatmap-legend',h('span','hm-pill hm-pill-up','▲ Sopra'),h('span','hm-pill hm-pill-down','▼ Sotto')));
@@ -296,7 +315,7 @@ export function months(view,l,players){
  const sum=panel('Mesi battuti','Si conta solo a mese finito. «Costante» è chi, dopo almeno 3 mesi di gara, batte l’indice in almeno 6 mesi su 10.'),grid=h('div','month-scores');
  for(const p of rivals){const tot=num(p.mesi_totali)||0,won=num(p.mesi_battuti)||0,dots=h('span','month-dots');for(let i=0;i<Math.max(1,Math.min(tot,12));i++)dots.append(h('span','month-dot'+(i<won?' is-won':'')));
   grid.append(h('div','score',who(p),h('b','num',won+' su '+tot),dots,costante(p)?costBadge():h('small',null,tot?'':'primo mese in corso')))}
- sum.append(grid);view.append(sum);
+ sum.append(grid);view.append(sum,bravuraOFortuna(l,players,data));
 }
 
 export function rules(view,l,d){
@@ -306,6 +325,7 @@ export function rules(view,l,d){
  for(const [title,items,intro] of [['Regole della sfida',list(l.regole),l.sottotitolo],['Come funziona la gara',list(d.trasparenza?.punti),d.trasparenza?.regista]]){
   const box=panel(title);if(intro)box.append(h('p','story',intro));const ol=h('ol','steps');for(const s of items)if(typeof s==='string')ol.append(h('li',null,s));box.append(ol.children.length?ol:empty('Nessun dettaglio disponibile.'));grid.append(box);
  }
+ const diario=cambiamenti(d);if(diario)view.append(diario);
  const audit=panel('Controlla tu stesso','L’impronta è un codice che cambia anche se nel documento si modifica una sola virgola.');
  const v=d.verifica||{},g=d.giro||{};
  audit.append(facts([['Impronta del registro',h('code',null,shortHash(v.registro_sha256))],['Righe del registro',format(v.righe,0)],['Ricalcolato il',date(v.ricalcolato_alle,'full')],['Numero del giro',format(g.numero,0)],['Chiusura del giro',date(g.chiuso_alle,'full')],['Impronta del foglio comune',h('code',null,shortHash(g.foglio_sha256))],['Impronta del regolamento',h('code',null,shortHash(v.regolamento_sha256))]]));

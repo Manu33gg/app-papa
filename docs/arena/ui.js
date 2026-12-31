@@ -33,13 +33,14 @@ const ICONE={
  bandiera:'M5 21V4h13l-3 4.5L18 13H5',torta:'M11 4a8.5 8.5 0 1 0 9 9h-9ZM15 3.2A9 9 0 0 1 20.8 9H15Z',lista:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',
  libro:'M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0 0 4h14v-4M9 7.5h7',lucchetto:'M5 11h14v10H5ZM8 11V7a4 4 0 0 1 8 0v4M12 15v2.5',polso:'M2.5 12H7l3-7 4 14 3-7h4.5',
  numeri:'M5 3h14v18H5ZM8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01',orologio:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3.5 2',
- moneta:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M15.5 8.6a4.4 4.4 0 1 0 0 6.8M7.5 11h5.2M7.5 13.2h5.2'};
+ moneta:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M15.5 8.6a4.4 4.4 0 1 0 0 6.8M7.5 11h5.2M7.5 13.2h5.2',
+ onda:'M12 2.5v3m-5.5-1 1.4 2.4m9.6-2.4-1.4 2.4M7.5 11.5a4.5 4.5 0 0 1 9 0M2 14.5c2.2-2.2 4.4-2.2 6.6 0s4.5 2.2 6.7 0 4.4-2.2 6.7 0M2 19.5c2.2-2.2 4.4-2.2 6.6 0s4.5 2.2 6.7 0 4.4-2.2 6.7 0'};
 export function svg(cls,box,d,extra={}){const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('viewBox',box);s.setAttribute('class',cls);s.setAttribute('aria-hidden','true');p.setAttribute('d',d);
  for(const [k,v] of Object.entries(extra))(k==='preserveAspectRatio'?s:p).setAttribute(k,v);s.append(p);return s}
 export const icona=nome=>svg('prev-icon','0 0 24 24',ICONE[nome]);
 const ICONA_DI=[[/^Classifica/,'podio'],[/^(Andamento|Il conto (contro|e le))/,'linea'],[/^La borsa/,'banca'],[/^(Ultime mosse|Movimenti)/,'scambio'],[/^Colpi/,'bersaglio'],[/^Le mosse/,'bilancia'],[/^La testa/,'testa'],[/^Il radar/,'radar'],
  [/^(Quanto giocano|La mappa)/,'quadretti'],[/^(Ordini|L.ultima decisione)/,'busta'],[/^(Come si parte|Tappa per)/,'bandiera'],[/^(Dove investono|Com.è fatto)/,'torta'],[/^Accordi/,'spade'],[/^(I titoli|Titoli)/,'lista'],[/^(Le parole|Regole)/,'libro'],
- [/^(Mesi battuti|Tappe vinte)/,'coppa'],[/^Come funziona/,'info'],[/^Controlla/,'lucchetto'],[/^Come sta/,'polso'],[/^I numeri/,'numeri'],[/^Chi fa più/,'moneta']];
+ [/^La corsa/,'onda'],[/^(Mesi battuti|Tappe vinte)/,'coppa'],[/^Come funziona/,'info'],[/^Controlla/,'lucchetto'],[/^Come sta/,'polso'],[/^I numeri/,'numeri'],[/^Chi fa più/,'moneta'],[/^Promesse/,'bandiera'],[/^Che cosa è cambiato/,'storia']];
 /** Il titolo di un riquadro: icona d'oro e nome. L'icona si sceglie dal nome; senza una sua, quella del calendario (i giorni della pagina Giri). */
 export function titolo(nome,ico,tag='h2'){return h(tag,'panel-title',h('span','title-icon',icona(ico||(ICONA_DI.find(([r])=>r.test(nome))||[0,'calendario'])[1])),h('span',null,nome))}
 
@@ -160,9 +161,12 @@ export function allocLegend(parts,ccy){
  for(const x of parts){const dot=h('span','alloc-dot');dot.style.background=x.color;ul.append(h('li',null,dot,h('span',null,x.label),h('b','num',format(x.peso,1)+'%'),ccy?h('small','num',money(x.valore,ccy)):null))}
  return ul;
 }
-export const ACTIONS={compra:['Compra','is-buy'],vendi:['Vende','is-sell'],dividendo:['Dividendo','is-div'],frazionamento:['Frazionamento','']};
+export const ACTIONS={compra:['Compra','is-buy'],vendi:['Vende','is-sell'],dividendo:['Dividendo','is-div'],frazionamento:['Frazionamento','is-div']};
 export function actionTag(a){const [t,c]=ACTIONS[a]||[str(a,'Movimento'),''];return h('span','action-tag '+c,t)}
-export function trustMeter(f){
+/** La fiducia: dal 4 gennaio 2027 in percento («55%»), prima un voto da 1 a 5. Cinque pallini in tutti e due i casi. */
+export function trustMeter(f,prob=null){
+ const q=num(prob);if(q!==null){const box=h('span','trust');box.setAttribute('aria-label','Fiducia '+format(q,0)+' su 100');
+  for(let i=0;i<5;i++)box.append(h('i',q>=i*20+10?'on':''));box.append(h('b',null,format(q,0)+'%'));return box}
  const n=num(f);if(n===null||n<1||n>5)return null;
  const box=h('span','trust');box.setAttribute('aria-label','Fiducia '+n+' su 5');
  for(let i=1;i<=5;i++)box.append(h('i',i<=n?'on':''));box.append(h('b',null,n+'/5'));return box;

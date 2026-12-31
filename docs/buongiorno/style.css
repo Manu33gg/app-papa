@@ -20,6 +20,9 @@ button[data-icon]:not(.iconBtn)>svg{margin-right:.45em}
 
 @font-face{font-family:Playball;src:url("../fonts/playball-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Lora;src:url("../fonts/lora-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+/* le lettere dei nomi slavi e vietnamiti (Čechov, da Kęty, Dũng Lạc): si scaricano solo quando servono */
+@font-face{font-family:Lora;src:url("../fonts/lora-latin-ext-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+100-130,U+132-137,U+139-151,U+154-17F,U+1CD-1CE,U+218-21B,U+1E80-1E85,U+1EF2-1EF3}
+@font-face{font-family:Lora;src:url("../fonts/lora-vietnamese-700-normal.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+1A0-1A1,U+1AF-1B0,U+1EA0-1EF1,U+1EF4-1EF9}
 @font-face{font-family:Lora;src:url("../fonts/lora-latin-600-italic.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap}
 .visuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bar{min-height:62px;max-width:1120px}.bar .brand img{width:37px;height:37px}
 #carta{background:radial-gradient(ellipse at 50% 9%,#ece2c9 0,transparent 58%),var(--paper);padding:14px 0 24px}.studio{margin:auto;width:min(510px,calc(100% - 28px))}.studio .preview{display:flex;justify-content:center;align-items:center;margin:auto auto 14px}
@@ -40,3 +43,18 @@ body.contrast .moveBar{background:#fff;border-color:#000}
 .installa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;width:min(1120px,calc(100% - 40px));margin:14px auto 0;padding:12px 16px;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:12px;background:var(--panel)}
 .installa[hidden]{display:none}.installa p{margin:0;flex:1 1 250px;font-size:1.02rem;line-height:1.4}.installaTasti{display:flex;gap:8px;flex-wrap:wrap}.installa button{min-height:48px;padding:8px 18px}
 .installa .installaSi{background:var(--green);border-color:var(--green);color:#fff}.installa .installaSi:hover{background:#143a2f;color:#fff}
+/* testo molto grande (dell'app o del telefono): il tasto Menu va a capo invece di uscire dallo schermo e i tasti rapidi passano da tre a due per riga */
+@media(max-width:730px){.bar{flex-wrap:wrap;column-gap:12px;row-gap:0}.bar .brand img{margin-block:4px}.brand{flex-wrap:wrap;row-gap:0}}
+.studio .quickTools{grid-template-columns:repeat(auto-fit,minmax(max(4.9em,calc((100% - 15px)/3)),1fr))}
+.studio .models{grid-template-columns:repeat(auto-fit,minmax(max(4.9em,calc((100% - 17px)/3)),1fr))}
+.quickTools button,.moveTools button,.tools button,.model,#menu{overflow-wrap:anywhere;min-width:0}
+/* «Collega» e «Salva chiave» nelle impostazioni erano scritti in bianco su bianco */
+.tools button.primary{background:var(--green)}.tools button.primary:hover{background:#143a2f}
+/* «Fai un video»: il video prende il posto della cartolina, con la sua stessa misura; intanto il resto della pagina si toglie di mezzo */
+#video{grid-column:1/-1;flex-direction:row!important;gap:8px!important;min-height:52px}
+.cartaVideo{display:block;width:auto;height:auto;max-height:62vh;max-height:62svh;max-width:100%;object-fit:cover;border-radius:8px;box-shadow:0 6px 21px #3b2a1b33}
+.studio.conVideo>:not(.preview):not(.videoBar){display:none}
+.videoBar p{font-size:1.02rem}.videoBar p:focus{outline:none}
+.videoBar progress{display:block;width:100%;height:14px;margin:2px 0 12px;accent-color:var(--green)}
+.videoBar .largo{grid-column:1/-1}
+.videoBar .primary{min-height:60px}

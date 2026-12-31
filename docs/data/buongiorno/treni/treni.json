@@ -57,6 +57,10 @@
   "stagioni": [
    "primavera"
   ],
+  "periodo": [
+   "03-25",
+   "05-31"
+  ],
   "soggetto": "Littorina in stazione col glicine",
   "speciale": null,
   "palette": [
@@ -91,6 +95,10 @@
   "stagioni": [
    "estate"
   ],
+  "periodo": [
+   "06-10",
+   "08-31"
+  ],
   "soggetto": "Alta velocità tra i girasoli",
   "speciale": null,
   "palette": [
@@ -108,6 +116,10 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
   "soggetto": "Regionale tra vigneti d'autunno",
   "speciale": null,
   "palette": [
@@ -124,6 +136,10 @@
   "meteo": "sereno",
   "stagioni": [
    "autunno"
+  ],
+  "periodo": [
+   "09-22",
+   "12-10"
   ],
   "soggetto": "Vapore sul viadotto tra i boschi",
   "speciale": null,
@@ -193,6 +209,10 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
   "soggetto": "Treno merci tra i pioppi",
   "speciale": null,
   "palette": [
@@ -260,6 +280,10 @@
   "meteo": "nuvoloso",
   "stagioni": [
    "autunno"
+  ],
+  "periodo": [
+   "09-22",
+   "12-10"
   ],
   "soggetto": "Vapore nel bosco d'autunno",
   "speciale": null,
@@ -329,6 +353,10 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
   "soggetto": "Littorina tra foglie e pozzanghere",
   "speciale": null,
   "palette": [
@@ -346,6 +374,10 @@
   "stagioni": [
    "estate"
   ],
+  "periodo": [
+   "06-01",
+   "08-31"
+  ],
   "soggetto": "Alta velocità, temporale sul grano",
   "speciale": null,
   "palette": [
@@ -362,6 +394,10 @@
   "meteo": "temporale",
   "stagioni": [
    "autunno"
+  ],
+  "periodo": [
+   "09-22",
+   "12-10"
   ],
   "soggetto": "Treno merci sul viadotto",
   "speciale": null,
@@ -516,6 +552,7 @@
   "stagioni": [
    "inverno"
   ],
+  "solo_stagione": true,
   "soggetto": "Treno illuminato sotto le stelle",
   "speciale": null,
   "palette": [
@@ -584,6 +621,11 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
+  "solo_stagione": true,
   "soggetto": "Alta velocità al tramonto, vigneti",
   "speciale": null,
   "palette": [
@@ -720,6 +762,11 @@
   "stagioni": [
    "autunno"
   ],
+  "periodo": [
+   "09-22",
+   "12-10"
+  ],
+  "solo_stagione": true,
   "soggetto": "Stazioncina, pioggia e foglie",
   "speciale": null,
   "palette": [
@@ -805,6 +852,7 @@
   "stagioni": [
    "estate"
   ],
+  "solo_stagione": true,
   "soggetto": "Treno e temporale lontano",
   "speciale": null,
   "palette": [

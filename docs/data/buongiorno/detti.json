@@ -1,6 +1,6 @@
 {
- "versione": 3,
- "nota": "Proverbi italiani e aforismi d'autore per il Buongiorno di papà, raccolti e controllati da Claude (7 dicembre 2026). Aforismi: autori classici o testi pubblicati prima del 1929, in italiano originale o resi in italiano dal testo originale. t = testo, a = autore, tm = tema (arte, musica, lettere, scienza, spettacolo e, dall'8 dicembre 2026, sport, storia, fede: esce più volentieri quando il personaggio di «Oggi nasceva» fa quel mestiere), mo = solo mattina o solo sera, s = stagioni, m = meteo, g = giorni, mesi = mesi (01-12), d = date (MM-GG) o feste mobili (pasqua, carnevale…).",
+ "versione": 4,
+ "nota": "Proverbi italiani e aforismi d'autore per il Buongiorno di papà, raccolti e controllati da Claude (7 dicembre 2026; altri 127 proverbi e 189 aforismi il 31 dicembre 2026). Aforismi: autori classici, morti da più di settant'anni, in italiano originale o resi in italiano dal testo originale. t = testo, a = autore, tm = tema (arte, musica, lettere, scienza, spettacolo e, dall'8 dicembre 2026, sport, storia, fede: esce più volentieri quando il personaggio di «Oggi nasceva» fa quel mestiere), mo = solo mattina o solo sera, s = stagioni, m = meteo, g = giorni, mesi = mesi (01-12), d = date (MM-GG) o feste mobili (pasqua, carnevale, venerdi-santo…), no = tempi in cui stona.",
  "proverbi": [
   {
    "t": "Chi va piano va sano e va lontano."
@@ -9,7 +9,8 @@
    "t": "Chi trova un amico trova un tesoro."
   },
   {
-   "t": "Chi la dura la vince."
+   "t": "Chi la dura la vince.",
+   "tm": "sport"
   },
   {
    "t": "Volere è potere."
@@ -30,7 +31,8 @@
    "t": "Non tutto il male viene per nuocere."
   },
   {
-   "t": "Ride bene chi ride ultimo."
+   "t": "Ride bene chi ride ultimo.",
+   "tm": "spettacolo"
   },
   {
    "t": "Tra il dire e il fare c'è di mezzo il mare."
@@ -51,7 +53,8 @@
    "t": "Paese che vai, usanza che trovi."
   },
   {
-   "t": "Il riso fa buon sangue."
+   "t": "Il riso fa buon sangue.",
+   "tm": "spettacolo"
   },
   {
    "t": "Sbagliando s'impara."
@@ -126,9 +129,6 @@
    "t": "La gatta frettolosa fece i gattini ciechi."
   },
   {
-   "t": "Gallina vecchia fa buon brodo."
-  },
-  {
    "t": "Buon vino fa buon sangue."
   },
   {
@@ -144,19 +144,19 @@
    "t": "Chi si somiglia si piglia."
   },
   {
-   "t": "Tra moglie e marito non mettere il dito."
-  },
-  {
    "t": "Casa mia, casa mia, per piccina che tu sia, tu mi sembri una badia."
   },
   {
-   "t": "Impara l'arte e mettila da parte."
+   "t": "Impara l'arte e mettila da parte.",
+   "tm": "arte"
   },
   {
-   "t": "L'esperienza è madre della scienza."
+   "t": "L'esperienza è madre della scienza.",
+   "tm": "scienza"
   },
   {
-   "t": "Val più la pratica che la grammatica."
+   "t": "Val più la pratica che la grammatica.",
+   "tm": "lettere"
   },
   {
    "t": "Ogni lasciata è persa."
@@ -175,9 +175,6 @@
   },
   {
    "t": "Dimmi con chi vai e ti dirò chi sei."
-  },
-  {
-   "t": "Meglio soli che male accompagnati."
   },
   {
    "t": "Gli amici si vedono nel momento del bisogno."
@@ -202,9 +199,6 @@
   },
   {
    "t": "Acqua passata non macina più."
-  },
-  {
-   "t": "Chi si ferma è perduto."
   },
   {
    "t": "Chi non semina non raccoglie."
@@ -243,7 +237,8 @@
    "t": "Non svegliare il can che dorme."
   },
   {
-   "t": "Chi ha arte ha parte."
+   "t": "Chi ha arte ha parte.",
+   "tm": "arte"
   },
   {
    "t": "Poco e spesso riempie il borsello."
@@ -261,10 +256,12 @@
    "t": "Cuor contento il ciel l'aiuta."
   },
   {
-   "t": "Canta che ti passa."
+   "t": "Canta che ti passa.",
+   "tm": "musica"
   },
   {
-   "t": "Chi canta a tavola e a letto è un matto perfetto."
+   "t": "Chi canta a tavola e a letto è un matto perfetto.",
+   "tm": "musica"
   },
   {
    "t": "Finché c'è vita c'è speranza."
@@ -322,7 +319,14 @@
   },
   {
    "t": "Rosso di sera, bel tempo si spera.",
-   "mo": "sera"
+   "mo": "sera",
+   "no": [
+    "nuvoloso",
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve"
+   ]
   },
   {
    "t": "Dopo pranzo riposare, dopo cena passeggiare.",
@@ -593,12 +597,6 @@
    ]
   },
   {
-   "t": "A San Martino ogni mosto diventa vino.",
-   "d": [
-    "11-11"
-   ]
-  },
-  {
    "t": "L'estate di San Martino dura tre giorni e un pochino.",
    "d": [
     "11-12"
@@ -611,9 +609,675 @@
    ]
   },
   {
-   "t": "Santa Lucia, il giorno più corto che ci sia.",
+   "t": "Una ciliegia tira l'altra."
+  },
+  {
+   "t": "Chi ha fatto trenta può fare trentuno."
+  },
+  {
+   "t": "Non c'è due senza tre."
+  },
+  {
+   "t": "A San Martino apri la botte e assaggia il vino.",
+   "d": [
+    "11-11"
+   ]
+  },
+  {
+   "t": "Santa Lucia, la notte più lunga che ci sia.",
    "d": [
     "12-13"
+   ]
+  },
+  {
+   "t": "Marzo tinge, aprile dipinge.",
+   "mesi": [
+    "03",
+    "04"
+   ]
+  },
+  {
+   "t": "Pioggia di febbraio riempie il granaio.",
+   "mesi": [
+    "02"
+   ],
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Neve marzolina dura dalla sera alla mattina.",
+   "mesi": [
+    "03"
+   ],
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "Quarto aprilante, quaranta dì durante.",
+   "mo": "mattina",
+   "d": [
+    "04-04"
+   ]
+  },
+  {
+   "t": "San Sebastiano, con la viola in mano.",
+   "mo": "mattina",
+   "d": [
+    "01-20"
+   ]
+  },
+  {
+   "t": "Delle calende non me ne curo, purché a San Paolo non faccia scuro.",
+   "mo": "mattina",
+   "d": [
+    "01-25"
+   ]
+  },
+  {
+   "t": "Quando piove d'agosto, piove miele e piove mosto.",
+   "mesi": [
+    "08"
+   ],
+   "m": [
+    "pioggia",
+    "temporale"
+   ]
+  },
+  {
+   "t": "La luna settembrina sette lune si trascina.",
+   "mo": "sera",
+   "mesi": [
+    "09"
+   ]
+  },
+  {
+   "t": "Settembre caldo e asciutto maturare fa ogni frutto.",
+   "mesi": [
+    "09"
+   ],
+   "m": [
+    "sereno",
+    "velato"
+   ]
+  },
+  {
+   "t": "Se piove per Santa Bibiana, piove quaranta dì e una settimana.",
+   "mo": "mattina",
+   "m": [
+    "pioggia",
+    "nuvoloso",
+    "temporale"
+   ],
+   "d": [
+    "12-02"
+   ]
+  },
+  {
+   "t": "Se di novembre tuona, l'annata sarà buona.",
+   "mesi": [
+    "11"
+   ],
+   "m": [
+    "temporale"
+   ]
+  },
+  {
+   "t": "Novembre solare, cenere al focolare.",
+   "mesi": [
+    "11"
+   ],
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "A San Frediano, la neve al monte e al piano.",
+   "mo": "mattina",
+   "d": [
+    "11-18"
+   ]
+  },
+  {
+   "t": "Chi vuole un bell'agliaio lo pianti di gennaio.",
+   "mesi": [
+    "01"
+   ]
+  },
+  {
+   "t": "Polvere di gennaio carica il solaio.",
+   "mesi": [
+    "01"
+   ],
+   "m": [
+    "sereno",
+    "velato"
+   ]
+  },
+  {
+   "t": "Gennaio ingenera, febbraio intenera.",
+   "mesi": [
+    "01",
+    "02"
+   ]
+  },
+  {
+   "t": "Se i giorni della merla sono freddi, la primavera sarà bella.",
+   "mo": "mattina",
+   "d": [
+    "01-30"
+   ]
+  },
+  {
+   "t": "Per San Simone il ventaglio si ripone.",
+   "mo": "mattina",
+   "d": [
+    "10-28"
+   ]
+  },
+  {
+   "t": "Da Santa Lucia a Natale il dì allunga un passo di cane.",
+   "mo": "sera",
+   "d": [
+    "12-18"
+   ]
+  },
+  {
+   "t": "Natale al balcone, Pasqua al tizzone.",
+   "m": [
+    "sereno",
+    "velato"
+   ],
+   "d": [
+    "12-25"
+   ]
+  },
+  {
+   "t": "Verde Natale, bianca Pasqua.",
+   "d": [
+    "12-26"
+   ]
+  },
+  {
+   "t": "Per San Silvestro ogni oliva nel canestro.",
+   "d": [
+    "12-31"
+   ]
+  },
+  {
+   "t": "Pasqua, voglia o non voglia, non fu mai senza foglia.",
+   "d": [
+    "pasquetta"
+   ]
+  },
+  {
+   "t": "Quanno San Pietro ha messo er cappello, lassa er bastone e pija l'ombrello.",
+   "m": [
+    "nuvoloso",
+    "velato",
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Quanno le mosche so' profidiose, er tempo mette a pioggia.",
+   "s": [
+    "estate"
+   ],
+   "m": [
+    "nuvoloso",
+    "velato"
+   ]
+  },
+  {
+   "t": "La nebbia lascia il tempo che trova.",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "Tanto tuonò che piovve.",
+   "m": [
+    "temporale"
+   ]
+  },
+  {
+   "t": "Dio manda il freddo secondo i panni.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Sereno fatto di notte non vale tre pere cotte.",
+   "mo": "sera",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Gobba a ponente, luna crescente; gobba a levante, luna calante.",
+   "mo": "sera",
+   "m": [
+    "sereno",
+    "velato"
+   ]
+  },
+  {
+   "t": "Luna in piedi, marinaio coricato; luna coricata, marinaio in piedi.",
+   "mo": "sera",
+   "m": [
+    "sereno",
+    "velato"
+   ]
+  },
+  {
+   "t": "Quando il sole insacca in Giove, non è sabato che piove.",
+   "mo": "sera",
+   "g": [
+    "giovedì"
+   ],
+   "m": [
+    "nuvoloso",
+    "velato"
+   ]
+  },
+  {
+   "t": "Quando il gallo canta a pollaio, aspetta l'acqua sotto il grondaio.",
+   "m": [
+    "nuvoloso"
+   ]
+  },
+  {
+   "t": "La luna non cura l'abbaiar dei cani.",
+   "mo": "sera"
+  },
+  {
+   "t": "Quando la gallina canta, ha fatto l'uovo.",
+   "mo": "mattina"
+  },
+  {
+   "t": "Troppi galli a cantar, non fa mai giorno.",
+   "mo": "mattina"
+  },
+  {
+   "t": "Quando Dio vuole, a ogni tempo piove.",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Olivo bagnato, uovo asciutto.",
+   "mo": "sera",
+   "d": [
+    "palme"
+   ]
+  },
+  {
+   "t": "Il fumo va all'aria e l'acqua alla valle.",
+   "tm": "scienza"
+  },
+  {
+   "t": "Al contadino non far sapere quanto è buono il formaggio con le pere.",
+   "s": [
+    "autunno",
+    "inverno"
+   ]
+  },
+  {
+   "t": "Nella botte piccola c'è il vino buono."
+  },
+  {
+   "t": "La buona cantina fa il buon vino.",
+   "mesi": [
+    "10",
+    "11"
+   ]
+  },
+  {
+   "t": "I baci sono come le ciliegie: uno tira l'altro.",
+   "mesi": [
+    "05",
+    "06"
+   ]
+  },
+  {
+   "t": "Tutti i gusti son gusti."
+  },
+  {
+   "t": "L'ospite è come il pesce: dopo tre giorni puzza."
+  },
+  {
+   "t": "Ospite raro, ospite caro."
+  },
+  {
+   "t": "Troppi cuochi guastano la cucina."
+  },
+  {
+   "t": "L'assai basta e il troppo guasta."
+  },
+  {
+   "t": "Giovedì gnocchi, venerdì pesce, sabato trippa.",
+   "mo": "mattina",
+   "g": [
+    "giovedì",
+    "venerdì",
+    "sabato"
+   ]
+  },
+  {
+   "t": "Ridi, ridi, che mamma ha fatto i gnocchi.",
+   "g": [
+    "giovedì"
+   ]
+  },
+  {
+   "t": "Il buon vino non ha bisogno di frasca."
+  },
+  {
+   "t": "Ogni vino fa allegria, se si beve in compagnia."
+  },
+  {
+   "t": "Sacco vuoto non sta in piedi."
+  },
+  {
+   "t": "Da una rapa non si cava sangue."
+  },
+  {
+   "t": "Chi ha il pane non ha i denti, e chi ha i denti non ha il pane."
+  },
+  {
+   "t": "Bisogna fare il pane con la farina che si ha."
+  },
+  {
+   "t": "Chi tardi arriva male alloggia."
+  },
+  {
+   "t": "Il mondo è fatto a scale: c'è chi scende e c'è chi sale."
+  },
+  {
+   "t": "Il mondo è bello perché è vario."
+  },
+  {
+   "t": "Buona compagnia, mezza la via."
+  },
+  {
+   "t": "Chi non ha testa abbia gambe."
+  },
+  {
+   "t": "Quando si chiude una porta, si apre un portone."
+  },
+  {
+   "t": "La superbia andò a cavallo e tornò a piedi."
+  },
+  {
+   "t": "Campa cavallo, che l'erba cresce."
+  },
+  {
+   "t": "La fretta è una cattiva consigliera."
+  },
+  {
+   "t": "La fretta fa rompere la pentola."
+  },
+  {
+   "t": "Chi lascia la via vecchia per la nuova sa quel che lascia ma non sa quel che trova."
+  },
+  {
+   "t": "Dura più una pentola vecchia che una nuova."
+  },
+  {
+   "t": "Di notte tutti i gatti sono grigi.",
+   "mo": "sera"
+  },
+  {
+   "t": "A ogni uccello il suo nido è bello.",
+   "mo": "sera"
+  },
+  {
+   "t": "Tutti i salmi finiscono in gloria.",
+   "tm": "fede",
+   "mo": "sera"
+  },
+  {
+   "t": "Di mamma ce n'è una sola.",
+   "d": [
+    "mamma"
+   ]
+  },
+  {
+   "t": "Tale padre, tale figlio.",
+   "d": [
+    "03-19"
+   ]
+  },
+  {
+   "t": "Il ramo somiglia al tronco.",
+   "d": [
+    "03-19"
+   ]
+  },
+  {
+   "t": "Ogni scarrafone è bello a mamma soja."
+  },
+  {
+   "t": "Amore e tosse non si possono nascondere.",
+   "s": [
+    "inverno",
+    "autunno"
+   ]
+  },
+  {
+   "t": "Scalda più amore che mille fuochi.",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Mal comune, mezzo gaudio."
+  },
+  {
+   "t": "Il diavolo fa le pentole ma non i coperchi."
+  },
+  {
+   "t": "Il lupo perde il pelo ma non il vizio."
+  },
+  {
+   "t": "Tutti i nodi vengono al pettine."
+  },
+  {
+   "t": "Chi si loda s'imbroda."
+  },
+  {
+   "t": "Chi va al mulino s'infarina."
+  },
+  {
+   "t": "Non convien cantar trionfo prima della vittoria.",
+   "tm": "sport"
+  },
+  {
+   "t": "Chi più spende, meno spende."
+  },
+  {
+   "t": "Chi disprezza compra."
+  },
+  {
+   "t": "Errare è umano, perseverare è diabolico."
+  },
+  {
+   "t": "Un piccolo buco fa affondare un gran bastimento."
+  },
+  {
+   "t": "Il troppo stroppia."
+  },
+  {
+   "t": "Non c'è regola senza eccezioni."
+  },
+  {
+   "t": "Per un punto Martin perse la cappa."
+  },
+  {
+   "t": "Un buon paio d'orecchi stancano cento male lingue."
+  },
+  {
+   "t": "A lavar la testa all'asino si perde il ranno e il sapone."
+  },
+  {
+   "t": "Molti pochi fanno un assai."
+  },
+  {
+   "t": "L'acqua cheta rovina i ponti."
+  },
+  {
+   "t": "Occhio non vede, cuore non duole."
+  },
+  {
+   "t": "La necessità aguzza l'ingegno.",
+   "tm": "scienza"
+  },
+  {
+   "t": "Bisogna fare di necessità virtù."
+  },
+  {
+   "t": "Il gatto ama i pesci, ma non vuole bagnarsi le zampe.",
+   "mo": "mattina"
+  },
+  {
+   "t": "Un bel gioco dura poco.",
+   "tm": "sport"
+  },
+  {
+   "t": "Passata la festa, gabbato lo santo.",
+   "mo": "sera",
+   "d": [
+    "01-07",
+    "pasquetta"
+   ]
+  },
+  {
+   "t": "In chiesa coi santi e in taverna coi ghiottoni.",
+   "tm": "lettere"
+  },
+  {
+   "t": "Anche l'occhio vuole la sua parte.",
+   "tm": "arte"
+  },
+  {
+   "t": "Bel naso fa un bell'uomo."
+  },
+  {
+   "t": "Carta canta e villan dorme.",
+   "tm": "lettere"
+  },
+  {
+   "t": "Un bel tacer non fu mai scritto.",
+   "tm": "lettere"
+  },
+  {
+   "t": "A ciascuno il suo mestiere.",
+   "g": [
+    "lunedì"
+   ]
+  },
+  {
+   "t": "Chi tace acconsente."
+  },
+  {
+   "t": "La lingua batte dove il dente duole."
+  },
+  {
+   "t": "L'uomo propone e Dio dispone.",
+   "tm": "fede"
+  },
+  {
+   "t": "L'uomo propone e la donna dispone."
+  },
+  {
+   "t": "Dio vede e provvede.",
+   "tm": "fede"
+  },
+  {
+   "t": "Le vie del Signore sono infinite.",
+   "tm": "fede"
+  },
+  {
+   "t": "Il mulino di Dio macina piano ma sottile.",
+   "tm": "fede"
+  },
+  {
+   "t": "Non si può dire oggi quel che sarà domani.",
+   "mo": "sera"
+  },
+  {
+   "t": "Non si può cantare e portare la croce.",
+   "tm": "musica"
+  },
+  {
+   "t": "Caval che corre non ha bisogno di sproni.",
+   "tm": "sport"
+  },
+  {
+   "t": "All'impossibile nessuno è tenuto."
+  },
+  {
+   "t": "Chi canta i suoi mali spaventa.",
+   "tm": "musica"
+  },
+  {
+   "t": "Chi è in ballo deve ballare.",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Agosto, moglie mia non ti conosco.",
+   "mesi": [
+    "08"
+   ]
+  },
+  {
+   "t": "Finché al giugno giungerai, l'abito non cangerai.",
+   "mesi": [
+    "05"
+   ]
+  },
+  {
+   "t": "Giugno freddino, povero contadino.",
+   "mesi": [
+    "06"
+   ],
+   "m": [
+    "nuvoloso",
+    "pioggia",
+    "temporale"
+   ]
+  },
+  {
+   "t": "Ottobre è bello, ma tieni pronto l'ombrello.",
+   "mesi": [
+    "10"
+   ]
+  },
+  {
+   "t": "Tre nebbie fanno una pioggia.",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "D'inverno tutti i venti portano acqua.",
+   "s": [
+    "inverno"
+   ],
+   "m": [
+    "pioggia",
+    "nuvoloso"
+   ]
+  },
+  {
+   "t": "Val più un'acqua tra aprile e maggio che i buoi con tutto il carro.",
+   "mesi": [
+    "04",
+    "05"
+   ],
+   "m": [
+    "pioggia"
    ]
   }
  ],
@@ -1151,6 +1815,1124 @@
    "t": "Chi dava a voi tanta giocondità è per tutto; e non turba mai la gioia de' suoi figli, se non per prepararne loro una più certa e più grande.",
    "a": "Alessandro Manzoni",
    "tm": "fede"
+  },
+  {
+   "t": "Nella croce è la salvezza, nella croce è la vita.",
+   "a": "L'imitazione di Cristo",
+   "tm": "fede",
+   "d": [
+    "venerdi-santo"
+   ]
+  },
+  {
+   "t": "Vivere nel cuore di chi resta non è morire.",
+   "a": "Thomas Campbell",
+   "mo": "sera",
+   "d": [
+    "11-02"
+   ]
+  },
+  {
+   "t": "Chi non sa ricordare il passato è condannato a ripeterlo.",
+   "a": "George Santayana",
+   "tm": "storia",
+   "d": [
+    "01-27"
+   ]
+  },
+  {
+   "t": "L'unico modo che abbia mai scoperto per prendere un treno è perdere quello prima.",
+   "a": "Gilbert Keith Chesterton"
+  },
+  {
+   "t": "Se si costruisse la casa della felicità, la stanza più grande sarebbe la sala d'attesa.",
+   "a": "Jules Renard"
+  },
+  {
+   "t": "Un compagno di viaggio che sa raccontare vale quanto una carrozza.",
+   "a": "Publilio Siro"
+  },
+  {
+   "t": "Non viaggio mai senza il mio diario: bisogna sempre avere qualcosa di sensazionale da leggere in treno.",
+   "a": "Oscar Wilde",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Io, per ogni viaggio, sempre sul legno del mio vagone di terza, vado leggero di bagaglio.",
+   "a": "Antonio Machado",
+   "tm": "lettere"
+  },
+  {
+   "t": "E così, sui suoi binari, gira e distrae la ragione quel trenino a molla che si chiama cuore.",
+   "a": "Fernando Pessoa",
+   "tm": "lettere"
+  },
+  {
+   "t": "Più svelti delle fate, più svelti delle streghe, passano ponti e case, siepi e fossi.",
+   "a": "Robert Louis Stevenson, dal finestrino"
+  },
+  {
+   "t": "Io viaggio non per andare da qualche parte, ma per andare. Viaggio per il gusto di viaggiare.",
+   "a": "Robert Louis Stevenson"
+  },
+  {
+   "t": "«Dove andiamo, dunque?» «Sempre verso casa.»",
+   "a": "Novalis",
+   "mo": "sera"
+  },
+  {
+   "t": "Meglio tre ore di anticipo che un minuto di ritardo.",
+   "a": "William Shakespeare",
+   "mo": "mattina"
+  },
+  {
+   "t": "Il solo vero viaggio non sarebbe andare verso nuovi paesaggi, ma avere altri occhi.",
+   "a": "Marcel Proust",
+   "tm": "lettere"
+  },
+  {
+   "t": "Il sole è nuovo ogni giorno.",
+   "a": "Eraclito",
+   "mo": "mattina",
+   "no": [
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve"
+   ]
+  },
+  {
+   "t": "Correre non serve: bisogna partire in tempo.",
+   "a": "Jean de La Fontaine",
+   "tm": "sport",
+   "mo": "mattina"
+  },
+  {
+   "t": "Cambia il cielo, non l'animo, chi corre di là dal mare.",
+   "a": "Orazio"
+  },
+  {
+   "t": "Va meglio uno zoppo sulla strada giusta che un corridore fuori strada.",
+   "a": "Sant'Agostino",
+   "tm": "fede"
+  },
+  {
+   "t": "Serve anche chi sta soltanto fermo ad aspettare.",
+   "a": "John Milton",
+   "tm": "lettere"
+  },
+  {
+   "t": "Abbi cura dei minuti, che le ore avranno cura di sé.",
+   "a": "Lord Chesterfield"
+  },
+  {
+   "t": "Bruna si difila la via ferrata che lontano brilla.",
+   "a": "Giovanni Pascoli"
+  },
+  {
+   "t": "Con l'allegria e le risate vengano pure le rughe.",
+   "a": "William Shakespeare",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Un cuore allegro cammina tutto il giorno; uno triste si stanca dopo un miglio.",
+   "a": "William Shakespeare",
+   "tm": "spettacolo",
+   "mo": "mattina"
+  },
+  {
+   "t": "Preferisco un buffone che mi rallegri a un'esperienza che mi rattristi.",
+   "a": "William Shakespeare",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "C'era una stella che ballava, e sotto quella sono nata io.",
+   "a": "William Shakespeare",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Meglio uno sciocco spiritoso che uno spiritoso sciocco.",
+   "a": "William Shakespeare",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Meglio scrivere di riso che di lacrime, perché ridere è proprio dell'uomo.",
+   "a": "François Rabelais",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Mi affretto a ridere di tutto, per paura di essere costretto a piangerne.",
+   "a": "Beaumarchais",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "La più perduta di tutte le giornate è quella in cui non si è riso.",
+   "a": "Nicolas de Chamfort",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Il mondo è uno specchio, e rende a ognuno il riflesso del suo viso: ridigli in faccia, ridi con lui, e sarà un allegro compagno.",
+   "a": "William Thackeray",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Il palcoscenico non è soltanto il luogo d'incontro di tutte le arti: è anche il ritorno dell'arte alla vita.",
+   "a": "Oscar Wilde",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "L'uomo è meno sé stesso quando parla in prima persona. Dategli una maschera e vi dirà la verità.",
+   "a": "Oscar Wilde",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Amo la recitazione: è tanto più vera della vita.",
+   "a": "Oscar Wilde",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Ridi, e il mondo riderà con te; piangi, e piangerai da solo.",
+   "a": "Ella Wheeler Wilcox",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Non c'è niente al mondo di così irresistibilmente contagioso come il riso e il buonumore.",
+   "a": "Charles Dickens",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Il personaggio più intelligente della commedia è quello dello sciocco: non può esserlo davvero chi riesce a farlo credere.",
+   "a": "Miguel de Cervantes",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "A te spetta recitare bene la parte che ti è stata data; sceglierla tocca a un altro.",
+   "a": "Epitteto",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "La vita è come una commedia: non conta quanto è lunga, ma se è recitata bene.",
+   "a": "Seneca",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Tutto nel mondo è burla. L'uom è nato burlone.",
+   "a": "Falstaff, nell'opera di Verdi",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Fortunato l'uom che prende ogni cosa pel buon verso, e tra i casi e le vicende da ragion guidar si fa.",
+   "a": "dal «Così fan tutte» di Mozart",
+   "tm": "musica"
+  },
+  {
+   "t": "Dove c'è musica, signora, non può esserci niente di cattivo.",
+   "a": "Miguel de Cervantes",
+   "tm": "musica"
+  },
+  {
+   "t": "Tutto finisce in canzoni.",
+   "a": "Beaumarchais",
+   "tm": "musica",
+   "mo": "sera"
+  },
+  {
+   "t": "Oggi, quello che non vale la pena di dire, lo si canta.",
+   "a": "Beaumarchais",
+   "tm": "musica"
+  },
+  {
+   "t": "Cominciò elli allor sì dolcemente, che la dolcezza ancor dentro mi suona.",
+   "a": "Dante",
+   "tm": "musica"
+  },
+  {
+   "t": "Chi non ha musica dentro di sé, né si commuove all'accordo di dolci suoni... di lui non fidatevi.",
+   "a": "William Shakespeare",
+   "tm": "musica"
+  },
+  {
+   "t": "La musica ha incanti che sanno placare anche un cuore selvaggio.",
+   "a": "William Congreve",
+   "tm": "musica"
+  },
+  {
+   "t": "La musica è la lingua universale degli uomini.",
+   "a": "Henry Wadsworth Longfellow",
+   "tm": "musica"
+  },
+  {
+   "t": "La musica prima di ogni cosa.",
+   "a": "Paul Verlaine",
+   "tm": "musica"
+  },
+  {
+   "t": "Largo al factotum della città! Presto a bottega, ché l'alba è già!",
+   "a": "Figaro, nel «Barbiere di Siviglia»",
+   "tm": "musica",
+   "mo": "mattina"
+  },
+  {
+   "t": "Notte e giorno faticar per chi nulla sa gradir...",
+   "a": "Leporello, nel «Don Giovanni»",
+   "tm": "musica"
+  },
+  {
+   "t": "Là ci darem la mano, là mi dirai di sì. Vedi, non è lontano: partiam, ben mio, da qui.",
+   "a": "dal «Don Giovanni» di Mozart",
+   "tm": "musica"
+  },
+  {
+   "t": "Per sogni e per chimere e per castelli in aria, l'anima ho milionaria.",
+   "a": "Rodolfo, nella «Bohème»",
+   "tm": "musica"
+  },
+  {
+   "t": "Dilegua, o notte! Tramontate, stelle! All'alba vincerò!",
+   "a": "Calaf, nella «Turandot»",
+   "tm": "musica",
+   "mo": "sera",
+   "no": [
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve"
+   ]
+  },
+  {
+   "t": "Casta Diva, che inargenti queste sacre antiche piante, a noi volgi il bel sembiante, senza nube e senza vel.",
+   "a": "dalla «Norma» di Bellini",
+   "tm": "musica",
+   "mo": "sera",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Che bella cosa 'na jurnata 'e sole, n'aria serena doppo 'na tempesta!",
+   "a": "da «'O sole mio»",
+   "tm": "musica",
+   "mo": "mattina",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Quanno sponta la luna a Marechiare, pure li pisce nce fanno a ll'ammore.",
+   "a": "Salvatore Di Giacomo, «Marechiare»",
+   "tm": "musica",
+   "mo": "sera",
+   "s": [
+    "primavera",
+    "estate"
+   ],
+   "no": [
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve",
+    "nuvoloso"
+   ]
+  },
+  {
+   "t": "Jammo, jammo, 'ncoppa jammo jà! Funiculì, funiculà!",
+   "a": "da «Funiculì, funiculà», 1880",
+   "tm": "musica",
+   "mo": "mattina"
+  },
+  {
+   "t": "Sul mare luccica l'astro d'argento, placida è l'onda, prospero è il vento.",
+   "a": "Teodoro Cottrau, «Santa Lucia»",
+   "tm": "musica",
+   "mo": "sera",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Libiamo, libiamo ne' lieti calici, che la bellezza infiora; e la fuggevol ora s'inebri a voluttà.",
+   "a": "dalla «Traviata» di Verdi",
+   "tm": "musica",
+   "d": [
+    "12-31",
+    "01-01"
+   ]
+  },
+  {
+   "t": "Va', pensiero, sull'ali dorate; va', ti posa sui clivi, sui colli, ove olezzano tepide e molli l'aure dolci del suolo natal!",
+   "a": "dal «Nabucco» di Verdi",
+   "tm": "musica",
+   "mo": "sera"
+  },
+  {
+   "t": "Vi assicuro: senza viaggiare si è povere creature, almeno la gente delle arti e delle scienze!",
+   "a": "Wolfgang Amadeus Mozart",
+   "tm": "musica"
+  },
+  {
+   "t": "Viene dal cuore: possa tornare al cuore!",
+   "a": "Ludwig van Beethoven",
+   "tm": "musica"
+  },
+  {
+   "t": "Non si finisce mai di imparare.",
+   "a": "Robert Schumann",
+   "tm": "musica"
+  },
+  {
+   "t": "La musica è il profumo dell'universo.",
+   "a": "Giuseppe Mazzini",
+   "tm": "musica"
+  },
+  {
+   "t": "Cantare è proprio di chi ama.",
+   "a": "Sant'Agostino",
+   "tm": "musica"
+  },
+  {
+   "t": "Quello che non si può dire e che non si può tacere, lo esprime la musica.",
+   "a": "Victor Hugo",
+   "tm": "musica"
+  },
+  {
+   "t": "Com'ero buffo, quand'ero un burattino! e come ora son contento di esser diventato un ragazzino perbene!",
+   "a": "Pinocchio, di Carlo Collodi",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "C'era una volta... «Un re!» diranno subito i miei piccoli lettori. No, ragazzi, avete sbagliato. C'era una volta un pezzo di legno.",
+   "a": "Carlo Collodi",
+   "tm": "lettere"
+  },
+  {
+   "t": "Non ho mai avuto un dispiacere che un'ora di lettura non abbia dissipato.",
+   "a": "Montesquieu",
+   "tm": "lettere"
+  },
+  {
+   "t": "Non c'è vascello che, come un libro, ci porti in terre lontane.",
+   "a": "Emily Dickinson",
+   "tm": "lettere"
+  },
+  {
+   "t": "Alcuni libri vanno assaggiati, altri inghiottiti, e pochi masticati e digeriti.",
+   "a": "Francis Bacon",
+   "tm": "lettere"
+  },
+  {
+   "t": "Se accanto alla biblioteca hai un giardino, non ti mancherà nulla.",
+   "a": "Cicerone",
+   "tm": "lettere"
+  },
+  {
+   "t": "Non c'è libro così cattivo che non possa essere utile in qualche sua parte.",
+   "a": "Plinio il Vecchio",
+   "tm": "lettere"
+  },
+  {
+   "t": "La penna è la lingua dell'anima.",
+   "a": "Miguel de Cervantes",
+   "tm": "lettere"
+  },
+  {
+   "t": "Ho fatto questa lettera più lunga del solito, perché non ho avuto il tempo di farla più corta.",
+   "a": "Blaise Pascal",
+   "tm": "lettere"
+  },
+  {
+   "t": "La brevità è sorella del talento.",
+   "a": "Anton Čechov",
+   "tm": "lettere"
+  },
+  {
+   "t": "Il buono, se breve, è due volte buono.",
+   "a": "Baltasar Gracián",
+   "tm": "lettere"
+  },
+  {
+   "t": "Sono più di quarant'anni che parlo in prosa senza saperne niente!",
+   "a": "Molière",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Impadronisciti dell'argomento: le parole verranno da sé.",
+   "a": "Catone",
+   "tm": "lettere"
+  },
+  {
+   "t": "È il cuore che rende eloquenti.",
+   "a": "Quintiliano",
+   "tm": "lettere"
+  },
+  {
+   "t": "Venuta la sera, mi ritorno in casa ed entro nel mio scrittoio... e non sento per quattro ore di tempo alcuna noia, sdimentico ogni affanno.",
+   "a": "Niccolò Machiavelli",
+   "tm": "lettere",
+   "mo": "sera"
+  },
+  {
+   "t": "I libri ci danno un piacere che va in profondità: discorrono con noi, ci consigliano, ci diventano amici vivi.",
+   "a": "Francesco Petrarca",
+   "tm": "lettere"
+  },
+  {
+   "t": "Un bacio... Un apostrofo roseo messo tra le parole t'amo.",
+   "a": "Cirano di Bergerac, di Edmond Rostand",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Un romanzo è uno specchio portato a spasso lungo una strada.",
+   "a": "Stendhal",
+   "tm": "lettere"
+  },
+  {
+   "t": "La vista delle stelle mi fa sempre sognare, così come mi fanno sognare i punti neri che sulla carta geografica sono città e villaggi.",
+   "a": "Vincent van Gogh",
+   "tm": "arte",
+   "mo": "sera",
+   "no": [
+    "nuvoloso",
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve"
+   ]
+  },
+  {
+   "t": "Le grandi cose non si fanno d'impulso: sono una serie di piccole cose messe insieme.",
+   "a": "Vincent van Gogh",
+   "tm": "arte"
+  },
+  {
+   "t": "L'arte non ripete le cose visibili: rende visibile.",
+   "a": "Paul Klee",
+   "tm": "arte"
+  },
+  {
+   "t": "Il colore è il tasto, l'occhio è il martelletto, l'anima è il pianoforte dalle molte corde.",
+   "a": "Vasilij Kandinskij",
+   "tm": "arte"
+  },
+  {
+   "t": "Se ho visto più lontano, è perché stavo sulle spalle di giganti.",
+   "a": "Isaac Newton",
+   "tm": "scienza"
+  },
+  {
+   "t": "La filosofia è scritta in questo grandissimo libro che continuamente ci sta aperto innanzi a gli occhi, io dico l'universo.",
+   "a": "Galileo Galilei",
+   "tm": "scienza"
+  },
+  {
+   "t": "Nel campo dell'osservazione il caso aiuta soltanto le menti preparate.",
+   "a": "Louis Pasteur",
+   "tm": "scienza"
+  },
+  {
+   "t": "Chi osa sprecare un'ora di tempo non ha scoperto il valore della vita.",
+   "a": "Charles Darwin",
+   "tm": "scienza"
+  },
+  {
+   "t": "Datemi un punto d'appoggio e solleverò il mondo.",
+   "a": "Archimede",
+   "tm": "scienza"
+  },
+  {
+   "t": "Con gli uomini è come con la bicicletta: solo se vanno avanti possono stare comodamente in equilibrio.",
+   "a": "Albert Einstein, al figlio Eduard",
+   "tm": "scienza"
+  },
+  {
+   "t": "Sono tra quelli che pensano che la scienza abbia una grande bellezza.",
+   "a": "Marie Curie",
+   "tm": "scienza"
+  },
+  {
+   "t": "La mente non è un vaso da riempire, ma legna da accendere.",
+   "a": "Plutarco",
+   "tm": "scienza"
+  },
+  {
+   "t": "Felice chi ha potuto conoscere il perché delle cose.",
+   "a": "Virgilio",
+   "tm": "scienza"
+  },
+  {
+   "t": "Quelli che s'innamoran di pratica sanza scienzia son come 'l nocchier ch'entra in navilio sanza timone o bussola.",
+   "a": "Leonardo da Vinci",
+   "tm": "scienza"
+  },
+  {
+   "t": "Ognuno è artefice della propria fortuna.",
+   "a": "Appio Claudio Cieco",
+   "tm": "storia"
+  },
+  {
+   "t": "Le vicende umane sono una ruota che gira, e non lascia che siano fortunati sempre gli stessi.",
+   "a": "Erodoto",
+   "tm": "storia"
+  },
+  {
+   "t": "Con cattiveria verso nessuno, con carità verso tutti.",
+   "a": "Abraham Lincoln",
+   "tm": "storia"
+  },
+  {
+   "t": "Obbedisco.",
+   "a": "Giuseppe Garibaldi, 9 agosto 1866",
+   "tm": "storia"
+  },
+  {
+   "t": "Volli, e volli sempre, e fortissimamente volli.",
+   "a": "Vittorio Alfieri",
+   "tm": "sport"
+  },
+  {
+   "t": "L'uomo è interamente uomo soltanto quando gioca.",
+   "a": "Friedrich Schiller",
+   "tm": "sport"
+  },
+  {
+   "t": "Tutti per uno, uno per tutti!",
+   "a": "Alexandre Dumas, «I tre moschettieri»",
+   "tm": "sport"
+  },
+  {
+   "t": "Se sai incontrare il Trionfo e il Disastro, e trattare allo stesso modo quei due impostori... sarai un uomo, figlio mio.",
+   "a": "Rudyard Kipling",
+   "tm": "sport"
+  },
+  {
+   "t": "Lottare, cercare, trovare, e non arrendersi mai.",
+   "a": "Alfred Tennyson",
+   "tm": "sport"
+  },
+  {
+   "t": "Anche tra le pentole cammina il Signore.",
+   "a": "Santa Teresa d'Avila",
+   "tm": "fede"
+  },
+  {
+   "t": "Vivere d'amore è dare senza misura.",
+   "a": "Santa Teresa di Lisieux",
+   "tm": "fede"
+  },
+  {
+   "t": "Troverai qualcosa di più nei boschi che nei libri.",
+   "a": "San Bernardo di Chiaravalle",
+   "tm": "fede"
+  },
+  {
+   "t": "Dove c'è carità e sapienza, lì non c'è né timore né ignoranza.",
+   "a": "San Francesco d'Assisi",
+   "tm": "fede"
+  },
+  {
+   "t": "Alla sera ti esamineranno sull'amore.",
+   "a": "San Giovanni della Croce",
+   "tm": "fede",
+   "mo": "sera"
+  },
+  {
+   "t": "Tutto andrà bene, e tutto andrà bene, e ogni sorta di cosa andrà bene.",
+   "a": "Giuliana di Norwich",
+   "tm": "fede"
+  },
+  {
+   "t": "Un cuore allegro fa bene come una medicina.",
+   "a": "dal libro dei Proverbi",
+   "tm": "fede"
+  },
+  {
+   "t": "Ogni cosa ha la sua stagione, e ogni azione sotto il cielo ha il suo tempo.",
+   "a": "dal Qohelet",
+   "tm": "fede"
+  },
+  {
+   "t": "Non preoccupatevi del domani: a ogni giorno basta il suo affanno.",
+   "a": "dal Vangelo di Matteo",
+   "tm": "fede",
+   "mo": "sera"
+  },
+  {
+   "t": "Tu scendi dalle stelle, o Re del cielo, e vieni in una grotta al freddo e al gelo.",
+   "a": "Sant'Alfonso Maria de' Liguori",
+   "tm": "fede",
+   "d": [
+    "12-24",
+    "12-25"
+   ]
+  },
+  {
+   "t": "Che cosa è difficile? Conoscere sé stessi. E che cosa è facile? Dare consigli agli altri.",
+   "a": "Talete"
+  },
+  {
+   "t": "Abbiamo due orecchie e una bocca sola: per ascoltare di più e parlare di meno.",
+   "a": "Zenone di Cizio"
+  },
+  {
+   "t": "Una vita senza feste è come una lunga strada senza locande.",
+   "a": "Democrito"
+  },
+  {
+   "t": "La speranza è un sogno fatto da svegli.",
+   "a": "Aristotele",
+   "mo": "mattina"
+  },
+  {
+   "t": "Che cos'è un amico? Un'anima sola che abita in due corpi.",
+   "a": "Aristotele"
+  },
+  {
+   "t": "L'inizio è la parte più importante di ogni opera.",
+   "a": "Platone",
+   "mo": "mattina"
+  },
+  {
+   "t": "Se aggiungi poco al poco, ma lo fai spesso, presto quel poco diventerà molto.",
+   "a": "Esiodo"
+  },
+  {
+   "t": "C'è un tempo per i lunghi racconti, e c'è un tempo per il sonno.",
+   "a": "Omero",
+   "mo": "sera"
+  },
+  {
+   "t": "Nessuna cosa grande nasce all'improvviso: nemmeno un grappolo d'uva, nemmeno un fico.",
+   "a": "Epitteto"
+  },
+  {
+   "t": "«Chiedimi quello che vuoi», gli disse Alessandro Magno. E lui: «Spostati, che mi fai ombra».",
+   "a": "Diogene",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "Quando vuoi rallegrarti, pensa alle qualità di chi vive con te.",
+   "a": "Marco Aurelio"
+  },
+  {
+   "t": "Più gradita verrà l'ora che non ti aspettavi.",
+   "a": "Orazio",
+   "mo": "mattina"
+  },
+  {
+   "t": "È dolce, al momento giusto, fare un po' i matti.",
+   "a": "Orazio",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Ogni tanto sonnecchia anche il grande Omero.",
+   "a": "Orazio",
+   "tm": "lettere",
+   "mo": "sera"
+  },
+  {
+   "t": "Se oggi va male, non sarà così per sempre.",
+   "a": "Orazio"
+  },
+  {
+   "t": "Che cosa vieta di dire la verità ridendo?",
+   "a": "Orazio",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Quell'angolo di terra mi sorride più di ogni altro.",
+   "a": "Orazio"
+  },
+  {
+   "t": "Forse un giorno ci farà piacere ricordare anche questo.",
+   "a": "Virgilio",
+   "mo": "sera"
+  },
+  {
+   "t": "Innesta i tuoi peri: i frutti li coglieranno i nipoti.",
+   "a": "Virgilio"
+  },
+  {
+   "t": "E già lontano fumano i tetti delle case, e più lunghe cadono dagli alti monti le ombre.",
+   "a": "Virgilio",
+   "mo": "sera"
+  },
+  {
+   "t": "Il caso conta dappertutto: tieni sempre l'amo in acqua. Dove meno te l'aspetti, ci sarà un pesce.",
+   "a": "Ovidio"
+  },
+  {
+   "t": "Passata è la tempesta: odo augelli far festa, e la gallina, tornata in su la via, che ripete il suo verso.",
+   "a": "Giacomo Leopardi",
+   "m": [
+    "pioggia",
+    "temporale"
+   ]
+  },
+  {
+   "t": "Dolce e chiara è la notte e senza vento, e queta sovra i tetti e in mezzo agli orti posa la luna.",
+   "a": "Giacomo Leopardi",
+   "mo": "sera",
+   "m": [
+    "sereno",
+    "velato"
+   ]
+  },
+  {
+   "t": "Questo di sette è il più gradito giorno, pien di speme e di gioia.",
+   "a": "Giacomo Leopardi",
+   "g": [
+    "sabato"
+   ]
+  },
+  {
+   "t": "Primavera dintorno brilla nell'aria, e per li campi esulta, sì ch'a mirarla intenerisce il core.",
+   "a": "Giacomo Leopardi",
+   "s": [
+    "primavera"
+   ]
+  },
+  {
+   "t": "Ma per le vie del borgo dal ribollir de' tini va l'aspro odor de i vini l'anime a rallegrar.",
+   "a": "Giosuè Carducci",
+   "mesi": [
+    "10",
+    "11"
+   ]
+  },
+  {
+   "t": "La nebbia a gl'irti colli piovigginando sale, e sotto il maestrale urla e biancheggia il mar.",
+   "a": "Giosuè Carducci",
+   "s": [
+    "autunno"
+   ],
+   "m": [
+    "nebbia",
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Il giorno fu pieno di lampi; ma ora verranno le stelle, le tacite stelle.",
+   "a": "Giovanni Pascoli",
+   "mo": "sera",
+   "m": [
+    "temporale",
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Don... Don... E mi dicono, Dormi! mi cantano, Dormi! sussurrano, Dormi! bisbigliano, Dormi!",
+   "a": "Giovanni Pascoli",
+   "mo": "sera"
+  },
+  {
+   "t": "C'è qualcosa di nuovo oggi nel sole, anzi d'antico: io vivo altrove, e sento che sono intorno nate le viole.",
+   "a": "Giovanni Pascoli",
+   "mo": "mattina",
+   "s": [
+    "primavera"
+   ],
+   "no": [
+    "nuvoloso",
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve"
+   ]
+  },
+  {
+   "t": "Settembre, andiamo. È tempo di migrare.",
+   "a": "Gabriele D'Annunzio",
+   "mesi": [
+    "09"
+   ]
+  },
+  {
+   "t": "Odo parole più nuove che parlano gocciole e foglie lontane.",
+   "a": "Gabriele D'Annunzio",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Sui campi e sulle strade, silenziosa e lieve, volteggiando, la neve cade.",
+   "a": "Ada Negri",
+   "m": [
+    "neve"
+   ]
+  },
+  {
+   "t": "C'è un'ape che se posa su un bottone de rosa: lo succhia e se ne va... Tutto sommato, la felicità è una piccola cosa.",
+   "a": "Trilussa"
+  },
+  {
+   "t": "Gemmea l'aria, il sole così chiaro che tu ricerchi gli albicocchi in fiore.",
+   "a": "Giovanni Pascoli",
+   "mesi": [
+    "11"
+   ],
+   "m": [
+    "sereno",
+    "velato"
+   ]
+  },
+  {
+   "t": "Nascondi le cose lontane, tu nebbia impalpabile e scialba.",
+   "a": "Giovanni Pascoli",
+   "m": [
+    "nebbia"
+   ]
+  },
+  {
+   "t": "E s'aprono i fiori notturni, nell'ora che penso a' miei cari.",
+   "a": "Giovanni Pascoli",
+   "mo": "sera",
+   "s": [
+    "primavera",
+    "estate"
+   ],
+   "no": [
+    "pioggia",
+    "temporale"
+   ]
+  },
+  {
+   "t": "Dolce color d'oriental zaffiro, che s'accoglieva nel sereno aspetto del mezzo, puro infino al primo giro.",
+   "a": "Dante",
+   "mo": "mattina",
+   "m": [
+    "sereno"
+   ]
+  },
+  {
+   "t": "L'alba vinceva l'ora mattutina che fuggia innanzi, sì che di lontano conobbi il tremolar de la marina.",
+   "a": "Dante",
+   "mo": "mattina",
+   "s": [
+    "primavera",
+    "estate"
+   ],
+   "no": [
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve"
+   ]
+  },
+  {
+   "t": "Era già l'ora che volge il disio ai navicanti e 'ntenerisce il core.",
+   "a": "Dante",
+   "mo": "sera"
+  },
+  {
+   "t": "Quant'è bella giovinezza, che si fugge tuttavia! Chi vuol esser lieto, sia: di doman non c'è certezza.",
+   "a": "Lorenzo de' Medici",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Ben venga maggio e 'l gonfalon selvaggio!",
+   "a": "Angelo Poliziano",
+   "mesi": [
+    "05"
+   ]
+  },
+  {
+   "t": "Sorge il mattino in compagnia dell'alba innanzi al sol, che di poi grande appare su l'estremo orizzonte.",
+   "a": "Giuseppe Parini",
+   "mo": "mattina",
+   "no": [
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve"
+   ]
+  },
+  {
+   "t": "E mentre io guardo la tua pace, dorme quello spirto guerrier ch'entro mi rugge.",
+   "a": "Ugo Foscolo, alla sera",
+   "tm": "lettere",
+   "mo": "sera"
+  },
+  {
+   "t": "La lumachella de la Vanagloria, ch'era strisciata sopra un obbelisco, guardò la bava e disse: «Già capisco che lascerò un'impronta ne la Storia».",
+   "a": "Trilussa",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Il lavoro mi piace, mi affascina: potrei restare seduto a guardarlo per ore.",
+   "a": "Jerome K. Jerome",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "L'amore è come il morbillo: ci dobbiamo passare tutti.",
+   "a": "Jerome K. Jerome"
+  },
+  {
+   "t": "È impossibile godersi fino in fondo l'ozio, se non si ha un mucchio di lavoro da fare.",
+   "a": "Jerome K. Jerome"
+  },
+  {
+   "t": "Il cavolfiore non è altro che un cavolo che è andato all'università.",
+   "a": "Mark Twain",
+   "tm": "spettacolo"
+  },
+  {
+   "t": "Per godere tutto il valore di una gioia bisogna avere qualcuno con cui dividerla.",
+   "a": "Mark Twain"
+  },
+  {
+   "t": "A volte sono arrivata a credere anche a sei cose impossibili prima di colazione.",
+   "a": "la Regina Bianca, in «Alice»",
+   "tm": "spettacolo",
+   "mo": "mattina"
+  },
+  {
+   "t": "Comincia dal principio, e va' avanti finché arrivi alla fine: poi fermati.",
+   "a": "il Re di Cuori, in «Alice»",
+   "tm": "lettere"
+  },
+  {
+   "t": "Un'avventura è soltanto un contrattempo visto dal lato giusto.",
+   "a": "Gilbert Keith Chesterton"
+  },
+  {
+   "t": "Gli angeli volano perché si prendono alla leggera.",
+   "a": "Gilbert Keith Chesterton",
+   "tm": "fede"
+  },
+  {
+   "t": "Dietro le nuvole il sole continua a splendere.",
+   "a": "Henry Wadsworth Longfellow",
+   "m": [
+    "nuvoloso",
+    "velato",
+    "pioggia"
+   ]
+  },
+  {
+   "t": "La cosa migliore da fare, quando piove, è lasciar piovere.",
+   "a": "Henry Wadsworth Longfellow",
+   "m": [
+    "pioggia"
+   ]
+  },
+  {
+   "t": "Se viene l'inverno, può la primavera essere lontana?",
+   "a": "Percy Bysshe Shelley",
+   "s": [
+    "inverno"
+   ]
+  },
+  {
+   "t": "Chi ha visto il vento? Né io né tu: ma quando tremano le foglie, è il vento che passa.",
+   "a": "Christina Rossetti",
+   "s": [
+    "autunno",
+    "primavera"
+   ]
+  },
+  {
+   "t": "Era uno di quei giorni di marzo in cui il sole scotta e il vento è freddo: estate alla luce, inverno all'ombra.",
+   "a": "Charles Dickens",
+   "mesi": [
+    "03"
+   ],
+   "no": [
+    "nuvoloso",
+    "pioggia",
+    "temporale",
+    "nebbia",
+    "neve"
+   ]
+  },
+  {
+   "t": "Onorerò il Natale nel mio cuore, e cercherò di tenerlo con me tutto l'anno.",
+   "a": "Charles Dickens",
+   "d": [
+    "12-24",
+    "12-26"
+   ]
+  },
+  {
+   "t": "La farfalla: un biglietto d'amore piegato in due, che cerca l'indirizzo di un fiore.",
+   "a": "Jules Renard",
+   "s": [
+    "primavera",
+    "estate"
+   ]
+  },
+  {
+   "t": "Pomeriggio d'estate: per me sono sempre state le due parole più belle della lingua.",
+   "a": "Henry James",
+   "mo": "mattina",
+   "s": [
+    "estate"
+   ]
+  },
+  {
+   "t": "Attacca il tuo carro a una stella.",
+   "a": "Ralph Waldo Emerson",
+   "mo": "sera"
+  },
+  {
+   "t": "L'unico modo di avere un amico è essere un amico.",
+   "a": "Ralph Waldo Emerson"
+  },
+  {
+   "t": "Finisci ogni giorno, e chiudilo lì. Hai fatto quello che potevi. Domani è un giorno nuovo.",
+   "a": "Ralph Waldo Emerson",
+   "mo": "sera"
+  },
+  {
+   "t": "La speranza è quella cosa con le piume che si posa nell'anima, e canta.",
+   "a": "Emily Dickinson"
+  },
+  {
+   "t": "Per fare un prato bastano un trifoglio e un'ape. E un sogno. Se le api sono poche, basta il sogno.",
+   "a": "Emily Dickinson",
+   "s": [
+    "primavera",
+    "estate"
+   ]
+  },
+  {
+   "t": "Viandante, non c'è una strada: la strada si fa camminando.",
+   "a": "Antonio Machado",
+   "mo": "mattina"
+  },
+  {
+   "t": "Tutto vale la pena, se l'anima non è piccina.",
+   "a": "Fernando Pessoa"
+  },
+  {
+   "t": "Tutti si lamentano della propria memoria, e nessuno del proprio giudizio.",
+   "a": "François de La Rochefoucauld"
+  },
+  {
+   "t": "Chi vive senza follia non è così saggio come crede.",
+   "a": "François de La Rochefoucauld",
+   "d": [
+    "giovedi-grasso"
+   ]
+  },
+  {
+   "t": "Quando ballo, ballo; quando dormo, dormo.",
+   "a": "Michel de Montaigne",
+   "mo": "sera"
+  },
+  {
+   "t": "Sia benedetto chi inventò il sonno: una coperta che copre tutti i pensieri degli uomini.",
+   "a": "Sancio Panza, nel «Don Chisciotte»",
+   "mo": "sera"
+  },
+  {
+   "t": "Togliere l'amicizia dalla vita è come togliere il sole dal mondo.",
+   "a": "Cicerone"
+  },
+  {
+   "t": "Le fatiche sono dolci, quando sono finite.",
+   "a": "Cicerone",
+   "mo": "sera"
   }
  ]
 }

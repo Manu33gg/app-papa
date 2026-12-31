@@ -1,4 +1,4 @@
-import {oraRoma} from './locale.js';
+import {oraRoma,giorniSpeciali} from './locale.js';
 import {orariSalvati,salvaPromemoria} from './extra.js';
 const sentKey='buongiorno-inviate',attemptKey='buongiorno-rapide';
 function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
@@ -8,7 +8,12 @@ function record(k,id){
 }
 export const sent=id=>read(sentKey)[id]===true;
 export const markSent=id=>record(sentKey,id);
+// Nei giorni di festa il saluto grande diventa l'augurio (si spegne nelle impostazioni). Dove manca il momento resta il saluto di sempre.
+const AUGURI={'01-01':{mattina:'Buon anno!'},'01-06':{mattina:'Buona Befana!'},pasqua:{mattina:'Buona Pasqua!'},pasquetta:{mattina:'Buona Pasquetta!'},
+ '08-15':{mattina:'Buon Ferragosto!'},'12-24':{mattina:'Buona Vigilia!',sera:'Buon Natale!'},'12-25':{mattina:'Buon Natale!'},'12-31':{sera:'Buon anno!'}};
+export const augurioFesta=(iso,momento)=>iso?giorniSpeciali(iso).map(k=>AUGURI[k]?.[momento]).find(Boolean)||'':'';
 export function salutoCarta(d,prefs){
+ const festa=prefs.auguri!==false&&augurioFesta(d.data,d.momento);if(festa)return festa;
  if(d.momento!=='sera')return d.saluto;
  if(['Buonasera','Buonanotte'].includes(prefs.salutoSera))return prefs.salutoSera;
  const {ora,minuti}=oraRoma();return ora*60+minuti<1290?'Buonasera':'Buonanotte';

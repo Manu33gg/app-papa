@@ -54,7 +54,8 @@ export function perScena(dati){
 /** Acquisti e vendite di un conto, per giorno: {giorno: {compra:[nomi], vendi:[nomi]}}. L'app riceve solo gli ultimi, quindi chi manca non vuol dire «ferma». */
 function mosseDi(p,nomi){
  const out={};
- for(const m of [...records(p.movimenti)].reverse()){
+ const prima=list(p.mosse_prima).map(([data,tipo,simbolo])=>({data,tipo,simbolo}));       // le meno recenti arrivano in breve (arena/mesi.py)
+ for(const m of [...records(p.movimenti),...prima].reverse()){
   if((m.tipo!=='compra'&&m.tipo!=='vendi')||!GIORNO.test(m.data||''))continue;
   const g=out[m.data]||={compra:[],vendi:[]},nome=nice(m.simbolo,{nomi},m.nome);if(!g[m.tipo].includes(nome))g[m.tipo].push(nome);
  }

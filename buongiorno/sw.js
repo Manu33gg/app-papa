@@ -1,7 +1,7 @@
 const base=new URL('./',self.location.href);
 const prefix='buongiorno-papa-'+base.pathname+'-';
-const cacheName=prefix+'17';
-const shell=['./','index.html','style.css','app.js','art.js','manifesto-art.js','polaroid-art.js','dediche.js','sky.js','ritocco.js','locale.js','extra.js','segnala.js','avvio.js','papa.js','sfondi.js','video-codec.js','video.js','scena.js','effetti.js','lib/mp4-muxer.js','../fonts/playball-latin-400-normal.woff2','../fonts/lora-latin-700-normal.woff2','../fonts/lora-latin-ext-700-normal.woff2','../fonts/lora-vietnamese-700-normal.woff2','../fonts/lora-latin-600-italic.woff2','../config.js','../fonts/lora-latin-400-normal.woff2','../fonts/lora-latin-600-normal.woff2','../fonts/lora-latin-400-italic.woff2','../fonts/caveat-latin-600-normal.woff2','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+const cacheName=prefix+'18';
+const shell=['./','index.html','style.css','app.js','art.js','manifesto-art.js','polaroid-art.js','dediche.js','ritocco.js','locale.js','extra.js','segnala.js','avvio.js','papa.js','telefono.js','copia.js','calendario.js','fregi.js','fregi/claude.js','fregi/gpt.js','fregi/gemini.js','sfondi.js','video-codec.js','video.js','scena.js','effetti.js','lib/mp4-muxer.js','../fonts/playball-latin-400-normal.woff2','../fonts/lora-latin-700-normal.woff2','../fonts/lora-latin-ext-700-normal.woff2','../fonts/lora-vietnamese-700-normal.woff2','../fonts/lora-latin-600-italic.woff2','../config.js','../fonts/lora-latin-400-normal.woff2','../fonts/lora-latin-600-normal.woff2','../fonts/lora-latin-400-italic.woff2','../fonts/caveat-latin-600-normal.woff2','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 const dataBase=new URL('../data/buongiorno/',base),guscio=new Set(shell.map(s=>new URL(s,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);

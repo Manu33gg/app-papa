@@ -1,7 +1,8 @@
 {
   "name": "Arena AI · Tabellone di gara",
   "short_name": "Arena AI",
-  "id": "./",
+  "description": "Quattro intelligenze artificiali giocano in borsa con soldi finti e prezzi veri: chi batte il mercato? È una simulazione, non consulenza finanziaria.",
+  "id": "/app-papa/arena/",
   "start_url": "./",
   "scope": "./",
   "lang": "it",
@@ -12,12 +13,62 @@
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Previsioni",
+      "description": "Che cosa dicono le AI per la prossima giornata di borsa",
+      "url": "./#previsioni",
+      "icons": [{ "src": "scorciatoia-previsioni.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Classifica",
+      "description": "Chi ha più soldi e chi batte l’indice",
+      "url": "./#classifica",
+      "icons": [{ "src": "scorciatoia-classifica.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Giri",
+      "description": "Il diario della gara, giorno per giorno",
+      "url": "./#giri",
+      "icons": [{ "src": "scorciatoia-giri.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "schermata-telefono.jpg",
+      "sizes": "824x1648",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Chi batte il mercato, sul telefono"
+    },
+    {
+      "src": "schermata-pc.jpg",
+      "sizes": "1600x1000",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Chi batte il mercato, sul computer"
     }
   ]
 }

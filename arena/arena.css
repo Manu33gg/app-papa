@@ -12,6 +12,9 @@
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2')}
+/* Finché i caratteri non sono arrivati si vede quello del telefono (Roboto) o del PC (Arial), portato alla stessa larghezza e altezza: quando cambiano, le righe non si spostano. */
+@font-face{font-family:'Outfit riserva';src:local('Roboto'),local('Roboto-Regular'),local('Roboto Regular'),local('Arial'),local('Helvetica'),local('Liberation Sans');size-adjust:103%;ascent-override:97.1%;descent-override:25.2%;line-gap-override:0%}
+@font-face{font-family:'Jakarta riserva';src:local('Roboto'),local('Roboto-Regular'),local('Roboto Regular'),local('Arial'),local('Helvetica'),local('Liberation Sans');size-adjust:106.4%;ascent-override:97.6%;descent-override:20.9%;line-gap-override:0%}
 :root {
   --bg-deep: #060a12;
   --bg-base: #0a101d;
@@ -48,8 +51,8 @@
   --accent-silver: #cbd5e1;
   --accent-silver-bg: rgba(203, 213, 225, 0.12);
 
-  --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Outfit riserva', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Jakarta riserva', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* gli altri colori hanno un nome anche loro: nelle regole qui sotto non se ne scrivono di nuovi a mano */
@@ -75,11 +78,55 @@
   --tap-min: 56px;
   --disclaimer-h: 64px;
 }
-html { font-size: 18px; scroll-behavior: smooth; color-scheme: dark; }
-html[data-font-scale="small"] { font-size: 16px; }
-html[data-font-scale="normal"] { font-size: 18px; }
-html[data-font-scale="large"] { font-size: 20px; }
-html[data-font-scale="xlarge"] { font-size: 22px; }
+/* La misura del testo: quella scelta con «Aa» moltiplicata per quella del telefono (Android, Impostazioni, «Dimensioni carattere»).
+   Mai sotto 16 px, la più piccola di sempre, né sopra 27: oltre, su uno schermo stretto, le parole non ci stanno più. */
+html { --testo: 18px; --sistema: env(preferred-text-scale, 1); font-size: clamp(16px, var(--testo) * var(--sistema), 27px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: dark; }
+html[data-font-scale="small"] { --testo: 16px; }
+html[data-font-scale="normal"] { --testo: 18px; }
+html[data-font-scale="large"] { --testo: 20px; }
+html[data-font-scale="xlarge"] { --testo: 22px; }
+/* Poco spazio sulla riga: testo grande su uno schermo stretto. Lo dice data-spazio («19» e «17»: meno di 19 e di 17 rem), scritto da index.html.
+   Quello che stava di fianco va sotto: i nomi non si spezzano a metà e i numeri non ci finiscono sopra. */
+html[data-spazio~="19"] .mover { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+html[data-spazio~="19"] .mover-name { grid-column: 1 / -1; }
+html[data-spazio~="19"] details .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+html[data-spazio~="17"] .pages { display: grid; grid-template-columns: repeat(3, auto); }
+html[data-spazio~="17"] .update-bar { flex-wrap: wrap; justify-content: center; }
+html[data-spazio~="17"] .update-bar p { flex-basis: 100%; }
+html[data-spazio~="17"] .disclaimer-text { font-size: min(.78rem, 16px); text-wrap: wrap; }
+html[data-spazio~="17"] :is(.vs-pill, .readout-chip) { padding-block: 6px; border-radius: var(--radius-md); }
+html[data-spazio~="17"] :is(.share-btn, .show-more-btn, .mode-btn, .primary, .back, .file) { padding-block: 8px; border-radius: 28px; }
+html[data-spazio~="17"] :is(.beat-kpis, .market-stats, .kpi-grid) { grid-template-columns: minmax(0, 1fr); }
+html[data-spazio~="17"] :is(.beat-kpis, .market-stats) > .mini-kpi { display: flex; grid-row: auto; }
+html[data-spazio~="17"] .mini-kpi-label { align-self: auto; }
+html[data-spazio~="17"] :is(.tower-top, .tower-numbers) { flex-wrap: wrap; }
+html[data-spazio~="17"] :is(.tower-identity, .tower-numbers) { flex: 1 1 100%; }
+html[data-spazio~="17"] .tower-numbers { flex-direction: row; align-items: baseline; gap: 0 12px; text-align: left; }
+html[data-spazio~="17"] .prev-sum > .who { grid-column: 1 / -1; }
+html[data-spazio~="17"] .market-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "price trend" "c1 c1" "c2 c2" "c3 c3" "who who"; }
+html[data-spazio~="17"] .market-cell { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+html[data-spazio~="17"] .readout-items :is(.readout-name, .readout-val) { overflow: visible; }
+html[data-spazio~="17"] .readout-chip:has(.num) { grid-column: 1 / -1; }
+html[data-spazio~="17"] :is(.prev-pin-name, .prev-pin-value) { font-size: min(.78rem, 17px); }
+html[data-spazio~="17"] .prev-pick { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+html[data-spazio~="17"] .prev-sum { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+html[data-spazio~="17"] .prev-sum > b { text-align: left; }
+html[data-spazio~="17"] .prev-source { display: inline; }
+html[data-spazio~="17"] .prev-source span:last-child { white-space: nowrap; }
+html[data-spazio~="17"] .tt-company { flex-basis: 100%; }
+html[data-spazio~="17"] .tt-axis { display: flex; justify-content: space-between; }
+html[data-spazio~="17"] .tt-lane { grid-template-columns: minmax(0, 1fr) auto; padding-block: 4px 8px; }
+html[data-spazio~="17"] .tt-line { grid-column: 1 / -1; grid-row: 2; }
+html[data-spazio~="17"] .tt-table td b { font-size: 1rem; }
+html[data-spazio~="17"] .tt-table th small { display: block; margin: 0; }
+html[data-spazio~="17"] .cs-race { grid-template-columns: minmax(0, 1fr); }
+html[data-spazio~="17"] .cs-pair { flex-wrap: wrap; gap: 0 12px; }
+html[data-spazio~="17"] .cs-money { margin-left: auto; }
+html[data-spazio~="17"] .hm-month-label { white-space: normal; }
+html[data-spazio~="17"] .fort-tabella :is(th, td) { padding-inline: 6px 0; }
+html[data-spazio~="17"] .fort-tabella thead th { font-size: min(.78rem, 16px); }
+html[data-spazio~="17"] .fort-tabella :is(th, td):first-child { padding-left: 0; }
+html[data-spazio~="17"] :is(.heatmap-table td, .heatmap-table th:first-child) { min-width: 0; }
 html[data-contrast="high"] {
   --bg-deep: #000000;
   --bg-base: #000000;
@@ -137,6 +184,8 @@ html[data-contrast="high"] .stadium-glow { background: #000000; }
 .league-tab:hover { border-color: var(--border-strong); }
 .league-tab[aria-selected="true"] { border-color: var(--accent-gold); background: linear-gradient(180deg, var(--accent-gold-soft) 0%, rgba(15, 24, 41, 0.96) 100%); box-shadow: var(--shadow-glow-gold); }
 .league-tab[aria-selected="true"]::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-gold), var(--gold-light), var(--accent-gold)); }
+.league-tab.in-arrivo { cursor: default; }
+.league-tab.in-arrivo > *, .riempi { visibility: hidden; }
 .league-tab-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .league-tab-name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; }
 .league-tab-cap { font-family: var(--font-mono); font-size: .78rem; font-weight: 700; padding: 4px 8px; border-radius: var(--radius-pill); background: var(--tint-2); color: var(--text-secondary); }
@@ -333,7 +382,7 @@ html[data-contrast="high"] .stadium-glow { background: #000000; }
    la testa e il radar delle AI, la striscia dei giri, condivisione, offline e APK.
    ========================================================================== */
 [hidden] { display: none !important; }
-body { padding-bottom: var(--footer, 110px); }
+body { padding-bottom: var(--footer, 72px); }
 a { color: inherit; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -567,16 +616,19 @@ a.file:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
 .cell-stack small { color: var(--text-muted); font-size: .78rem; }
 .ledger-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
 .ledger { width: 100%; border-collapse: collapse; font-size: .86rem; }
-.ledger th, .ledger td { padding: 12px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.ledger th, .ledger td { padding: 12px 7px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
 .ledger thead th { background: var(--bg-chart); font-size: .78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
 .ledger td { font-variant-numeric: tabular-nums; }
+.ledger tr > :first-child { padding-left: 12px; }
+.ledger .tag { white-space: normal; } /* in una tabella stretta l'etichetta va a capo, non fuori dal riquadro */
 /* Piede: avviso sempre visibile, orari, esempio, messaggi */
 .disclaimer-inner { align-items: flex-start; }
 .sample { background: var(--accent-gold); color: var(--bg-deep); font-weight: 800; padding: 8px 0; margin: -10px 0 8px; }
 .sample .container { display: flex; justify-content: space-between; gap: 12px; }
 .sample a { color: var(--bg-deep); font-weight: 800; }
-.notice { position: fixed; left: 50%; bottom: calc(var(--footer, 110px) + 8px); transform: translateX(-50%); z-index: 45; margin: 0; max-width: min(92vw, 560px); padding: 0; border-radius: var(--radius-pill); background: var(--text-primary); color: var(--bg-deep); font-weight: 700; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.notice { position: fixed; left: 50%; bottom: calc(var(--footer, 72px) + 8px); transform: translateX(-50%); z-index: 45; margin: 0; max-width: min(92vw, 560px); padding: 0; border-radius: var(--radius-pill); background: var(--text-primary); color: var(--bg-deep); font-weight: 700; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
 .notice:not(:empty) { padding: 12px 20px; }
+.notice:empty { background: none; box-shadow: none; }
 /* Alto contrasto sulle parti nuove */
 html[data-contrast="high"] .move, html[data-contrast="high"] .mind, html[data-contrast="high"] .radar-card, html[data-contrast="high"] .round-player, html[data-contrast="high"] .fact, html[data-contrast="high"] .score { border-color: var(--border-strong); }
 html[data-contrast="high"] .sq.is-ferma { background: rgba(255, 255, 255, .45); }
@@ -986,6 +1038,7 @@ html[data-contrast="high"] .panel .kpi-card, html[data-contrast="high"] .panel .
 .prev-foot { margin: 0; padding: 2px 4px; font-size: .86rem; text-align: center; color: var(--text-muted); }
 .prev-history { border-collapse: collapse; font-size: .86rem; }
 .prev-history th, .prev-history td { padding: 8px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--border-subtle); }
+.prev-history .link-btn { margin: 0; }
 /* La fascia delle previsioni nella pagina Oggi */
 .prev-teaser { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--border-gold); border-radius: var(--radius-lg); background: linear-gradient(133deg, var(--bg-panel-2) 0%, var(--bg-panel) 55%); text-decoration: none; }
 .prev-teaser:hover { border-color: var(--accent-gold); }
@@ -1082,11 +1135,12 @@ html[data-contrast="high"] .prev-sky { display: none; }
 .tt-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
 .tt-card { display: flex; flex-direction: column; min-width: 0; padding: 12px; border-radius: var(--radius-md); background: var(--bg-row); border: 1px solid var(--border-subtle); }
 .tt-card.is-done { border-color: var(--border-gold); }
-.tt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.tt-company { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
+/* se accanto al prezzo una parola del nome si spezzerebbe, il prezzo va sotto */
+.tt-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 12px; }
+.tt-company { display: flex; align-items: baseline; flex-wrap: wrap; flex: 1 1 0; gap: 2px 8px; min-width: min-content; }
 .panel .tt-company h3 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
 .tt-company small { font-family: var(--font-mono); font-size: .78rem; font-weight: 700; color: var(--text-muted); }
-.tt-quote { text-align: right; flex: none; }
+.tt-quote { margin-left: auto; text-align: right; flex: none; }
 .tt-quote b { display: block; font-size: 1.12rem; line-height: 1.2; }
 .tt-quote small { font-size: .78rem; color: var(--text-secondary); }
 .tt-news { margin: 8px 0 0; line-height: 1.45; }
@@ -1134,7 +1188,7 @@ html[data-contrast="high"] .prev-sky { display: none; }
 .tt-table .is-first b { color: var(--accent-gold); }
 .tt-table .is-pos { color: var(--accent-green-text); }
 .tt-table .is-neg { color: var(--accent-red-text); }
-.tt-table .is-ref { opacity: .72; }
+.tt-table .is-ref { opacity: .8; }
 /* La fascia in «Oggi»: lo scontro più acceso */
 .prev-teaser-duel { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-weight: 600; }
 .prev-teaser-duel .prev-icon { flex: none; margin-top: .2em; color: var(--accent-gold); }
@@ -1360,7 +1414,7 @@ html[data-contrast="high"] .tu-tasto { border-color: var(--verso); }
 }
 /* testo molto grande su schermi stretti: le parole lunghe vanno a capo invece di allargare la pagina */
 .panel b, .panel strong, .panel h3 { overflow-wrap: break-word; }
-.prev-pick-name b, .tt-company h3 { overflow-wrap: anywhere; }
+.prev-pick-name b, html[data-spazio~="17"] .tt-company h3 { overflow-wrap: anywhere; }
 .num, .chg, .prev-number, .tt-tip, .cs-money, .cs-total { overflow-wrap: normal; }
 .score .vs-pill, .score .badge-costante { align-self: flex-start; }
 
@@ -1545,3 +1599,6 @@ html[data-contrast="high"] .fort-accese { stroke: #ffffff; }
 .tv-indirizzo { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-chart); font-family: var(--font-mono); font-size: 1rem; font-weight: 700; color: var(--gold-light); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
 .tv-copia { width: auto; margin-top: 0; }
 .tv-esito { align-self: center; font-size: .86rem; font-weight: 600; color: var(--accent-green-text); }
+
+/* un indirizzo lungo scritto da un'AI va a capo invece di allargare la pagina */
+#view :is(p, li, dd, blockquote) { overflow-wrap: anywhere; }

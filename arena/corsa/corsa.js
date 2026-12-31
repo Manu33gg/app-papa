@@ -51,7 +51,7 @@ export async function apriCorsa({data,sfida,suSfida=()=>{},suChiudi=()=>{}}){
  const giornoDetto=h('span',null),livello=h('b','num'),quando=h('p','corsa-data',giornoDetto,h('span','corsa-livello',svg('prev-icon','0 0 24 24',ONDA),h('span',null),livello)),testo=h('p','corsa-testo'),podio=h('p','corsa-podio'),frase=h('div','corsa-frase',quando,podio,testo);podio.hidden=true;
  const barra=h('input','corsa-cursore'),bolla=h('span','corsa-bolla'),dal=h('span',null),al=h('span',null),strada=h('div','corsa-strada',h('div','corsa-binario',barra,bolla),h('div','corsa-estremi',dal,al));
  barra.type='range';barra.min='0';barra.step='any';barra.value='0';barra.setAttribute('aria-label','Il giorno della corsa');bolla.setAttribute('aria-hidden','true');
- const daCapo=button(null,'corsa-tasto corsa-capo',()=>{vai(0);avvia()}),play=button(null,'corsa-play',()=>alterna());daCapo.append(segno('capo'),h('span',null,'Da capo'));play.append(segno('avvia'),segno('ferma'),segno('capo'));
+ const daCapo=button(null,'corsa-tasto corsa-capo',()=>{vai(0);avvia()}),play=button(null,'corsa-play',()=>alterna());daCapo.setAttribute('aria-label','Da capo');daCapo.append(segno('capo'),h('span',null,'Da capo'));play.append(segno('avvia'),segno('ferma'),segno('capo'));
  const passi=h('div','corsa-passo'),tasti={};passi.setAttribute('role','group');passi.setAttribute('aria-label','Velocità');
  for(const [id,nome] of [['piano','Piano'],['veloce','Veloce']]){tasti[id]=button(nome,'corsa-marcia',()=>impostaPasso(id));passi.append(tasti[id])}
  const detta=h('p','prev-sr');detta.setAttribute('aria-live','polite');

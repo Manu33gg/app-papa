@@ -52,7 +52,9 @@ export async function creaScena(dati,{occasione='',respiro=()=>{}}={}){
 
  // chi entra e quando: dall'alto in basso, uno alla volta; saluto e data ci sono dal primo fotogramma, che è l'anteprima in chat
  const chi=[...fogli].filter(([id])=>!['foto','veli','saluto','data'].includes(id)).map(([id,f])=>({id,...f})).sort((a,b)=>a.m.y-b.m.y||a.m.x-b.m.x);
- const passo=chi.length>1?Math.min(.78,(ULTIMO-PRIMO)/(chi.length-1)):0;chi.forEach((f,i)=>{f.da=PRIMO+i*passo;f.fatto=f.da+ENTRA});
+ const passo=chi.length>1?Math.min(.78,(ULTIMO-PRIMO)/(chi.length-1)):0;let prima=0;
+ // chi ci mette di più (la Befana in volo) tiene in attesa anche i «fatto» di chi viene dopo: si accumulano in ordine
+ chi.forEach((f,i)=>{f.volo=f.id==='fregio'&&d.fregio?.festa==='befana';f.dura=f.volo?1.6:ENTRA;f.da=PRIMO+i*passo;f.fatto=prima=Math.max(prima,f.da+f.dura)});
  const riquadri=chi.map(f=>({id:f.id,x:f.m.x*RIDOTTO,y:(f.m.y+(f.id==='nato'?38:0))*RIDOTTO,w:f.m.w*RIDOTTO,h:f.m.h*RIDOTTO,da:f.da+ENTRA*.6,piatto:!f.m.r&&['santo','frase','nato'].includes(f.id),targa:f.id==='nato'?105:0,sale:36*RIDOTTO}));
  const {lista,festa,tempo:cheTempo}=await effettiPer({d,foto,nome:c?.immagine||'',codice:tempo?.codice??null,riquadri,fine:FERMA-.15,occasione,seme,cornice:fogli.cornice},respiro);
 
@@ -65,10 +67,21 @@ export async function creaScena(dati,{occasione='',respiro=()=>{}}={}){
  const parte=(nome,g,t,q)=>{for(const e of lista)e[nome]?.(g,t,q)};
 
  function entra(g,f,t){
-  const p=tra(0,1,(t-f.da)/ENTRA),e=1-(1-p)**4;
+  const p=tra(0,1,(t-f.da)/f.dura),e=1-(1-p)**4;
   if(f.id==='firma'){                                                      // la firma si scrive, da sinistra a destra
    const w=f.c.width,fin=liscio(0,1,p)*(w+40);
    for(let k=0;k<6;k++){const a=k?fin-40+(k-1)*8:0,b=k?a+8:fin-40;if(b<=0||a>=w)continue;const x0=Math.max(0,Math.round(a)),x1=Math.min(w,Math.round(b));if(x1<=x0)continue;g.globalAlpha=k?1-k/6:1;g.drawImage(f.c,x0,0,x1-x0,f.c.height,f.x+x0,f.y,x1-x0,f.c.height)}
+  }else if(f.volo){                                                        // la Befana arriva volando da sinistra; la luna e le stelle davanti a lei si accendono quando è quasi al suo posto
+   const w=f.c.width,h=f.c.height,taglio=Math.round(w*.68),v=1-(1-p)**3;
+   g.save();g.translate(f.x+taglio/2-(1-v)*(f.x+taglio),f.y+h/2+Math.sin(p*Math.PI*2)*16*(1-p)+(1-v)*34);g.rotate(-(1-v)*.1+Math.sin(p*Math.PI*2)*.02*(1-p));g.drawImage(f.c,0,0,taglio,h,-taglio/2,-h/2,taglio,h);g.restore();
+   g.globalAlpha=liscio(.6,1,p);g.drawImage(f.c,taglio,0,w-taglio,h,f.x+taglio,f.y,w-taglio,h);
+  }else if(f.id==='fregio'){                                               // il disegno della festa si apre dal centro verso i lati, come un ricamo
+   const w=f.c.width,h=f.c.height,m=w/2,r=liscio(0,1,p)*(m+72);
+   for(let k=0;k<9;k++)for(const lato of k?[-1,1]:[0]){
+    const a=k?r-72+(k-1)*9:0,b=k?a+9:r-72;if(b<=0||a>=m)continue;
+    const x0=Math.max(0,Math.round(lato<0?m-b:lato?m+a:m-b)),x1=Math.min(w,Math.round(lato<0?m-a:m+b));if(x1<=x0)continue;
+    g.globalAlpha=1-k/9;g.drawImage(f.c,x0,0,x1-x0,h,f.x+x0,f.y,x1-x0,h);
+   }
   }else{
    g.globalAlpha=liscio(0,.6,p);const giu=(1-e)*30;
    if(f.m.r){const cx=(f.m.x+f.m.w/2)*RIDOTTO,cy=(f.m.y+f.m.h/2)*RIDOTTO;g.save();g.translate(cx,cy+giu);g.rotate((1-e)*(f.m.r>0?-.055:.055));g.drawImage(f.c,f.x-cx,f.y-cy);g.restore()}

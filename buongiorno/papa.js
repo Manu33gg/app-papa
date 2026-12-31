@@ -105,7 +105,7 @@ function fuochiInCielo(g){g.save();g.globalCompositeOperation='lighter';g.lineCa
 // Dopo il disegno canvas._blocchi elenca i riquadri: {id, x, y, w, h} com'è ora e {bx, by, bw, bh} dov'è di suo.
 // strato: lo usa il video (scena.js) per avere ogni parte su un foglio suo. Prima di ogni parte ('foto', con la cornice in cui è messa, 'veli',
 // 'fuochi' e poi i riquadri, con le loro misure) gli si chiede la tela su cui disegnarla. Senza strato si disegna tutto sulla stessa tela, come sempre.
-export const BLOCCHI={saluto:'Saluto',data:'Data',meteo:'Meteo',santo:'Santo',frase:'Frase',nato:'Oggi nasceva',dedica:'Dedica',firma:'Firma'};
+export const BLOCCHI={saluto:'Saluto',data:'Data',meteo:'Meteo',fregio:'Disegno della festa',santo:'Santo',frase:'Frase',nato:'Oggi nasceva',dedica:'Dedica',firma:'Firma'};
 export const DISPOSIZIONI={classica:'Classica: tutto in basso','alto':'Tutto in alto, foto libera in basso','frase-alto':'Frase in alto','nato-alto':'«Oggi nasceva» in alto',foglietti:'Foglietti appoggiati'};
 export function drawPapa(canvas,{d,img,message,dedication='',signature='',contrast=false,layout={},mark=null,strato=null},meteoIcona){
  const tela=canvas.getContext('2d'),foglio=(parte,misure)=>{if(strato)g=strato(parte,misure)};
@@ -153,7 +153,9 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
  if(img){const zoom=Math.min(1.2,Math.max(1,(H-(start-25))/(H*.38))),k=Math.max(W/img.width,H/img.height)*zoom,w=img.width*k,h=img.height*k,x=(W-w)/2,y=zoom>1?H-h:(H-h)/2;foglio('foto',{cornice:{x,y,w,h}});g.drawImage(img,x,y,w,h)}else{foglio('foto');landscape(g,night)}
 
  foglio('veli');
- g.fillStyle=gradient(g,0,710,[[0,night?'rgba(10,18,44,.86)':'rgba(255,250,240,.9)'],[.56,night?'rgba(10,18,44,.69)':'rgba(255,250,240,.74)'],[1,night?'rgba(10,18,44,0)':'rgba(255,250,240,0)']]);g.fillRect(0,0,W,710);
+ // con il fregio della festa il velo scende più in basso, così il disegno resta pulito qualunque foto ci sia sotto
+ const conFregio=d.fregio&&(pre==='classica'||pre==='foglietti'),velato=night?'rgba(10,18,44,':'rgba(255,250,240,',fine=conFregio?(t.weather?880:804):710;
+ g.fillStyle=gradient(g,0,fine,(conFregio?[[0,.9],[.5,.8],[.8,.62],[1,0]]:[[0,night?.86:.9],[.56,night?.69:.74],[1,0]]).map(([a,b])=>[a,velato+(b||0)+')']));g.fillRect(0,0,W,fine);
  g.fillStyle=gradient(g,980,940,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.28)']]);g.fillRect(0,980,W,940);
  if(d.fuochi){foglio('fuochi');fuochiInCielo(g)}
  // Ogni testo è un blocco: senza layout resta dov'è sempre stato, altrimenti si sposta e si ingrandisce attorno al proprio centro.
@@ -170,6 +172,8 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
  blocco('data',58,322,964,84,moved=>{if(moved)velo(70,324,940,80);single(g,t.date,364,62,963,night?light:ink,'700')});
  if(t.weather){font(g,38,'italic 600');const width=Math.min(978,g.measureText(t.weather).width+112),x=(W-width)/2;
   blocco('meteo',x,416,width,69,()=>{rounded(g,x,416,width,69,34);g.fillStyle=night?'rgba(15,27,61,.87)':'rgba(251,243,223,.92)';g.fill();meteoIcona(g,t.forecast.codice,x+19,425,48,night);g.save();g.translate(23,0);single(g,t.weather,451,38,width-92,night?light:ink,'italic 600');g.restore()})}
+ // nei giorni di festa, fra l'intestazione e la foto, il fregio dorato (fregi.js); con i testi portati in alto non c'è posto e non si mette
+ if(conFregio){const y=t.weather?500:424;blocco('fregio',130,y,820,230,()=>{g.translate(540,y+115);d.fregio(g)})}
  if(t.name){
   const y=Y.nato;
   blocco('nato',60,y-38,960,bornH+38,()=>{plate(g,y,960,bornH,contrast);pill(g,'Oggi nasceva',y,44,'#fff9e6','#96651f',lora,420,'600');renderLines(g,name,y+bornTop,red);if(t.bio)renderLines(g,bio,y+bornTop+4+name.h,ink)});

@@ -6,6 +6,7 @@
 // Tutto è deterministico: stesso giorno, stesso meteo e stessa carta danno la stessa foto.
 // Le foto uscite da poco passano in fondo al loro gruppo, così la stessa non torna due volte di fila.
 import { giorniSpeciali } from './locale.js';
+import { festaDelGiorno } from './fregi.js';
 
 const VICINI = {
   sereno: ['velato'], velato: ['sereno', 'nuvoloso'], nuvoloso: ['velato'], pioggia: ['temporale', 'nuvoloso'],
@@ -53,10 +54,11 @@ export function fotoDiFesta(speciale, iso) {
 const GIRO = ['treni', 'scene', 'paesaggi'];
 // Due giorni in cui un treno allegro stonerebbe: il Giorno della Memoria e il 2 agosto (la stazione di Bologna). Al suo posto un paesaggio.
 const SENZA_TRENI = ['01-27', '08-02'];
-/** Che cosa tocca alla cartolina di quel giorno: 'treni', 'scene' oppure 'paesaggi'. La sera di San Silvestro niente interni: nel cielo ci sono i fuochi. */
+/** Che cosa tocca alla cartolina di quel giorno: 'treni', 'scene' oppure 'paesaggi'. La sera di San Silvestro niente interni: nel cielo ci sono i fuochi.
+    Nei giorni di festa niente scene di mestieri: sotto il saluto c'è il disegno dorato (fregi.js), e un microfono o un telescopio proprio lì dietro stona. */
 export function giroDelGiorno(iso, momento = 'mattina') {
   const tocca = GIRO[(((giorni1970(iso) + (momento === 'sera' ? 1 : 0)) % 3) + 3) % 3], md = iso.slice(5);
-  const no = SENZA_TRENI.includes(md) ? 'treni' : md === '12-31' && momento === 'sera' ? 'scene' : '';
+  const no = SENZA_TRENI.includes(md) ? 'treni' : festaDelGiorno(iso) ? 'scene' : '';
   return tocca === no ? 'paesaggi' : tocca;
 }
 

@@ -40,7 +40,7 @@ export function renderChart(host,league,players,opts={}){
  const memory=opts.memory||'',ccy=opts.currency||league?.valuta||'EUR';
  let isolated=memory&&m.series.some(s=>s.key===chosen.get(memory))?chosen.get(memory):null,hover=null,frame=0,width=0,onlyAi=!!chosen.get(memory+':ai');
  const readout=h('div','chart-readout'),stage=h('div','chart-stage'),svg=svgEl('svg',{class:'arena-chart',role:'img'});
- stage.tabIndex=0;stage.setAttribute('aria-label','Grafico: usa le frecce per scorrere i giorni');stage.append(svg);
+ stage.tabIndex=0;stage.setAttribute('role','group');stage.setAttribute('aria-label','Grafico: usa le frecce per scorrere i giorni');stage.append(svg);
  // un solo elenco di nomi: i bottoni sopra il grafico danno il valore del giorno e, toccati, isolano quel conto
  const tools=opts.compact?null:h('div','chart-tools');
  const mode=(label,on)=>{const b=h('button','mode-btn',label);b.type='button';b.setAttribute('aria-pressed',String(on));return b};
@@ -72,9 +72,9 @@ export function renderChart(host,league,players,opts={}){
  }
  function draw(){
   const W=Math.max(300,Math.round(stage.clientWidth-12));width=stage.clientWidth;
-  const wide=W>=620,hc=document.documentElement.dataset.contrast==='high',big=['large','xlarge'].includes(document.documentElement.dataset.fontScale);
-  const H=opts.compact?(wide?300:250):(wide?420:330),fs=(wide?12:11)+(big?2:0);
-  const pad={top:22,right:wide&&!opts.compact?118:16,bottom:38,left:wide?62:50};
+  const radice=document.documentElement,wide=W>=620,hc=radice.dataset.contrast==='high',testo=parseFloat(getComputedStyle(radice).fontSize)||18;
+  const H=opts.compact?(wide?300:250):(wide?420:330),fs=(wide?12:11)+(testo<20?0:testo<24?2:4);     // le scritte crescono con il testo della pagina
+  const pad={top:22,right:wide&&!opts.compact?118:16,bottom:38,left:wide?62:Math.max(50,Math.round(fs*3.6+8))};
   const plotW=Math.max(120,W-pad.left-pad.right),plotH=Math.max(120,H-pad.top-pad.bottom),n=m.dates.length;
   let lo=0,hi=0;for(const s of visible())for(const pt of s.points)if(pt){lo=Math.min(lo,pt.pct);hi=Math.max(hi,pt.pct)}
   const extra=Math.max(.4,(hi-lo)*.1),{low,high,ticks}=niceTicks(lo-extra,hi+extra,wide?6:5);
@@ -90,7 +90,7 @@ export function renderChart(host,league,players,opts={}){
    grid.append(svgEl('line',{x1:pad.left,x2:W-pad.right,y1:yy,y2:yy,stroke:zero?(hc?'rgba(255,255,255,.7)':'rgba(255,255,255,.36)'):(hc?'rgba(255,255,255,.24)':'rgba(255,255,255,.08)'),'stroke-width':zero?1.5:1,'stroke-dasharray':zero?'none':'3 4'}));
    const lab=svgEl('text',{x:pad.left-8,y:+yy+4,'text-anchor':'end',fill:zero?'#f5f8fd':'#a8b7d0','font-family':'JetBrains Mono, monospace','font-size':fs,'font-weight':zero?700:500});lab.textContent=axisText(t);grid.append(lab);
   }
-  const xs=new Set([0,n-1]),cnt=Math.min(n,wide?6:4);for(let k=1;k<cnt-1;k++)xs.add(Math.round(k/(cnt-1)*(n-1)));
+  const xs=new Set([0,n-1]),cnt=Math.min(n,wide?6:fs>13?3:4);for(let k=1;k<cnt-1;k++)xs.add(Math.round(k/(cnt-1)*(n-1)));
   for(const i of [...xs].sort((a,b)=>a-b)){const lab=svgEl('text',{x:x(i).toFixed(1),y:H-12,'text-anchor':i===0?'start':i===n-1?'end':'middle',fill:'#9fb0ca','font-family':'Plus Jakarta Sans, sans-serif','font-size':fs,'font-weight':600});lab.textContent=date(m.dates[i],'short');grid.append(lab)}
   svg.append(grid);
   const order=[...m.series].sort((a,b)=>{const sc=s=>isolated&&s.key===isolated?4:s.bench?3:isolated?1:2;return sc(a)-sc(b)}),lines=svgEl('g');

@@ -117,9 +117,15 @@ export function ledger(title,labels,rows){
  const tr=t.createTHead().insertRow();for(const lab of labels){const th=h('th',null,lab);th.scope='col';tr.append(th)}
  const body=t.createTBody();
  for(const data of rows){const row=body.insertRow();data.forEach((value,i)=>{const cell=h(i?'td':'th');if(!i)cell.scope='row';cell.dataset.label=labels[i];const inside=h('span','cell');if(value instanceof Node)inside.append(value);else inside.textContent=value??dash;cell.append(inside);row.append(cell)})}
- const wrap=h('div','ledger-wrap',t);return wrap;
+ const wrap=h('div','ledger-wrap',t);wrap.tabIndex=0;return wrap;
 }
 export function details(id,summary,...content){const d=h('details','more');if(id)d.id=id;d.append(h('summary',null,summary),...content);return d}
+/** Come details(), per gli elenchi che crescono tutto l'anno: `fai` costruisce il contenuto la prima volta che si apre. */
+export function detailsPigro(id,summary,fai){
+ const d=details(id,summary);let vuoto=true;
+ d.riempi=()=>{if(vuoto){vuoto=false;d.append(fai())}};
+ d.firstChild.addEventListener('click',d.riempi);d.addEventListener('toggle',()=>{if(d.open)d.riempi()});return d;
+}
 export function shortHash(s){return typeof s==='string'&&s.length>22?s.slice(0,12)+'…'+s.slice(-8):str(s)}
 export const shortSymbol=s=>str(s,'').replace(/\.MI$/,'');
 
@@ -168,6 +174,6 @@ export function trustMeter(f,prob=null){
  const q=num(prob);if(q!==null){const box=h('span','trust');box.setAttribute('aria-label','Fiducia '+format(q,0)+' su 100');
   for(let i=0;i<5;i++)box.append(h('i',q>=i*20+10?'on':''));box.append(h('b',null,format(q,0)+'%'));return box}
  const n=num(f);if(n===null||n<1||n>5)return null;
- const box=h('span','trust');box.setAttribute('aria-label','Fiducia '+n+' su 5');
+ const box=h('span','trust');box.setAttribute('role','img');box.setAttribute('aria-label','Fiducia '+n+' su 5');
  for(let i=1;i<=5;i++)box.append(h('i',i<=n?'on':''));box.append(h('b',null,n+'/5'));return box;
 }

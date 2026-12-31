@@ -1,10 +1,11 @@
 // La scheda di un conto: numeri, composizione, la testa dell'AI, l'ultima decisione, titoli e movimenti.
 // Impaginazione della «scheda giocatore» di Gemini, contenuti della gara.
-import {records,date,money,pct,format,num,str,dash,nice,perSoldi} from './dati.js';
-import {h,link,button,panel,empty,facts,ledger,details,change,vsPill,costante,shortHash,shortSymbol,actionTag,trustMeter,signOf,composition,allocBar,allocLegend,CLASSI,tag,areas,divergingBars} from './ui.js';
+import {records,list,date,money,pct,format,num,str,dash,nice,perSoldi} from './dati.js';
+import {h,link,button,panel,empty,facts,ledger,details,detailsPigro,change,vsPill,costante,shortHash,shortSymbol,actionTag,trustMeter,signOf,composition,allocBar,allocLegend,CLASSI,tag,areas,divergingBars} from './ui.js';
 import {renderChart} from './grafico.js';
 import {roleLabel,bravuraOFortuna} from './pagine.js';
 import {forecastOf} from './previsioni.js';
+import {mesiPrima} from './archivio.js';
 import {dividendi} from './appuntamenti.js';
 import {promesse,regola,tenuti,tiene} from './promesse.js';
 
@@ -90,13 +91,16 @@ function dayByDay(l,p,players){
  const curve=Array.isArray(p.curva)?p.curva.filter(x=>Array.isArray(x)&&num(x[1])!==null):[];if(curve.length<2)return null;
  const bench=players.find(x=>x._index),bmap=new Map((Array.isArray(bench?.curva)?bench.curva:[]).map(x=>[x[0],num(x[1])])),cap=num(l.capitale),soldi=perSoldi(l);
  // in «Chi fa più soldi» l'ultima colonna è quanto mancava, quella sera, a chi era in testa fra le AI
- const testa=d=>Math.max(...players.filter(x=>x.tipo==='ai').map(x=>num((Array.isArray(x.curva)?x.curva:[]).filter(y=>y[0]<=d).at(-1)?.[1])??-Infinity));
- const rows=[];
- for(let i=curve.length-1;i>=0;i--){
-  const [d,v]=curve[i],prev=i?num(curve[i-1][1]):null,bv=bmap.get(d),r=(v/cap-1)*100,rb=bv?(bv/cap-1)*100:null;
-  rows.push([date(d,'short'),money(v,l.valuta),prev?change((v/prev-1)*100,'%'):'—',change(r,'%'),soldi?(Number.isFinite(testa(d))?(testa(d)-v<.005?'in testa':change(v-testa(d),l.valuta)):'—'):p._index||rb===null?'—':change(r-rb,'pt')]);
- }
- return details('estratto-'+p._key,'Il conto giorno per giorno ('+rows.length+(rows.length===1?' seduta)':' sedute)'),ledger('Il conto giorno per giorno',['Seduta','Valore','Nel giorno','Dall’inizio',soldi?'Dalla prima':'Sull’indice'],rows));
+ const quellaSera=(c,d)=>{for(let i=c.length-1;i>=0;i--)if(c[i][0]<=d)return num(c[i][1]);return null};
+ const testa=d=>Math.max(...players.filter(x=>x.tipo==='ai').map(x=>quellaSera(Array.isArray(x.curva)?x.curva:[],d)??-Infinity));
+ return detailsPigro('estratto-'+p._key,'Il conto giorno per giorno ('+curve.length+(curve.length===1?' seduta)':' sedute)'),()=>{
+  const rows=[];
+  for(let i=curve.length-1;i>=0;i--){
+   const [d,v]=curve[i],prev=i?num(curve[i-1][1]):null,bv=bmap.get(d),r=(v/cap-1)*100,rb=bv?(bv/cap-1)*100:null,t=soldi?testa(d):0;
+   rows.push([date(d,'short'),money(v,l.valuta),prev?change((v/prev-1)*100,'%'):'—',change(r,'%'),soldi?(Number.isFinite(t)?(t-v<.005?'in testa':change(v-t,l.valuta)):'—'):p._index||rb===null?'—':change(r-rb,'pt')]);
+  }
+  return ledger('Il conto giorno per giorno',['Seduta','Valore','Nel giorno','Dall’inizio',soldi?'Dalla prima':'Sull’indice'],rows);
+ });
 }
 function compositionPanel(l,p){
  const parts=composition(p);if(!parts.length)return null;
@@ -122,10 +126,13 @@ function mind(l,p){
   const b=c.bilancio;box.append(h('h3',null,'Le scommesse contro l’indice'),h('p','muted','Ogni titolo è confrontato con gli stessi soldi messi nell’indice lo stesso giorno.'));
   if(b){const bar=h('div','bets-bar big');for(const [k,cls] of [['vinte','won'],['pari','even'],['perse','lost']]){const n=num(b[k])||0;if(n){const s=h('span',cls,format(n,0));s.style.flex=String(n);bar.append(s)}}
    box.append(bar,h('p','story',format(b.vinte,0)+(b.vinte===1?' vinta':' vinte')+', '+format(b.perse,0)+(b.perse===1?' persa':' perse')+', '+format(b.pari,0)+' alla pari: in tutto ',change(b.vantaggio,l.valuta),' rispetto all’indice.'))}
-  const rows=bets.map(x=>{const res=h('span','cell-stack',tag(x.esito==='vince'?(x.al?'Vinta':'Sta vincendo'):x.esito==='perde'?(x.al?'Persa':'Sta perdendo'):'Alla pari',x.esito==='vince'?'is-good':x.esito==='perde'?'is-bad':''));if(x.esito!=='pari'&&num(x.differenza)!==null)res.append(change(x.differenza,l.valuta));
-   return [h('span','cell-stack',h('b',null,shortSymbol(x.simbolo)),h('small',null,str(x.nome,''))),x.al?date(x.dal,'short')+' – '+date(x.al,'short'):'dal '+date(x.dal,'short'),money(x.valore,l.valuta),num(x.con_indice)===null?dash:money(x.con_indice,l.valuta),res]});
-  const table=ledger('Scommesse contro l’indice',['Titolo','Periodo','Vale','Stessi soldi nell’indice','Risultato'],rows);
-  box.append(bets.length>3?details('scommesse-'+p._key,(num(b?.totali)>bets.length?'Le ultime ':'Le ')+format(bets.length,0)+' scommesse una per una',table):table);
+  const riga=x=>{const res=h('span','cell-stack',tag(x.esito==='vince'?(x.al?'Vinta':'Sta vincendo'):x.esito==='perde'?(x.al?'Persa':'Sta perdendo'):'Alla pari',x.esito==='vince'?'is-good':x.esito==='perde'?'is-bad':''));if(x.esito!=='pari'&&num(x.differenza)!==null)res.append(change(x.differenza,l.valuta));
+   return [h('span','cell-stack',h('b',null,shortSymbol(x.simbolo)),h('small',null,str(x.nome,''))),x.al?date(x.dal,'short')+' – '+date(x.al,'short'):'dal '+date(x.dal,'short'),money(x.valore,l.valuta),num(x.con_indice)===null?dash:money(x.con_indice,l.valuta),res]};
+  const tabella=x=>ledger('Scommesse contro l’indice',['Titolo','Periodo','Vale','Stessi soldi nell’indice','Risultato'],x.map(riga));
+  // quelle aperte e le ultime chiuse ci sono subito; le altre un mese alla volta
+  let table=tabella(bets);const lette=[],altre=mesiPrima(p.scommesse_mesi,'movimenti',(m,n)=>'Mostra le scommesse chiuse di '+m+' ('+n+')',(j,m)=>{
+   lette.push(...records(j.leghe?.[l.id]?.[p.id]?.scommesse));const nuova=tabella([...bets.filter(x=>!x.al),...lette,...bets.filter(x=>x.al&&x.al<m)]);table.replaceWith(nuova);table=nuova});
+  box.append(bets.length>3?details('scommesse-'+p._key,(!altre.length&&num(b?.totali)>bets.length?'Le ultime ':'Le ')+format(altre.length?num(b?.totali)??bets.length:bets.length,0)+' scommesse una per una',table,...altre):table);
  }
  return box;
 }
@@ -178,8 +185,11 @@ function movements(l,p,players){
     num(m.guadagno)!==null?h('span',null,'Guadagno ',change(m.guadagno,l.valuta)):null),
    str(m.motivo,'')?h('p','hist-motivo',m.motivo):null);
  };
- const list=h('div','history-list',items.slice(0,6).map(card));box.append(list);
- if(items.length>6){const tagliati=num(p.operazioni)>items.filter(m=>m.tipo==='compra'||m.tipo==='vendi').length,more=button((tagliati?'Mostra gli ultimi ':'Mostra tutti i ')+format(items.length,0)+' movimenti','show-more-btn',()=>{list.replaceChildren(...items.map(card));more.remove()});box.append(more)}
+ const elenco=h('div','history-list',items.slice(0,6).map(card)),mostra=x=>elenco.replaceChildren(...x.map(card)),mesi=list(p.movimenti_mesi),letti=[];box.append(elenco);
+ // qui ci sono gli ultimi; gli altri stanno nei file dei mesi e si aggiungono toccando il tasto
+ const altri=mesiPrima(mesi,'movimenti',(m,n)=>mesi.length===1?'Mostra tutti i '+n+' movimenti':'Mostra i movimenti di '+m+' ('+n+')',(j,m)=>{letti.push(...records(j.leghe?.[l.id]?.[p.id]?.movimenti));mostra([...letti,...items.filter(x=>str(x.data,'')<m)])},()=>{if(!letti.length)mostra(items)});
+ if(altri.length)box.append(...altri);
+ else if(items.length>6){const tagliati=num(p.operazioni)>items.filter(m=>m.tipo==='compra'||m.tipo==='vendi').length,more=button((tagliati?'Mostra gli ultimi ':'Mostra tutti i ')+format(items.length,0)+' movimenti','show-more-btn',()=>{mostra(items);more.remove()});box.append(more)}
  return box;
 }
 function extra(l,p){

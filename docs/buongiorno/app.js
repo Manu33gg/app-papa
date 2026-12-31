@@ -3,6 +3,7 @@ import {cardWords,BLOCCHI,DISPOSIZIONI as PRESET} from './papa.js';
 import {caricaLibrerie,opzioniSfondo,nomeSfondo,fotoRecenti,ricordaFoto,temaValido} from './sfondi.js';
 import {markSent,sent,rapidoOra,salutoCarta,welcome} from './avvio.js';
 import {pensieri,augurio} from './dediche.js';
+import {caricaFregio} from './fregi.js';
 import {edizioneLocale,oraRoma,momentoDi} from './locale.js';
 const normDati=u=>{u=(u||'').trim();if(!u)return'';u=u.replace(/\/+$/,'').replace(/\/(buongiorno|arena)$/,'');return/\/data\/buongiorno$/.test(u)?u+'/':u+'/data/buongiorno/'};
 // Indirizzo dei dati pubblicati: quello scritto a mano nelle impostazioni, altrimenti quello già dentro l'APK; «nessuno» = scollegata apposta.
@@ -22,7 +23,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify({v:13,prefs,contacts
 let timer;function say(s){clearTimeout(timer);$('#notice').textContent=s;timer=setTimeout(()=>$('#notice').textContent='',4500)}
 function opt(sel,value,label){sel.add(new Option(label,value))}
 function action(title,fn){const b=create('button',title);b.type='button';b.onclick=fn;return b}
-function applyPrefs(){document.documentElement.style.fontSize=18*Number(prefs.size)+'px';document.body.classList.toggle('contrast',prefs.contrast);const f=$('#prefs').elements;for(const k of ['firma','size','modello','tema','testi','salutoSera'])if(f[k])f[k].value=prefs[k];f.contrast.checked=prefs.contrast;if(f.auguri)f.auguri.checked=prefs.auguri!==false;f.rapido.checked=!!prefs.rapido;$('#quickPref').hidden=!inApp}
+function applyPrefs(){document.documentElement.style.setProperty('--testo',18*Number(prefs.size)+'px');dispatchEvent(new Event('resize'));document.body.classList.toggle('contrast',prefs.contrast);const f=$('#prefs').elements;for(const k of ['firma','size','modello','tema','testi','salutoSera'])if(f[k])f[k].value=prefs[k];f.contrast.checked=prefs.contrast;if(f.auguri)f.auguri.checked=prefs.auguri!==false;f.rapido.checked=!!prefs.rapido;$('#quickPref').hidden=!inApp}
 function route(){const where=location.hash.slice(1),page=['rubrica','archivio','impostazioni'].includes(where)?where:'carta';all('.view').forEach(x=>x.hidden=x.id!==page);all('nav a').forEach(a=>{const on=a.hash==='#'+page;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');window.scrollTo(0,0)}
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',String($('#nav').classList.toggle('open')));window.addEventListener('hashchange',route);all('nav a').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)route()}));
 const sceltaSfondo=new Map(),chiaveSfondo=()=>entryKey()+'/'+prefs.tema+'/'+c().id;
@@ -107,7 +108,9 @@ function refreshCanvas(){
   const greeting=salutoCarta(d,prefs),canvas=$('#card');renderedPhoto=foto;renderedGreeting=greeting;
   // la sera di San Silvestro i fuochi nel cielo, se la foto è all'aperto
   const fuochi=d.data.endsWith('12-31')&&d.momento==='sera'&&!/interno|candela|lucine/.test(foto);
-  ultimo={d:{...d,saluto:greeting,fuochi},c:{...selected,immagine:foto,titolo:cardTitle()},img,model:cardModel,dedication:dedication(),signature:prefs.firma,message:words(),contrast:prefs.contrast};
+  // nei giorni di festa, e per un compleanno, il disegno dorato sotto il saluto: si spegne insieme agli auguri
+  const fregio=cardModel==='papa'&&prefs.auguri!==false?await caricaFregio({...d,fuochi},occasion):null;if(rev!==revision)return;
+  ultimo={d:{...d,saluto:greeting,fuochi,fregio},c:{...selected,immagine:foto,titolo:cardTitle()},img,model:cardModel,dedication:dedication(),signature:prefs.firma,message:words(),contrast:prefs.contrast};
   if(cardModel!=='papa'&&sposta){sposta=false;scelto='';aggiornaBarra()}
   drawCard(canvas,{...ultimo,layout:disposizione(),mark:segni()});
   canvas.setAttribute('aria-label',accessible(greeting));$('#share').disabled=$('#download').disabled=false;
@@ -160,7 +163,7 @@ $('#dado').onclick=async()=>{
 $('#chi').onclick=()=>{if(!d||!Array.isArray(d.nati)||d.nati.length<2)return;natoIndice=(natoIndice+1)%d.nati.length;d.nato=d.nati[natoIndice];update();say('Oggi nasceva: '+d.nato.nome+'.')};
 function rank(id,counts,empty){const dest=$(id);dest.replaceChildren();const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);if(!sorted.length){dest.textContent=empty;return}for(const [name,n] of sorted){const e=create('span',cap(name)+' ');e.append(create('b',fmt(n)));dest.append(e)}}
 function showDuels(){const root=$('#entries');root.replaceChildren();$('#summary').textContent=d.gara?.riassunto||'';$('#raceTitle').textContent=d.fonte_edizione==='telefono'?'Le frasi di oggi':'La gara di oggi';d.candidati.forEach((v,i)=>{const a=create('article',null,'entry'+(i===index?' current':''));a.append(create('strong',cap(v.autore)+(v.punteggio!=null?' · '+fmt(v.punteggio)+'/10':'')),create('h3',v.titolo),create('small',Object.entries(v.voti||{}).map(([k,n])=>cap(k)+' '+fmt(n)).join(' · ')),create('p',v.commento));const actions=create('div',null,'entryActions');actions.append(action(i===index?'Carta in anteprima':'Apri la carta',()=>{choose(i);$('.preview').scrollIntoView()}));const voted=votes[entryKey()]?.id===v.id;const b=action(voted?'♥ La tua preferita':'♡ Preferisco questa',()=>{if(voted)delete votes[entryKey()];else votes[entryKey()]={id:v.id,author:v.autore};if(save())say(voted?'Voto rimosso.':'Preferenza salvata.');showDuels()});b.setAttribute('aria-pressed',String(voted));actions.append(b);a.append(actions);root.append(a)});rank('#jury',leader.vittorie||{},'Classifica indisponibile.');const counts={};Object.values(votes).forEach(v=>counts[v.author]=(counts[v.author]||0)+1);rank('#myVotes',counts,'Ancora nessun voto.')}
-function setPerson(id,greet=''){recipient=id;occasion=greet;const p=person(),best=p?.stile?d.candidati.findIndex(v=>v.stile===p.stile):-1;if(best>=0&&best!==index)choose(best);else update();location.hash='carta'}
+function setPerson(id,greet=''){recipient=id;occasion=greet;if(!d){location.hash='carta';return}const p=person(),best=p?.stile?d.candidati.findIndex(v=>v.stile===p.stile):-1;if(best>=0&&best!==index)choose(best);else update();location.hash='carta'}
 $('#recipient').onchange=e=>{if(e.target.value==='add'){e.target.value=recipient;newContact();location.hash='rubrica';$('#contactDetails').open=true}else setPerson(e.target.value)};
 function newContact(){editing='';$('#contactForm').reset();$('#contactHeading').textContent='Aggiungi una persona'}
 function renderPeople(){const sel=$('#recipient');sel.replaceChildren();opt(sel,'','Per tutti');contacts.forEach(p=>opt(sel,p.id,p.nome));opt(sel,'add','＋ Aggiungi una persona…');sel.value=recipient;const list=$('#contactList');list.replaceChildren();if(!contacts.length)list.append(create('p','La rubrica è ancora vuota.'));contacts.forEach(p=>{const a=create('article'),title=create('div');title.append(create('strong',p.nome),create('small',[p.legame,p.compleanno,p.stile].filter(Boolean).join(' · ')));a.append(title,action('Scegli',()=>setPerson(p.id)),action('Modifica',()=>{editing=p.id;const f=$('#contactForm').elements;for(const k of ['nome','legame','compleanno','stile'])f[k].value=p[k]||'';f.dedica.checked=p.dedica;$('#contactDetails').open=true;$('#contactHeading').textContent='Modifica persona';f.nome.focus()}));list.append(a)});
@@ -232,7 +235,7 @@ async function reloadEdition(){
  const id=++loadId;await assets;if(id!==loadId)return;fattaPer=momentoAdesso();const edition=await caricaEdizione();if(id!==loadId)return;
  today=edition;activate(today,'oggi.json');renderArchive();await ready;
 }
-applyPrefs();route();
+applyPrefs();route();renderPeople();
 const first=welcome(prefs,inApp,async values=>{
  if(values){const changed=prefs.tema!==values.tema;Object.assign(prefs,values);save();applyPrefs();if(changed){await reloadEdition();return}if(d)update()}
 });

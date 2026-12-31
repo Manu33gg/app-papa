@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#070c16">
 <meta name="description" content="Arena AI: le intelligenze artificiali giocano in borsa con soldi finti contro l'indice.">
 <title>Arena AI · Oggi</title>
+<script>
+// La copia dei dati salvata sul telefono si comincia a leggere subito, mentre arrivano gli altri file: quando l'app è pronta la disegna senza attese (vedi copia.js).
+window.arenaCopia=new Promise(function(ok,no){try{var r=indexedDB.open('arena-copia',1);r.onupgradeneeded=function(){r.result.createObjectStore('dati')};r.onerror=function(){no(r.error)};
+ r.onsuccess=function(){var q=r.result.transaction('dati').objectStore('dati').get('ultima');q.onsuccess=function(){r.result.close();ok(q.result||null)};q.onerror=function(){no(q.error)}}}catch(e){no(e)}});
+window.arenaCopia.catch(function(){});
+</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,11 +20,43 @@
 <link rel="preload" href="../fonts/plus-jakarta-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="arena.css">
+<!-- I pezzi dell'app si chiedono tutti insieme, senza aspettare che uno chiami l'altro. Un file nuovo importato da arena.js va aggiunto qui (se manca funziona lo stesso, solo un po' più tardi). -->
+<link rel="modulepreload" href="arena.js">
+<link rel="modulepreload" href="sorgente.js">
+<link rel="modulepreload" href="copia.js">
+<link rel="modulepreload" href="archivio.js">
+<link rel="modulepreload" href="dati.js">
+<link rel="modulepreload" href="ui.js">
+<link rel="modulepreload" href="grafico.js">
+<link rel="modulepreload" href="pagine.js">
+<link rel="modulepreload" href="giri.js">
+<link rel="modulepreload" href="mercato.js">
+<link rel="modulepreload" href="previsioni.js">
+<link rel="modulepreload" href="scheda.js">
+<link rel="modulepreload" href="condividi.js">
+<link rel="modulepreload" href="tu.js">
+<link rel="modulepreload" href="appuntamenti.js">
+<link rel="modulepreload" href="promesse.js">
+<link rel="modulepreload" href="racconto.js">
+<link rel="modulepreload" href="corsa/riquadro.js">
+<link rel="modulepreload" href="segnala.js">
+<link rel="modulepreload" href="telefono.js">
 <script>
-// Grandezza del testo e contrasto scelti l'ultima volta: si applicano prima di disegnare, così la pagina non salta.
-(function(){try{var s=localStorage.getItem('arena-testo'),c=localStorage.getItem('arena-contrasto'),r=document.documentElement;
- if(!s&&localStorage.getItem('arena-testo-grande')==='1')s='large';
- if(['small','normal','large','xlarge'].indexOf(s)>=0)r.dataset.fontScale=s;if(c==='high')r.dataset.contrast='high'}catch(e){}})();
+// Prima di disegnare: il testo grande del telefono, grandezza e contrasto scelti qui l'ultima volta, quanto spazio c'è sulla riga. Così la pagina non salta.
+// Android dà alle pagine la sua misura del testo solo se la chiedono (text-scale). Su Windows non si chiede: lì il browser ingrandisce già da sé tutta la pagina.
+(function(){
+ var r=document.documentElement,PX={small:16,normal:18,large:20,xlarge:22},s,c;
+ if(/Android/i.test(navigator.userAgent)){var m=document.createElement('meta');m.name='text-scale';m.content='scale';document.head.appendChild(m)}
+ try{s=localStorage.getItem('arena-testo');c=localStorage.getItem('arena-contrasto');if(!s&&localStorage.getItem('arena-testo-grande')==='1')s='large';
+  // chi aveva ingrandito qui dentro quando il testo del telefono non contava: una volta sola, la misura più vicina a quella che aveva, non le due insieme
+  var k=parseFloat(getComputedStyle(r).getPropertyValue('--sistema'))||1;
+  if(k>1&&!localStorage.getItem('arena-testo-sistema')){if(PX[s]>18)for(var n in PX)if(PX[n]*k>=PX[s]){s=n;break}localStorage.setItem('arena-testo-sistema','1')}
+ }catch(e){}
+ if(PX[s])r.dataset.fontScale=s;if(c==='high')r.dataset.contrast='high';
+ // data-spazio: «19» e «17» quando sulla riga ci stanno meno di 19 o di 17 rem (testo grande su schermo stretto): le regole sono in arena.css
+ function spazio(){var l=innerWidth/parseFloat(getComputedStyle(r).fontSize),v=l<17?'19 17':l<19?'19':'';if((r.dataset.spazio||'')!==v)r.dataset.spazio=v}
+ spazio();addEventListener('resize',spazio);document.addEventListener('arena:aspetto',spazio);document.addEventListener('visibilitychange',spazio);
+})();
 </script>
 <script src="../config.js"></script>
 <script type="module" src="arena.js"></script>
@@ -29,7 +67,7 @@
 
 <header class="topbar" id="top">
  <div class="container topbar-inner">
-  <a class="brand" href="#oggi" aria-label="Arena AI, torna a Oggi">
+  <a class="brand" href="#oggi">
    <img class="brand-icon" src="icon.svg" width="48" height="48" alt="">
    <span class="brand-text">
     <span class="brand-title-row"><span class="brand-title">Arena <em>AI</em></span></span>
@@ -37,15 +75,15 @@
    </span>
   </a>
   <div class="accessibility-bar" id="barra" role="group" aria-label="Stato, lettura e aggiornamento">
-   <span class="live-pill" id="stato"><span class="live-dot" aria-hidden="true"></span><span id="statoTesto">Carico i conti…</span><span class="pill-next" id="statoProssimo"></span></span>
-   <button type="button" class="tool-btn reading-toggle" id="lettura" aria-expanded="false" aria-controls="strumentiLettura"><span aria-hidden="true">Aa</span><span class="tool-label">Testo</span></button>
+   <span class="live-pill" id="stato"><span class="live-dot" aria-hidden="true"></span><span id="statoTesto">Carico i conti…<i class="riempi">18:20 del 30</i></span><span class="pill-next" id="statoProssimo"><i class="riempi">· prossimo giro 4 gen 10:30</i></span></span>
+   <button type="button" class="tool-btn reading-toggle" id="lettura" aria-label="Testo e contrasto" aria-expanded="false" aria-controls="strumentiLettura"><span aria-hidden="true">Aa</span><span class="tool-label">Testo</span></button>
    <div class="reading-tools" id="strumentiLettura">
    <div class="font-control" role="group" aria-label="Grandezza del testo">
-    <button type="button" class="tool-btn" id="testoMeno" aria-label="Testo più piccolo">A−</button>
+    <button type="button" class="tool-btn" id="testoMeno" aria-label="A− testo più piccolo">A−</button>
     <button type="button" class="tool-btn" id="testoNormale" aria-label="Testo normale">A</button>
-    <button type="button" class="tool-btn" id="testoPiu" aria-label="Testo più grande">A+</button>
+    <button type="button" class="tool-btn" id="testoPiu" aria-label="A+ testo più grande">A+</button>
    </div>
-   <button type="button" class="tool-btn tool-btn-contrast" id="contrasto" aria-pressed="false"><svg class="contrast-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="tool-label">Contrasto</span></button>
+   <button type="button" class="tool-btn tool-btn-contrast" id="contrasto" aria-label="Contrasto forte" aria-pressed="false"><svg class="contrast-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="tool-label">Contrasto</span></button>
    </div>
    <button type="button" class="tool-btn tool-btn-contrast" id="refresh" aria-label="Aggiorna i dati"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg><span class="tool-label">Aggiorna</span></button>
   </div>
@@ -56,9 +94,40 @@
 </header>
 
 <div id="installa" class="installa container" role="region" aria-label="Metti l'app sul telefono" hidden><p id="installaTesto"></p><div class="installaTasti"><button id="installaSi" class="installaSi" type="button">Installa</button><button id="installaNo" type="button">Non ora</button></div></div>
+<script>
+// Chi apre l'app dal browser può metterla sul telefono (o sul PC) con un tocco. Dentro l'APK e nell'app già installata questa fascia non compare.
+// Si decide qui, prima di disegnare: una fascia che arriva dopo spinge giù la pagina mentre si legge.
+(function(){
+ var box=document.getElementById('installa'),ua=navigator.userAgent||'',vuoi='Vuoi «Arena AI» come app, con la sua icona?';if(!box)return;
+ var dentro=!!(window.Android&&typeof Android.shareImage==='function');
+ var mm=function(q){try{return window.matchMedia&&matchMedia(q).matches}catch(e){return false}};
+ var gia=mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||mm('(display-mode: minimal-ui)')||navigator.standalone===true;
+ var K='installa-chiuso:'+location.pathname,manca=0;try{manca=(Number(localStorage.getItem(K))||0)-Date.now()}catch(e){}
+ var messa=manca>20*864e5;                         // «Non ora» vale 14 giorni, un'installazione riuscita dieci anni
+ if(dentro||gia||(manca>0&&!messa))return;
+ var testo=document.getElementById('installaTesto'),si=document.getElementById('installaSi'),no=document.getElementById('installaNo'),evento=null,attesa=0;
+ function chiudi(giorni){box.hidden=true;try{localStorage.setItem(K,String(Date.now()+giorni*864e5))}catch(e){}}
+ function mostra(t,tasto){testo.textContent=t;si.hidden=!tasto;no.textContent=tasto?'Non ora':'Ho capito';box.hidden=false}
+ function pronto(){clearTimeout(attesa);attesa=0;si.disabled=false;si.textContent='Installa'}
+ function aMano(){pronto();mostra(/Android/i.test(ua)?'Tocca i tre puntini in alto a destra, poi «Aggiungi a schermata Home» e «Installa».':/iPhone|iPad|iPod/i.test(ua)?'Per avere «Arena AI» come app: tocca Condividi, poi «Aggiungi alla schermata Home».':'Tocca il simbolo dell’installazione in fondo alla barra dell’indirizzo. Se non c’è, l’app è già installata.',false)}
+ function chiedi(){var e=evento;evento=null;pronto();try{e.prompt();e.userChoice.then(function(r){if(r&&r.outcome==='accepted')chiudi(3650);else box.hidden=true},function(){box.hidden=true})}catch(x){aMano()}}
+ // il browser avvisa quando l'app si può installare davvero: di solito dopo qualche secondo. Se risultava già messa, vuol dire che è stata tolta.
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evento=e;if(attesa)chiedi();else if(messa)mostra(vuoi+' Se hai ancora quella vecchia, poi toglila.',true);else si.hidden=false});
+ window.addEventListener('appinstalled',function(){chiudi(3650)});
+ si.onclick=function(){if(evento){chiedi();return}si.disabled=true;si.textContent='Un momento…';attesa=setTimeout(aMano,4000)};
+ no.onclick=function(){chiudi(14)};
+ if(messa)return;
+ if('onbeforeinstallprompt' in window)mostra(vuoi,true);else if(/Android|iPhone|iPad|iPod/i.test(ua))aMano();
+})();
+</script>
 
 <main class="container main-content" id="content" tabindex="-1">
- <section class="league-section" id="sfide" aria-label="Scelta della sfida"><div id="leagues" class="league-tabs" role="tablist" aria-label="Sfide"></div><div id="leagueMeta" class="league-meta" hidden></div></section>
+ <section class="league-section" id="sfide" aria-label="Scelta della sfida"><div id="leagues" class="league-tabs" role="tablist" aria-label="Sfide"><!-- finché i dati non arrivano: caselle vuote grandi come quelle vere, così la pagina sotto non salta -->
+  <button type="button" class="league-tab in-arrivo" disabled aria-hidden="true"><span class="league-tab-top"><span class="league-tab-name">Sfida 30k</span><span class="league-tab-cap">30.000 €</span></span><span class="league-tab-desc">contro FTSE All-World (ETF VWCE) · Senza leva</span></button>
+  <button type="button" class="league-tab in-arrivo" disabled aria-hidden="true"><span class="league-tab-top"><span class="league-tab-name">Sfida 3k</span><span class="league-tab-cap">3.000 €</span></span><span class="league-tab-desc">contro FTSE All-World (ETF VWCE) · Anche a leva</span></button>
+  <button type="button" class="league-tab is-soldi in-arrivo" disabled aria-hidden="true"><span class="league-tab-top"><span class="league-tab-name">Chi fa più soldi</span><span class="league-tab-cap">10.000 €</span></span><span class="league-tab-desc">vince chi ne ha di più, l’indice non conta · Anche a leva</span></button>
+ </div><div id="leagueMeta" class="league-meta">&nbsp;</div></section>
+ <script>if(location.hash==='#previsioni')document.getElementById('sfide').hidden=true</script>
  <div id="view"><p class="empty">Carico i conti…</p></div>
 </main>
 
@@ -72,28 +141,5 @@
 <p id="notice" class="notice" role="status" aria-live="polite"></p>
 <div id="aggiornata" class="update-bar" role="status" hidden><p>È arrivata una versione nuova dell’app, con le ultime migliorie.</p><button id="ricarica" type="button">Aggiorna adesso</button></div>
 
-<script>
-// Chi apre l'app dal browser può metterla sul telefono (o sul PC) con un tocco. Dentro l'APK e nell'app già installata questa fascia non compare.
-(function(){
- var box=document.getElementById('installa');if(!box)return;
- var dentro=!!(window.Android&&typeof Android.shareImage==='function');
- var mm=function(q){try{return window.matchMedia&&matchMedia(q).matches}catch(e){return false}};
- var gia=mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||mm('(display-mode: minimal-ui)')||navigator.standalone===true;
- var K='installa-chiuso:'+location.pathname,fino=0;try{fino=Number(localStorage.getItem(K))||0}catch(e){}
- if(dentro||gia||Date.now()<fino)return;
- var testo=document.getElementById('installaTesto'),si=document.getElementById('installaSi'),no=document.getElementById('installaNo'),evento=null;
- function chiudi(giorni){box.hidden=true;try{localStorage.setItem(K,String(Date.now()+giorni*864e5))}catch(e){}}
- function mostra(t,tasto){testo.textContent=t;si.hidden=!tasto;no.textContent=tasto?'Non ora':'Ho capito';box.hidden=false}
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evento=e;mostra('Vuoi «Arena AI» come app, con la sua icona?',true)});
- window.addEventListener('appinstalled',function(){chiudi(3650)});
- si.onclick=function(){if(!evento)return;var e=evento;evento=null;e.prompt();e.userChoice.then(function(r){if(r&&r.outcome==='accepted')chiudi(3650);else box.hidden=true},function(){box.hidden=true})};
- no.onclick=function(){chiudi(14)};
- setTimeout(function(){
-  if(evento||!box.hidden)return;var ua=navigator.userAgent||'';
-  if(/Android/i.test(ua))mostra('Per avere «Arena AI» come app: tocca i tre puntini in alto a destra, poi «Aggiungi a schermata Home» e «Installa».',false);
-  else if(/iPhone|iPad|iPod/i.test(ua))mostra('Per avere «Arena AI» come app: tocca Condividi, poi «Aggiungi alla schermata Home».',false);
- },6000);
-})();
-</script>
 </body>
 </html>

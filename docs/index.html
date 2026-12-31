@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#14201d">
 <title>Le app di papà</title>
 <link rel="icon" href="buongiorno/icon.svg" type="image/svg+xml">
+<script>if(/Android/i.test(navigator.userAgent)){var m=document.createElement('meta');m.name='text-scale';m.content='scale';document.head.appendChild(m)}   // il testo grande scelto sul telefono vale anche qui</script>
 <style>
+html{font-size:min(100%,24px)}   /* il testo grande del telefono, con un tetto */
 :root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#2a3b52 0%,#14201d 60%,#0d1412 100%);color:#fffaf0;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,5vw,56px) 18px}
@@ -16,7 +18,7 @@ p.sotto{margin:0 0 clamp(24px,5vw,44px);font-size:1.15rem;opacity:.85;text-align
 a.tile{display:flex;flex-direction:column;gap:12px;min-height:220px;padding:28px;border-radius:26px;text-decoration:none;color:inherit;position:relative;overflow:hidden;border:1px solid #ffffff22;transition:transform .2s ease}
 a.tile:focus-visible{outline:4px solid #f6d365;outline-offset:3px}
 a.tile:hover{transform:translateY(-3px)}
-.bg{background:linear-gradient(150deg,#f9d9a8 0%,#f2a27c 55%,#c9644f 100%);color:#2a1d17}
+a.bg{background:linear-gradient(150deg,#f9d9a8 0%,#f2a27c 55%,#c9644f 100%);color:#2a1d17}
 .ar{background:linear-gradient(150deg,#1f2c27 0%,#14201d 60%,#0b1210 100%);color:#f2ffe0}
 .tile .icona{font-size:3rem;line-height:1}
 .tile strong{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2rem}
@@ -35,7 +37,7 @@ footer{margin-top:auto;padding-top:36px;font-size:.95rem;opacity:.7;text-align:c
 <body>
 <h1>Le app di papà</h1>
 <p class="sotto">Scegli cosa aprire. Ogni giorno le prepara una squadra di intelligenze artificiali.</p>
-<div class="griglia">
+<main class="griglia">
   <a class="tile bg" href="buongiorno/">
     <div class="icona">☀️</div>
     <strong>Buongiorno</strong>
@@ -50,7 +52,7 @@ footer{margin-top:auto;padding-top:36px;font-size:.95rem;opacity:.7;text-align:c
     <small class="vivo" id="vivoA" hidden></small>
     <em>Apri l'Arena →</em>
   </a>
-</div>
+</main>
 <p class="come">Le vuoi sul telefono come app? Apri quella che ti serve con Chrome e tocca <b>Installa</b>: compare tra le altre app, con la sua icona, e si aggiorna da sola.</p>
 <footer>L'Arena è una simulazione con soldi finti e non è consulenza finanziaria. Il Buongiorno non manda niente da solo: l'invio parte solo quando lo tocchi tu.</footer>
 <script src="config.js"></script>
@@ -64,16 +66,21 @@ footer{margin-top:auto;padding-top:36px;font-size:.95rem;opacity:.7;text-align:c
  async function leggi(urls){for(const u of [...new Set(urls.filter(Boolean))]){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j)return{j,u:r.url||u}}}catch{}}return{}}
  const oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date());
  const pct=n=>(n>0?'+':n<0?'−':'')+new Intl.NumberFormat('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1}).format(Math.abs(n))+'%';
- const [b,a]=await Promise.all([leggi([remotoB,new URL('data/buongiorno/oggi.json',location.href).href]),leggi([remotoA,new URL('data/arena/arena.json',location.href).href])]);
+ const leggero=u=>u&&u.replace(/arena\.json$/,'oggi.json'),casaA=new URL('data/arena/arena.json',location.href).href;
+ // dell'Arena basta il riassunto del giorno (oggi.json, 3 KB); il file intero serve solo se manca
+ const [b,a]=await Promise.all([leggi([remotoB,new URL('data/buongiorno/oggi.json',location.href).href]),leggi([leggero(remotoA),leggero(casaA),remotoA,casaA])]);
  if(b.j&&b.j.data===oggi){const d=b.j,m=d.meteo,g=m&&(d.momento==='sera'?m.domani:m.oggi),e=document.getElementById('vivoB');
   const parti=[d.santo&&d.santo.principale,g&&(m.citta+(d.momento==='sera'?' domani ':' ')+g.min+'–'+g.max+' °C')].filter(Boolean);
   if(parti.length){e.textContent=(d.momento==='sera'?'Stasera: ':'Oggi: ')+parti.join(' · ');e.hidden=false}
   const v=(d.candidati||[]).find(c=>c.id===d.vincitore)||(d.candidati||[])[0];
   if(v&&v.immagine){const src=new URL(v.immagine,b.u).href,img=new Image(),t=document.querySelector('.tile.bg');img.onload=()=>{t.style.backgroundImage='linear-gradient(160deg,rgba(255,241,216,.95) 0%,rgba(255,236,206,.8) 48%,rgba(255,226,190,.3) 100%),url("'+src+'")';t.classList.add('foto')};img.src=src}}
- if(a.j&&Array.isArray(a.j.leghe)){const e=document.getElementById('vivoA');
+ if(a.j&&!a.j.esempio){const e=document.getElementById('vivoA'),AI=['claude','gpt','gemini','grok'],euro=n=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:0,useGrouping:'always'}).format(n)+' €';
+  const sfide=a.j.sfide||(a.j.leghe||[]).map(l=>({id:l.id,nome:l.nome,conti:(l.giocatori||[]).filter(x=>x.attivo!==false).map(x=>({id:x.id,valore:x.valore,pct:x.rendimento_pct}))}));
+  // la prima tra le quattro AI: indice, media e Scimmia sono fuori gara
+  const righe=sfide.map(s=>{const t=(s.conti||[]).filter(x=>AI.includes(x.id)).sort((x,y)=>(y.pct||0)-(x.pct||0))[0],nomi=a.j.nomi||{};return t?s.nome+': prima '+({gpt:'GPT'}[t.id]||nomi[t.id]&&typeof nomi[t.id]==='string'&&nomi[t.id]||t.id[0].toUpperCase()+t.id.slice(1))+', '+(/soldi/.test(s.id)?euro(t.valore):pct(t.pct||0)):''}).filter(Boolean);
   if(a.j.in_attesa)e.textContent='La gara comincia con il primo giro serale';
-  else e.textContent=a.j.leghe.map(l=>{const t=(l.giocatori||[]).filter(x=>x.tipo!=='benchmark'&&x.attivo!==false).sort((x,y)=>(y.rendimento_pct||0)-(x.rendimento_pct||0))[0];return t?l.nome+': in testa '+t.nome+' '+pct(t.rendimento_pct||0):''}).filter(Boolean).join('\n');
-  if(a.j.esempio)e.textContent='';if(e.textContent)e.hidden=false}
+  else if(righe.length){const p=a.j.prossimo_giro;e.textContent=righe.join('\n')+(p&&p.testo?'\nProssimo giro: '+p.testo[0].toLowerCase()+p.testo.slice(1):'')}
+  if(e.textContent)e.hidden=false}
 })();
 </script>
 </body>

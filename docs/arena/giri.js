@@ -1,9 +1,10 @@
 // La pagina «Giri»: il diario della gara, giro per giro. Chi ha giocato, chi è rimasto fermo, chi mancava e perché;
 // toccando un giro si apre il suo verbale con la strategia e gli ordini di ogni AI.
-import {records,str,date,format,num,money,perSoldi} from './dati.js';
+import {records,list,str,date,format,num,money,perSoldi} from './dati.js';
 import {h,link,panel,pageTitle,empty,who,swatch,tag,facts,details,actionTag,trustMeter,shortSymbol,accountHref} from './ui.js';
 import {countdown} from './pagine.js';
 import {source,fixture} from './sorgente.js';
+import {mesiPrima,nomeMese} from './archivio.js';
 import {prossimiMesi} from './appuntamenti.js';
 import {regola,tenuti,tiene} from './promesse.js';
 
@@ -14,7 +15,7 @@ async function verbale(id){
  const p=(async()=>{
   if(fixture)throw Error('esempio');
   const u=new URL('giri/'+encodeURIComponent(id)+'/verbale.json',source);
-  const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(String(r.status));return r.json();
+  const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(String(r.status));const j=await r.json();if(!j?.verbale)throw Error('vuoto');return j;
  })();
  verbali.set(id,p);p.catch(()=>verbali.delete(id));return p;
 }
@@ -69,19 +70,20 @@ export function rounds(view,l,players,data){
  view.append(pageTitle('I giri','Il diario della gara',(orari.length>1?'Nei giorni di borsa i giri sono alle '+orari.join(', ').replace(/, ([^,]*)$/,' e $1')+'. ':'')+'A ogni giro tutte le AI ricevono lo stesso foglio di mercato e scelgono se giocare o restare ferme. Gli ordini dei giri a borsa aperta si eseguono al prezzo di chiusura di quel giorno; quelli del giro della sera, all’apertura del giorno dopo.'));
  const cd=countdown(data.prossimo_giro_t);
  const next=h('section','next-round',h('span','next-kicker','Prossimo giro'),h('strong',null,str(data.prossimo_giro,'da definire')),cd?h('span','next-when',cd):null);
- // l'app riceve solo gli ultimi giri: i conteggi sono di tutta la gara, il diario comincia dal giro più vecchio che c'è (senza i salti di prima, rimasti soli)
+ // l'app riceve solo gli ultimi giri (gli altri un mese alla volta, qui sotto): i conteggi sono di tutta la gara, il diario comincia dal giro più vecchio che c'è
  const svolti=num(cal.giri)??giri.length,primo=svolti>giri.length&&giri.length?giri.map(g=>str(g.data,g.id.slice(0,10))).sort()[0]:'';
  const tutti=records(cal.giri_saltati),giornate=records(cal.saltati),skipped=tutti.filter(s=>str(s.data,'')>=primo),days=giornate.filter(s=>str(s.data,'')>=primo);
  next.append(facts([['Giri svolti',format(svolti,0)],['Dal',date(cal.dal,'day')],['Giri saltati',format((num(cal.giri_saltati_totali)??tutti.length)+(num(cal.senza_giro)??giornate.length),0)]],'facts compact'));
  view.append(next);
  if(!giri.length&&!skipped.length){view.append(empty('Il diario comincia con il primo giro.'));return}
  // tutto per giorno, dal più recente: giri fatti e giri saltati
+ const key=e=>e.day+' '+e.at.padStart(5,'0'),gia=new Set();let box=null,current='';
+ const aggiungi=(giri,skipped,days,dopo)=>{
  const events=[...giri.map(g=>({kind:'giro',day:str(g.data,g.id.slice(0,10)),at:str(g.orario,'99:99'),g})),
-  ...skipped.map(s=>({kind:'saltato',day:s.data,at:str(s.orario,'00:00'),s})),...days.map(s=>({kind:'giorno',day:s.data,at:'00:00',s}))];
- const key=e=>e.day+' '+e.at.padStart(5,'0');events.sort((a,b)=>key(b).localeCompare(key(a)));
- let box=null,current='';
- for(const e of events){
-  if(e.day!==current){current=e.day;box=panel(date(e.day,'long'));box.classList.add('round-day');view.append(box)}
+  ...skipped.map(s=>({kind:'saltato',day:s.data,at:str(s.orario,'00:00'),s})),...days.map(s=>({kind:'giorno',day:s.data,at:'00:00',s}))].filter(e=>!gia.has(e.kind+key(e)));
+ events.sort((a,b)=>key(b).localeCompare(key(a)));
+ for(const e of events){gia.add(e.kind+key(e));
+  if(e.day!==current){current=e.day;box=panel(date(e.day,'long'));box.classList.add('round-day');dopo?dopo.before(box):view.append(box)}
   if(e.kind!=='giro'){box.append(h('div','round-skip',h('span','round-time',e.kind==='giorno'?'Tutto il giorno':e.at),h('p',null,(e.kind==='giorno'?'Nessun giro: ':'Giro saltato: ')+str(e.s.motivo,'motivo non registrato')+'. I conti seguono solo i prezzi.')));continue}
   const g=e.g,chips=h('span','round-chips');
   for(const x of records(g.giocatori)){
@@ -95,7 +97,12 @@ export function rounds(view,l,players,data){
   det.addEventListener('toggle',()=>{if(!det.open||det.dataset.caricato)return;det.dataset.caricato='1';
    verbale(g.id).then(v=>detailBody(body,g,v,l,players,data)).catch(()=>{delete det.dataset.caricato;body.replaceChildren(h('p','muted',fixture?'Nell’esempio i verbali non ci sono.':'Verbale non disponibile adesso: riprova con la rete.'))})});
   box.append(det);
- }
- if(primo)view.append(h('p','note','Qui ci sono gli ultimi '+format(giri.length,0)+' giri su '+format(svolti,0)+'.'));
+ }};
+ aggiungi(giri,skipped,days);
+ // i giri più vecchi, un mese alla volta: qui sopra ci sono solo i più recenti
+ const inPagina=m=>giri.filter(g=>str(g.data,'').startsWith(m)).length,mesi=list(data.archivio?.giri).map(([m,n])=>[m,n-inPagina(m)]).filter(([,n])=>n>0),aMeta=mesi.length&&inPagina(mesi[0][0])?nomeMese(mesi[0][0]):'';
+ const prima=mesiPrima(mesi,'giri',(m,n)=>'Mostra '+(m===aMeta?'gli altri giri di ':'i giri di ')+m+' ('+n+')',j=>aggiungi(records(j.giri),records(j.giri_saltati),records(j.saltati),prima[0]));
+ view.append(...prima);
+ if(primo&&!prima.length)view.append(h('p','note','Qui ci sono gli ultimi '+format(giri.length,0)+' giri su '+format(svolti,0)+'.'));      // dati di prima dell'archivio per mese
  const date_=prossimiMesi(data);if(date_)view.append(date_);
 }

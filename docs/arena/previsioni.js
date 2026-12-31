@@ -6,6 +6,7 @@
 // corsie di ChatGPT, un tasto solo per i perché come nel disegno di Gemini.
 import {records,list,num,str,format,date,nice,money} from './dati.js';
 import {h,link,button,panel,empty,swatch,details,shortSymbol,svg,icona,titolo as titoloPanel} from './ui.js';
+import {mese,mesiPrima} from './archivio.js';
 import {rispostaTu,riquadroTu,tuInBreve} from './tu.js';
 
 const ALLORO='M18 38C4 34 1 20 8 9M26 38c14-4 17-18 10-29M7 15 5 9m2 6 4-5M5 22l-4-5m4 5 5-5M7 29l-5-3m5 3 3-6M12 35l-6-1m6 1 1-6m24-14 2-6m-2 6-4-5m6 12 4-5m-4 5-5-5m3 12 5-3m-5 3-3-6m-2 12 6-1m-6 1-1-6';
@@ -51,7 +52,7 @@ export function andata(g,mercati){
  return out.length?[...out,{t:'.'}]:[];
 }
 /** Quante ne ha prese un'AI quel giorno: [giuste, giudicate], mercati e titoli insieme. */
-function prese(v){const e=[...Object.values(v.esito||{}),...records(v.titoli).map(t=>t.esito).filter(Boolean)];return [e.filter(x=>x.giusta).length,e.length]}
+function prese(v){if(list(v.prese).length===2)return v.prese;const e=[...Object.values(v.esito||{}),...records(v.titoli).map(t=>t.esito).filter(Boolean)];return [e.filter(x=>x.giusta).length,e.length]}
 const elenco=x=>x.length<2?x.join(''):x.slice(0,-1).join(', ')+' e '+x.at(-1);
 /** «La più brava è stata Grok: 14 su 21.»: chi ci ha preso di più quel giorno, fra le AI. */
 export function chiHaIndovinato(g){
@@ -114,7 +115,7 @@ function tabellone(g,mercati,players){
    const cella=h('span','prev-cell '+(giudicata?'':CLASSE[k]||''),conPerc(quanto(n)));if(!giudicata)cella.style.setProperty('--forza',(k==='ferma'?.05:.12+Math.min(1,Math.abs(n)/1.5)*.42).toFixed(2));
    if(e)cella.append(segno(e.giusta));td.append(cella);r.append(td)}
  }
- const box=h('div','prev-board-scroll',t);box.tabIndex=0;box.setAttribute('role','region');box.setAttribute('aria-label','Tutti i mercati, AI per AI');return box;
+ const box=h('div','prev-board-scroll',t);box.tabIndex=0;box.setAttribute('role','region');box.setAttribute('aria-label','Tutti i mercati, AI per AI, '+g.quando);return box;
 }
 /** I titoli che quell'AI ha in conto, in una delle due sfide. */
 function inConto(id,data){const out=new Set();for(const l of records(data?.leghe))for(const p of records(l.giocatori))if(p.id===id)for(const x of records(p.posizioni))out.add(x.simbolo);return out}
@@ -235,7 +236,7 @@ function prossima(g,mercati,players,alle){
  box.append(cielo,t,h('p','prev-lead',grandi(mercati).map(m=>h('span',null,nodi(pensano(g.consenso?.[m.id],m))))));
  const pari=accordo(g,mercati);if(pari)box.append(pari);
  if(aperta(g,mercati))box.append(h('p','note prev-live',notaAperta(alle)));
- box.append(grafici(g,grandi(mercati),players,alle));
+ const primi=grafici(g,grandi(mercati),players,alle);for(const x of primi.querySelectorAll('h3'))x.setAttribute('aria-level','2');box.append(primi);   // qui stanno subito sotto il titolo della pagina
  if(detti(g,mercati).length>2)box.append(h('h2','prev-h','Tutti i mercati'),h('p','hint','Di quanto si muoveranno, secondo ognuna. Verde sale, rosso scende.'),tabellone(g,mercati,players));
  return box;
 }
@@ -274,23 +275,33 @@ function classifica(d,mercati,players){
  spiega.append(h('p',null,'Tirando a caso se ne indovina circa la metà: lo mostra la Scimmia.'+(giorni<20?' '+(giorni===1?'Finora è stata giudicata una sola giornata':'Finora sono state giudicate '+format(giorni,0)+' giornate')+': poche per dire chi è davvero più brava.':'')));
  return h('section','panel prev-panel',titoloPanel('Chi ci azzecca di più','coppa'),h('p','panel-sub prev-sub','Quante volte hanno indovinato il verso, tra mercati e titoli scelti. Conta la percentuale; a parità viene prima chi sbaglia di meno.'),ol,h('div','prev-explainer',icona('info'),spiega));
 }
-/** Tutte le giornate giudicate: una riga per giorno, con quante ne ha prese ogni AI. */
-function storico(d,mercati,players){
+/** Tutte le giornate giudicate: una riga per giorno, con quante ne ha prese ogni AI. Le più vecchie si aggiungono un mese alla volta; toccando un giorno
+ *  lo si rivede per intero (dal file del suo mese). */
+function storico(d,mercati,players,data){
  const giorni=records(d.giorni);if(giorni.length<2)return null;
  const visti=[];for(const g of giorni)for(const v of records(g.fatte))if(!visti.some(x=>x.giocatore===v.giocatore))visti.push(v);
  const t=h('table','prev-history'),tr=t.createTHead().insertRow(),body=t.createTBody();
  for(const x of ['Giorno',...grandi(mercati).map(m=>luogo(m).breve),...visti.map(v=>chi(v,players))]){const th=h('th',null,x);th.scope='col';tr.append(th)}
- for(const g of giorni){const r=body.insertRow(),th=h('th',null,date(g.per,'short'));th.scope='row';r.append(th);
+ const gia=new Set(),dove=h('div','stack'),righe=giorni=>{for(const g of giorni){if(gia.has(g.per))continue;gia.add(g.per);const r=body.insertRow(),th=h('th',null,button(date(g.per,g.per.slice(0,4)===giorni[0].per.slice(0,4)?'short':'day'),'link-btn',()=>rivedi(g.per)));th.scope='row';r.append(th);
   for(const m of grandi(mercati))r.append(h('td',null,numero(g.veri?.[m.id]?.pct)));
-  for(const x of visti){const v=records(g.fatte).find(y=>y.giocatore===x.giocatore),[ok,tot]=v?prese(v):[0,0];r.append(h('td','num',tot?ok+' su '+tot:'—'))}}
+  for(const x of visti){const v=records(g.fatte).find(y=>y.giocatore===x.giocatore),[ok,tot]=v?prese(v):[0,0];r.append(h('td','num',tot?ok+' su '+tot:'—'))}}};
+ async function rivedi(per){
+  let nuovo;try{const g=giorni.find(x=>x.per===per&&records(x.fatte).some(v=>v.esito))||records((await mese(per.slice(0,7),'previsioni')).giorni).find(x=>x.per===per);nuovo=[comeEAndata(g,mercati,players,data),testaATesta(g,players,data,'')].filter(Boolean)}
+  catch{nuovo=[h('p','note','Per rivedere una giornata passata serve la rete. Riprova fra poco.')]}
+  dove.replaceChildren(...nuovo);dove.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ }
+ righe(giorni);
  const wrap=h('div','heatmap-scroll',t);wrap.tabIndex=0;
- return details('prev-storico','Tutte le giornate ('+giorni.length+')',h('p','hint','Quante previsioni giuste ha fatto ognuna, giorno per giorno.'),wrap);
+ const mesi=list(d.giorni_mesi).map(([m,n])=>[m,n-giorni.filter(g=>g.per.startsWith(m)).length]).filter(([,n])=>n>0);
+ return [details('prev-storico','Tutte le giornate ('+format(d.giorni_totali??giorni.length,0)+')',h('p','hint','Quante previsioni giuste ha fatto ognuna, giorno per giorno.'+(d.giorni_mesi?' Tocca un giorno per rivederlo.':'')),wrap,
+  ...mesiPrima(mesi,'previsioni',(m,n)=>'Mostra le giornate di '+m+' ('+n+')',j=>righe(records(j.giorni)))),dove];
 }
 
 /** La pagina «Previsioni». */
 export function forecasts(view,l,players,data){
  const d=data.previsioni,mercati=records(d?.mercati),attese=[...records(d?.attese)].reverse(),giorni=records(d?.giorni),alle=str(l?.provvisorio?.alle,'');
  if(!mercati.length||!(attese.length+giorni.length)){const t=h('h1','panel-title','Previsioni');t.tabIndex=-1;view.append(h('section','panel',t,empty('Le previsioni compaiono dopo il prossimo giro.')));return}
+ if(!attese.length){const t=h('h1','prev-sr','Previsioni');t.tabIndex=-1;view.append(t)}   // tutte già giudicate: il titolo della pagina serve lo stesso a chi usa il lettore di schermo
  attese.forEach((g,i)=>{view.append(i?diOggi(g,mercati,players,alle):prossima(g,mercati,players,alle));const tt=testaATesta(g,players,data,aperta(g,mercati)?alle:'');if(tt)view.append(tt)});
  if(giorni.length){
   const tt=testaATesta(giorni[0],players,data,''),conti=duelliEDritte(d,players);if(tt)view.append(tt);
@@ -298,7 +309,7 @@ export function forecasts(view,l,players,data){
  }else view.append(h('section','panel prev-panel',titoloPanel('Chi ci azzecca di più','coppa'),h('p','story','Il primo giudizio arriva la sera di '+attese.at(-1).quando+', a borsa chiusa. Da allora qui si vede chi ha indovinato e, giorno dopo giorno, chi ci azzecca di più.')));
  const tu=riquadroTu(data,players),duelli=view.querySelector('.tt-panel');if(tu)duelli?duelli.before(tu):view.querySelector('.prev-panel').after(tu);
  if(attese.length)view.append(unaPerUna(attese[0],players,data));
- const s=storico(d,mercati,players);if(s)view.append(s);
+ const s=storico(d,mercati,players,data);if(s)view.append(...s);
  const barra=h('nav','jump-bar');barra.setAttribute('aria-label','Vai a una parte della pagina');
  for(const [nome,sel] of [['Tutti i mercati','.prev-hero .prev-board-table'],['Tu contro le AI','.tu-panel'],['Testa a testa','.tt-panel'],['Com’è andata','.prev-andata'],['Chi ci azzecca di più','.prev-board'],['Duelli e dritte','.tt-summary'],['Una per una','.prev-cards']]){
   const dove=view.querySelector(sel);if(!dove)continue;const meta=dove.classList.contains('prev-board-table')||dove.classList.contains('prev-common')?dove.closest('.prev-board-scroll')?.previousElementSibling?.previousElementSibling||dove.previousElementSibling:dove.closest('.panel');

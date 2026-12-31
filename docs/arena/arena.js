@@ -8,7 +8,9 @@ import {forecasts} from './previsioni.js';
 import {shareStandings} from './condividi.js';
 import {segnala} from './segnala.js';
 import {h} from './ui.js';
-import {source,localURL,fixture,localGet,localSet,remoteURL,previous,fetchData,remember,documentsFor,SPENTO,scelto,previsto} from './sorgente.js';
+import {proteggiDati,cercaVersioni,allaClassifica} from './telefono.js';
+import {dimentica} from './archivio.js';
+import {source,localURL,fixture,localGet,localSet,remoteURL,previous,fetchData,fetchNew,remember,documentsFor,SPENTO,scelto,previsto} from './sorgente.js';
 
 const $=s=>document.querySelector(s),view=$('#view'),root=document.documentElement;
 const SCALE=['small','normal','large','xlarge'];
@@ -29,14 +31,17 @@ async function apriLaCorsa(daQui){
 
 // ---- lettura: grandezza del testo e contrasto (restano salvati sul telefono)
 function aspect(){document.dispatchEvent(new Event('arena:aspetto'))}
+// Il passo più vicino che cambia davvero la misura: se il testo del telefono è già grande c'è un tetto (arena.css), e certi passi darebbero lo stesso risultato.
+const PX=[16,18,20,22],misura=i=>Math.min(27,Math.max(16,PX[i]*(parseFloat(getComputedStyle(root).getPropertyValue('--sistema'))||1)));
+function passo(verso){let i=SCALE.indexOf(root.dataset.fontScale);const ora=misura(i);do i+=verso;while(SCALE[i]&&misura(i)===ora);return SCALE[i]}
 function setScale(s){
  if(!SCALE.includes(s))s='normal';root.dataset.fontScale=s;localSet('arena-testo',s);
- const i=SCALE.indexOf(s);$('#testoMeno').disabled=i===0;$('#testoPiu').disabled=i===SCALE.length-1;$('#testoNormale').classList.toggle('is-active',s==='normal');
+ $('#testoMeno').disabled=!passo(-1);$('#testoPiu').disabled=!passo(1);$('#testoNormale').classList.toggle('is-active',s==='normal');
  $('#testoNormale').setAttribute('aria-pressed',String(s==='normal'));aspect();
 }
 function setContrast(high){root.dataset.contrast=high?'high':'standard';localSet('arena-contrasto',high?'high':'standard');$('#contrasto').setAttribute('aria-pressed',String(high));aspect()}
-$('#testoMeno').onclick=()=>setScale(SCALE[Math.max(0,SCALE.indexOf(root.dataset.fontScale)-1)]);
-$('#testoPiu').onclick=()=>setScale(SCALE[Math.min(SCALE.length-1,SCALE.indexOf(root.dataset.fontScale)+1)]);
+$('#testoMeno').onclick=()=>setScale(passo(-1)||root.dataset.fontScale);
+$('#testoPiu').onclick=()=>setScale(passo(1)||root.dataset.fontScale);
 $('#testoNormale').onclick=()=>setScale('normal');
 $('#contrasto').onclick=()=>setContrast(root.dataset.contrast!=='high');
 setScale(root.dataset.fontScale);setContrast(root.dataset.contrast==='high');
@@ -121,7 +126,7 @@ function repaint(){
  const open=Array.from(view.querySelectorAll('details[open][id]'),e=>e.id);
  const anchor=[...view.querySelectorAll('section,details')].find(e=>{const b=e.getBoundingClientRect();return b.top>=0&&b.top<innerHeight});
  const hint=anchor&&{label:anchor.querySelector('h1,h2,summary')?.textContent||'',offset:anchor.getBoundingClientRect().top};
- render();open.forEach(id=>{const e=document.getElementById(id);if(e)e.open=true});
+ render();open.forEach(id=>{const e=document.getElementById(id);if(e){e.riempi?.();e.open=true}});
  if(focused){const el=focused.id?document.getElementById(focused.id):focused.href?[...document.links].find(a=>a.getAttribute('href')===focused.href):[...$('#leagues').children].find(b=>b.dataset.league===focused.league);el?.focus({preventScroll:true})}
  const next=hint&&hint.label&&[...view.querySelectorAll('section,details')].find(e=>(e.querySelector('h1,h2,summary')?.textContent||'')===hint.label);
  window.scrollTo(0,next?window.scrollY+next.getBoundingClientRect().top-hint.offset:y);
@@ -131,13 +136,13 @@ async function refresh(manual=false){
  try{
   let packet;
   if(!navigator.onLine&&data){offline=true;foot();if(manual)toast('Senza rete: restano i dati di prima.');return}
-  try{packet=await fetchData(source)}
-  catch{const quando=j=>Date.parse(j?.aggiornato||'')||0;let best=data||previous();
+  try{packet=await fetchNew(data)}
+  catch{const quando=j=>Date.parse(j?.aggiornato||'')||0;let best=data||(await previous())?.j;
    // l'indirizzo dei dati non risponde: vale la copia più recente fra quella salvata e quella dentro l'app
    if(!fixture&&source.href!==localURL.href){try{const dentro=(await fetchData(localURL)).j;if(!best||quando(dentro)>quando(best))best=dentro}catch{}}
    if(!best)throw Error();packet={j:best,offline:true}}
-  const raw=JSON.stringify(packet.j),changed=raw!==serialized,had=!!data;
-  offline=packet.offline;data=packet.j;if(!offline&&changed)remember(data);if(changed)corsa?.aggiorna(data);
+  const had=!!data,raw=packet.uguale||packet.j===data?serialized:packet.testo||JSON.stringify(packet.j),changed=raw!==serialized;
+  offline=packet.offline;if(changed){data=packet.j;dimentica();corsa?.aggiorna(data)}if(!offline&&changed)remember(raw);
   if(changed){serialized=raw;had?repaint():render();if(had&&!offline)toast('Dati aggiornati.')}else{foot();if(manual)toast(offline?'Senza rete: restano i dati di prima.':'I dati sono già aggiornati.')}
  }catch{offline=true;foot();if(!data){const t=h('h1',null,'Dati non disponibili');view.replaceChildren(t,h('p','empty','Controlla la connessione e premi Aggiorna.'))}}
  finally{running=false;$('#refresh').removeAttribute('aria-busy');if(queued){queued=false;void refresh()}}
@@ -153,12 +158,13 @@ window.addEventListener('online',()=>refresh());window.addEventListener('offline
 setInterval(()=>{if(!document.hidden)refresh()},300000);setInterval(()=>{if(data&&!document.hidden)foot()},60000);
 new ResizeObserver(()=>document.body.style.setProperty('--footer',($('#foot').offsetHeight+18)+'px')).observe($('#foot'));
 new ResizeObserver(()=>document.body.style.setProperty('--topbar',(getComputedStyle($('#top')).position==='sticky'?$('#top').offsetHeight:0)+'px')).observe($('#top'));
-const cached=previous();if(cached){data=cached;serialized=JSON.stringify(data);offline=!navigator.onLine;render()}
-await refresh();if(current()==='corsa')void apriLaCorsa(false);
+proteggiDati();
+const cached=await previous();if(cached&&!data){data=cached.j;serialized=cached.testo;offline=!navigator.onLine;render();allaClassifica();if(cached.diPrima)remember(serialized)}
+await refresh();allaClassifica();if(current()==='corsa')void apriLaCorsa(false);
 // Quando arriva una versione nuova dell'app (il service worker nuovo prende il controllo) lo si dice subito, con il tasto per caricarla.
 if('serviceWorker' in navigator&&!(window.Android&&typeof Android.shareImage==='function')){
  const had=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ navigator.serviceWorker.register('./sw.js').then(cercaVersioni).catch(()=>{});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#aggiornata').hidden=false});
 }
 $('#ricarica').onclick=()=>location.reload();

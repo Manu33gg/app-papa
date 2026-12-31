@@ -62,6 +62,24 @@ function landscape(g,night){
  g.fillStyle=night?'#f8e6b1':'#fff0bb';g.beginPath();g.arc(794,702,56,0,Math.PI*2);g.fill();
  for(let i=0;i<4;i++){g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,910+i*70+Math.sin(x/(134+i*31)+i)*36+Math.sin(x/260+i)*35);g.lineTo(W,H);g.fillStyle=(night?['#516078','#434f68','#34465b','#25384a']:['#c4b695','#a0aa8c','#80957c','#637d67'])[i];g.fill()}
 }
+// I fuochi di San Silvestro: scoppi d'oro, rossi e chiari nel cielo sopra i riquadri. Sempre uguali, così la cartolina non cambia riaprendola.
+function fuochiInCielo(g){
+ let h=2027;const caso=()=>((h=Math.imul(h,1664525)+1013904223>>>0)/4294967296);
+ const scoppi=[[214,652,182,'255,205,105',46],[858,640,196,'255,118,92',48],[540,604,118,'255,238,196',36],[392,742,66,'255,160,196',22],[676,748,58,'150,214,255',20]];
+ g.save();g.globalCompositeOperation='lighter';g.lineCap='round';
+ for(const [x,y,r,c,n] of scoppi){
+  const alone=g.createRadialGradient(x,y,0,x,y,r*1.25);alone.addColorStop(0,`rgba(${c},.34)`);alone.addColorStop(.45,`rgba(${c},.1)`);alone.addColorStop(1,`rgba(${c},0)`);
+  g.fillStyle=alone;g.fillRect(x-r*1.3,y-r*1.3,r*2.6,r*2.6);
+  for(let i=0;i<n;i++){
+   const a=i/n*Math.PI*2+caso()*.09,l=r*(.7+caso()*.34),cade=l*.16,x1=x+Math.cos(a)*l,y1=y+Math.sin(a)*l+cade,x0=x+Math.cos(a)*l*.24,y0=y+Math.sin(a)*l*.24;
+   const scia=g.createLinearGradient(x0,y0,x1,y1);scia.addColorStop(0,`rgba(${c},0)`);scia.addColorStop(.7,`rgba(${c},.55)`);scia.addColorStop(1,`rgba(${c},.95)`);
+   g.strokeStyle=scia;g.lineWidth=2.1+caso()*1.5;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x+Math.cos(a)*l*.66,y+Math.sin(a)*l*.62,x1,y1);g.stroke();
+   g.fillStyle='rgba(255,250,232,.95)';g.beginPath();g.arc(x1,y1,2.2+caso()*2.4,0,Math.PI*2);g.fill();
+  }
+  for(let i=0;i<n*.8;i++){const a=caso()*Math.PI*2,l=r*caso()*.95;g.fillStyle=`rgba(${c},${(.35+caso()*.5).toFixed(2)})`;g.beginPath();g.arc(x+Math.cos(a)*l,y+Math.sin(a)*l+l*.1,1+caso()*1.9,0,Math.PI*2);g.fill()}
+ }
+ g.restore();
+}
 // layout: {preset, blocchi}. «preset» è la disposizione dei riquadri (vedi DISPOSIZIONI); «blocchi» = {id: {dx, dy, s}} dice di quanto
 // papà ha spostato a mano (in punti della cartolina, 1080×1920) e ingrandito ogni testo, partendo da dove lo mette la disposizione.
 // mark: {scelto} disegna i contorni tratteggiati mentre si spostano i testi (mai nell'immagine da mandare).
@@ -76,7 +94,7 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
  let saint,poem,name,bio,poemH,saintH,bornH,bornGap,saintGap,saintPad,bornTop,start;
  for(let level=0;level<=12;level++){
   const factor=1-level*.026;
-  saint=flow(g,t.saint,800,Math.round(61*factor),125,'700',2);
+  saint=flow(g,t.saint,800,Math.round(61*factor),125,'700',2,true);
   name=flow(g,t.name,884,Math.round(85*factor),110,'700',1);
   bio=flow(g,t.bio,888,Math.round(40*factor),107,'400',2);
   const ceiling=Math.round(50*factor),room=Math.round(300*factor);
@@ -111,6 +129,7 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
 
  g.fillStyle=gradient(g,0,710,[[0,night?'rgba(10,18,44,.86)':'rgba(255,250,240,.9)'],[.56,night?'rgba(10,18,44,.69)':'rgba(255,250,240,.74)'],[1,night?'rgba(10,18,44,0)':'rgba(255,250,240,0)']]);g.fillRect(0,0,W,710);
  g.fillStyle=gradient(g,980,940,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.28)']]);g.fillRect(0,980,W,940);
+ if(d.fuochi)fuochiInCielo(g);
  // Ogni testo è un blocco: senza layout resta dov'è sempre stato, altrimenti si sposta e si ingrandisce attorno al proprio centro.
  const boxes=[];
  const blocco=(id,x,y,w,h,draw)=>{

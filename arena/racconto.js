@@ -1,6 +1,6 @@
 // «La giornata in breve»: il racconto scritto dal programma della gara (arena/racconto.py), da leggere o da ascoltare con la voce italiana del telefono.
 // Se nei dati non c'è, il riquadro non compare. Senza una voce italiana, e nelle APK, non compare «Ascolta» e resta il testo.
-import {list,str} from './dati.js';
+import {list,str,articolo} from './dati.js';
 import {h,button,titolo,svg} from './ui.js';
 import {localGet,localSet} from './sorgente.js';
 
@@ -75,11 +75,14 @@ function scriviTasto(){
  b.classList.toggle('is-on',su);b.setAttribute('aria-label',su?'Ferma la lettura':'Ascolta il racconto, letto a voce');
  b.replaceChildren(svg('prev-icon','0 0 24 24',DISEGNI[su?'ferma':'ascolta'],su?{fill:'currentColor'}:{}),h('span',null,su?'Ferma':'Ascolta'));
 }
+/** Sul telefono si vede il primo capoverso, il resto con «Leggi tutto»: una frase non si taglia mai a metà. */
 function apri(v,tutto){v.testo.classList.toggle('clamp',!tutto);v.piu.textContent=tutto?'Riduci':'Leggi tutto';v.piu.setAttribute('aria-expanded',String(tutto))}
-/** «Leggi tutto» c'è solo quando il testo è tagliato davvero: per tre righe in più non si taglia niente. */
+/** «Leggi tutto» c'è solo quando manca davvero qualcosa (sul PC si vede sempre tutto): per tre righe in più non si nasconde niente. */
 const occhio=new ResizeObserver(()=>{
  const v=vista,t=v?.testo;if(!t?.classList.contains('clamp'))return;
- const righe=(t.scrollHeight-t.clientHeight)/(parseFloat(getComputedStyle(t).lineHeight)||27);v.piu.hidden=righe<3.5;if(righe>.2&&righe<3.5)apri(v,true);
+ const altri=[...t.children].slice(1),chiusi=altri.some(p=>!p.offsetHeight);if(!chiusi){v.piu.hidden=true;return}
+ t.classList.remove('clamp');const righe=altri.reduce((s,p)=>s+p.offsetHeight,0)/(parseFloat(getComputedStyle(t).lineHeight)||27);t.classList.add('clamp');
+ v.piu.hidden=righe<3.5;if(righe<3.5)apri(v,true);
 });
 
 /** Il racconto da mostrare adesso. Nei giorni di chiusura in cui il mese è finito c'è quello del mese, già pronto nei dati. Se i dati sono fermi si toglie
@@ -91,22 +94,24 @@ function scegli(d){
  const n=frasi.length-(fermi&&frasi.length>2?1:0),detti=list(x.parlato),capi=list(x.capoversi);
  return {...x,fermi,scritto:frasi.slice(0,n),parlato:detti.length===frasi.length+1?detti.slice(0,n+1):null,capoversi:capi.reduce((a,b)=>a+b,0)===frasi.length?capi:[frasi.length]};
 }
-/** Il riquadro in cima a «Oggi», oppure null se nei dati il racconto non c'è. Se qualcosa non torna la pagina si apre lo stesso, senza. */
-export function racconto(data,ctx={}){try{return riquadro(data,ctx)}catch{vista=null;return null}}
-function riquadro(data,ctx){
+/** Il riquadro di «Oggi», subito dopo «Chi batte il mercato?», oppure null se nei dati il racconto non c'è. Se qualcosa non torna la pagina si apre lo stesso, senza. */
+export function racconto(data,ctx={},giornale=null){try{return riquadro(data,ctx,giornale)}catch{vista=null;return null}}
+function riquadro(data,ctx,giornale){
  const r=lettura?lettura.r:scegli(data);if(ctx.toast)dico=ctx.toast;
  if(!r){vista=null;return null}
  const frasi=r.scritto.map(t=>h('span','racconto-frase',t)),testo=h('div','racconto-testo'),tasto=button(null,'primary racconto-voce',()=>lettura?ferma():ascolta(vista.r));
  let da=0;for(const n of r.capoversi){const p=h('p',null,frasi.slice(da,da+n).flatMap((f,i)=>i?[' ',f]:[f]));if(p.childNodes.length)testo.append(p);da+=n}
- const v={r,testo,frasi,tasto,nuovi:lettura?[data,ctx]:null};
+ const v={r,testo,frasi,tasto,nuovi:lettura?[data,ctx,giornale]:null};
  v.piu=button('Leggi tutto','link-btn',()=>apri(v,testo.classList.contains('clamp')));v.piu.hidden=true;apri(v,!!lettura);tasto.id='ascolta';
- const nome=str(r.titolo,'La giornata in breve'),tasti=h('div','racconto-tasti',tasto);
- if(r.guadagni&&!r.fermi){const manda=button(null,'share-btn',()=>immagine(data,r,manda));manda.append(svg('prev-icon','0 0 24 24',DISEGNI.manda,{'stroke-width':2.2}),h('span',null,'Condividi'));manda.setAttribute('aria-label','Condividi «'+nome+'» come immagine');tasti.append(manda)}
- v.box=h('section','panel racconto',h('div','panel-header',h('div','panel-head-text',titolo(nome,'orologio'),h('p','panel-sub',str(r.quando,''))),tasti),testo,v.piu,
-  r.fermi?h('p','note','I dati sono fermi: questo è l’ultimo racconto arrivato.'):null);
- vista=v;scriviTasto();segna();occhio.disconnect();occhio.observe(testo);
+ const corpo=h('div','racconto-corpo',testo,' ',v.piu),nome=str(r.titolo,'La giornata in breve'),tasti=h('div','racconto-tasti',tasto);
+ if(r.guadagni&&!r.fermi){const manda=button(null,'share-btn',()=>immagine(data,r,manda));manda.append(svg('prev-icon','0 0 24 24',DISEGNI.manda,{'stroke-width':2.2}),h('span',null,'Manda'));manda.setAttribute('aria-label','Manda «'+nome+'» come immagine');tasti.append(manda)}
+ v.box=h('section','panel racconto',h('div','panel-header',h('div','panel-head-text',titolo(nome,'orologio'),h('p','panel-sub',periodo(r))),tasti),corpo,
+  r.fermi?h('p','note','I dati sono fermi: questo è l’ultimo racconto arrivato.'):null,r.tipo==='mese'?giornale:null);
+ vista=v;scriviTasto();segna();occhio.disconnect();occhio.observe(corpo);
  return v.box;
 }
+/** Di quando parla. Per un mese i giorni della settimana non servono: «Dal 9 al 30 dicembre» e non «Da mercoledì 9 a mercoledì 30 dicembre», che con il testo grande va a capo. */
+function periodo(r){const t=str(r.quando,''),m=r.tipo==='mese'&&/^Da \S+ (\d+°?(?: \S+)?) a \S+ (\d+°? \S+)$/.exec(t);return m?articolo('Dal',m[1])+' '+articolo('al',m[2]):t}
 /** L'immagine da mandare su WhatsApp: si disegna solo quando papà tocca. */
 async function immagine(data,r,tasto){
  if(tasto.disabled)return;tasto.disabled=true;dico('Preparo l’immagine…');

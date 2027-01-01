@@ -1,0 +1,51 @@
+/* Sul telefono: una colonna sola, con la grandezza del testo scelta nell'app (rem). */
+.gz-foglio { padding: 14px 16px 22px; font-size: 1.06rem; line-height: 1.5; overflow-wrap: break-word; }
+.gz-riga { margin-top: 8px; padding: 6px 0; flex-wrap: wrap; gap: 0 12px; font-size: .82rem; line-height: 1.35; }
+.gz-motto { order: 3; flex-basis: 100%; font-weight: 600; color: var(--grigio); }
+.gz-corpo, .gz-centro, .gz-lato, .gz-fila { display: flex; flex-direction: column; gap: 26px; }
+.gz-corpo { margin-top: 16px; }
+.gz-notizia { gap: 22px; }
+.gz-occhiello { font-size: .92rem; }
+.gz-titolo { margin: 6px 0 10px !important; font-size: min(2.25rem, 12vw); line-height: 1.08; }
+.gz-sommario { font-size: 1.12rem; line-height: 1.45; }
+.gz-foglio :is(.gz-articolo p, .gz-testo, .gz-parole p) { hyphens: manual; }
+.gz-articolo p + p { margin-top: .7em; }
+.gz-articolo p:first-child::first-letter { font-size: 3.2em; line-height: .84; padding: .075em .09em 0 0; }
+.gz-nome { font-size: 1.2rem; line-height: 1.25; padding-top: 8px !important; }
+.gz-grafico-area { height: 15.5rem; margin-top: 14px; font-size: .84rem; }
+.gz-grafico figcaption, .gz-nota { font-size: .86rem; line-height: 1.4; margin-top: 6px !important; }
+.gz-tabelle { display: flex; flex-direction: column; gap: 20px; margin-top: 12px; }
+.gz-tabella { font-size: 1rem; line-height: 1.35; }
+.gz-foglio :is(caption, .gz-sfida) { font-size: 1.12rem; line-height: 1.3; padding-bottom: 4px !important; }
+.gz-foglio thead th { font-size: .8rem; padding-bottom: 4px !important; }
+.gz-tabella tbody :is(th, td) { padding: 6px 0 !important; }
+.gz-colpo, .gz-cantonata, .gz-scimmia, .gz-tempo, .gz-parola { display: flow-root; }
+.gz-colpo .gz-disegno, .gz-cantonata .gz-disegno, .gz-scimmia .gz-disegno, .gz-parola .gz-disegno { float: right; width: min(38%, 11rem); margin: 10px 0 6px 14px; }
+.gz-tempo .gz-disegno { width: min(62%, 15rem); margin: 10px auto 6px; }
+.gz-fatto { font-size: 1.45rem; margin: 10px 0 8px !important; }
+.gz-parole { margin-top: 12px !important; font-size: 1.08rem; }
+.gz-parole footer { font-size: .86rem; margin-top: 4px; }
+.gz-scimmia .gz-testo { margin-top: 10px; }
+/* la pagella diventa una scheda per ogni AI: nome e voto in alto, le materie sotto con il loro nome */
+.gz-pagella-tavola, .gz-pagella-tavola tbody { display: block; }
+.gz-pagella-tavola thead { display: none; }
+.gz-voti { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-top: 12px; }
+.gz-voti th { flex: 1; font-size: 1.12rem; }
+.gz-voti .gz-voto { font-size: 2rem; line-height: 1.1; }
+.gz-voti td:not(.gz-voto) { order: 3; flex: 0 0 auto; font-size: .86rem; }
+.gz-voti th::after { content: none; }
+.gz-voti td:not(.gz-voto)::before { content: attr(data-materia) ' '; font-weight: 600; color: var(--grigio); }
+.gz-voti::after { content: ''; order: 2; flex-basis: 100%; }
+.gz-giudizio, .gz-giudizio td { display: block; }
+.gz-giudizio td { padding: 4px 0 12px !important; }
+.gz-cieli > div, .gz-date > div { padding: 7px 0; }
+.gz-cieli dt { width: 6.2em; }
+.gz-cieli { margin-top: 6px !important; }
+.gz-periodo { font-size: .86rem; line-height: 1.4; margin-top: 6px !important; }
+.gz-tempo .gz-testo { margin-top: 8px; }
+.gz-date dt { width: 5.4em; flex: none; display: flex; flex-direction: column; line-height: 1.3; }
+.gz-piede { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--inchiostro); font-size: .84rem; line-height: 1.45; color: var(--grigio); }
+.gz-piede p + p { margin-top: 8px; }
+/* testo grande su uno schermo stretto: il disegno va sopra le parole e non di fianco, e il cielo di un mercato va a capo prima del numero (senza, «informatic/a» e «temporale−4,2%») */
+html[data-spazio~="17"] .gz-foglio :is(.gz-colpo, .gz-cantonata, .gz-scimmia, .gz-parola) .gz-disegno { float: none; display: block; margin: 10px auto; }
+html[data-spazio~="17"] .gz-tempo dd { flex-wrap: wrap; gap: 0 .5em; }

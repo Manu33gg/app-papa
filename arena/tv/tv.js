@@ -1,13 +1,13 @@
 // L'Arena sulla TV del salotto: gira da sola, senza toccare niente. Per ogni sfida la corsa, la classifica e le ultime mosse; poi le previsioni,
 // i duelli e il prossimo giro; poi ricomincia. Frecce del telecomando: cambia pagina (destra e sinistra) o sfida (su e giù); OK o Invio: ferma.
 // Si scrive qui e si compila per i browser delle TV con strumenti/costruisci_tv.sh: la pagina carica tv.min.js.
-import {records,list,num,str,date,format,money,pct,roster,perSoldi,nice} from '../dati.js';
+import {records,list,num,str,date,format,money,pct,roster,perSoldi,nice,articolo} from '../dati.js';
 import {h,svg,button,swatch,signOf,icona} from '../ui.js';
 import {preparaCorsa} from '../corsa/dati_corsa.js';
 import {telecronaca,copione} from '../corsa/telecronaca.js';
 import {creaProiettore,valoreDi,valoreAcqua,AUTORE} from '../corsa/proiettore.js';
 import {creaClassifica} from '../corsa/classifica.js';
-import {pensano,quanto,chiHaIndovinato} from '../previsioni.js';
+import {pensano,quanto,comEraAndata} from '../previsioni.js';
 
 const tv=document.getElementById('tv'),P=new URLSearchParams(location.search),calma=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const OGNI=5*60*1000,VECCHIA=4*60*60*1000;            // i dati si rileggono ogni cinque minuti; dopo quattro ore la pagina si ricarica, così prende le novità
@@ -47,7 +47,7 @@ function paginaCorsa(l){
   filo.style.width=(n>1?t/(n-1)*100:0).toFixed(2)+'%';if(finita)return;const b=righe.filter(i=>i<=g).pop()||0;if(b!==battuta){battuta=b;giorno.textContent=date(battute[b].giorno,'long');testo.textContent=battute[b].testo;testo.classList.remove('is-nuova');void testo.offsetWidth;testo.classList.add('is-nuova')}
  }
  function fine(){
-  finita=true;coda=n>1?9:14;const k=corsa.fatti[n-1];if(n>1)frase.classList.add('is-fine');giorno.textContent=n>1?'Il podio del '+date(corsa.giorni[n-1],'long').split(' ').slice(1).join(' '):date(corsa.giorni[0],'long');
+  finita=true;coda=n>1?9:14;const k=corsa.fatti[n-1];if(n>1)frase.classList.add('is-fine');giorno.textContent=n>1?'Il podio '+articolo('del',date(corsa.giorni[n-1],'long').split(' ').slice(1).join(' ')):date(corsa.giorni[0],'long');
   if(n>1){podio.replaceChildren(...k.gara.slice(0,3).map((r,i)=>h('span','tv-medaglia',h('b','is-'+(i+1),String(i+1)),h('span',null,r.c.nome))));testo.textContent=corsa.livello==='indice'?(k.sopra.length?'Sopra l’acqua: '+k.sopra.length+' su '+k.n+'.':'Per ora il mercato è davanti a tutte.'):'La prima ha '+valoreDi(corsa,k.primo.c,n-1)+'.'}else testo.textContent=battute[0].testo;
  }
  return {nome:'La corsa',nodo,durata:null,
@@ -93,7 +93,7 @@ function paginaPrevisioni(){
  const d=data.previsioni,g=records(d&&d.attese).slice(-1)[0],mercati=records(d&&d.mercati).filter(m=>m.id==='milano'||m.id==='mondo');if(!g||!mercati.length)return null;
  const colonne=mercati.map(m=>{const righe=records(g.fatte).filter(v=>v.tipo==='ai'&&num(v[m.id])!==null).map(v=>({v,n:num(v[m.id])})).sort((a,b)=>b.n-a.n);return righe.length?h('article','tv-scheda',h('h2',null,m.id==='milano'?'Borsa di Milano':'Borse del mondo'),corsie(righe),h('p',null,pezzi(pensano((g.consenso||{})[m.id],m)))):null}).filter(Boolean);if(!colonne.length)return null;
  const ieri=records(d.giorni)[0];
- return {nome:'Le previsioni',durata:20,nodo:h('section','tv-pagina',testata('Che cosa dicono le AI','Previsioni per '+g.quando),h('div','tv-colonne is-due',colonne),h('p','tv-nota',ieri?maiuscola(ieri.quando)+': '+chiHaIndovinato(ieri).slice(0,1).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join(''):'Sono previsioni per gioco: non sono consigli.'))};
+ return {nome:'Le previsioni',durata:20,nodo:h('section','tv-pagina',testata('Che cosa dicono le AI','Previsioni per '+g.quando),h('div','tv-colonne is-due',colonne),h('p','tv-nota',ieri&&comEraAndata(ieri)||'Sono previsioni per gioco: non sono consigli.'))};
 }
 function paginaDuelli(){
  const g=records(data.previsioni&&data.previsioni.attese).slice(-1)[0];if(!g)return null;

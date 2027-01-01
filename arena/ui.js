@@ -39,7 +39,7 @@ export function svg(cls,box,d,extra={}){const s=document.createElementNS(NS,'svg
  for(const [k,v] of Object.entries(extra))(k==='preserveAspectRatio'?s:p).setAttribute(k,v);s.append(p);return s}
 export const icona=nome=>svg('prev-icon','0 0 24 24',ICONE[nome]);
 const ICONA_DI=[[/^Classifica/,'podio'],[/^(Andamento|Il conto (contro|e le))/,'linea'],[/^La borsa/,'banca'],[/^(Ultime mosse|Movimenti)/,'scambio'],[/^Colpi/,'bersaglio'],[/^Le mosse/,'bilancia'],[/^La testa/,'testa'],[/^Il radar/,'radar'],
- [/^(Quanto giocano|La mappa)/,'quadretti'],[/^(Ordini|L.ultima decisione)/,'busta'],[/^(Come si parte|Tappa per)/,'bandiera'],[/^(Dove investono|Com.è fatto)/,'torta'],[/^Accordi/,'spade'],[/^(I titoli|Titoli)/,'lista'],[/^(Le parole|Regole)/,'libro'],
+ [/^(Quanto giocano|Il tabellone)/,'quadretti'],[/^(Ordini|L.ultima decisione)/,'busta'],[/^(Come si parte|Tappa per)/,'bandiera'],[/^(Dove investono|Com.è fatto)/,'torta'],[/^Accordi/,'spade'],[/^(I titoli|Titoli)/,'lista'],[/^(Le parole|Regole)/,'libro'],
  [/^La corsa/,'onda'],[/^(Mesi battuti|Tappe vinte)/,'coppa'],[/^Come funziona/,'info'],[/^Controlla/,'lucchetto'],[/^Come sta/,'polso'],[/^I numeri/,'numeri'],[/^Chi fa più/,'moneta'],[/^Promesse/,'bandiera'],[/^Che cosa è cambiato/,'storia']];
 /** Il titolo di un riquadro: icona d'oro e nome. L'icona si sceglie dal nome; senza una sua, quella del calendario (i giorni della pagina Giri). */
 export function titolo(nome,ico,tag='h2'){return h(tag,'panel-title',h('span','title-icon',icona(ico||(ICONA_DI.find(([r])=>r.test(nome))||[0,'calendario'])[1])),h('span',null,nome))}
@@ -133,11 +133,11 @@ export const shortSymbol=s=>str(s,'').replace(/\.MI$/,'');
 export const CLASSI={
  azioni:['Azioni singole','#4c8df6'],etf_azioni:['Fondi di azioni (ETF)','#2ee59d'],obbligazioni:['Obbligazioni','#a78bfa'],
  oro:['Oro','#f5b942'],materie:['Materie prime','#f59e6b'],cripto:['Criptovalute','#f472b6'],monetario:['Fondo monetario','#38bdf8'],
- leva:['A leva','#fb7185'],ribasso:['Al ribasso','#ff6b6b'],altro:['Altro','#94a3b8'],liquidita:['Liquidità','#64748b']
+ leva:['A leva','#fb7185'],ribasso:['Al ribasso','#ff6b6b'],altro:['Altro','#94a3b8'],liquidita:['Soldi fermi','#64748b']
 };
 // Dove sono investiti i soldi (lo dice arena/classi.py, «area»).
 export const AREE={mondo:['Tutto il mondo','#22d3ee'],italia:['Italia','#4ade80'],europa:['Europa','#818cf8'],usa:['Stati Uniti','#f472b6'],
- emergenti:['Paesi emergenti','#fb923c'],materie:['Oro e materie prime','#facc15'],cripto:['Criptovalute','#e879f9'],monetario:['Liquidità parcheggiata','#94a3b8'],liquidita:['Liquidità','#475569']};
+ emergenti:['Paesi emergenti','#fb923c'],materie:['Oro e materie prime','#facc15'],cripto:['Criptovalute','#e879f9'],monetario:['Fondo monetario','#94a3b8'],liquidita:['Soldi fermi','#475569']};
 export function areas(p){
  return records(p.analisi?.aree).map(a=>{const [label,color]=AREE[a.area]||[str(a.nome,a.area),'#94a3b8'];return {key:a.area,label,color,valore:num(a.valore),peso:num(a.peso_pct)}}).filter(x=>x.peso>=.05);
 }
@@ -169,6 +169,19 @@ export function allocLegend(parts,ccy){
 }
 export const ACTIONS={compra:['Compra','is-buy'],vendi:['Vende','is-sell'],dividendo:['Dividendo','is-div'],frazionamento:['Frazionamento','is-div']};
 export function actionTag(a){const [t,c]=ACTIONS[a]||[str(a,'Movimento'),''];return h('span','action-tag '+c,t)}
+/** Quanto compra o vende un ordine, in parole: «tutto», «metà», «4 titoli», «1.250 €». Nei verbali dei giri ci sono modo e valore; nei conti la misura l'ha già
+ *  scritta il programma («100% della posizione», «1.250,00 EUR») e qui diventa uguale all'altra. */
+export function misura(o,ccy){
+ const euro=v=>num(v)%1?money(v,ccy):format(v,0)+' '+(ccy==='EUR'?'€':ccy),t=str(o.misura,''),parte=/^(\d+(?:[.,]\d+)?)%/.exec(t),soldi=/^([\d.]+),(\d\d) ?(?:EUR|€)$/.exec(t);
+ const q=o.modo==='percentuale'?num(o.valore):parte?Number(parte[1].replace(',','.')):null;
+ if(q!==null)return o.azione==='compra'?(q>99.9?'tutti i soldi fermi':format(q,0)+'% dei soldi fermi'):q>99.9?'tutto':q===50?'metà':format(q,0)+'% di quelli che ha';
+ if(o.modo==='tutto'||/^tutt[ao]\b/.test(t))return 'tutto';
+ if(o.modo==='importo'&&num(o.valore)!==null)return euro(o.valore);
+ if(soldi)return euro(Number(soldi[1].replace(/\./g,'')+'.'+soldi[2]));
+ if(t)return t;
+ if(num(o.valore)!==null)return format(o.valore,3)+(num(o.valore)===1?' titolo':' titoli');
+ return num(o.importo)!==null?'circa '+euro(o.importo):'';
+}
 /** La fiducia: dal 4 gennaio 2027 in percento («55%»), prima un voto da 1 a 5. Cinque pallini in tutti e due i casi. */
 export function trustMeter(f,prob=null){
  const q=num(prob);if(q!==null){const box=h('span','trust');box.setAttribute('aria-label','Fiducia '+format(q,0)+' su 100');

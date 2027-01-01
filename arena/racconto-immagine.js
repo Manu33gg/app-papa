@@ -1,5 +1,5 @@
 // «La settimana in un minuto» (e il mese) come immagine 1080×1350 per WhatsApp: quanto ha guadagnato ogni AI, poi il racconto.
-// Si carica solo quando papà tocca «Condividi», così l'apertura dell'app resta leggera.
+// Si carica solo quando papà tocca «Manda», così l'apertura dell'app resta leggera.
 import {records,list,str,num,money,format,date,roster} from './dati.js';
 import {W,H,round,wrap,foglio,manda} from './condividi.js';
 

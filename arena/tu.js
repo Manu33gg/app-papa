@@ -1,7 +1,7 @@
 // «Tu contro le AI»: papà dice anche lui se le azioni dei testa a testa salgono o scendono. Può cambiare idea fino alle 9:00 di Roma del giorno
 // previsto; la sera vede se ha indovinato e se ha fatto meglio delle AI. Per tutti conta solo il verso, e solo sulle azioni a cui ha risposto lui.
 // Le risposte restano su questo telefono (localStorage, chiave «arena-tu»): non vanno né al sito né alle AI.
-import {records,num,str,date} from './dati.js';
+import {records,num,str,date,money,pct,articolo} from './dati.js';
 import {h,link,button,svg,icona,details} from './ui.js';
 
 const CHIAVE='arena-tu',GIORNI=400,DICE={su:'sale',giu:'scende'},DICEVA={su:'saliva',giu:'scendeva'};
@@ -193,7 +193,7 @@ function riempi(box,data,players,spiega){
  if(aperta)puntaSveglia(aperta);
  if(!Object.values(s.giorni).some(haRisposto)){
   if(!aperta||!spiega)return false;
-  box.replaceChildren(testa,h('p','tu-lead','Sale o scende? Dillo anche tu.'),h('p','tu-seguito','Un tocco per ogni azione: '+laSera(aperta)+' vedi se hai indovinato più delle AI.'),h('p','tu-privato','Hai tempo '+finoA(aperta,true)+'. '+privato));return true;
+  box.replaceChildren(testa,h('p','tu-lead','Sale o scende? Dillo anche tu.'),h('p','tu-seguito','I tasti «Sale» e «Scende» sono qui sotto, in ogni azione: '+laSera(aperta)+' vedi se hai indovinato più delle AI.'),h('p','tu-privato','Hai tempo '+finoA(aperta,true)+'. '+privato));return true;
  }
  // che cosa c'è in ballo: la giornata aperta e quella in corso
  const inBallo=[];
@@ -231,11 +231,23 @@ let dallInvito=false;
 export function riquadroTu(data,players){
  if(data.esempio)return null;
  const s=leggi(),oggi=giornoRoma(),spiega=dallInvito||!s.spiegato||s.spiegato===oggi,box=h('section','panel prev-panel tu-panel'),arriva=dallInvito;dallInvito=false;
- rifare.set(box,()=>{if(!riempi(box,data,players,spiega))box.remove()});
- if(!riempi(box,data,players,spiega))return null;
+ // la porta del conto arriva dopo la prima risposta: prima sarebbe l'unico tasto del riquadro, e porterebbe chi vuole dire «sale o scende» a un altro gioco
+ const disegna=()=>{const c=riempi(box,data,players,spiega),conto=c&&Object.values(leggi().giorni).some(haRisposto)&&rigaConto(data);if(conto)box.append(conto);return c};
+ rifare.set(box,()=>{if(!disegna())box.remove()});
+ if(!disegna())return null;
  if(spiega&&s.spiegato!==oggi&&!Object.values(s.giorni).some(haRisposto)){s.spiegato=oggi;salva(s)}
  if(arriva)requestAnimationFrame(()=>box.scrollIntoView({block:'start',behavior:'instant'}));
  return box;
+}
+
+/** La porta di «Il tuo conto» (conto.js): sotto la classifica della Sfida 30k e in fondo al riquadro qui sopra. Qui si leggono solo le due righe che il conto lascia
+ *  scritte (conto-memoria.js): il resto si carica quando si apre. Niente se ai dati manca il listino dei prezzi, o se la sfida è un'altra. */
+export function rigaConto(data,l=null){
+ const listino=data.listino;if(data.esempio||!records(data.leghe).some(x=>x.id===listino?.sfida)||!listino.mesi?.length||l&&l.id!==listino.sfida)return null;
+ let x=null;try{x=JSON.parse(localStorage.getItem('arena-conto-breve'))}catch{}
+ const v=num(x?.valore),attesa=num(x?.attesa),n=num(x?.pct),fresco=x?.dati===data.aggiornato;       // se intanto sono arrivati prezzi nuovi, quella cifra è di quando l'ha aperto
+ return link('#tuo-conto','tu-conto',persona(),h('span',null,h('b',null,v!==null?'Il tuo conto: '+money(v,'EUR'):attesa?'Il tuo conto':'Gioca anche tu'),
+  h('small',null,v!==null&&n!==null?[h('span','num '+(n>=.005?'is-pos':n<=-.005?'is-neg':''),pct(n)),fresco?' '+articolo('dal',date(x.dal,'short'))+'. Fuori gara.':' l’ultima volta che l’hai aperto.']:attesa?(fresco?'L’ordine aspetta la borsa: il conto comincia da lì.':'Aprilo per vedere se l’ordine è partito.'):'Hai 30.000 € finti, come le AI: compri e vendi, e vedi chi va meglio.')),h('span','row-chevron','›'));
 }
 
 /** In «Oggi», dentro la fascia delle previsioni: com'è andata a lui nell'ultima giornata giudicata. Niente se quel giorno non ha giocato. */
@@ -243,16 +255,18 @@ export function tuInBreve(data,players){
  const g=records(data.previsioni?.giorni)[0],esito=!data.esempio&&g&&registra(data).giorni[g.per]?.esito;
  return esito?.tu[1]?h('span','prev-teaser-last',h('b',null,'Tu contro le AI: '),minuscola(risultato(esito,nomiAi(players)))):null;
 }
-let invitoDi='';        // il giorno in cui la fascia è comparsa in questa visita a «Oggi»: cambiando pagina non torna fino a domani
+let invitoDi='';        // il giorno in cui la fascia si è vista in questa visita a «Oggi»: cambiando pagina non torna fino a domani
 globalThis.addEventListener?.('hashchange',()=>{invitoDi=''});
-/** La fascia sottile di «Oggi»: c'è una giornata aperta e lui non ha ancora risposto. Una volta al giorno, e si può chiudere. */
+/** La fascia sottile di «Oggi»: c'è una giornata aperta e lui non ha ancora risposto. Una volta al giorno, e si può chiudere. Sta sotto la classifica, quindi vale
+ *  come vista quando entra davvero nello schermo: se papà non è arrivato fin lì, la ritrova la volta dopo. */
 export function invitoTu(data,players){
  if(data.esempio)return null;
  const s=registra(data),oggi=giornoRoma(),g=records(data.previsioni?.attese).find(g=>siGioca(g));
  if(!g||haRisposto(s.giorni[g.per])||s.invito===oggi&&invitoDi!==oggi)return null;
- if(s.invito!==oggi){s.invito=oggi;salva(s)}invitoDi=oggi;
+ const vista=()=>{invitoDi=oggi;const x=leggi();if(x.invito!==oggi){x.invito=oggi;salva(x)}};
  const ultimo=giudicate(s)[0],fresco=ultimo&&ultimo===oggi&&s.giorni[ultimo].esito.tu[1],quante=maiuscola(parola(azioni(g).length))+' azioni';
  const a=link('#previsioni','tu-invito-link',persona(),h('span',null,h('b',null,fresco?'Oggi '+minuscola(risultato(s.giorni[ultimo].esito,nomiAi(players))):'E tu che dici?'),' '+(fresco?maiuscola(inBreve(g))+' si rigioca.':quante+(inBreve(g)==='oggi'?', c’è tempo fino alle 9:00'+oraDiRoma(g)+'.':': sale o scende?'))),h('span','row-chevron','›'));
- a.onclick=()=>{dallInvito=true};
- const box=h('div','tu-invito',a);box.setAttribute('role','region');box.setAttribute('aria-label','Invito a giocare');const chiudi=button(null,'tu-chiudi',()=>{invitoDi='';box.remove()});chiudi.append(icona('no'));chiudi.setAttribute('aria-label','Chiudi l’invito');box.append(chiudi);return box;
+ a.onclick=()=>{vista();dallInvito=true};
+ const box=h('div','tu-invito',a);box.setAttribute('role','region');box.setAttribute('aria-label','Invito a giocare');const chiudi=button(null,'tu-chiudi',()=>{vista();invitoDi='';box.remove()});chiudi.append(icona('no'));chiudi.setAttribute('aria-label','Chiudi l’invito');box.append(chiudi);
+ const occhio=new IntersectionObserver(v=>{if(v.some(x=>x.isIntersecting)){occhio.disconnect();vista()}},{threshold:.6});occhio.observe(box);return box;
 }

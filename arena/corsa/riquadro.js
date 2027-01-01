@@ -1,6 +1,6 @@
 // Il riquadro «La corsa» nella pagina «Oggi»: un'anteprima leggera (il disegno piatto, fermo sull'ultimo giorno), il tasto per far partire la corsa e
 // i tre passi per guardarla in TV. Il disegno arriva solo quando il riquadro sta per entrare nello schermo: l'app si apre come prima.
-import {records,date,num} from '../dati.js';
+import {records,date,num,articolo} from '../dati.js';
 import {h,link,button,panel,details,svg} from '../ui.js';
 
 const AVVIA='M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z';
@@ -29,8 +29,8 @@ function guardaInTv(){
 /** Il riquadro. Restituisce null se quella sfida non ha ancora neanche un giorno. */
 export function racePanel(l,players,data){
  const giorni=new Set(records(players).flatMap(p=>Array.isArray(p.curva)?p.curva.filter(x=>Array.isArray(x)&&num(x[1])!==null).map(x=>x[0]):[])),primo=[...giorni].sort()[0];if(!primo)return null;
- const solo=giorni.size<2,dal=date(primo,'long').split(' ').slice(1).join(' '),box=panel('La corsa',solo?'Tutte ai blocchi di partenza: dal secondo giorno di borsa qui si rivede la gara.':(l.obiettivo==='soldi'
-  ?'Tutta la gara dal '+dal+' a oggi. Chi sta sopra l’acqua guadagna, chi sta sotto perde.':'Tutta la gara dal '+dal+' a oggi. Chi sta sopra l’acqua batte il mercato.'));
+ const solo=giorni.size<2,dal=articolo('dal',date(primo,'long').split(' ').slice(1).join(' ')),box=panel('La corsa',solo?'Tutte ai blocchi di partenza: dal secondo giorno di borsa qui si rivede la gara.':(l.obiettivo==='soldi'
+  ?'Tutta la gara '+dal+' a oggi. Chi sta sopra l’acqua guadagna, chi sta sotto perde.':'Tutta la gara '+dal+' a oggi. Chi sta sopra l’acqua batte il mercato.'));
  box.classList.add('corsa-panel');
  const tela=h('canvas','corsa-anteprima'),porta=link('#corsa','corsa-porta',tela,h('span','primary corsa-via',svg('prev-icon','0 0 24 24',AVVIA),h('span',null,solo?'Guarda la partenza':'Fai partire la corsa')));tela.setAttribute('aria-hidden','true');
  box.append(porta,guardaInTv());

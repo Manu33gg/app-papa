@@ -105,14 +105,16 @@ function fuochiInCielo(g){g.save();g.globalCompositeOperation='lighter';g.lineCa
 // Dopo il disegno canvas._blocchi elenca i riquadri: {id, x, y, w, h} com'è ora e {bx, by, bw, bh} dov'è di suo.
 // strato: lo usa il video (scena.js) per avere ogni parte su un foglio suo. Prima di ogni parte ('foto', con la cornice in cui è messa, 'veli',
 // 'fuochi' e poi i riquadri, con le loro misure) gli si chiede la tela su cui disegnarla. Senza strato si disegna tutto sulla stessa tela, come sempre.
-export const BLOCCHI={saluto:'Saluto',data:'Data',meteo:'Meteo',fregio:'Disegno della festa',santo:'Santo',frase:'Frase',nato:'Oggi nasceva',dedica:'Dedica',firma:'Firma'};
+// velo: {alto, basso}, quanto velo in più vuole una foto scelta da papà (foto.js); img.inquadrata: l'ha già sistemata lui, non si ingrandisce da sola.
+// gioco: {testo, disegna}, il biglietto nascosto nella foto (nascondi.js): disegna(g) lo mette insieme alla foto, il testo è la domanda in fondo alla cartolina.
+export const BLOCCHI={saluto:'Saluto',data:'Data',meteo:'Meteo',fregio:'Disegno della festa',santo:'Santo',frase:'Frase',nato:'Oggi nasceva',dedica:'Dedica',firma:'Firma',gioco:'Domanda del gioco'};
 export const DISPOSIZIONI={classica:'Classica: tutto in basso','alto':'Tutto in alto, foto libera in basso','frase-alto':'Frase in alto','nato-alto':'«Oggi nasceva» in alto',foglietti:'Foglietti appoggiati'};
-export function drawPapa(canvas,{d,img,message,dedication='',signature='',contrast=false,layout={},mark=null,strato=null},meteoIcona){
+export function drawPapa(canvas,{d,img,message,dedication='',signature='',contrast=false,layout={},mark=null,strato=null,velo:piu=null,gioco=null},meteoIcona){
  const tela=canvas.getContext('2d'),foglio=(parte,misure)=>{if(strato)g=strato(parte,misure)};
  let g=tela;const night=d.momento==='sera',t=cardWords(d);g.save();g.textAlign='center';g.textBaseline='middle';
  // Impagina dal basso: conserva prima i versi scritti, poi compatta i pannelli
  // soltanto se sottrarrebbero spazio al soggetto fotografico al centro.
- const bottom=H-(signature?100:70),verses=message.split('\n').length;
+ const sale=gioco?66:0,bottom=H-(signature?100+sale:gioco?106:70),verses=message.split('\n').length;
  let saint,poem,name,bio,poemH,saintH,bornH,bornGap,saintGap,saintPad,bornTop,start;
  for(let level=0;level<=12;level++){
   const factor=1-level*.026;
@@ -150,13 +152,14 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
  // nei «foglietti» i riquadri sono un filo più piccoli e appena ruotati, come biglietti appoggiati sulla foto
  const posa=pre==='foglietti'?{santo:{r:-.022,s:.93,dx:-30},frase:{r:.016,s:.95,dx:18},nato:{r:-.012,s:.95,dx:-10},dedica:{r:.02,s:.95,dx:24}}:{};
  // La foto si ingrandisce un poco dal basso quando i pannelli salgono, così il treno resta visibile sopra i riquadri.
- if(img){const zoom=Math.min(1.2,Math.max(1,(H-(start-25))/(H*.38))),k=Math.max(W/img.width,H/img.height)*zoom,w=img.width*k,h=img.height*k,x=(W-w)/2,y=zoom>1?H-h:(H-h)/2;foglio('foto',{cornice:{x,y,w,h}});g.drawImage(img,x,y,w,h)}else{foglio('foto');landscape(g,night)}
+ if(img){const zoom=img.inquadrata?1:Math.min(1.2,Math.max(1,(H-(start-25))/(H*.38))),k=Math.max(W/img.width,H/img.height)*zoom,w=img.width*k,h=img.height*k,x=(W-w)/2,y=zoom>1?H-h:(H-h)/2;foglio('foto',{cornice:{x,y,w,h}});g.drawImage(img,x,y,w,h)}else{foglio('foto');landscape(g,night)}
+ gioco?.disegna?.(g);
 
  foglio('veli');
  // con il fregio della festa il velo scende più in basso, così il disegno resta pulito qualunque foto ci sia sotto
  const conFregio=d.fregio&&(pre==='classica'||pre==='foglietti'),velato=night?'rgba(10,18,44,':'rgba(255,250,240,',fine=conFregio?(t.weather?880:804):710;
- g.fillStyle=gradient(g,0,fine,(conFregio?[[0,.9],[.5,.8],[.8,.62],[1,0]]:[[0,night?.86:.9],[.56,night?.69:.74],[1,0]]).map(([a,b])=>[a,velato+(b||0)+')']));g.fillRect(0,0,W,fine);
- g.fillStyle=gradient(g,980,940,[[0,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.28)']]);g.fillRect(0,980,W,940);
+ g.fillStyle=gradient(g,0,fine,(conFregio?[[0,.9],[.5,.8],[.8,.62],[1,0]]:[[0,night?.86:.9],[.56,night?.69:.74],[1,0]]).map(([a,b])=>[a,velato+(b?b+(1-b)*(piu?.alto||0):0)+')']));g.fillRect(0,0,W,fine);
+ g.fillStyle=gradient(g,980,940,[[0,'rgba(0,0,0,0)'],[1,`rgba(0,0,0,${.28+(piu?.basso||0)})`]]);g.fillRect(0,980,W,940);
  if(d.fuochi){foglio('fuochi');fuochiInCielo(g)}
  // Ogni testo è un blocco: senza layout resta dov'è sempre stato, altrimenti si sposta e si ingrandisce attorno al proprio centro.
  const boxes=[];
@@ -184,7 +187,8 @@ export function drawPapa(canvas,{d,img,message,dedication='',signature='',contra
  if(t.saint){const sw=Math.max(460,Math.min(920,Math.max(...saint.lines.map(s=>{font(g,saint.size,'700');return g.measureText(s).width}))+120)),y=Y.santo;
   blocco('santo',(W-sw)/2,y,sw,saintH,()=>{plate(g,y,sw,saintH,contrast);renderLines(g,saint,y+saintPad+2,ink)})}
  if(dedication){const y=Y.dedica;blocco('dedica',80,y-38,920,76,()=>pill(g,dedication,y,53,red,'#fbf3df',script,920))}
- if(signature)blocco('firma',80,H-88,920,78,moved=>{if(moved)velo(90,H-86,900,74);g.save();g.shadowColor=moved&&!night?'transparent':'#19130e';g.shadowBlur=7;g.shadowOffsetY=2;single(g,'— '+signature,H-49,44,920,moved&&!night?ink:light,'400',script);g.restore()});
+ if(signature)blocco('firma',80,H-88-sale,920,78,moved=>{if(moved)velo(90,H-86-sale,900,74);g.save();g.shadowColor=moved&&!night?'transparent':'#19130e';g.shadowBlur=7;g.shadowOffsetY=2;single(g,'— '+signature,H-49-sale,44,920,moved&&!night?ink:light,'400',script);g.restore()});
+ if(gioco){font(g,36,'italic 600');const w=Math.min(960,g.measureText(gioco.testo).width+64),x=(W-w)/2;blocco('gioco',x,H-78,w,60,()=>{rounded(g,x,H-78,w,60,30);g.fillStyle='rgba(35,21,13,.72)';g.fill();g.lineWidth=2;g.strokeStyle=gold(g);g.stroke();single(g,gioco.testo,H-47,36,w-44,light,'italic 600')})}
  g=tela;
  if(mark){
   g.save();g.strokeStyle='#ffd35c';g.shadowColor='#0009';g.shadowBlur=6;

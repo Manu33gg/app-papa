@@ -3,84 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#14201d">
+<meta name="theme-color" content="#101a24">
 <title>Le app di papà</title>
 <link rel="icon" href="buongiorno/icon.svg" type="image/svg+xml">
 <script>if(/Android/i.test(navigator.userAgent)){var m=document.createElement('meta');m.name='text-scale';m.content='scale';document.head.appendChild(m)}   // il testo grande scelto sul telefono vale anche qui</script>
 <style>
+@font-face{font-family:"Lora";src:url("fonts/lora-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lora";src:url("fonts/lora-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Outfit";src:url("fonts/outfit-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
 html{font-size:min(100%,24px)}   /* il testo grande del telefono, con un tetto */
-:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#2a3b52 0%,#14201d 60%,#0d1412 100%);color:#fffaf0;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,5vw,56px) 18px}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.2rem,7vw,3.6rem);margin:.2em 0 .1em;text-align:center}
-p.sotto{margin:0 0 clamp(24px,5vw,44px);font-size:1.15rem;opacity:.85;text-align:center}
-.griglia{display:grid;gap:20px;width:min(980px,100%);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-a.tile{display:flex;flex-direction:column;gap:12px;min-height:220px;padding:28px;border-radius:26px;text-decoration:none;color:inherit;position:relative;overflow:hidden;border:1px solid #ffffff22;transition:transform .2s ease}
-a.tile:focus-visible{outline:4px solid #f6d365;outline-offset:3px}
-a.tile:hover{transform:translateY(-3px)}
-a.bg{background:linear-gradient(150deg,#f9d9a8 0%,#f2a27c 55%,#c9644f 100%);color:#2a1d17}
-.ar{background:linear-gradient(150deg,#1f2c27 0%,#14201d 60%,#0b1210 100%);color:#f2ffe0}
-.tile .icona{font-size:3rem;line-height:1}
-.tile strong{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:2rem}
-.tile span{font-size:1.1rem;line-height:1.45}
-.tile em{margin-top:auto;font-style:normal;font-weight:700;font-size:1.1rem}
-.ar em{color:#d6ff6b}
-.tile .vivo{white-space:pre-line;align-self:flex-start;font-size:1.05rem;font-weight:650;line-height:1.35;padding:8px 12px;border-radius:12px;background:#ffffff59}
-.ar .vivo{background:#d6ff6b1c;color:#eaffc2}
-.bg.foto{background-size:cover;background-position:center 62%;color:#2a1d17}
-.bg.foto .vivo{background:#ffffffa6}
-.come{width:min(980px,100%);margin:26px 0 0;padding:16px 20px;border:1px solid #ffffff2e;border-radius:18px;background:#ffffff12;font-size:1.1rem;line-height:1.5;text-align:center}
-footer{margin-top:auto;padding-top:36px;font-size:.95rem;opacity:.7;text-align:center;max-width:640px;line-height:1.5}
-@media (prefers-reduced-motion:reduce){a.tile{transition:none}}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#24354a 0%,#101a24 62%,#0a1119 100%);color:#fffaf0;display:flex;flex-direction:column;align-items:center;gap:20px;padding:clamp(18px,4vw,44px) 16px 28px}
+h1,h2{font-family:"Lora",Georgia,serif;font-weight:400;margin:0;line-height:1.15}
+h1{font-size:clamp(1.9rem,7vw,3rem);text-align:center}
+h1 i{color:#f3c98b}
+main{display:grid;gap:16px;width:min(980px,100%);grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+a.app{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid #ffffff24;box-shadow:0 14px 34px #0006;transition:transform .2s ease}
+a.app:focus-visible,.riga:focus-visible{outline:4px solid #f6d365;outline-offset:3px}
+a.app:hover{transform:translateY(-3px)}
+.vista{position:relative;aspect-ratio:16/8;background:#c98b62;overflow:hidden}
+.vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;opacity:0;transition:opacity .4s}
+.vista img.pronta{opacity:1}
+.testo{display:flex;flex-direction:column;gap:10px;flex:1;padding:18px 20px 20px}
+.nome{display:flex;align-items:center;gap:12px}
+.nome img{width:44px;height:44px;border-radius:11px;flex:none}
+h2{font-size:1.75rem}
+p{margin:0;font-size:1.06rem}
+a.bg{background:#faf8f1;color:#243e38}.bg h2 i{color:#93452d}
+a.ar{background:linear-gradient(170deg,#142036 0%,#0a101d 78%);color:#eef2f8}
+.ar h2{font-family:"Outfit",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}.ar h2 i{font-style:normal;color:#f5b942}
+.apri{margin-top:auto;align-self:flex-start;padding:10px 20px;border-radius:999px;font-weight:700;font-size:1.06rem}
+.bg .apri{background:#224f42;color:#fff}.ar .apri{background:#f5b942;color:#141a26}
+.vivo{display:grid;gap:6px;align-content:start;min-height:12.6rem;margin:0;padding:0;list-style:none;font-size:1.02rem}
+.vivo li{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;justify-content:space-between;padding:8px 12px;border-radius:12px;background:#ffffff0f}
+.vivo b{font-weight:700;white-space:nowrap}.vivo b:before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.45em;background:var(--c,#99aaa6)}
+.vivo .capo{background:none;padding:0;color:#f5b942;font-weight:650}.vivo .poi{background:none;padding:2px 0 0;color:#aab6c8}
+.bg .oggi{font-weight:650}
+.riga{display:flex;align-items:center;gap:14px;width:min(980px,100%);min-height:64px;padding:12px 18px;border-radius:18px;border:1px solid #ffffff2e;background:#ffffff12;color:inherit;text-decoration:none;font-size:1.06rem}
+.riga svg{flex:none;width:44px;height:44px}.riga b{display:block}.riga span{flex:1;min-width:0}.riga:after{content:"›";font-size:1.6rem;line-height:1;color:#f3c98b}
+.come,footer{width:min(980px,100%);text-align:center;font-size:1rem;color:#c9d2dd}
+footer{margin-top:auto;padding-top:8px;font-size:.95rem;color:#a4b0be;max-width:640px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){a.app,.vista img{transition:none}}
 </style>
 </head>
 <body>
-<h1>Le app di papà</h1>
-<p class="sotto">Scegli cosa aprire. Ogni giorno le prepara una squadra di intelligenze artificiali.</p>
-<main class="griglia">
-  <a class="tile bg" href="buongiorno/">
-    <div class="icona">☀️</div>
-    <strong>Buongiorno</strong>
-    <span>L'immagine del mattino e della sera, scritta e disegnata dalle AI in gara: santo del giorno, meteo e dediche per chi vuoi.</span>
-    <small class="vivo" id="vivoB" hidden></small>
-    <em>Apri il Buongiorno →</em>
+<h1>Le app <i>di papà</i></h1>
+<main>
+  <a class="app bg" href="buongiorno/">
+    <div class="vista"><img id="fotoB" alt="" decoding="async"></div>
+    <div class="testo">
+      <div class="nome"><img src="buongiorno/icon.svg" alt="" width="44" height="44"><h2>Buongiorno <i>di papà</i></h2></div>
+      <p>La cartolina da mandare agli amici, la mattina e la sera.</p>
+      <p class="oggi" id="vivoB" hidden></p>
+      <span class="apri">Apri il Buongiorno</span>
+    </div>
   </a>
-  <a class="tile ar" href="arena/">
-    <div class="icona">🏟️</div>
-    <strong>Arena AI</strong>
-    <span>Claude, Grok e le altre AI si sfidano in borsa con soldi finti: chi batte il mercato, mese dopo mese?</span>
-    <small class="vivo" id="vivoA" hidden></small>
-    <em>Apri l'Arena →</em>
+  <a class="app ar" href="arena/">
+    <div class="testo">
+      <div class="nome"><img src="arena/icon.svg" alt="" width="44" height="44"><h2>Arena <i>AI</i></h2></div>
+      <p>Claude, GPT, Gemini e Grok giocano in borsa con soldi finti e prezzi veri.</p>
+      <ul class="vivo" id="vivoA"></ul>
+      <span class="apri">Apri l’Arena</span>
+    </div>
   </a>
 </main>
-<p class="come">Le vuoi sul telefono come app? Apri quella che ti serve con Chrome e tocca <b>Installa</b>: compare tra le altre app, con la sua icona, e si aggiorna da sola.</p>
-<footer>L'Arena è una simulazione con soldi finti e non è consulenza finanziaria. Il Buongiorno non manda niente da solo: l'invio parte solo quando lo tocchi tu.</footer>
+<a class="riga" id="plastico" href="buongiorno/plastico.html" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#224f42" d="M6 20h17v-6h11v6h3v13H6z"/><path fill="#93452d" d="M21 11h15v4H21z"/><path fill="#f3c98b" d="M26 18h6v6h-6z"/><path fill="#224f42" d="M9 12h5v8H9z"/><path fill="#dfe6ea" d="M12 9a3 3 0 1 1 5-3 3 3 0 1 1 3 4z"/><g fill="#93452d"><circle cx="13" cy="35" r="5"/><circle cx="24" cy="35" r="5"/><circle cx="35" cy="35" r="5"/></g><path stroke="#c9a35a" stroke-width="2" d="M2 42h44"/></svg><span><b>Il plastico di papà</b><span id="vivoP"></span></span></a>
+<a class="riga" id="giornale" href="arena/#giornale" hidden><svg viewBox="0 0 48 48" fill="none" stroke="#f5b942" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 8h27v32H11a4 4 0 0 1-4-4zM34 17h7v19a4 4 0 0 1-4 4h-3M13 16h15M13 24h15M13 32h9"/></svg><span><b>La Voce dell’Arena</b><span id="vivoG"></span></span></a>
+<p class="come">Apri ognuna con Chrome e tocca <b>«Installa»</b>: la trovi fra le altre app.</p>
+<footer>L’Arena è una simulazione con soldi finti, non è consulenza finanziaria. Il Buongiorno non manda niente da solo: parte solo quello che tocchi tu.</footer>
 <script src="config.js"></script>
 <script>
-// Riquadri con i dati del giorno (idea di Grok): santo, meteo e foto del Buongiorno; chi è in testa nell'Arena.
+// Riquadri con i dati del giorno (idea di Grok): foto di stagione, santo e meteo del Buongiorno; chi è in testa nell'Arena; il plastico e il giornale quando ci sono.
 (async()=>{
- const cfg=window.APP_CONFIG||{},ls=k=>{try{return localStorage.getItem(k)||''}catch{return''}};
+ const cfg=window.APP_CONFIG||{},ls=k=>{try{return localStorage.getItem(k)||''}catch{return''}},$=id=>document.getElementById(id);
  const pulisci=u=>(u||'').trim().replace(/\/+$/,'').replace(/\/(buongiorno|arena)$/,'');
  const remotoB=(()=>{const u=pulisci(ls('buongiorno-dati')||cfg.datiBuongiorno);return u?(/\/data\/buongiorno$/.test(u)?u+'/':u+'/data/buongiorno/')+'oggi.json':''})();
  const remotoA=(()=>{const u=pulisci(ls('arena-dati')||cfg.datiArena);return u?(/\/data\/arena$/.test(u)?u+'/arena.json':/arena\.json$/.test(u)?u:u+'/data/arena/arena.json'):''})();
  async function leggi(urls){for(const u of [...new Set(urls.filter(Boolean))]){try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j)return{j,u:r.url||u}}}catch{}}return{}}
- const oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date());
+ const roma=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),oggi=roma.year+'-'+roma.month+'-'+roma.day,mese=+roma.month,sera=+roma.hour>=17||+roma.hour<5;
+ // una foto della libreria del Buongiorno, secondo la stagione e l'ora
+ const stagione=mese<3||mese===12?0:mese<6?1:mese<9?2:3,FOTO=[['mattina-09-inverno-neve','sera-11-inverno-notte'],['mattina-06-primavera-fiori','sera-14-primavera-glicine'],['mattina-04-mare-alba','sera-10-tramonto-mare'],['mattina-08-autunno-vigneto','sera-13-autunno-lampione']];
+ const metti=src=>{const f=$('fotoB');f.onload=()=>f.classList.add('pronta');f.src=src};metti('data/buongiorno/sfondi/'+FOTO[stagione][+sera]+'.jpg');
+ // il plastico e il giornale: si vedono solo se ci sono
+ try{const n=JSON.parse(ls('papa-plastico-v1')||'null')?.giorni?.length;if(n){$('vivoP').textContent=n===1?'È arrivato il primo pezzo.':n+' pezzi, uno per ogni giorno.';$('plastico').hidden=false}}catch{}
  const pct=n=>(n>0?'+':n<0?'−':'')+new Intl.NumberFormat('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1}).format(Math.abs(n))+'%';
  const leggero=u=>u&&u.replace(/arena\.json$/,'oggi.json'),casaA=new URL('data/arena/arena.json',location.href).href;
  // dell'Arena basta il riassunto del giorno (oggi.json, 3 KB); il file intero serve solo se manca
- const [b,a]=await Promise.all([leggi([remotoB,new URL('data/buongiorno/oggi.json',location.href).href]),leggi([leggero(remotoA),leggero(casaA),remotoA,casaA])]);
- if(b.j&&b.j.data===oggi){const d=b.j,m=d.meteo,g=m&&(d.momento==='sera'?m.domani:m.oggi),e=document.getElementById('vivoB');
-  const parti=[d.santo&&d.santo.principale,g&&(m.citta+(d.momento==='sera'?' domani ':' ')+g.min+'–'+g.max+' °C')].filter(Boolean);
-  if(parti.length){e.textContent=(d.momento==='sera'?'Stasera: ':'Oggi: ')+parti.join(' · ');e.hidden=false}
-  const v=(d.candidati||[]).find(c=>c.id===d.vincitore)||(d.candidati||[])[0];
-  if(v&&v.immagine){const src=new URL(v.immagine,b.u).href,img=new Image(),t=document.querySelector('.tile.bg');img.onload=()=>{t.style.backgroundImage='linear-gradient(160deg,rgba(255,241,216,.95) 0%,rgba(255,236,206,.8) 48%,rgba(255,226,190,.3) 100%),url("'+src+'")';t.classList.add('foto')};img.src=src}}
- if(a.j&&!a.j.esempio){const e=document.getElementById('vivoA'),AI=['claude','gpt','gemini','grok'],euro=n=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:0,useGrouping:'always'}).format(n)+' €';
+ const [b,a,g]=await Promise.all([leggi([remotoB,new URL('data/buongiorno/oggi.json',location.href).href]),leggi([leggero(remotoA),leggero(casaA),remotoA,casaA]),leggi([new URL('data/arena/giornale/indice.json',location.href).href])]);
+ if(b.j&&b.j.data===oggi){const d=b.j,m=d.meteo,g=m&&(d.momento==='sera'?m.domani:m.oggi),parti=[d.santo&&d.santo.principale,g&&(m.citta+(d.momento==='sera'?' domani ':' ')+g.min+'–'+g.max+' °C')].filter(Boolean);
+  if(parti.length){$('vivoB').textContent=(d.momento==='sera'?'Stasera: ':'Oggi: ')+parti.join(' · ');$('vivoB').hidden=false}
+  const v=(d.candidati||[]).find(c=>c.id===d.vincitore)||(d.candidati||[])[0];if(v&&v.immagine)metti(new URL(v.immagine,b.u).href)}
+ if(a.j&&!a.j.esempio){const e=$('vivoA'),COLORI={claude:'#D97757',gpt:'#10A37F',gemini:'#4C8DF6',grok:'#F472B6'},euro=n=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:0,useGrouping:'always'}).format(n)+' €';
+  const riga=(testo,forte,colore,cls)=>{const li=document.createElement('li');if(cls)li.className=cls;li.append(testo);if(forte){const x=document.createElement('b');x.textContent=forte;x.style.setProperty('--c',colore);li.append(x)}e.append(li)};
   const sfide=a.j.sfide||(a.j.leghe||[]).map(l=>({id:l.id,nome:l.nome,conti:(l.giocatori||[]).filter(x=>x.attivo!==false).map(x=>({id:x.id,valore:x.valore,pct:x.rendimento_pct}))}));
-  // la prima tra le quattro AI: indice, media e Scimmia sono fuori gara
-  const righe=sfide.map(s=>{const t=(s.conti||[]).filter(x=>AI.includes(x.id)).sort((x,y)=>(y.pct||0)-(x.pct||0))[0],nomi=a.j.nomi||{};return t?s.nome+': prima '+({gpt:'GPT'}[t.id]||nomi[t.id]&&typeof nomi[t.id]==='string'&&nomi[t.id]||t.id[0].toUpperCase()+t.id.slice(1))+', '+(/soldi/.test(s.id)?euro(t.valore):pct(t.pct||0)):''}).filter(Boolean);
-  if(a.j.in_attesa)e.textContent='La gara comincia con il primo giro serale';
-  else if(righe.length){const p=a.j.prossimo_giro;e.textContent=righe.join('\n')+(p&&p.testo?'\nProssimo giro: '+p.testo[0].toLowerCase()+p.testo.slice(1):'')}
-  if(e.textContent)e.hidden=false}
+  if(a.j.in_attesa)riga('La gara comincia con il primo giro serale');
+  else{
+   // la prima tra le quattro AI: indice, media e Scimmia sono fuori gara, e dentro l'app davanti può esserci proprio la Scimmia. Per questo lo si scrive sopra.
+   riga('In testa fra le AI','','','capo');
+   for(const s of sfide){const t=(s.conti||[]).filter(x=>COLORI[x.id]).sort((x,y)=>(y.pct||0)-(x.pct||0))[0],nomi=a.j.nomi||{};if(t)riga(s.nome,({gpt:'GPT'}[t.id]||typeof nomi[t.id]==='string'&&nomi[t.id]||t.id[0].toUpperCase()+t.id.slice(1))+' '+(/soldi/.test(s.id)?euro(t.valore):pct(t.pct||0)),COLORI[t.id])}
+   const p=a.j.prossimo_giro;if(p&&p.testo)riga('Prossimo giro: '+p.testo[0].toLowerCase()+p.testo.slice(1),'','','poi')}
+  }
+ if(!$('vivoA').children.length)$('vivoA').hidden=true;
+ const n=g.j&&Array.isArray(g.j.numeri)&&g.j.numeri[0];if(n&&n.titolo){$('vivoG').textContent=n.titolo;$('giornale').hidden=false}
 })();
 </script>
 </body>

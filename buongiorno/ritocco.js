@@ -1,7 +1,7 @@
-// Ritocco con Claude (facoltativo): la chiave resta solo su questo dispositivo.
+// Ritocco con Claude (facoltativo): la chiave resta solo su questo telefono.
 const CHIAVE = 'buongiorno-papa-claude';
 const $ = s => document.querySelector(s);
-const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE) || '{}'); } catch { return {}; } };
+const leggi = () => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch { return {}; } };
 const scrivi = v => { try { localStorage.setItem(CHIAVE, JSON.stringify(v)); return true; } catch { return false; } };
 const avviso = t => { const n = $('#notice'); if (n) { n.textContent = t; n.classList.add('show'); setTimeout(() => n.classList.remove('show'), 4000); } };
 const TONI = [
@@ -48,7 +48,7 @@ function montaChip() {
       b.textContent = 'Sto scrivendo…';
       try {
         const nuovo = await ritocca(testo, istruzione);
-        if (area && nuovo) { area.value = nuovo; $('#useDraft') && $('#useDraft').click(); avviso('Fatto: guarda la carta. «Testo originale» la riporta com’era.'); }
+        if (area && nuovo) { area.value = nuovo; $('#useDraft') && $('#useDraft').click(); avviso('Fatto: guarda la cartolina. «Testo originale» la riporta com’era.'); }
       } catch (e) {
         avviso('Ritocco non riuscito: ' + e.message);
       } finally {
@@ -68,7 +68,7 @@ function montaImpostazioni() {
   const det = document.createElement('details');
   det.className = 'subcard';
   det.innerHTML = '<summary>Ritocco dei testi con l’AI (facoltativo)</summary>' +
-    '<p>Con una chiave API di Claude compaiono i pulsanti «Più breve», «Più dolce», «In romanesco»… sotto «Cambia le parole». La chiave resta solo su questo dispositivo e ogni ritocco costa meno di un centesimo.</p>' +
+    '<p>Con una chiave API di Claude compaiono i pulsanti «Più breve», «Più dolce», «In romanesco»… sotto «Cambia le parole». La chiave resta solo su questo telefono e ogni ritocco costa meno di un centesimo.</p>' +
     '<form id="ritoccoForm"><label>Chiave API di Claude<input name="chiave" type="password" autocomplete="off" placeholder="sk-ant-…"></label>' +
     '<label>Modello<input name="modello" placeholder="claude-sonnet-5-5"></label>' +
     '<div class="tools"><button class="primary" type="submit">Salva chiave</button><button type="button" id="togliChiave">Togli chiave</button></div></form>';
@@ -85,7 +85,7 @@ function montaImpostazioni() {
     f.chiave.value = '';
     f.chiave.placeholder = 'Chiave salvata (•••)';
     $('#ritocco') && ($('#ritocco').hidden = false);
-    avviso('Chiave salvata su questo dispositivo.');
+    avviso('Chiave salvata su questo telefono.');
   };
   $('#togliChiave').onclick = () => { scrivi({}); f.chiave.placeholder = 'sk-ant-…'; $('#ritocco') && ($('#ritocco').hidden = true); avviso('Chiave tolta.'); };
 }

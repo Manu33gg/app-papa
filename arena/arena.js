@@ -1,4 +1,4 @@
-import {records,date,format,str,roster,perSoldi} from './dati.js';
+import {records,date,format,str,roster,perSoldi,articolo} from './dati.js';
 import {releaseChart} from './grafico.js';
 import {today,months,rules,idOf} from './pagine.js';
 import {rounds} from './giri.js';
@@ -7,6 +7,7 @@ import {account} from './scheda.js';
 import {forecasts} from './previsioni.js';
 import {shareStandings} from './condividi.js';
 import {segnala} from './segnala.js';
+import {giornale} from './edicola.js';
 import {h} from './ui.js';
 import {proteggiDati,cercaVersioni,allaClassifica} from './telefono.js';
 import {dimentica} from './archivio.js';
@@ -19,8 +20,23 @@ const leagueId=(l,i)=>str(l.id,'lega-'+i);
 function toast(text){clearTimeout(noticeTimer);$('#notice').textContent=text;noticeTimer=setTimeout(()=>$('#notice').textContent='',4000)}
 document.addEventListener('arena:avviso',e=>toast(e.detail));     // i messaggi brevi delle altre pagine
 function current(){try{return decodeURIComponent(location.hash.slice(1))||'oggi'}catch{return 'oggi'}}
-// «#corsa»: la gara in 3D si apre sopra l'app, a tutto schermo; sotto resta la pagina di prima, allo stesso punto. Il codice arriva solo adesso.
-const pagina=()=>current()==='corsa'?sotto:(sotto=current());
+// «#corsa» (la gara in 3D) e «#bar» (le battute della sera in grande) si aprono sopra l'app, a tutto schermo; sotto resta la pagina di prima, allo stesso punto. Il codice arriva solo adesso.
+const sopra=()=>['corsa','bar'].includes(current()),pagina=()=>sopra()?sotto:(sotto=current());
+const apriSopra=daQui=>current()==='bar'?apriIlBar(daQui):apriLaCorsa(daQui);
+async function apriIlBar(daQui){
+ if(corsa||!data)return;const mia=corsa={chiudi(){},aggiorna(){}},chiudi=()=>{if(daQui)history.back();else location.replace('#oggi')};
+ try{const {apriBar}=await import('./bar/grande.js');if(corsa!==mia)return;const aperto=await apriBar({data,players,suChiudi:chiudi,dico:toast});
+  if(corsa!==mia)aperto?.chiudi();else if(aperto)corsa=aperto;else{corsa=null;toast('Il bar apre la sera, dopo la chiusura della borsa.');if(current()==='bar')location.replace('#oggi')}
+ }catch{if(corsa===mia){corsa=null;toast('Il bar non si apre. Controlla la connessione e riprova.');if(current()==='bar')chiudi()}}
+}
+// «#tuo-conto»: il conto di papà. Il suo codice si carica solo quando si apre; da lì in poi si disegna subito, come le altre pagine.
+const CONTO=/^tuo-conto(\/|$)/;let mioConto=null;
+function tuoConto(route){
+ if(mioConto){mioConto.pagina(view,route,data,{dico:toast,rifai:()=>{if(CONTO.test(pagina()))repaint()}});return}
+ view.append(h('p','empty','Apro il conto…'));
+ import('./conto.js').then(async m=>{await m.pronto;mioConto=m;if(CONTO.test(pagina())){render();view.querySelector('h1')?.focus({preventScroll:true})}})
+  .catch(()=>{if(!mioConto&&CONTO.test(pagina()))view.replaceChildren(h('p','empty','Il conto non si apre. Controlla la connessione e premi Aggiorna.'))});
+}
 async function apriLaCorsa(daQui){
  if(corsa||!data)return;const mia=corsa={chiudi(){},aggiorna(){}},chiudi=()=>{if(daQui)history.back();else location.replace('#oggi')};
  try{const {apriCorsa}=await import('./corsa/corsa.js');if(corsa!==mia)return;
@@ -54,7 +70,7 @@ function foot(){
  $('#sample').hidden=data?.esempio!==true;
  const pill=$('#stato'),prov=records(data?.leghe).find(l=>l.provvisorio)?.provvisorio;
  pill.classList.toggle('is-offline',offline||fermi);pill.classList.toggle('is-live',!offline&&!!prov);
- $('#statoTesto').textContent=offline?'Senza rete · dati del '+quando:fermi?'Dati fermi da '+giorni+(giorni===1?' giorno':' giorni'):(prov?'Borsa aperta · prezzi delle '+str(prov.alle,''):'Aggiornato '+quando);
+ $('#statoTesto').textContent=offline?'Senza rete · dati '+articolo('del',quando):fermi?'Dati fermi da '+giorni+(giorni===1?' giorno':' giorni'):(prov?'Borsa aperta · prezzi delle '+str(prov.alle,''):'Aggiornato '+quando);
  $('#statoProssimo').textContent=offline?'':prossimo;
  pill.title=str(data?.avviso,'');
 }
@@ -103,22 +119,25 @@ async function share(l,list){
 }
 function render(){
  worker?.terminate();view.querySelectorAll('.chart-host').forEach(releaseChart);
- const route=pagina();tabs();foot();view.replaceChildren();
- for(const a of document.querySelectorAll('.pages a')){const on=a.hash==='#'+route||(a.hash==='#oggi'&&route.startsWith('conto/'));if(on)a.setAttribute('aria-current',route.startsWith('conto/')?'location':'page');else a.removeAttribute('aria-current')}
+ const route=pagina(),carta=route==='giornale'||route.startsWith('giornale/');tabs();foot();view.replaceChildren();
+ const scheda=route.startsWith('conto/')||CONTO.test(route);for(const a of document.querySelectorAll('.pages a')){const on=a.hash==='#'+route||(a.hash==='#oggi'&&scheda);if(on)a.setAttribute('aria-current',scheda?'location':'page');else if(carta&&a.hash==='#mesi')a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
  if(!league){const t=h('h1',null,'Nessuna sfida disponibile');t.tabIndex=-1;view.append(t);return}
  players=roster(league);
- $('#sfide').hidden=route==='previsioni';     // le previsioni sono le stesse per tutte le sfide
- if(route==='mesi')months(view,league,players,data);
+ root.toggleAttribute('data-giornale',carta);
+ $('#sfide').hidden=route==='previsioni'||carta||CONTO.test(route);     // le previsioni, il giornale e il conto di papà sono gli stessi per tutte le sfide
+ if(carta)giornale(view,route.slice(9),data,toast);
+ else if(route==='mesi')months(view,league,players,data);
  else if(route==='giri')rounds(view,league,players,data);
  else if(route==='mercato')market(view,league,players,data);
  else if(route==='previsioni')forecasts(view,league,players,data);
  else if(route==='regole'){fileLinks(rules(view,league,data));connectForm();view.append(segnala(data,league,toast))}
+ else if(CONTO.test(route))tuoConto(route);
  else if(route.startsWith('conto/')){
   const p=players.find(p=>idOf(p)===route.slice(6));
   if(p)account(view,league,p,players,data);else{const a=h('a','back','‹ Torna alla classifica');a.href='#oggi';const t=h('h1',null,'Conto non disponibile in questa sfida');t.tabIndex=-1;view.append(a,t)}
  }else today(view,league,players,data,{share,toast});
  const p=route.startsWith('conto/')&&players.find(p=>idOf(p)===route.slice(6));
- if(!corsa)document.title='Arena AI · '+({mesi:'Mesi',giri:'Giri',regole:'Regole',mercato:'Mercato',previsioni:'Previsioni'}[route]||(p?p._label:'Oggi'));
+ if(!corsa)document.title='Arena AI · '+({mesi:'Mesi',giri:'Giri',regole:'Regole',mercato:'Mercato',previsioni:'Previsioni'}[route]||(CONTO.test(route)?'Il tuo conto':carta?'La Voce dell’Arena':p?p._label:'Oggi'));
 }
 function repaint(){
  const y=window.scrollY,focus=document.activeElement;
@@ -149,8 +168,8 @@ async function refresh(manual=false){
 }
 $('#refresh').onclick=()=>refresh(true);
 window.addEventListener('hashchange',()=>{
- if(!data)return;if(current()==='corsa'){void apriLaCorsa(true);return}
- if(corsa){corsa.chiudi();corsa=null;if(current()===sotto)return}     // chiusa la corsa si torna alla pagina di prima, dov'era
+ if(!data)return;if(sopra()){void apriSopra(true);return}
+ if(corsa){corsa.chiudi();corsa=null;if(current()===sotto)return}     // chiusa la corsa, o il bar, si torna alla pagina di prima, dov'era
  render();window.scrollTo(0,0);view.querySelector('h1')?.focus({preventScroll:true})});
 $('.skip-link').onclick=e=>{e.preventDefault();$('#content').focus();$('#content').scrollIntoView()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
@@ -160,7 +179,7 @@ new ResizeObserver(()=>document.body.style.setProperty('--footer',($('#foot').of
 new ResizeObserver(()=>document.body.style.setProperty('--topbar',(getComputedStyle($('#top')).position==='sticky'?$('#top').offsetHeight:0)+'px')).observe($('#top'));
 proteggiDati();
 const cached=await previous();if(cached&&!data){data=cached.j;serialized=cached.testo;offline=!navigator.onLine;render();allaClassifica();if(cached.diPrima)remember(serialized)}
-await refresh();allaClassifica();if(current()==='corsa')void apriLaCorsa(false);
+await refresh();allaClassifica();if(sopra())void apriSopra(false);
 // Quando arriva una versione nuova dell'app (il service worker nuovo prende il controllo) lo si dice subito, con il tasto per caricarla.
 if('serviceWorker' in navigator&&!(window.Android&&typeof Android.shareImage==='function')){
  const had=!!navigator.serviceWorker.controller;

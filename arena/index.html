@@ -38,9 +38,11 @@ window.arenaCopia.catch(function(){});
 <link rel="modulepreload" href="appuntamenti.js">
 <link rel="modulepreload" href="promesse.js">
 <link rel="modulepreload" href="racconto.js">
+<link rel="modulepreload" href="bar/riquadro.js">
 <link rel="modulepreload" href="corsa/riquadro.js">
 <link rel="modulepreload" href="segnala.js">
 <link rel="modulepreload" href="telefono.js">
+<link rel="modulepreload" href="edicola.js">
 <script>
 // Prima di disegnare: il testo grande del telefono, grandezza e contrasto scelti qui l'ultima volta, quanto spazio c'è sulla riga. Così la pagina non salta.
 // Android dà alle pagine la sua misura del testo solo se la chiedono (text-scale). Su Windows non si chiede: lì il browser ingrandisce già da sé tutta la pagina.
@@ -127,7 +129,7 @@ window.arenaCopia.catch(function(){});
   <button type="button" class="league-tab in-arrivo" disabled aria-hidden="true"><span class="league-tab-top"><span class="league-tab-name">Sfida 3k</span><span class="league-tab-cap">3.000 €</span></span><span class="league-tab-desc">contro FTSE All-World (ETF VWCE) · Anche a leva</span></button>
   <button type="button" class="league-tab is-soldi in-arrivo" disabled aria-hidden="true"><span class="league-tab-top"><span class="league-tab-name">Chi fa più soldi</span><span class="league-tab-cap">10.000 €</span></span><span class="league-tab-desc">vince chi ne ha di più, l’indice non conta · Anche a leva</span></button>
  </div><div id="leagueMeta" class="league-meta">&nbsp;</div></section>
- <script>if(location.hash==='#previsioni')document.getElementById('sfide').hidden=true</script>
+ <script>if(/^#(previsioni$|tuo-conto)/.test(location.hash))document.getElementById('sfide').hidden=true</script>
  <div id="view"><p class="empty">Carico i conti…</p></div>
 </main>
 

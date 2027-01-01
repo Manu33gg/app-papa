@@ -4,7 +4,7 @@
 // Il disegno è di ChatGPT, scelto tra quelli di ChatGPT, Gemini e Grok (23/12/2026); dati, frasi e adattamento all'app sono di Claude.
 // Dal 30/12/2026 ci sono i testa a testa (sei azioni uguali per tutte, ognuna con la sua notizia) e le dritte misurate in soldi finti:
 // corsie di ChatGPT, un tasto solo per i perché come nel disegno di Gemini.
-import {records,list,num,str,format,date,nice,money} from './dati.js';
+import {records,list,num,str,format,date,nice,money,articolo,quandoGiro} from './dati.js';
 import {h,link,button,panel,empty,swatch,details,shortSymbol,svg,icona,titolo as titoloPanel} from './ui.js';
 import {mese,mesiPrima} from './archivio.js';
 import {rispostaTu,riquadroTu,tuInBreve} from './tu.js';
@@ -25,6 +25,8 @@ const CLASSE={su:'is-pos',giu:'is-neg',ferma:'is-flat'},DETTO={su:'sale',giu:'sc
 const SCALE=[.5,.75,1,1.25,1.5,2,2.5,3,4,5,7.5,10];
 /** «+0,3%»: sempre con il segno; zero senza segno. */
 export const quanto=(v,cifre=1)=>{const n=num(v);if(n===null)return '—';const t=format(Math.abs(n),cifre,false,cifre);return (Number(t.replace(',','.'))===0?'':n>0?'+':'−')+t+'%'};
+/** Il movimento vero di un mercato: una cifra dopo la virgola, due se è quasi zero («−0,05%», come nella pagina «Oggi», e non «−0,1%»). */
+const vero_=v=>quanto(v,num(v)!==null&&Math.abs(num(v))<.1?2:1);
 const conPerc=t=>{const e=h('span',null,t.replace('%',''),h('span','prev-perc','%'));return e};
 const isoGiorno=(piu=0)=>{const d=new Date();d.setDate(d.getDate()+piu);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 /** «per oggi, », «per domani, » oppure «per »: davanti a «mercoledì 23 dicembre». */
@@ -43,21 +45,20 @@ export function pensano(c,m){
  const p=[['su','su'],['giu','giù'],['ferma',l.ferme]].filter(([k])=>num(c[k])>0).map(([k,t])=>({t:parola(c[k])+' '+t,k}));
  return [{t:maiuscola(l.su)+' sono divise: '},...p.flatMap((x,i)=>i?[{t:i===p.length-1?' e ':', '},x]:[x]),{t:'.'}];
 }
-/** «Milano è salita dello 0,6%, le borse del mondo sono scese dello 0,4%.» */
+/** «Milano è salita dello 0,6%, le borse del mondo sono rimaste quasi ferme (−0,05%).» */
 export function andata(g,mercati){
  const out=[];
- for(const m of mercati){const v=num(g.veri?.[m.id]?.pct),l=luogo(m),k=versoDi(v);if(v===null)continue;
-  const t=format(Math.abs(v),1,false,1),art=/^(1|8|11),/.test(t)?'dell’':t.startsWith('0,')?'dello ':'del ';
-  out.push({t:(out.length?', '+l.nome:maiuscola(l.nome))+' '},{t:l.era+' '+(k==='ferma'?l.rimasta:(k==='su'?l.sale:l.scende)+' '+art+t+'%'),k})}
+ for(const m of mercati){const v=num(g.veri?.[m.id]?.pct),l=luogo(m),ferma=Math.abs(v)<.1,k=ferma?'ferma':versoDi(v);if(v===null)continue;
+  out.push({t:(out.length?', '+l.nome:maiuscola(l.nome))+' '},{t:l.era+' '+(ferma?l.rimasta+(v?' ('+vero_(v)+')':''):(k==='su'?l.sale:l.scende)+' '+articolo('del',format(Math.abs(v),1,false,1)+'%')),k})}
  return out.length?[...out,{t:'.'}]:[];
 }
 /** Quante ne ha prese un'AI quel giorno: [giuste, giudicate], mercati e titoli insieme. */
 function prese(v){if(list(v.prese).length===2)return v.prese;const e=[...Object.values(v.esito||{}),...records(v.titoli).map(t=>t.esito).filter(Boolean)];return [e.filter(x=>x.giusta).length,e.length]}
 const elenco=x=>x.length<2?x.join(''):x.slice(0,-1).join(', ')+' e '+x.at(-1);
-/** «La più brava è stata Grok: 14 su 21.»: chi ci ha preso di più quel giorno, fra le AI. */
+/** «La più brava è stata Grok: 14 giuste su 21.»: chi ci ha preso di più quel giorno, fra le AI. */
 export function chiHaIndovinato(g){
  const ai=records(g.fatte).filter(v=>v.tipo==='ai'&&prese(v)[1]).map(v=>({v,ok:prese(v)[0],tot:prese(v)[1],q:prese(v)[0]/prese(v)[1]}));if(!ai.length)return [];
- const max=Math.max(...ai.map(x=>x.q)),prime=ai.filter(x=>x.q===max),min=Math.min(...ai.map(x=>x.q)),ultime=ai.filter(x=>x.q===min),su=x=>x.ok+' su '+x.tot;
+ const max=Math.max(...ai.map(x=>x.q)),prime=ai.filter(x=>x.q===max),min=Math.min(...ai.map(x=>x.q)),ultime=ai.filter(x=>x.q===min),su=x=>x.ok+(x.ok===1?' giusta':' giuste')+' su '+x.tot;
  if(max===0)return ['Questa volta hanno sbagliato tutte.'];
  if(prime.length===ai.length)return ['Sono finite tutte alla pari: '+su(prime[0])+'.'];
  return [prime.length===1?'La più brava è stata '+prime[0].v.nome+': '+su(prime[0])+'.':'Le più brave sono state '+elenco(prime.map(x=>x.v.nome))+': '+elenco([...new Set(prime.map(su))])+'.',
@@ -66,7 +67,7 @@ export function chiHaIndovinato(g){
 
 const giocatore=(v,players)=>players.find(p=>p.id===v.giocatore)||{_line:'#99aaa6',_label:v.nome};
 const chi=(v,players)=>{const p=giocatore(v,players);return h('span','who',swatch(p),h('span',null,p._label||v.nome))};
-const numero=(v,cifre=1)=>{const k=versoDi(v);return h('span','prev-number '+(CLASSE[k]||''),icona(k||'ferma'),quanto(v,cifre))};
+const numero=(v,scrivi=quanto)=>{const k=versoDi(v);return h('span','prev-number '+(CLASSE[k]||''),icona(k||'ferma'),scrivi(v))};
 const segno=ok=>h('span','prev-mark '+(ok?'is-ok':'is-no'),icona(ok?'si':'no'),h('span','prev-sr',ok?'indovinato':'sbagliato'));
 
 /** Dove scrivere i nomi sopra l'asse: vicino al loro punto, ma mai uno sull'altro. Posizioni in % della larghezza. */
@@ -102,14 +103,16 @@ const grafici=(g,mercati,players,alle,cls='')=>h('div','prev-charts '+cls,mercat
 
 function fiducia(v,prob){const q=num(prob);if(q!==null)return h('span','prev-confidence',...[10,30,50,70,90].map(x=>h('i',q>=x?'on':'')),h('span','num prev-su100',format(q,0)+'%'));
  const n=num(v);if(!(n>=1&&n<=5))return null;return h('span','prev-confidence',...[1,2,3,4,5].map(i=>h('i',i<=n?'on':'')),h('span','prev-sr','fiducia '+format(n,0)+' su 5'))}
+/** «Mercoledì 30 dicembre la più brava è stata Grok: 16 giuste su 22.» */
+export const comEraAndata=g=>{const t=chiHaIndovinato(g)[0];return t?maiuscola(g.quando)+' '+minuscola(t).replace(/^questa volta /,''):''};
 /** Tutti i mercati, una riga per mercato e una colonna per AI. Prima: verde su, rosso giù. Dopo: il risultato vero e la spunta di chi ha indovinato. */
 function tabellone(g,mercati,players){
  const chiesti=detti(g,mercati),fatte=records(g.fatte),giudicata=!!g.finita,vivo=!giudicata&&chiesti.some(m=>num(g.veri?.[m.id]?.pct)!==null);
  const t=h('table','prev-board-table'+(giudicata?' is-judged':vivo?' is-live':'')),tr=t.createTHead().insertRow(),body=t.createTBody(),testa=(cls,...x)=>{const th=h('th',cls,...x);th.scope='col';tr.append(th)};
  testa('',h('span',null,'Mercato'));if(giudicata||vivo)testa('prev-col-vero',giudicata?'Vero':'Adesso');for(const v of fatte)testa(v.tipo==='ai'?'':'is-ref',chi(v,players));
  for(const m of chiesti){
-  const r=body.insertRow(),x=num(g.veri?.[m.id]?.pct),th=h('th',null,h('b',null,luogo(m).breve),h('small','prev-sigla',str(m.sigla,'')),(giudicata||vivo)&&x!==null?h('small','prev-vero-sotto',(giudicata?'vero ':'adesso ')+quanto(x)):null);th.scope='row';th.title=str(m.indice,'');r.append(th);
-  if(giudicata||vivo)r.append(h('td','prev-col-vero '+(CLASSE[versoDi(x)]||''),quanto(x)));
+  const r=body.insertRow(),x=num(g.veri?.[m.id]?.pct),th=h('th',null,h('b',null,luogo(m).breve),h('small','prev-sigla',str(m.sigla,'')),(giudicata||vivo)&&x!==null?h('small','prev-vero-sotto',(giudicata?'vero ':'adesso ')+vero_(x)):null);th.scope='row';th.title=str(m.indice,'');r.append(th);
+  if(giudicata||vivo)r.append(h('td','prev-col-vero '+(CLASSE[versoDi(x)]||''),vero_(x)));
   for(const v of fatte){
    const n=num(v[m.id]),k=versoDi(n),e=v.esito?.[m.id],td=h('td',v.tipo==='ai'?'':'is-ref');if(n===null){td.append('—');r.append(td);continue}
    const cella=h('span','prev-cell '+(giudicata?'':CLASSE[k]||''),conPerc(quanto(n)));if(!giudicata)cella.style.setProperty('--forza',(k==='ferma'?.05:.12+Math.min(1,Math.abs(n)/1.5)*.42).toFixed(2));
@@ -140,11 +143,13 @@ function listaTitoli(titoli,suoi,data){
  const tasto=button('Leggi le notizie e i perché','show-more-btn prev-why-btn',()=>{const aperto=ul.classList.toggle('is-open');tasto.textContent=aperto?'Nascondi i perché':'Leggi le notizie e i perché';tasto.setAttribute('aria-expanded',String(aperto))});tasto.setAttribute('aria-expanded','false');
  return h('div',null,ul,tasto);
 }
-/** Una scheda per AI: quanto si fida, perché la pensa così e i titoli che ha scelto lei. */
+/** Il giro in cui ha scritto la maggior parte delle AI: di solito è lo stesso per tutte. */
+function giroDi(g){const conta=new Map();for(const v of records(g.fatte))if(v.tipo==='ai'&&str(v.giro,''))conta.set(v.giro,(conta.get(v.giro)||0)+1);return [...conta].sort((a,b)=>b[1]-a[1]||b[0].localeCompare(a[0]))[0]?.[0]||''}
+/** Una scheda per AI: quanto si fida, perché la pensa così e i titoli che ha scelto lei. Chi non ha risposto all'ultimo giro ha scritto prima delle altre, e si dice. */
 function schede(g,players,data){
- const righe=records(g.fatte).filter(v=>v.tipo==='ai');if(!righe.length)return null;
+ const righe=records(g.fatte).filter(v=>v.tipo==='ai'),giro=giroDi(g);if(!righe.length)return null;
  return h('div','prev-cards',righe.map(v=>{
-  const p=giocatore(v,players),titoli=dritte(v,g),f=fiducia(v.fiducia,v.probabilita),card=h('article','prev-card',h('div','prev-card-head',h('h3',null,chi(v,players)),f?h('span','prev-trust','Fiducia',f):null),str(v.perche,'')?h('p','prev-why',v.perche):null);
+  const p=giocatore(v,players),titoli=dritte(v,g),f=fiducia(v.fiducia,v.probabilita),card=h('article','prev-card',h('div','prev-card-head',h('h3',null,chi(v,players)),f?h('span','prev-trust','Fiducia',f):null),v.giro!==giro&&quandoGiro(v.giro)?h('p','hint','Scritto '+quandoGiro(v.giro)+'.'):null,str(v.perche,'')?h('p','prev-why',v.perche):null);
   if(titoli.length)card.append(h('p','prev-card-sub',sfidanti(g).size?'Le sue dritte':'I titoli che ha scelto'),listaTitoli(titoli,inConto(v.giocatore,data),data));
   card.style.setProperty('--c',p._line||'#99aaa6');return card}));
 }
@@ -166,10 +171,11 @@ const PUNTI=n=>format(n,1,false,1)+(Math.abs(Number(format(n,1,false,1).replace(
 const nomeAi=(p,cls='tt-name')=>{const e=h('span',cls,p._label);e.style.setProperty('--c',p._line||'#99aaa6');return e};
 /** Chi dice che cosa su quell'azione, dalla previsione più alta alla più bassa: [{v: AI, t: titolo previsto, p: giocatore}]. */
 const voci=(g,d,players,tipo='ai')=>records(g.fatte).filter(v=>v.tipo===tipo).map(v=>({v,t:records(v.titoli).find(x=>x.simbolo===d.simbolo),p:giocatore(v,players)})).filter(x=>x.t).sort((a,b)=>num(b.t.variazione)-num(a.t.variazione));
-/** «Solo GPT prevede un calo. Fra la più alta e la più bassa ci sono 3,3 punti.» */
+/** «Solo GPT prevede un calo. Fra la più alta e la più bassa ci sono 3,3 punti.» Se il numero è lo stesso per tutte si dice quello e basta. */
 function disaccordo(righe){
  if(righe.length<2)return '';
  const su=righe.filter(x=>versoDi(x.t.variazione)==='su'),giu=righe.filter(x=>versoDi(x.t.variazione)==='giu'),apertura=num(righe[0].t.variazione)-num(righe.at(-1).t.variazione),nome=x=>x.p._label||x.v.nome;
+ if(apertura<.05)return 'Dicono tutte'+(righe.length===2?' e due':'')+' la stessa cosa: '+quanto(righe[0].t.variazione)+'.';
  const chi=su.length===righe.length?'Tutte la vedono in salita.':giu.length===righe.length?'Tutte la vedono in discesa.':giu.length===1&&su.length>1?'Solo '+nome(giu[0])+' prevede un calo.':su.length===1&&giu.length>1?'Solo '+nome(su[0])+' prevede una salita.':su.length&&giu.length?elenco(su.map(nome))+' contro '+elenco(giu.map(nome))+'.':'Qualcuna la vede quasi ferma.';
  return chi+' Fra la più alta e la più bassa '+(PUNTI(apertura).endsWith('punto')?'c’è ':'ci sono ')+PUNTI(apertura)+'.';
 }
@@ -179,7 +185,7 @@ function duello(g,d,players,data,alle){
  const card=h('article','tt-card'+(finito?' is-done':'')),max=Math.max(...righe.map(x=>Math.abs(num(x.t.variazione))),vero===null?0:Math.abs(vero),.3),tetto=SCALE.find(x=>x>=max*1.08)||max*1.1,dove=v=>(50+v/tetto*50).toFixed(2)+'%';
  const conta=k=>righe.filter(x=>versoDi(x.t.variazione)===k).length;
  card.append(h('div','tt-head',h('div','tt-company',h('h3',null,nome),nome.toUpperCase()===shortSymbol(d.simbolo)?null:h('small',null,shortSymbol(d.simbolo))),
-  q&&!finito&&g.stato!=='oggi'?h('div','tt-quote',h('b','num',money(q.prezzo,q.valuta||'EUR')),num(q.oggi_pct)===null?null:h('small',null,(records(data.leghe).some(l=>l.provvisorio&&l.provvisorio.data===data.mercato?.data)?'oggi ':'nell’ultima seduta '),h('span','num '+(CLASSE[versoDi(q.oggi_pct)]||''),quanto(q.oggi_pct)))):null));
+  q&&!finito&&g.stato!=='oggi'?h('div','tt-quote',h('b','num',money(q.prezzo,q.valuta||'EUR')),num(q.oggi_pct)===null?null:h('small',null,(records(data.leghe).some(l=>l.provvisorio&&l.provvisorio.data===data.mercato?.data)?'oggi ':'nell’ultima giornata '),h('span','num '+(CLASSE[versoDi(q.oggi_pct)]||''),quanto(q.oggi_pct)))):null));
  const fonti=records(d.notizie).map(n=>fonte(n)).filter(Boolean);
  if(str(d.in_breve,'')||fonti.length)card.append(h('p','tt-news',str(d.in_breve,'')?d.in_breve+' ':null,...fonti.slice(0,2)));
  if(vero!==null){
@@ -224,7 +230,7 @@ function duelliEDritte(d,players){
   r.append(th,h('td','is-num'+(giocati&&v.tipo==='ai'&&num(v.duelli?.vinti)===primo&&primo?' is-first':''),num(v.duelli?.giocati)?h('span',null,h('b',null,format(v.duelli.vinti,0)),h('small',null,' su '+format(v.duelli.giocati,0))):'—'),
    h('td','is-num'+(v.tipo==='ai'&&n===oro&&n>0?' is-first':''),num(v.dritte?.giorni)?h('b',CLASSE[n>0?'su':n<0?'giu':'ferma'],(n>0?'+':'')+money(n,'EUR')):'—'))}
  const giorni=Math.max(...righe.map(v=>num(v.dritte?.giorni)||0));
- box.append(t,h('p','hint',(giocati?'':'I primi duelli si decidono '+(prossimo?'la sera di '+prossimo.quando:'alla prossima seduta')+'. ')+'Le dritte si contano su '+(giorni===1?'una giornata':format(giorni,0)+' giornate')+', costi esclusi.'));return box;
+ box.append(t,h('p','hint',(giocati?'':'I primi duelli si decidono '+(prossimo?'la sera di '+prossimo.quando:'alla prossima giornata di borsa')+'. ')+'Le dritte si contano su '+(giorni===1?'una giornata':format(giorni,0)+' giornate')+', costi esclusi.'));return box;
 }
 
 const aperta=(g,mercati)=>mercati.some(m=>num(g.veri?.[m.id]?.pct)!==null);
@@ -241,7 +247,7 @@ function prossima(g,mercati,players,alle){
  return box;
 }
 function unaPerUna(g,players,data){
- const box=h('section','panel prev-panel',titoloPanel('Una per una','testa'),h('p','panel-sub prev-sub','Perché la pensano così e le dritte di ognuna: i titoli di Piazza Affari che ha scelto lei, con la notizia da cui è partita. La previsione non le obbliga a comprare o vendere.'),schede(g,players,data)),c=inPiu(g,players,data);
+ const quando=quandoGiro(giroDi(g)),box=h('section','panel prev-panel',titoloPanel('Una per una','testa'),h('p','panel-sub prev-sub','Perché la pensano così e le dritte di ognuna: i titoli di Piazza Affari che ha scelto lei, con la notizia da cui è partita. La previsione non le obbliga a comprare o vendere.'+(quando?' Scritto '+quando+'.':'')),schede(g,players,data)),c=inPiu(g,players,data);
  if(c)box.append(h('h2','prev-h','Le dritte in comune'),c);return box;
 }
 /** La giornata in corso, quando le AI hanno già dato anche la previsione per quella dopo. */
@@ -251,7 +257,7 @@ function diOggi(g,mercati,players,alle){
  if(detti(g,mercati).length>2)box.append(h('div','prev-gap'),tabellone(g,mercati,players));return box;
 }
 function comeEAndata(g,mercati,players,data){
- const box=h('section','panel prev-panel prev-andata',titoloPanel('Com’è andata '+g.quando,'storia'),h('p','panel-sub prev-sub','Ha indovinato chi ha previsto il verso giusto, anche se la percentuale era diversa.'),
+ const box=h('section','panel prev-panel prev-andata',titoloPanel('Com’è andata '+g.quando,'storia'),h('p','panel-sub prev-sub','Ha indovinato chi ha previsto il verso giusto, anche se la percentuale era diversa. Se un mercato resta fermo (si muove meno di 0,05%) vale anche una previsione piccola, fino a 0,2%.'),
   h('p','prev-lead is-small',h('span',null,nodi(andata(g,grandi(mercati)))),h('span',null,chiHaIndovinato(g).join(' '))),grafici(g,grandi(mercati),players,'','is-stacked'),
   h('p','prev-legend',h('span',null,segno(true),'Indovinato'),h('span',null,segno(false),'Sbagliato')),tabellone(g,mercati,players));
  const conTitoli=records(g.fatte).filter(v=>dritte(v,g).length);
@@ -283,7 +289,7 @@ function storico(d,mercati,players,data){
  const t=h('table','prev-history'),tr=t.createTHead().insertRow(),body=t.createTBody();
  for(const x of ['Giorno',...grandi(mercati).map(m=>luogo(m).breve),...visti.map(v=>chi(v,players))]){const th=h('th',null,x);th.scope='col';tr.append(th)}
  const gia=new Set(),dove=h('div','stack'),righe=giorni=>{for(const g of giorni){if(gia.has(g.per))continue;gia.add(g.per);const r=body.insertRow(),th=h('th',null,button(date(g.per,g.per.slice(0,4)===giorni[0].per.slice(0,4)?'short':'day'),'link-btn',()=>rivedi(g.per)));th.scope='row';r.append(th);
-  for(const m of grandi(mercati))r.append(h('td',null,numero(g.veri?.[m.id]?.pct)));
+  for(const m of grandi(mercati))r.append(h('td',null,numero(g.veri?.[m.id]?.pct,vero_)));
   for(const x of visti){const v=records(g.fatte).find(y=>y.giocatore===x.giocatore),[ok,tot]=v?prese(v):[0,0];r.append(h('td','num',tot?ok+' su '+tot:'—'))}}};
  async function rivedi(per){
   let nuovo;try{const g=giorni.find(x=>x.per===per&&records(x.fatte).some(v=>v.esito))||records((await mese(per.slice(0,7),'previsioni')).giorni).find(x=>x.per===per);nuovo=[comeEAndata(g,mercati,players,data),testaATesta(g,players,data,'')].filter(Boolean)}
@@ -325,8 +331,8 @@ export function forecastTeaser(data,players=[]){
  const sfida=g?scontro(g,players):null,altri=g?detti(g,mercati).length-2:0,titoli=g?new Set(records(g.fatte).filter(v=>v.tipo==='ai').flatMap(v=>records(v.titoli).map(t=>t.simbolo))).size:0;
  a.append(h('span','prev-teaser-text',h('span','prev-teaser-title',icona('calendario'),h('span',null,g?'Previsioni '+perQuando(g):'Com’è andata '+ieri.quando)),h('span','prev-teaser-lead',frasi),
   sfida?h('span','prev-teaser-duel',icona('spade'),h('span',null,'Lo scontro più acceso: ',h('b',null,nice(sfida.d.simbolo,data,sfida.d.simbolo)),'. ',...[[sfida.alta,' dice ',', '],[sfida.bassa,' ','.']].flatMap(([x,in_mezzo,fine])=>[h('span','insieme',nomeAi(x.p),in_mezzo,h('b','num '+CLASSE[versoDi(x.t.variazione)],quanto(x.t.variazione)),fine.trim()),' ']))):null,
-  altri>0?h('span','prev-teaser-last','E dentro altri '+altri+' mercati'+(titoli?' e '+titoli+' titoli di Piazza Affari':'')+', AI per AI.'):null,
-  ieri&&g?h('span','prev-teaser-last',maiuscola(ieri.quando)+': '+minuscola(chiHaIndovinato(ieri)[0]||'')):null,tuInBreve(data,players)),h('span','row-chevron','›'));
+  altri>0?h('span','prev-teaser-last','Dentro trovi altri '+altri+' mercati'+(titoli?' e '+titoli+' titoli di Milano':'')+', con quello che dice ogni AI.'):null,
+  ieri&&g?h('span','prev-teaser-last',comEraAndata(ieri)):null,tuInBreve(data,players)),h('span','row-chevron','›'));
  return a;
 }
 

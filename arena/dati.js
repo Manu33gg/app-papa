@@ -31,8 +31,23 @@ export function date(v,kind='day'){
  const t=new Intl.DateTimeFormat('it-IT',{...options,timeZone:'Europe/Rome'}).format(d);
  return kind==='long'||kind==='month'?t.charAt(0).toUpperCase()+t.slice(1):t;
 }
+/** L'articolo giusto davanti a un numero o a una data, in tutta l'app: «l’8 gennaio», «dall’11 gen», «il 1° febbraio», «dello 0,6%», «l’1,5%».
+ *  prima: il, al, dal, del, nel, sul (anche con la maiuscola). Otto, undici e uno vogliono l'apostrofo; il primo del mese no. */
+export function articolo(prima,testo){
+ const t=String(testo).replace(/^1 (?=[a-z])/,'1° '),il=/^il$/i.test(prima),L=prima.charAt(0)==='I'?'L':'l';
+ if(/^(8|11(?!\d)|1(?![\d.°]))/.test(t))return (il?L:prima+'l')+'’'+t;
+ if(/^0/.test(t))return (il?L:prima+'l')+'o '+t;
+ return prima+' '+t;
+}
 const GIORNO=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'});
-/** «oggi» se la seduta è di oggi (ora di Roma), altrimenti il giorno («mer») o, se è lontana, la data («23 dic»): a borsa chiusa la variazione non è di oggi. */
+/** In quale giro è stato scritto qualcosa, dal nome del giro («2026-12-30-1815»): «mercoledì 30 dicembre alle 18:15», oppure «oggi alle 13:00» e «ieri alle 18:15».
+ *  Le AI scrivono «stasera» e «lunedì»: senza la data, due giorni dopo non si capisce. Vuota se il nome non si legge. */
+export function quandoGiro(id,adesso=Date.now()){
+ const m=/^(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})/.exec(str(id,''));if(!m)return '';
+ const oggi=GIORNO.format(adesso),ieri=new Date(Date.parse(oggi+'T12:00:00Z')-864e5).toISOString().slice(0,10);
+ return (m[1]===oggi?'oggi':m[1]===ieri?'ieri':date(m[1],'long').toLowerCase())+' alle '+Number(m[2])+':'+m[3];
+}
+/** «oggi» se la giornata di borsa è di oggi (ora di Roma), altrimenti il giorno («mer») o, se è lontana, la data («23 dic»): a borsa chiusa la variazione non è di oggi. */
 export const quale=giorno=>{const g=String(giorno||'').slice(0,10),oggi=GIORNO.format(new Date());if(!g||g===oggi)return 'oggi';
  const d=new Date(g+'T12:00:00Z');return Date.parse(oggi)-Date.parse(g)<6*864e5?new Intl.DateTimeFormat('it-IT',{weekday:'short',timeZone:'UTC'}).format(d):date(g,'short')};
 export const stage=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};

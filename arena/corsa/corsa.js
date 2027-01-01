@@ -1,7 +1,7 @@
 // La pagina «La corsa» (#corsa): si apre sopra l'app, a tutto schermo, e fa rivedere la gara dal primo giorno a oggi.
 // Qui ci sono i comandi (avvia, ferma, barra dei giorni, piano e veloce, da capo, voce, chiudi), la telecronaca e il podio; la scena la mette il
 // proiettore. Si carica solo quando papà la apre.
-import {records,str,date} from '../dati.js';
+import {records,str,date,articolo} from '../dati.js';
 import {h,button,svg} from '../ui.js';
 import {localGet,localSet} from '../sorgente.js';
 import {preparaCorsa} from './dati_corsa.js';
@@ -125,7 +125,7 @@ export async function apriCorsa({data,sfida,suSfida=()=>{},suChiudi=()=>{}}){
   t=corsa.giorni.length-1;imposta('fine');mostra(true);
   const b=battute.at(-1),f=finale();podio.replaceChildren(...medaglie(f.tre));podio.hidden=f.tre.length<2;frase.classList.add('is-fine');testo.textContent=f.testo;
   const ultimo=corsa.giorni.at(-1),oggi=ultimo===new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
-  giornoDetto.textContent='Il podio '+(oggi?'di oggi':'del '+(pagina.classList.contains('is-stretta')?date(ultimo,'short'):date(ultimo,'long').split(' ').slice(1).join(' ')))+(corsa.provvisorio?', ore '+corsa.provvisorio:'');
+  giornoDetto.textContent='Il podio '+(oggi?'di oggi':articolo('del',pagina.classList.contains('is-stretta')?date(ultimo,'short'):date(ultimo,'long').split(' ').slice(1).join(' ')))+(corsa.provvisorio?', ore '+corsa.provvisorio:'');
   clearTimeout(dire);dire=setTimeout(()=>{if(!chiusa)detta.textContent='Fine della corsa. '+b.testo+' '+classificaDetta(corsa,corsa.giorni.length-1)},400);
  }
 

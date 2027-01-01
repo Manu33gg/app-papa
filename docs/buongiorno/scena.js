@@ -40,11 +40,61 @@ async function fogliDi(dati,respiro){
 }
 
 /**
+ * Il biglietto del treno ha una regia sua: sulla carta non piove. Il treno sbuffa; dopo un secondo la pinza del controllore fa il foro, il biglietto ha un
+ * colpetto e il pezzetto di carta cade. Con la musica la pinza va a tempo. Poi la cartolina ferma, come per gli altri modelli. Foro e fumaiolo li dice il
+ * disegno (biglietto.js).
+ */
+async function scenaBiglietto(dati,seme,respiro,battiti){
+ const r=dado(seme),[intera]=tela(1080,1350,true),posti=dati.d.biglietto(intera,dati);await respiro();const ferma=await riduci(intera,true,respiro);await respiro();
+ dati.d.biglietto(intera,dati,{foro:false});await respiro();const intero=await riduci(intera,true,respiro);intera.width=0;await respiro();
+ const alto=ferma.height,PINZA=aTempo([.9],battiti)[0]+.1,CADE=1.15,q=RIDOTTO,foro={x:posti.foro.x*q,y:posti.foro.y*q,r:posti.foro.r*q},ax=LARGO*(r()<.5?.3:.7),ay=alto*.5;
+ // gli sbuffi: nascono dal fumaiolo, si allargano e restano indietro; l'ultimo svanisce prima che tutto si fermi
+ const camino=posti.fumaiolo,sbuffi=[];if(camino)for(let t=0;t<3.7;t+=.34)sbuffi.push({da:t,x:camino.x*q,y:camino.y*q,k:camino.k*q,vx:-(74+r()*34),vy:-(9+r()*10),g:15+r()*8});
+ // uno sbuffo già pronto, con il contorno solo fuori: poi si ingrandisce e svanisce tutto insieme
+ const [nuvola,gn]=tela(160,160);gn.fillStyle=posti.fumo;gn.strokeStyle=posti.filo;gn.lineWidth=5;gn.beginPath();for(const [i,j,m] of [[0,0,1],[-.8,.25,.72],[.75,.3,.62]]){gn.moveTo(80+40*(i+m),80+40*j);gn.arc(80+40*i,80+40*j,40*m,0,Math.PI*2)}gn.stroke();gn.fill();
+ const pezzo=new Path2D();if(posti.foro.forma==='cuore'){const a=foro.r;pezzo.moveTo(0,a);pezzo.bezierCurveTo(-a*1.62,-a*.02,-a*.9,-a*1.25,0,-a*.38);pezzo.bezierCurveTo(a*.9,-a*1.25,a*1.62,-a*.02,0,a)}else pezzo.arc(0,0,foro.r,0,Math.PI*2);
+ return {largo:LARGO,alto,fotogrammi:FPS*DURATA,fermi:Math.round(FPS*FERMA),festa:null,tempo:'biglietto',ferma,
+  disegna(g,n){
+   const t=n/FPS;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+   if(t>=FERMA){g.drawImage(ferma,0,0);return}
+   const p=1-tra(0,1,t/(FERMA-.15)),colpo=t<PINZA?0:Math.exp(-(t-PINZA)*9)*Math.cos((t-PINZA)*34),s=1+.035*p*p-.012*colpo,giu=5*colpo;
+   g.setTransform(s,0,0,s,ax*(1-s),ay*(1-s)+giu);g.drawImage(t<PINZA?intero:ferma,0,0);
+   for(const b of sbuffi){
+    const e=(t-b.da)/1.6;if(e<=0||e>=1)continue;
+    const raggio=(5+b.g*Math.sqrt(e))*b.k*1.5,x=b.x+b.vx*e*1.25*b.k*1.5,y=b.y+(b.vy*e*1.5-raggio*.35);
+    g.globalAlpha=(1-e)*liscio(0,.08,e);g.drawImage(nuvola,x-raggio*2,y-raggio*2,raggio*4,raggio*4);
+   }
+   g.globalAlpha=1;
+   if(t>=PINZA&&t<PINZA+CADE){                                             // il pezzetto di carta che la pinza ha tagliato
+    const e=t-PINZA,x=foro.x+26*e,y=foro.y+18*e+430*e*e;g.save();g.translate(x,y);g.rotate(e*5);g.scale(Math.cos(e*7)*.5+.5||.02,1);g.globalAlpha=1-liscio(CADE*.7,CADE,e);
+    g.save();g.translate(3,4);g.fillStyle='rgba(20,8,0,.3)';g.fill(pezzo);g.restore();g.clip(pezzo);g.drawImage(intero,-foro.x,-foro.y);g.restore();
+   }
+   g.setTransform(1,0,0,1,0,0);
+   const vera=liscio(FERMA-.45,FERMA-.05,t);if(vera>0){g.globalAlpha=vera;g.drawImage(ferma,0,0);g.globalAlpha=1}
+  },
+  libera(){ferma.width=intero.width=nuvola.width=0;sbuffi.length=0}};
+}
+
+/**
+ * I momenti in cui entrano i riquadri, spostati sul battito più vicino della musica (al massimo di un quarto di secondo; i battiti forti hanno la
+ * precedenza). Un riquadro si vede davvero poco dopo che ha cominciato a entrare: per questo parte un decimo di secondo prima del battito.
+ */
+export function aTempo(momenti,battiti=[]){
+ let prima=-1;
+ return momenti.map(m=>{
+  let scelto=m,costo=.25;for(const {t,forte} of battiti){const da=t-.1,c=Math.abs(da-m)-(forte?.07:0);if(da>=.2&&da>=prima+.24&&da<=ULTIMO+.15&&c<costo){costo=c;scelto=da}}
+  return prima=Math.max(scelto,prima+.24);
+ });
+}
+
+/**
  * Prepara la scena da una cartolina (gli stessi dati di drawCard). Restituisce {largo, alto, fotogrammi, fermi, disegna(g, n), libera()}:
  * dal fotogramma «fermi» in poi l'immagine non cambia più. respiro: da aspettare tra un pezzo e l'altro, per non bloccare la pagina.
+ * battiti: i momenti della musica [{t, forte}] (musica.js); se ci sono, i riquadri entrano a tempo.
  */
-export async function creaScena(dati,{occasione='',respiro=()=>{}}={}){
+export async function creaScena(dati,{occasione='',respiro=()=>{},battiti=[]}={}){
  const {d,c,model}=dati,papa=model==='papa',seme=semeDa([d.data,d.momento,c?.immagine,c?.id,d.nato?.nome].join('|')),r=dado(seme^0x5bd1e995);
+ if(model==='biglietto'&&d.biglietto)return scenaBiglietto(dati,seme,respiro,battiti);
  const [intera]=tela(1080,papa?1920:1350,true);drawCard(intera,{...dati,mark:null});await respiro();
  const ferma=await riduci(intera,true,respiro);intera.width=0;await respiro();
  const fogli=papa?await fogliDi(dati,respiro):new Map(),foto=papa?fogli.get('foto').c:ferma,alto=ferma.height;
@@ -54,7 +104,8 @@ export async function creaScena(dati,{occasione='',respiro=()=>{}}={}){
  const chi=[...fogli].filter(([id])=>!['foto','veli','saluto','data'].includes(id)).map(([id,f])=>({id,...f})).sort((a,b)=>a.m.y-b.m.y||a.m.x-b.m.x);
  const passo=chi.length>1?Math.min(.78,(ULTIMO-PRIMO)/(chi.length-1)):0;let prima=0;
  // chi ci mette di più (la Befana in volo) tiene in attesa anche i «fatto» di chi viene dopo: si accumulano in ordine
- chi.forEach((f,i)=>{f.volo=f.id==='fregio'&&d.fregio?.festa==='befana';f.dura=f.volo?1.6:ENTRA;f.da=PRIMO+i*passo;f.fatto=prima=Math.max(prima,f.da+f.dura)});
+ const quando=aTempo(chi.map((_,i)=>PRIMO+i*passo),battiti);
+ chi.forEach((f,i)=>{f.volo=f.id==='fregio'&&d.fregio?.festa==='befana';f.dura=f.volo?1.6:ENTRA;f.da=quando[i];f.fatto=prima=Math.max(prima,f.da+f.dura)});
  const riquadri=chi.map(f=>({id:f.id,x:f.m.x*RIDOTTO,y:(f.m.y+(f.id==='nato'?38:0))*RIDOTTO,w:f.m.w*RIDOTTO,h:f.m.h*RIDOTTO,da:f.da+ENTRA*.6,piatto:!f.m.r&&['santo','frase','nato'].includes(f.id),targa:f.id==='nato'?105:0,sale:36*RIDOTTO}));
  const {lista,festa,tempo:cheTempo}=await effettiPer({d,foto,nome:c?.immagine||'',codice:tempo?.codice??null,riquadri,fine:FERMA-.15,occasione,seme,cornice:fogli.cornice},respiro);
 

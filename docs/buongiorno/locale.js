@@ -74,8 +74,8 @@ export function ricorrenze(iso) {
   ['Quarta', 'Terza', 'Seconda', 'Prima'].forEach((nome, n) => { if (isoDi(sposta(quarta, -7 * n)) === iso) out.push({ nome: `${nome} domenica di Avvento`, tipo: 'religiosa' }); });
   if (isoDi(sposta(d, 1)) === isoDi(ultimaDomenica(anno, 3))) out.push({ nome: 'Stanotte torna l’ora legale: lancette avanti di un’ora', tipo: 'curiosita' });
   if (isoDi(sposta(d, 1)) === isoDi(ultimaDomenica(anno, 10))) out.push({ nome: 'Stanotte torna l’ora solare: un’ora di sonno in più', tipo: 'curiosita' });
-  const equi = { '03-20': 'Arriva la primavera', '06-21': 'Solstizio d’estate, il giorno più lungo', '09-22': 'Arriva l’autunno', '12-21': 'Solstizio d’inverno, da domani le giornate si allungano' };
-  if (equi[md(d)]) out.push({ nome: equi[md(d)], tipo: 'curiosita' });
+  const arriva = { primavera: 'Arriva la primavera', estate: 'Solstizio d’estate, il giorno più lungo', autunno: 'Arriva l’autunno', inverno: 'Solstizio d’inverno, da domani le giornate si allungano' }[stagioneCheComincia(iso)];
+  if (arriva) out.push({ nome: arriva, tipo: 'curiosita' });
   return out;
 }
 
@@ -279,15 +279,20 @@ export function giorniSpeciali(iso) {
  * è quello di domani. Si scarta dopo aver messo in ordine le frasi: così le altre giornate restano come prima.
  */
 const stona = (x, cat, carta, mese) => !!((x.m && carta && !x.m.includes(carta)) || (x.no && [cat, carta].some(t => t && x.no.includes(t))) || (x.mesi && !x.mesi.includes(mese)));
-/** Le rime adatte a oggi (stagione, meteo, giorno), in ordine stabile per tutta la giornata; quelle uscite da poco vanno in coda. */
-export function scegliRime(rime, { iso, momento, stagione: stag, meteo: cat, carta = null, giorno: nomeGiorno }, usate = []) {
+/** Il saluto che una frase della sera porta scritto dentro, «Buonanotte» oppure «Buonasera»; vuoto se non saluta o se li dice tutti e due. Il titolo della cartolina lo ripete (avvio.js). */
+export const salutoDi = t => { const notte = /\bbu?ona ?notte\b/i.test(t), sera = /\bbuona ?sera\b/i.test(t); return notte === sera ? '' : notte ? 'Buonanotte' : 'Buonasera'; };
+/** Chi nelle impostazioni ha scelto «Buonasera» (o «Buonanotte») per tutte le sere non vuole sotto una frase che saluta nell'altro modo. */
+const altroSaluto = (t, saluto) => !!saluto && !['', saluto].includes(salutoDi(t));
+/** Le rime adatte a oggi (stagione, meteo, giorno), in ordine stabile per tutta la giornata; quelle uscite da poco vanno in coda. saluto: quello scelto da papà per tutte le sere. */
+export function scegliRime(rime, { iso, momento, stagione: stag, meteo: cat, carta = null, giorno: nomeGiorno, saluto = null }, usate = []) {
   const adatte = (rime?.[momento] || []).filter(r => r && r.t && (!r.s || r.s.includes(stag)) && (!r.m || (cat && r.m.includes(cat))) && (!r.g || r.g.includes(nomeGiorno)));
   const rng = rngDa(iso + momento + 'rime'), riposo = riposi(usate, iso, momento);
   const peso = r => 1 + (r.s ? 1.5 : 0) + (r.m ? 2.5 : 0) + (r.g ? 2 : 0);
   // le mai uscite hanno un punteggio da 0 a 1, le altre sotto zero: più hanno riposato, più salgono; chi smentisce il cielo o il mese non esce
   const ordinate = adatte.map(r => { const caso = Math.pow(rng(), 1 / peso(r)), gia = riposo.get(r.t.slice(0, 48)); return [gia === undefined ? caso : gia - 1, r]; })
-    .filter(x => !stona(x[1], cat, carta, iso.slice(5, 7))).sort((a, b) => b[0] - a[0]).map(x => x[1].t);
-  const speciale = giorniSpeciali(iso).map(k => rime?.speciali?.[k]?.[momento]).find(Boolean);
+    .filter(x => !stona(x[1], cat, carta, iso.slice(5, 7)) && !altroSaluto(x[1].t, saluto)).sort((a, b) => b[0] - a[0]).map(x => x[1].t);
+  // la rima di un giorno di festa è una sola e non si salta: il saluto, sempre a inizio verso e lungo uguale, diventa quello scelto da papà
+  const festa = giorniSpeciali(iso).map(k => rime?.speciali?.[k]?.[momento]).find(Boolean), speciale = festa && altroSaluto(festa, saluto) ? festa.replace(/^Buona(?:notte|sera)\b/m, saluto) : festa;
   return [...(speciale ? [speciale] : []), ...ordinate].slice(0, 6);
 }
 
@@ -319,15 +324,16 @@ export const STILI_TESTO = ['misto', 'detti', 'rime'];
 
 /**
  * L'edizione fatta sul telefono. tema: 'vario' (di partenza), 'treni', 'paesaggi' o 'classico';
- * foto: funzione facoltativa che, data l'edizione senza frasi, dice quale foto aprirà la cartolina (serve ad accordare frase e foto).
+ * foto: funzione facoltativa che, data l'edizione senza frasi, dice quale foto aprirà la cartolina (serve ad accordare frase e foto);
+ * salutoSera: 'auto' (il titolo segue la frase), oppure il saluto che papà vuole tutte le sere: allora sono le frasi a seguire lui.
  */
-export async function edizioneLocale(riserva, { quando = new Date(), citta, momento, tema, remoto = '', testi = 'misto', foto = null } = {}) {
+export async function edizioneLocale(riserva, { quando = new Date(), citta, momento, tema, remoto = '', testi = 'misto', foto = null, salutoSera = 'auto' } = {}) {
   const { iso, ora } = oraRoma(quando);
   momento = momento || momentoDi(ora);
   tema = tema === 'vignette' ? 'paesaggi' : ['classico', 'treni', 'paesaggi'].includes(tema) ? tema : 'vario';
   const classico = tema === 'classico';
   const d = giorno(iso), nomeGiorno = GIORNI[d.getUTCDay()], stag = stagione(iso), domani = isoDi(sposta(d, 1));
-  const stile = STILI_TESTO.includes(testi) ? testi : 'misto';
+  const stile = STILI_TESTO.includes(testi) ? testi : 'misto', saluto = momento === 'sera' && ['Buonasera', 'Buonanotte'].includes(salutoSera) ? salutoSera : null;
   const [almanacco, rime, detti, met] = await Promise.all([aggiornabile('almanacco.json', remoto, iso), classico ? null : aggiornabile('rime.json', remoto, iso),
     !classico && stile !== 'rime' ? aggiornabile('detti.json', remoto, iso) : null,
     meteo(iso, citta || window.APP_CONFIG?.citta || { nome: 'Roma', lat: 41.8919, lon: 12.5113 })]);
@@ -344,7 +350,7 @@ export async function edizioneLocale(riserva, { quando = new Date(), citta, mome
     // nel giorno delle scene (o quando la foto è una scena) la frase si lega al mestiere del personaggio di «Oggi nasceva»
     const temaScena = tema === 'vario' && !conTreni && (/-interno-/.test(apre || '') || giroDelGiorno(iso, momento) === 'scene') ? temaDelNato(nato && nato.professione) : null;
     const tempo = x => (x ? categoriaMeteo(x.codice) : null);
-    const contesto = { iso, momento, stagione: stag, meteo: tempo(met?.oggi), carta: momento === 'sera' ? tempo(met?.domani) : null, giorno: nomeGiorno, tema: temaScena };
+    const contesto = { iso, momento, stagione: stag, meteo: tempo(met?.oggi), carta: momento === 'sera' ? tempo(met?.domani) : null, giorno: nomeGiorno, tema: temaScena, saluto };
     const usate = memoria('buongiorno-rime-usate'), usati = memoria('buongiorno-detti-usati');
     const speciale = giorniSpeciali(iso).some(k => rime?.speciali?.[k]?.[momento]);
     const rimeDelGiorno = scegliRime(rime, contesto, usate).map(testo => ({ testo, tipo: 'rima', chiave: testo.slice(0, 48) }));
@@ -369,7 +375,7 @@ export async function edizioneLocale(riserva, { quando = new Date(), citta, mome
     }
   }
   if (!candidati.length) {
-    const testi = (riserva?.[momento] || []).filter(t => ['tutte', stag].includes(t.stagione || 'tutte') && ['tutti', nomeGiorno].includes(t.giorno || 'tutti'));
+    const testi = (riserva?.[momento] || []).filter(t => ['tutte', stag].includes(t.stagione || 'tutte') && ['tutti', nomeGiorno].includes(t.giorno || 'tutti') && !altroSaluto(t.testo || '', saluto));
     let usati = [];
     try { const l = JSON.parse(localStorage.getItem('buongiorno-riserva-usati') || '[]'); if (Array.isArray(l)) usati = l; } catch { /* memoria non disponibile */ }
     const rng = rngDa(iso + momento), mescolati = testi.map(t => [rng(), t]).sort((a, b) => a[0] - b[0]).map(x => x[1]);

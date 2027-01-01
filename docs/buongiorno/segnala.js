@@ -1,6 +1,6 @@
 // «Qualcosa non va?» nelle impostazioni: papà tocca «Dillo a Manu», si apre la condivisione del telefono con un messaggio già scritto e sceglie lui a chi mandarlo.
 // L'app da sola non manda niente. Qui non ci sono numeri né indirizzi, e non ci devono andare.
-const CHI='Manu',CHIAVE='buongiorno-errore',PAGINE={carta:'La carta',rubrica:'Rubrica',archivio:'Archivio',impostazioni:'Impostazioni'};
+const CHI='Manu',CHIAVE='buongiorno-errore',PAGINE={carta:'La cartolina',rubrica:'Rubrica',archivio:'Archivio',impostazioni:'Impostazioni'};
 const quando=t=>new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}).format(t);
 const avvisi=document.querySelector('#notice'),dico=t=>{if(avvisi){avvisi.textContent=t;setTimeout(()=>{if(avvisi.textContent===t)avvisi.textContent=''},6000)}};
 let prima='',versione='';
@@ -9,7 +9,7 @@ let prima='',versione='';
 const segna=t=>{try{localStorage.setItem(CHIAVE,JSON.stringify({t:Date.now(),testo:String(t).replace(/\s+/g,' ').slice(0,160)}))}catch{}};
 addEventListener('error',e=>{if(e.message&&!/ResizeObserver/.test(e.message))segna(e.message.replace(/^Uncaught /,'')+(e.filename?' ('+e.filename.split(/[/?]/).filter(x=>/\.\w+$/.test(x)).pop()+', riga '+e.lineno+')':''))});
 addEventListener('unhandledrejection',e=>segna(e.reason?.message||e.reason||'errore senza nome'));
-if(avvisi)new MutationObserver(()=>{const t=avvisi.textContent;if(/impossibile|non (è )?(disponibil|riuscit|rispond)/i.test(t))segna(t)}).observe(avvisi,{childList:true});
+if(avvisi)new MutationObserver(()=>{const t=avvisi.textContent;if(/impossibile|non (è )?(disponibil|riuscit|rispond|si apre|arriva|riesco)|solo con la rete/i.test(t))segna(t)}).observe(avvisi,{childList:true});
 function ultimoErrore(){try{const e=JSON.parse(localStorage.getItem(CHIAVE));return e&&Date.now()-e.t<3*864e5?'ultimo errore, '+quando(e.t)+': '+e.testo:''}catch{return ''}}
 addEventListener('hashchange',e=>{const p=new URL(e.oldURL).hash.slice(1)||'carta';if(p!=='impostazioni')prima=PAGINE[p]||p});
 
@@ -19,7 +19,7 @@ async function leggiVersione(){
 }
 export function messaggio(){
  const carta=(document.querySelector('#card')?.getAttribute('aria-label')||'').match(/(?:(?:lune|marte|mercole|giove|vener)dì|sabato|domenica) \d{1,2} \w+/i)?.[0].toLowerCase();
- return 'Ciao '+CHI+', nell’app Buongiorno di papà c’è qualcosa che non va.\n('+['versione '+(versione||'sconosciuta'),'pagina '+(prima||'La carta'),carta?'carta di '+carta:'carta non pronta',navigator.onLine===false?'senza rete':'',ultimoErrore()||'nessun errore segnato'].filter(Boolean).join(' · ')+')\n\nChe cosa ho visto: ';
+ return 'Ciao '+CHI+', nell’app Buongiorno di papà c’è qualcosa che non va.\n('+['versione '+(versione||'sconosciuta'),'pagina '+(prima||'La cartolina'),carta?'cartolina di '+carta:'cartolina non pronta',navigator.onLine===false?'senza rete':'',ultimoErrore()||'nessun errore segnato'].filter(Boolean).join(' · ')+')\n\nChe cosa ho visto: ';
 }
 /** Condivide il testo; dove la condivisione non c'è (PC, APK) lo copia, e se non si può nemmeno copiare lo mostra. */
 async function manda(testo,box){

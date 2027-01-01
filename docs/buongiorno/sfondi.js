@@ -54,6 +54,8 @@ export function fotoDiFesta(speciale, iso) {
 const GIRO = ['treni', 'scene', 'paesaggi'];
 // Due giorni in cui un treno allegro stonerebbe: il Giorno della Memoria e il 2 agosto (la stazione di Bologna). Al suo posto un paesaggio.
 const SENZA_TRENI = ['01-27', '08-02'];
+/** Vero nei due giorni senza treni: allora non si propone nemmeno il modello «Biglietto del treno». */
+export const senzaTreni = iso => SENZA_TRENI.includes(iso.slice(5));
 /** Che cosa tocca alla cartolina di quel giorno: 'treni', 'scene' oppure 'paesaggi'. La sera di San Silvestro niente interni: nel cielo ci sono i fuochi.
     Nei giorni di festa niente scene di mestieri: sotto il saluto c'è il disegno dorato (fregi.js), e un microfono o un telescopio proprio lì dietro stona. */
 export function giroDelGiorno(iso, momento = 'mattina') {
@@ -67,7 +69,7 @@ const TEMI_NATO = [
   ['musica', /compositor|compositric|musicist|direttore d.orchestra|pianist|violinist|violoncellist|organist|liutaio|tenore|soprano|baritono|cantant|cantautor|cantautric|chitarrist|polistrumentist|batterist|bassist|sassofonist|trombettist|fisarmonicist|rapper|parolier|produttore discografic|disc jockey/],
   ['lettere', /scrittor|scrittric|poet|drammaturg|commediograf|romanzier|novellier|favolist|librettist|letterat|umanista|filosof|giornalist|\bstoric[oa]\b|linguist|pedagog|educator|educatric|saggist/],
   ['scienza', /fisic|matematic|astronom|astrofisic|scienziat|inventor|ingegner|medic|chimic|biolog|naturalist|neurolog|botanic|geolog|esplorator|esploratric|navigator|astronaut|cosmonaut|aviator|aviatric|paleontolog|archeolog|antropolog|divulgator|psicolog|psicoanalist|psichiatr/],
-  ['spettacolo', /attor|attric|regista|comic|sceneggiator|ballerin|coreograf|showman|showgirl|conduttor|conduttric|presentator|presentatric|cabarettist|illusionist|animator|costumist|doppiator|doppiatric|produttore cinematografic/],
+  ['spettacolo', /attor|attric|regista|comic|sceneggiator|ballerin|coreograf|(uomo|donna) di spettacolo|conduttor|conduttric|presentator|presentatric|cabarettist|illusionist|animator|costumist|doppiator|doppiatric|produttore cinematografic/],
   // dall'8 dicembre 2026 «Oggi nasceva» porta anche campioni, grandi della storia e religiosi: hanno le loro scene (lotto 3 delle vignette)
   ['sport', /calciator|calciatric|ciclist|pilota|tennist|pugile|cestist|sciator|sciatric|nuotator|nuotatric|atleta|allenator|motociclist|alpinist|schermidor|ginnast|velocist|maratonet|pallavolist|rugbist|marzial|lottator|scacchist/],
   ['storia', /imperator|imperatric|sovran|regina|condottier|general|statista|presidente|patriota|politic|magistrat|giurist|nobil|principe|principessa|duca |duchessa|banchier|signore di|cancellier|padre dell|militar|ammiragli|attivist|rivoluzionari|partigian|diplomatic|economist/],
@@ -87,8 +89,8 @@ const AFFINI = [
   [/astronom|astrofisic|navigator|esplorator|esploratric|fisic|matematic/, /cannocchiale|stelle|scienza-studio/], [/chimic|medic|biolog|naturalist|botanic|neurolog/, /laboratorio/],
   [/astronaut|cosmonaut|aviator|aviatric/, /stelle|cannocchiale/], [/paleontolog|archeolog|antropolog|divulgator|psicolog|psicoanalist|psichiatr|scienziat|geolog/, /scienza-studio|laboratorio/],
   [/inventor|ingegner/, /officina|scienza-studio/], [/regista|sceneggiator|produttore cinematografic/, /cinepresa|sala|ciak|proiettore/],
-  [/attor|attric|comic|ballerin|showman|cabarettist/, /platea|camerino|palco|poltrone|costumi|riflettore|maschere|foyer|quinte|arena/],
-  [/conduttor|conduttric|showgirl|presentator|presentatric/, /telecamera|riflettore|palco|quinte|poltrone/], [/illusionist|coreograf/, /palco|quinte|maschere/],
+  [/attor|attric|comic|ballerin|uomo di spettacolo|cabarettist/, /platea|camerino|palco|poltrone|costumi|riflettore|maschere|foyer|quinte|arena/],
+  [/conduttor|conduttric|donna di spettacolo|presentator|presentatric/, /telecamera|riflettore|palco|quinte|poltrone/], [/illusionist|coreograf/, /palco|quinte|maschere/],
   [/animator|doppiator|doppiatric/, /ciak|proiettore|cinepresa|sala/], [/costumist/, /costumi/],
   [/calciator|calciatric|allenator/, /pallone|trofei/], [/ciclist/, /bicicletta/], [/pilota|motociclist/, /casco/], [/pugile|marzial|lottator/, /guantoni/], [/tennist/, /racchetta/],
   [/cestist/, /canestro|trofei/], [/alpinist/, /montagna/], [/sciator|sciatric/, /montagna|trofei/], [/nuotator|nuotatric|atleta|schermidor|ginnast|velocist|maratonet|pallavolist|rugbist|scacchist/, /trofei/],

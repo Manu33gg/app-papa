@@ -8,8 +8,10 @@ import {source,localURL,fixture,fetchData} from './sorgente.js';
 const NS='http://www.w3.org/2000/svg',el=(t,a={},testo)=>{const e=document.createElementNS(NS,t);for(const [k,v] of Object.entries(a))e.setAttribute(k,String(v));if(testo!==undefined)e.textContent=testo;return e};
 const DADO='M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01';
 const n0=v=>format(v,0),suMille=(v,f,cosa='')=>n0(v)+cosa+' su '+n0(f.scimmie),punti=v=>format(v,2,true,2)+' punti';
-const nomeDi=p=>p._index?'Indice':p._label,soggetto=p=>p._index?'l’Indice':p.tipo==='casuale'?'la nostra Scimmia':p.tipo==='squadra'?'la Squadra':p._label,bello=t=>str(t,'').replace(/'/g,'’');
-const sedute=n=>n===1?'1 seduta':n0(n)+' sedute';
+const nomeDi=p=>p._index?'Indice':p._label,soggetto=p=>p._index?'l’Indice':p.tipo==='casuale'?'la nostra Scimmia':p.tipo==='squadra'?'la Squadra':p._label;
+/** Le frasi che arrivano già scritte dal programma (arena/fortuna.py e bravura.py): apostrofi giusti e «giornata» al posto di «seduta», come nel resto dell'app. */
+const bello=t=>str(t,'').replace(/'/g,'’').replace(/\bseduta\b/g,'giornata').replace(/\bsedute\b/g,'giornate');
+const giornate=n=>n===1?'una giornata':n0(n)+' giornate';
 const elenco=x=>x.length<2?x.join(''):x.slice(0,-1).join(', ')+' e '+x.at(-1);
 const nomeAi=p=>{const e=h('span','tt-name',nomeDi(p));e.style.setProperty('--c',p._index?'#cbd5e1':p._line||'#99aaa6');return e};
 /** «85 volte su 100», «meno di 1 volta su 100»: arrotondato ai cinque, perché la precisione qui sarebbe finta. */
@@ -224,7 +226,7 @@ function aChePunto(c,soldi){
 function scettico(s,l,players,chi){
  const soldi=perSoldi(l),righe=chi.map(id=>({p:players.find(p=>p.id===id),c:s.conti[id]})).filter(x=>x.p&&num(x.c?.scettico)!==null).sort((a,b)=>b.c.scettico-a.c.scettico);if(!righe.length)return null;
  const provate=righe.filter(x=>x.c.davanti&&x.c.esito==='forte'),davanti=righe.filter(x=>x.c.davanti),prima=[...davanti].filter(x=>num(x.c.servono)!==null).sort((a,b)=>a.c.servono-b.c.servono)[0];
- const frase=righe[0].c.esito==='presto'?'Con '+sedute(s.sedute)+' è troppo presto per dirlo.':provate.length?elenco(provate.map(x=>nomeDi(x.p)))+(provate.length===1?' è arrivata a ':' sono arrivate a ')+PROVA+': la bravura è provata.':!davanti.length?(soldi?'Nessuna AI si stacca dalle altre: ':'Nessuna AI è davanti all’indice: ')+'per ora non c’è bravura da provare.':prima?'Di questo passo la prima a dare la prova sarebbe '+nomeDi(prima.p)+', fra '+str(prima.c.manca)+'.':'Di questo passo non basterebbero dieci anni.';
+ const frase=righe[0].c.esito==='presto'?'Con '+giornate(s.sedute)+' di borsa è troppo presto per dirlo.':provate.length?elenco(provate.map(x=>nomeDi(x.p)))+(provate.length===1?' è arrivata a ':' sono arrivate a ')+PROVA+': la bravura è provata.':!davanti.length?(soldi?'Nessuna AI si stacca dalle altre: ':'Nessuna AI è davanti all’indice: ')+'per ora non c’è bravura da provare.':prima?'Di questo passo la prima a dare la prova sarebbe '+nomeDi(prima.p)+', fra '+str(prima.c.manca)+'.':'Di questo passo non basterebbero dieci anni.';
  const box=h('div','fort-scettici');
  for(const {p,c} of righe){const riga=h('div','fort-scettico',h('div','fort-riga-testa',nomeAi(p),h('b',null,quantiGettoni(c.scettico))),gettoni(c.scettico,p._line),h('small',null,aChePunto(c,soldi)));
   riga.setAttribute('role','img');riga.setAttribute('aria-label',nomeDi(p)+': '+quantiGettoni(c.scettico)+' su '+PROVA+'; '+aChePunto(c,soldi));box.append(riga)}
@@ -273,7 +275,7 @@ function tutti(f,s,l,players){
  primo.append(nuvola(f,s,players,ai,['indice','scimmia'],l));
  const presto=ai.some(id=>s.conti[id].esito==='presto');for(const nota of [notaIndice(f,s),notaRischio(s,players,ai)])if(nota)primo.append(nota);
  if(qp&&!presto)primo.append(h('p','story','Se al posto delle '+(ai.length===4?'quattro':n0(ai.length))+' AI ci fossero '+(ai.length===4?'quattro':n0(ai.length))+' scimmie, la migliore arriverebbe in alto come '+nomeDi(qp)+' '+volte(q.su_100)+'.'));
- primo.append(h('p','hint','Alla chiusura di '+date(s.data,'long').toLowerCase()+', dopo '+sedute(s.sedute)+'.'),metodo(f,s,l));
+ primo.append(h('p','hint','Alla chiusura di '+date(s.data,'long').toLowerCase()+', dopo '+giornate(s.sedute)+' di borsa.'),metodo(f,s,l));
  const quando=riquadro('Quanto tempo serve per dirlo?','orologio','Uno scettico parte con 1 gettone e ogni sera ne punta una parte su «oggi l’AI ha battuto '+(soldi?'la media delle altre':'l’indice')+'». Se è solo fortuna, a '+PROVA+' gettoni non arriva quasi mai: se ci arriva, la bravura è provata.');
  quando.append(...scettico(s,l,players,ai)||[]);
  const g=giornoPerGiorno(f,s,players,[...ai,'indice']),giorni=g?riquadro('Il posto fra le scimmie, giorno per giorno','calendario',comeVanno(s,ai)):null;if(giorni)giorni.append(g);
@@ -281,7 +283,9 @@ function tutti(f,s,l,players){
  const c=corsieSosia(f,s,players,ai),r=cheCosaHaReso(s);
  if(c)scelta.append(h('p','hint','Quanti ne ha battuti ognuna: a metà strada vuol dire scegliere come viene. Dalla riga d’oro, '+n0(f.scimmie*.95)+', si comincia a parlare di bravura.'),c);
  if(r)scelta.append(h('h3',null,'Che cosa ha reso finora'),h('p','hint','Tocca una riga per i numeri.'),r);
- return [primo,h('div','duo',h('div','stack',scelta,chiEraPrima(s,players,ai)),h('div','stack',quando,previsioni(f,players))),giorni];
+ // in vista la risposta e chi era prima; il resto è per chi vuole andare a fondo (un parere di GPT e di Gemini, chiesto il 31 dicembre 2026: a chi non è del mestiere tutti questi numeri insieme pesano)
+ const fondo=apribile('fort-tutto','Per chi vuole tutti i numeri',h('div','duo',h('div','stack',scelta),h('div','stack',quando,previsioni(f,players))),...(giorni?[giorni]:[]));fondo.classList.add('fort-tutto');
+ return [primo,chiEraPrima(s,players,ai),fondo];
 }
 
 /** La risposta su un conto solo. Decide lo scettico; quante volte ci riesce il caso si dice solo quando serve a spiegare. */
@@ -309,10 +313,10 @@ function unConto(f,s,l,players,p){
  const m=c.mosse;
  if(m&&(m.compra||m.vendi)){const riga=k=>['1','3','5'].map(q=>m[k]?.[q]?h('span',null,h('b',null,n0(m[k][q].bene)),' ',h('small',null,'su '+n0(m[k][q].mosse))):dash);
   const caso=[['compra','acquisto','acquisti'],['vendi','vendita','vendite']].map(([k,una,tante])=>[num(m[k]?.['5']?.a_caso),una,tante]).filter(x=>x[0]>0).map(([n,una,tante])=>n0(n)+' '+(n===1?una:tante));
-  box.append(h('h3',null,'Le sue mosse contro l’indice'),h('p','hint','Quanti acquisti, dopo 1, 3 e 5 sedute, andavano meglio dell’indice; e quanti titoli venduti erano andati peggio, quindi era giusto venderli.'+(caso.length?' Pescando i titoli a caso, dopo 5 sedute sarebbero stati circa '+elenco(caso)+'.':'')),
+  box.append(h('h3',null,'Le sue mosse contro l’indice'),h('p','hint','Quanti acquisti, dopo 1, 3 e 5 giornate di borsa, andavano meglio dell’indice; e quanti titoli venduti erano andati peggio, quindi era giusto venderli.'+(caso.length?' Pescando i titoli a caso, dopo 5 giornate sarebbero stati circa '+elenco(caso)+'.':'')),
    tabella(['Mosse','Dopo 1','Dopo 3','Dopo 5'],[['Acquisti',...riga('compra')],['Vendite',...riga('vendi')]]))}
  const pr=f.previsioni?.chi?.[p.id];
  if(pr&&p.tipo==='ai')box.append(h('p','note',h('b',null,'Le previsioni: '),n0(pr.giuste)+' giuste su '+n0(pr.giudicate)+'. Una moneta ne avrebbe prese '+n0(pr.moneta)+', chi dice sempre «sale» '+n0(pr.sempre_sale)+'.'));
- box.append(h('p','hint','Alla chiusura di '+date(s.data,'long').toLowerCase()+', dopo '+sedute(s.sedute)+'. Tutte le AI insieme sono nella pagina «Mesi».'));
+ box.append(h('p','hint','Alla chiusura di '+date(s.data,'long').toLowerCase()+', dopo '+giornate(s.sedute)+' di borsa. Tutte le AI insieme sono nella pagina «Mesi».'));
  return [box];
 }

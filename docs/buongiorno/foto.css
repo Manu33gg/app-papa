@@ -1,0 +1,9 @@
+/* «La tua foto»: la raccolta e la foto da sistemare dentro la cartolina. Si carica solo quando si tocca il tasto (foto.js). */
+.studio.conFoto>:not(.preview):not(.fotoBar){display:none}.conFoto #card.moving{touch-action:none}
+.mieFoto{box-sizing:border-box;width:min(560px,calc(100% - 20px));max-width:none;max-height:calc(100% - 20px);margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.mieFoto::backdrop{background:#161d1ab8}.mieFotoDentro{display:grid;gap:14px;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}.mieFoto h2{font-size:1.7rem}.mieFoto p{margin:0}
+.mieFotoDice:empty{display:none}.mieFotoDice{padding:11px 14px;border:2px solid #e0a92e;border-radius:12px;background:#fff8e6;color:#2b1a12;font-weight:600}.mieFotoNota{font-size:.88rem;color:var(--muted)}
+.mieFotoGriglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(7.2rem,calc(50% - 6px)),1fr));gap:12px}.mieFotoGriglia>p{grid-column:1/-1;color:var(--muted)}
+.mieFotoUna{display:grid;gap:6px;min-width:0}.mieFotoUsa{padding:0;overflow:hidden;aspect-ratio:3/4;min-height:0;background:#e9e4d4}.mieFotoUsa img{display:block;width:100%;height:100%;object-fit:cover}.mieFotoUsa:disabled{opacity:1;cursor:default}
+.mieFotoTogli{min-height:48px;padding:6px 4px;font-size:.92rem;overflow-wrap:anywhere}.mieFotoTogli.sicuro{background:#93261b;border-color:#93261b;color:#fff}
+.contrast .mieFotoDice{background:#fff;color:#000;border-color:#000}

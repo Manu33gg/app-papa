@@ -34,6 +34,10 @@ button[data-icon]:not(.iconBtn)>svg{margin-right:.45em}
 #card{display:block;width:auto;height:auto;max-height:62vh;max-height:62svh;max-width:100%;border-radius:8px;box-shadow:0 6px 21px #3b2a1b33;touch-action:pan-y}.studio .quickTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 12px}.quickTools button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:7px 3px;font-size:.92rem}.quickTools button[data-icon]>svg{margin:0}.studio details.subcard{margin-bottom:8px}.studio .controls{border:0;margin:0;padding:8px 0}.studio .controls fieldset{margin-top:16px}.studio .models{grid-template-columns:repeat(3,minmax(0,1fr))}.studio .wordEditor{margin:0 0 10px}.studio .entries{grid-template-columns:1fr 1fr}.studio #copy{width:100%}.studio #sent{text-align:center;color:var(--green);font-weight:650;margin-top:8px}.studio{position:relative}#loading{position:absolute;inset:0 0 auto;height:62vh;height:62svh;margin:0;padding:0 24px;display:grid;place-items:center;text-align:center;pointer-events:none}.studio .duel h2{margin-top:8px}.studio .scores{gap:14px}.studio .duel p{margin:8px 0}.studio .primary{min-height:56px}.contrast #carta{background:var(--paper)}
 #welcome{max-width:535px;margin:24px auto}#welcome h1{font-size:2rem;margin-bottom:20px}#welcomeReminders{margin:0}#welcomeReminders label{margin-bottom:6px}body:has(#welcome:not([hidden])) header nav,body:has(#welcome:not([hidden])) #menu{display:none}
 @media(max-width:730px){.bar{min-height:56px}.studio .quickTools button{flex-direction:column;gap:2px;font-size:.87rem}.studio .entries{grid-template-columns:1fr}#carta{padding-top:10px}.studio .preview{margin-bottom:10px}.notice{bottom:10px}body:has(#carta:not([hidden])) footer{padding-bottom:18px}}
+/* la riga del plastico, sotto «Invia su WhatsApp»: alta sempre uguale, con una frase o con due */
+.rigaPlastico{display:flex;align-items:center;gap:11px;min-height:max(52px,3.25rem);margin:8px 0;padding:5px 14px 5px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:.93rem;font-weight:600;line-height:1.24;text-decoration:none}
+.rigaPlastico:hover{border-color:var(--muted);background:#efeee3}.rigaPlastico svg{width:46px;height:32px;flex:none;color:var(--green)}.rigaPlastico span{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+.rigaPlastico.nuovo{border-color:#c39a4e;box-shadow:inset 4px 0 0 #c39a4e}
 /* Spostare i testi della cartolina: mentre si sposta, il dito muove i riquadri e non la pagina */
 #card.moving{touch-action:none;cursor:grab;outline:3px solid #e0a92e;outline-offset:3px}
 .moveBar{margin:0 0 12px;padding:10px 12px;border:2px solid #e0a92e;border-radius:14px;background:#fff8e6;color:#2b1a12}
@@ -72,3 +76,27 @@ body:has(#welcome:not([hidden])) .skip{display:none}   /* con il benvenuto apert
 .videoBar .largo{grid-column:1/-1}
 .videoBar .primary{min-height:60px}
 @media(max-width:1100px) and (min-width:731px){nav a{padding:0 .3rem;font-size:.8rem}}
+/* la musica del video: due tasti che si escludono (quello scelto ha il segno di spunta, come i modelli della cartolina), il nome del brano, «Ascolta» e
+   «Un'altra musica». Le misure non cambiano quando la musica è spenta, così i tasti sotto non si spostano mentre papà sta per toccarli */
+.musica{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.musica button{position:relative;min-height:48px;padding:6px 8px;font-size:.92rem;line-height:1.15;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center}
+.musica button[aria-pressed="true"]{color:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green);background:#f0f3e8}
+.musica button[aria-pressed="true"]:after{content:"✓";position:absolute;top:0;right:0;background:var(--green);color:#fff;border-radius:0 7px 0 6px;padding:1px 6px;font:700 15px/1.3 sans-serif}
+.videoBar .musicaNome{grid-column:1/-1;margin:1px 0;font-size:.9rem;line-height:1.3;text-align:center}
+.voce{grid-column:1/-1;display:grid;gap:7px}.voce.conVoce{grid-template-columns:repeat(2,minmax(0,1fr))}
+.voceParla b{font-weight:inherit}.voceParla{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.voceParla span{display:grid;text-align:left}.voceParla small{font-weight:400;font-size:.82em;color:var(--muted)}
+.voceParla.ascolto,.voceParla.ascolto:hover{background:#7d2a16;border-color:#7d2a16;color:#fff}.voceParla.ascolto small{color:#fff}
+@media(prefers-reduced-motion:no-preference){.voceParla.ascolto svg{animation:ascolto 1s ease-in-out infinite alternate}}@keyframes ascolto{to{transform:scale(1.28)}}
+.videoBar:has(.musica){margin-bottom:0}.preview:has(+.videoBar .musica) .cartaVideo{max-height:max(240px,min(62svh,100svh - 19.3rem))}.preview:has(+.videoBar .voce) .cartaVideo{max-height:max(240px,min(62svh,100svh - 22.4rem))}
+/* i sei tasti di sempre non cambiano posto; sotto «La tua foto» e «Fai un video», che prende i due posti che restano. Dove le colonne sono due ne prende uno, come gli altri. Senza il video «La tua foto» ha tutta la riga */
+#video{grid-column:span 2}html[data-spazio~="17"] #video{grid-column:auto;flex-direction:column!important;gap:2px!important}.quickTools:has(#video[hidden]) #mia{grid-column:1/-1}
+/* il compleanno di un amico, subito sotto «Invia su WhatsApp» */
+.studio .occasion{margin:8px 0}
+/* «Trova il biglietto»: il tasto che fa vedere dov'è, sotto «Invia», e le scelte in «Personalizza» */
+#dove{width:100%;min-height:52px;margin:8px 0;background:#fff8e6;border-color:#e0a92e;color:#2b1a12}#gioco .check{font-weight:600;margin:0}#altrove{width:100%;margin-top:6px}.contrast #dove{background:#fff;border-color:#000}
+/* con il testo del telefono al doppio «Promemoria nel calendario» usciva dallo schermo */
+summary,#promFile,.rowLink{overflow-wrap:anywhere}
+/* Il modello arrivato da poco: un'etichetta a cavallo del bordo, dall'altra parte del segno di spunta, che non copre la miniatura. Sotto i modelli, chi ha disegnato il biglietto di oggi. */
+.model .nuovo{position:absolute;top:-9px;left:7px;background:var(--accent);color:#fff;border-radius:6px;padding:1px 7px;font-size:.74rem;line-height:1.35;font-weight:700}.model[hidden]{display:none}.modelNote{margin:10px 0 0;font-size:.88rem;color:var(--muted)}.modelNote[hidden]{display:none}
+/* «Le frasi di oggi»: solo le frasi, con i primi versi; autori, voti e classifiche ci sono quando le hanno scritte le AI */
+.duel.frasi>:is(.byline,h2,.verse,#position,#summary,.scores){display:none}.duel.frasi .versi{margin:0 0 6px;white-space:pre-line;color:var(--ink);font:1.06rem/1.45 var(--serif)}

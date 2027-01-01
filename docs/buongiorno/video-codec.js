@@ -21,7 +21,20 @@ export async function strade(forma='alta',{tutte=false}={}){
   out.push(...new Set([buone[0],buone.at(-1)].filter(Boolean)));
  }
  if(typeof MediaRecorder==='function'&&typeof HTMLCanvasElement.prototype.captureStream==='function'){
-  const tipo=['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));if(tipo)out.push({modo:'registra',misura:MISURE[forma][0],tipo});
+  const tipo=['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t)),conSuono=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  if(tipo)out.push({modo:'registra',misura:MISURE[forma][0],tipo,conSuono});
  }
  return out;
+}
+/**
+ * Come scrivere la musica: AAC, l'unico che WhatsApp vuole dentro un MP4. Lo sanno fare Chrome su Android, Windows e Mac, non su Linux; Windows accetta
+ * solo questi quattro pesi. null = qui non si può: il video esce muto, come prima che ci fosse la musica.
+ */
+export async function suonoPossibile(){
+ if(typeof AudioEncoder!=='function'||typeof AudioData!=='function')return null;
+ for(const bitrate of [128000,96000,160000,192000]){
+  const config={codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:2,bitrate};
+  try{if((await AudioEncoder.isConfigSupported(config)).supported)return config}catch{/* questo peso non c'è */}
+ }
+ return null;
 }

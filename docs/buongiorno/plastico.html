@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#faf8ef"><title>Il plastico di papà</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="plastico/plastico.css"><script src="../config.js"></script><script src="plastico/conta.js"></script><script src="plastico/nomi.js"></script><script type="module" src="segnala.js"></script><script type="module" src="plastico/pagina.js"></script></head>
+<body class="paginaPlastico">
+<script>
+// Come in index.html, prima di disegnare: il testo grande del telefono, la grandezza e il contrasto scelti nelle impostazioni, quanto spazio c'è sulla riga.
+(function(){
+ var r=document.documentElement,p={};
+ if(/Android/i.test(navigator.userAgent)){var m=document.createElement('meta');m.name='text-scale';m.content='scale';document.head.appendChild(m)}
+ try{var d=JSON.parse(localStorage.getItem('buongiorno-papa-v1'));p=d&&d.prefs||{}}catch(e){}
+ if(p.size>0)r.style.setProperty('--testo',18*p.size+'px');if(p.contrast)document.body.classList.add('contrast');
+ function spazio(){var l=innerWidth/parseFloat(getComputedStyle(r).fontSize),v=l<17?'18 17':l<18.5?'18':'';if((r.dataset.spazio||'')!==v)r.dataset.spazio=v}
+ spazio();addEventListener('resize',spazio);document.addEventListener('visibilitychange',spazio);
+})();
+</script>
+<a class="skip" href="#fascia">Vai ai pezzi</a>
+<header><div class="bar"><a id="torna" class="torna" href="./"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>La cartolina</a><h1 class="brand">Il plastico <i>di papà</i></h1></div></header>
+<main id="main" tabindex="-1">
+<div id="tavolo" class="tavolo">
+<div id="palco" class="palco">
+<p id="attesa" class="attesa" role="status">Apparecchio il tavolo…</p>
+<p id="anteprima" class="anteprima" hidden>Anteprima</p>
+<div id="cartellino" class="cartellino" aria-hidden="true" hidden></div>
+<button type="button" id="vediTutto" class="vediTutto" hidden>Vedi tutto</button>
+<div id="giraTasti" class="giraTasti" role="group" aria-label="Muovi il plastico" hidden><button type="button" id="aSinistra" aria-label="Gira a sinistra"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 4.5v5.2h5.2M5 9.4a8 8 0 1 1-.9 5.1"/></svg></button><button type="button" id="aDestra" aria-label="Gira a destra"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 4.5v5.2h-5.2M19 9.4a8 8 0 1 0 .9 5.1"/></svg></button><button type="button" id="lontano" aria-label="Allontana"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" id="vicino" aria-label="Avvicina"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+</div>
+<section id="fascia" class="fascia" aria-label="I pezzi del plastico" tabindex="-1">
+<div id="racconto" class="racconto" aria-live="polite"><h2 id="nome"></h2><p id="frase"></p><p id="nota" class="nota"></p></div>
+<button type="button" id="ritorno" class="ritorno" hidden>Torna al plastico di adesso</button>
+<div id="tasti" class="tasti">
+<button type="button" id="manda" class="principale" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.6a9 9 0 0 1-13.2 8L3 21l1.4-4.6A9 9 0 1 1 21 11.6z M8.1 7.3c-.9.4-.8 2.4.4 4.1 1.5 2.1 4.3 4.6 6.3 4 1.1-.3 1.7-1.6 1.4-2l-2-1-1 1c-1.2-.5-2.7-1.9-3.1-3l.7-.9-.9-2.2z"/></svg><span>Mandalo su WhatsApp</span></button>
+<a id="sali" class="tasto" href="#treno" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 15.5V9.8h8.2V6h8.3v9.5zM2.5 15.5h19M5.2 9.8V6.6h2.6v3.2M14 9h3.4M8.8 18.2a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0zM18.8 18.2a1.9 1.9 0 1 1-3.8 0 1.9 1.9 0 0 1 3.8 0z"/></svg><span>Sali sul treno</span></a>
+<a id="tutti" class="tasto" href="#pezzi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Tutti i pezzi</span></a>
+<button type="button" id="film" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h12v12H3z M15 10.5l6-3.5v10l-6-3.5"/></svg><span>Com’è cresciuto</span></button>
+</div>
+<div id="bordo" class="tasti" hidden><button type="button" id="fischia" class="principale"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Fischia</span></button><button type="button" id="scendi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v13M6.5 11.5 12 17l5.5-5.5M5 20.5h14"/></svg><span>Scendi</span></button></div>
+</section>
+</div>
+<script>
+// Prima di disegnare: quali tasti ci saranno e che cosa si aspetta. Così la fascia nasce alta giusta e la scena non cambia misura mentre si carica.
+(function(){
+ var C=window.ContaPlastico,N=window.NomiPlastico,e=function(id){return document.getElementById(id)};if(!C||!N)return;
+ var q=new URLSearchParams(location.search),p=C.prova(q),s=C.siVede(p?p.stato:C.apri(),N.length),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches||(p&&q.has('calma'));
+ e('sali').hidden=!!fermo||!N[s.mondo].treno;e('film').hidden=!!window.Android||s.pezzo<2||!(window.VideoEncoder||window.MediaRecorder);
+ e('nome').textContent=s.n>s.visto?'Arriva un pezzo…':N[s.mondo].nomi[s.pezzo-1]||'';
+})();
+</script>
+<section id="elenco" class="elenco narrow" aria-labelledby="elencoTitolo" hidden><h2 id="elencoTitolo" tabindex="-1">Tutti i pezzi</h2><p id="elencoConto"></p><div id="mondi" class="mondi" hidden></div><ol id="lista" class="lista" reversed></ol><p id="sorprese" class="sorprese"></p><button type="button" id="chiudiElenco" class="primary">Torna al plastico</button></section>
+</main>
+<footer class="crediti"><p id="autore"></p><p>Il 3D è disegnato con three.js, <a href="plastico/LICENSE-three.txt">licenza MIT</a>.</p></footer>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+</body></html>

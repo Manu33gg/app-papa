@@ -14,11 +14,14 @@ main{max-width:1080px;margin:0 auto;padding:22px 16px 60px}h1{margin-bottom:12px
 <body><main><h1>Prova del video</h1>
 <p>Prepara sei cartoline in movimento con dati finti, una dopo l'altra, come fa il tasto «Fai un video». Per ognuna dice se è riuscita, quanto ci ha messo e quanto pesa. Alla fine il riassunto si copia con un tocco.</p>
 <p id="chi"></p>
-<div class="comandi"><button id="tutte" class="primary" type="button" style="width:auto">Prova tutte e sei</button><button id="ferma" type="button" disabled>Ferma</button><button id="copia" type="button" disabled>Copia il riassunto</button></div>
+<div class="comandi"><button id="tutte" class="primary" type="button" style="width:auto">Prova tutte e sei</button><button id="musica" class="primary" type="button" style="width:auto">Prova la musica</button><button id="ferma" type="button" disabled>Ferma</button><button id="copia" type="button" disabled>Copia il riassunto</button></div>
+<p><small>«Prova la musica» fa una cartolina sola, ci mette quattro brani uno dopo l'altro, riapre ogni file e riascolta quello che c'è dentro: codec, durata delle due tracce, ritardo, volume. Da sola con <code>?musica=1</code>, le sei cartoline con <code>?subito=1</code>.</small></p>
 <div class="casi" id="casi"></div><div class="tabella" id="riassunto" hidden></div></main>
 <script type="module">
 import {preparaVideo} from './video.js';
-import {strade} from './video-codec.js';
+import {strade,suonoPossibile} from './video-codec.js';
+import {suona,sonorita,nomeBrano,FREQUENZA} from './musica.js';
+import {BRANI} from './musica-brani.js';
 import {picture} from './art.js';
 import {edizioneLocale} from './locale.js';
 const $=s=>document.querySelector(s),radice=new URL('../data/buongiorno/',location.href);
@@ -44,14 +47,18 @@ async function dentro(blob){
  for(let i=0;i+8<=d.byteLength;){const lungo=d.getUint32(i);nomi.push(testo(i+4));if(nomi.at(-1)==='moov')for(let k=i;k<i+lungo-12;k++)if(testo(k)==='stsz'){n=d.getUint32(k+12);break}if(lungo<8)break;i+=lungo}
  return {nomi,n};
 }
-async function prova([nome,quando,codice,descrizione,foto],segnale){
- const box=document.createElement('article');box.className='caso';box.innerHTML='<h2></h2><canvas width="720" height="1280"></canvas><progress max="100" value="0"></progress><p>Preparo…</p>';box.querySelector('h2').textContent=nome;$('#casi').append(box);
+/** I dati finti di una cartolina, come li dà l'app. */
+async function datiDi([,quando,codice,descrizione,foto]){
+ const riserva=await(await fetch(new URL('riserva.json',radice))).json(),d=await edizioneLocale(riserva,{quando:new Date(quando),tema:'vario',foto:()=>foto}),tempo={min:4,max:12,descrizione,codice};
+ d.meteo={citta:'Roma',oggi:tempo,domani:tempo};const v=d.candidati[0],festa=d.data.endsWith('12-31');
+ const img=await picture(new URL(foto,radice).href);if(!img)throw Error('manca la foto');
+ return {d:{...d,saluto:festa?'Buon anno!':d.momento==='sera'?'Buonasera':'Buongiorno',fuochi:festa},c:{...v,immagine:foto},img,model:'papa',dedication:'',signature:'Papà',message:v.testo,contrast:false,layout:{preset:'classica'}};
+}
+async function prova(caso,segnale){
+ const [nome]=caso,box=document.createElement('article');box.className='caso';box.innerHTML='<h2></h2><canvas width="720" height="1280"></canvas><progress max="100" value="0"></progress><p>Preparo…</p>';box.querySelector('h2').textContent=nome;$('#casi').append(box);
  const esito=box.querySelector('p'),linea=box.querySelector('progress'),tela=box.querySelector('canvas');
  try{
-  const riserva=await(await fetch(new URL('riserva.json',radice))).json(),d=await edizioneLocale(riserva,{quando:new Date(quando),tema:'vario',foto:()=>foto}),tempo={min:4,max:12,descrizione,codice};
-  d.meteo={citta:'Roma',oggi:tempo,domani:tempo};const v=d.candidati[0],festa=d.data.endsWith('12-31');
-  const img=await picture(new URL(foto,radice).href);if(!img)throw Error('manca la foto');
-  const dati={d:{...d,saluto:festa?'Buon anno!':d.momento==='sera'?'Buonasera':'Buongiorno',fuochi:festa},c:{...v,immagine:foto},img,model:'papa',dedication:'',signature:'Papà',message:v.testo,contrast:false,layout:{preset:'classica'}};
+  const dati=await datiDi(caso);
   const r=await preparaVideo(dati,{tela,segnale,avanti:q=>{linea.value=q*100}}),f=await dentro(r.video),video=document.createElement('video');
   // il video finito resta fermo: se andasse da solo ruberebbe tempo a quello che si sta preparando, e la misura sarebbe falsa
   Object.assign(video,{muted:true,loop:true,playsInline:true,controls:true,preload:'auto',poster:tela.toDataURL('image/jpeg',.8)});video.src=URL.createObjectURL(r.video);
@@ -63,6 +70,44 @@ async function prova([nome,quando,codice,descrizione,foto],segnale){
   const salva=document.createElement('button');salva.textContent='Salva';salva.onclick=()=>{const a=document.createElement('a');a.href=video.src;a.download='prova-'+nome.toLowerCase().replace(/ /g,'-')+'.mp4';a.click()};box.append(salva);
  }catch(e){linea.remove();esito.className='male';esito.textContent=segnale.aborted?'Fermato.':'Non riuscito: '+e.message;righe.push(nome+': NON RIUSCITO · '+e.message)}
 }
+// ---- La musica: che cosa c'è davvero nel file
+/** Le tracce di un MP4: [{tipo: 'vide' o 'soun', codec, secondi}], lette dalle scatole trak, mdhd, hdlr e stsd. */
+async function tracce(blob){
+ const d=new DataView(await blob.arrayBuffer()),nome=i=>String.fromCharCode(d.getUint8(i),d.getUint8(i+1),d.getUint8(i+2),d.getUint8(i+3)),out=[];
+ const giro=(da,a)=>{for(let i=da;i+8<=a;){const n=d.getUint32(i),t=nome(i+4);if(n<8)break;
+  if(t==='trak')out.push({});if(['moov','trak','mdia','minf','stbl'].includes(t))giro(i+8,i+n);
+  if(t==='mdhd')out.at(-1).secondi=d.getUint32(i+24)/d.getUint32(i+20);if(t==='hdlr')out.at(-1).tipo=nome(i+16);if(t==='stsd')out.at(-1).codec=nome(i+20);i+=n}};
+ giro(0,d.byteLength);return out;
+}
+/** Riascolta la traccia del suono e la confronta con il brano calcolato: ritardo in millesimi di secondo, somiglianza da 0 a 1, volume, picco. */
+async function riascolta(blob,brano){
+ const b=await new OfflineAudioContext(2,1,FREQUENZA).decodeAudioData(await blob.arrayBuffer()),l=b.getChannelData(0),r=b.numberOfChannels>1?b.getChannelData(1):l,{sinistra,destra}=await suona(brano);let meglio=[0,-1],picco=0;
+ for(let k=0;k<l.length;k++)picco=Math.max(picco,Math.abs(l[k]),Math.abs(r[k]));
+ const somiglia=q=>{let xy=0,xx=0,yy=0;for(let i=12000;i<340000;i+=11){const y=sinistra[i]+destra[i],x=(l[i+q]||0)+(r[i+q]||0);xy+=x*y;xx+=x*x;yy+=y*y}return xy/Math.sqrt(xx*yy+1e-12)};
+ for(let q=-4800;q<=4800;q+=4){const c=somiglia(q);if(c>meglio[1])meglio=[q,c]}for(let q=meglio[0]-4;q<=meglio[0]+4;q++){const c=somiglia(q);if(c>meglio[1])meglio=[q,c]}
+ return {ritardo:meglio[0]/FREQUENZA*1000,uguale:meglio[1],volume:sonorita([l,r]),picco:20*Math.log10(picco),secondi:b.duration,canali:b.numberOfChannels};
+}
+$('#musica').onclick=async()=>{
+ stop=new AbortController();$('#casi').replaceChildren();righe.length=0;for(const id of ['#tutte','#musica'])$(id).disabled=true;$('#ferma').disabled=false;
+ const cifra=(x,k)=>x.toFixed(k).replace('.',',').replace('-','−'),box=document.createElement('article');box.className='caso';box.innerHTML='<h2>La musica</h2><canvas width="720" height="1280"></canvas><progress max="100" value="0"></progress><p>Preparo…</p>';$('#casi').append(box);const linea=box.querySelector('progress'),esito=box.querySelector('p');
+ let buoni=0;const provati=['mattino','funiculi','aria','candele'];
+ try{
+  const pesi=[];for(const bitrate of [96e3,128e3,16e4,192e3])try{if(typeof AudioEncoder==='function'&&(await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:2,bitrate})).supported)pesi.push(bitrate/1000)}catch{/* no */}
+  const aac=await suonoPossibile();righe.push('AAC: '+(aac?'c’è, a '+pesi.join(', ')+' kbps; si usa '+aac.bitrate/1000:'NON C’È, il video resta muto'));
+  const t0=performance.now();for(const k of Object.keys(BRANI))await suona(k);righe.push('Calcolare i venti brani: '+cifra((performance.now()-t0)/1000,1)+' s in tutto, '+Math.round((performance.now()-t0)/20)+' ms l’uno');
+  const r=await preparaVideo(await datiDi(CASI[0]),{tela:box.querySelector('canvas'),segnale:stop.signal,musica:()=>provati[0],avanti:q=>{linea.value=q*100}});let video=r.video,musica=r.musica,ms=r.ms;linea.remove();
+  righe.push('Il video con la prima musica: '+cifra(r.ms/1000,1)+' s, '+cifra(video.size/1e6,2)+' MB, '+r.codec);
+  for(const k of provati){
+   if(k!==provati[0]){const t=performance.now();({video,musica}=await r.conMusica(k));ms=performance.now()-t}
+   const tr=await tracce(video),v=tr.find(x=>x.tipo==='vide'),a=tr.find(x=>x.tipo==='soun'),s=a?await riascolta(video,k):null,bene=!!a&&musica===k&&a.codec==='mp4a'&&Math.abs(v.secondi-8)<.02&&Math.abs(a.secondi-8)<.05&&Math.abs(s.ritardo)<40&&s.uguale>.97&&Math.abs(s.volume+16)<1&&s.picco<-.8;if(bene)buoni++;
+   righe.push(`${nomeBrano(k)}: ${bene?'BENE':'DA GUARDARE'} · ${a?`traccia video ${cifra(v.secondi,3)} s (${v.codec}), traccia audio ${cifra(a.secondi,3)} s (${a.codec}, ${s.canali} canali) · ritardo ${cifra(s.ritardo,1)} ms · uguale al brano ${cifra(s.uguale*100,1)}% · ${cifra(s.volume,1)} LUFS, picco ${cifra(s.picco,1)} dB`:'MUTO'}${k===provati[0]?'':' · cambio di musica in '+cifra(ms/1000,2)+' s'}`);
+   const el=document.createElement('video');Object.assign(el,{controls:true,playsInline:true,src:URL.createObjectURL(video)});const p=document.createElement('p');p.textContent=nomeBrano(k)+(bene?': riuscito.':': da guardare.');p.className=bene?'bene':'male';box.append(p,el);
+   if(k===provati[0])box.querySelector('canvas').remove();
+  }
+  esito.textContent=buoni+' brani giusti su '+provati.length+'.';
+ }catch(e){linea.remove();esito.className='male';esito.textContent=stop.signal.aborted?'Fermato.':'Non riuscito: '+e.message;righe.push('NON RIUSCITO · '+e.message)}
+ $('#riassunto').hidden=false;$('#riassunto').textContent=navigator.userAgent+'\nProcessori: '+(navigator.hardwareConcurrency||'?')+'\n\n'+righe.join('\n');for(const id of ['#tutte','#musica'])$(id).disabled=false;$('#ferma').disabled=true;$('#copia').disabled=false;document.title='Musica provata · '+buoni+' su '+provati.length;
+};
 $('#tutte').onclick=async()=>{
  stop=new AbortController();$('#casi').replaceChildren();righe.length=0;$('#tutte').disabled=true;$('#ferma').disabled=false;
  for(const c of CASI){if(stop.signal.aborted)break;await prova(c,stop.signal)}
@@ -71,5 +116,5 @@ $('#tutte').onclick=async()=>{
 };
 $('#ferma').onclick=()=>stop?.abort();
 $('#copia').onclick=()=>navigator.clipboard.writeText($('#riassunto').textContent).then(()=>{$('#copia').textContent='Copiato'},()=>{$('#copia').textContent='Copia non riuscita'});
-if(new URLSearchParams(location.search).has('subito'))$('#tutte').click();
+const chiesto=new URLSearchParams(location.search);if(chiesto.has('subito'))$('#tutte').click();else if(chiesto.has('musica'))$('#musica').click();
 </script></body></html>

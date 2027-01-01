@@ -1,10 +1,9 @@
 // «Promesse»: a che punto ogni AI ha detto che uscirebbe da un titolo, e se poi lo fa. I conti li fa il programma della gara (arena/promesse.py).
 // «Che cosa è cambiato»: il diario delle modifiche alla domanda e al programma, nella pagina «Regole» (config/diario_modifiche.json).
-import {records,num,str,format,date,nice} from './dati.js';
+import {records,num,str,format,date,nice,articolo} from './dati.js';
 import {h,button,panel,tag,shortSymbol,signOf} from './ui.js';
 
-/** «l’8%», «il 15%», «l’11%»: con l'articolo giusto. */
-const il=x=>{const n=num(x),t=format(n,1);return (/^8/.test(t)||Math.floor(n)===1||Math.floor(n)===11?'l’':'il ')+t+'%'};
+const il=x=>articolo('il',format(x,1)+'%');
 const pc=v=>{const n=num(v)??0;return (n>0?'+':'')+format(n,1,false,1)+'%'};
 /** «Esce se perde l’8% o guadagna il 15%»: la regola di un titolo, in parole. */
 export function regola(r){
@@ -54,8 +53,8 @@ const TIPI={regole:['Regole','is-warn'],domanda:['Domanda','is-wait'],programma:
 export function cambiamenti(data){
  const voci=records(data.modifiche).filter(x=>str(x.testo,''));if(!voci.length)return null;
  const giorni=[...new Set(voci.map(x=>x.data))].sort().reverse(),box=panel('Che cosa è cambiato','Ogni cambio alla domanda che facciamo alle AI e al programma, con la data, errori corretti compresi. Un cambio vale per tutte dallo stesso giro.');
- const oggi=str(data.aggiornato,'').slice(0,10),giorno=g=>h('li','pr-day',h('h3',null,(oggi&&g>oggi?'Dal ':'')+date(g,'day')),h('ul','pr-changes',voci.filter(x=>x.data===g).map(x=>{const [t,cls]=TIPI[x.tipo]||[str(x.tipo,'Programma'),''];return h('li','pr-change',tag(t,cls),h('p',null,x.testo))})));
+ const oggi=str(data.aggiornato,'').slice(0,10),giorno=g=>h('li','pr-day',h('h3',null,oggi&&g>oggi?articolo('Dal',date(g,'day')):date(g,'day')),h('ul','pr-changes',voci.filter(x=>x.data===g).map(x=>{const [t,cls]=TIPI[x.tipo]||[str(x.tipo,'Programma'),''];return h('li','pr-change',tag(t,cls),h('p',null,x.testo))})));
  const ol=h('ol','pr-days',giorni.slice(0,2).map(giorno));box.append(ol);
- if(giorni.length>2){const tutto=button('Mostra tutto, dal '+date(giorni.at(-1),'day'),'show-more-btn',()=>{ol.replaceChildren(...giorni.map(giorno));tutto.remove()});box.append(tutto)}
+ if(giorni.length>2){const tutto=button('Mostra tutto, '+articolo('dal',date(giorni.at(-1),'day')),'show-more-btn',()=>{ol.replaceChildren(...giorni.map(giorno));tutto.remove()});box.append(tutto)}
  return box;
 }

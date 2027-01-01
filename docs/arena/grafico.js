@@ -7,7 +7,7 @@ import {h,signOf} from './ui.js';
 const NS='http://www.w3.org/2000/svg',live=new WeakMap(),chosen=new Map();
 const svgEl=(tag,attrs={})=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};
 const pctText=v=>format(v,2,true,2)+'%';
-function axisText(v){const r=Math.round(v*10)/10;return (r>0?'+':'')+format(r,Number.isInteger(r)?0:1)+'%'}
+function axisText(v){const r=Math.round(v*10)/10||0;return (r>0?'+':'')+format(r,Number.isInteger(r)?0:1)+'%'}
 function niceTicks(lo,hi,count){
  const span=Math.max(.5,hi-lo),raw=span/Math.max(2,count-1),mag=10**Math.floor(Math.log10(raw)),n=raw/mag;
  const step=(n<=1.2?1:n<=2.5?2:n<=5.5?5:10)*mag,low=Math.floor(lo/step)*step,high=Math.ceil(hi/step)*step,ticks=[];
@@ -22,7 +22,7 @@ function model(league,players){
   const map=new Map((Array.isArray(p.curva)?p.curva:[]).filter(x=>Array.isArray(x)&&num(x[1])!==null).map(x=>[x[0],num(x[1])]));
   let last=null;
   const points=dates.map(d=>{if(map.has(d))last=map.get(d);return last===null?null:{date:d,val:last,pct:(last/capital-1)*100}});
-  return {p,key:p._key,name:p._index?'Indice':p._label,bench:!!p._index,stroke:p._index?'#cbd5e1':p._line,points};
+  return {p,key:p._key,name:p._index?'Indice':p._label,bench:!!p._index,forte:!!p._forte,stroke:p._index?'#cbd5e1':p._line,points};
  }).filter(s=>s.points.some(Boolean));
  return {capital,dates,series};
 }
@@ -31,7 +31,7 @@ export function releaseChart(host){live.get(host)?.();live.delete(host)}
 
 /**
  * Disegna il grafico dentro host.
- * opzioni: compact (più basso, senza legenda), memory (chiave per ricordare il conto isolato tra un aggiornamento e l'altro), currency.
+ * opzioni: compact (più basso, senza legenda), snello (nelle etichette solo la percentuale), memory (chiave per ricordare il conto isolato tra un aggiornamento e l'altro), currency.
  */
 export function renderChart(host,league,players,opts={}){
  releaseChart(host);host.replaceChildren();
@@ -58,7 +58,7 @@ export function renderChart(host,league,players,opts={}){
    h('div','readout-top',h('span','readout-date',date(m.dates[idx],'long')),h('span','readout-hint',latest?(opts.compact?'Ultimo giorno · tocca il grafico':'Tocca un nome per vederlo da solo, il grafico per leggere il giorno'):'Valori del giorno scelto')),
    h('div','readout-items',items.map(({s,pt})=>{
     const dot=h('span','readout-dot'+(s.bench?' is-dashed':''));if(!s.bench)dot.style.background=s.stroke;
-    const chip=h(opts.compact||s.bench?'span':'button','readout-chip'+(isolated===s.key?' is-highlight':'')+(vis.has(s.key)?'':' is-dimmed'),dot,h('span','readout-name',s.name),h('span','readout-val '+signOf(pt.pct),pctText(pt.pct)),(isolated||opts.compact)&&vis.has(s.key)?h('span','readout-name num',money(pt.val,ccy)):null);
+    const chip=h(opts.compact||s.bench?'span':'button','readout-chip'+(isolated===s.key?' is-highlight':'')+(vis.has(s.key)?'':' is-dimmed'),dot,h('span','readout-name',s.name),h('span','readout-val '+signOf(pt.pct),pctText(pt.pct)),(isolated||opts.compact)&&vis.has(s.key)&&!opts.snello?h('span','readout-name num',money(pt.val,ccy)):null);
     if(chip.tagName==='BUTTON'){chip.type='button';chip.setAttribute('aria-pressed',String(isolated===s.key));chip.dataset.key=s.key;
      chip.onclick=()=>{isolated=isolated===s.key?null:s.key;keep();draw();readout.querySelector(`[data-key="${CSS.escape(s.key)}"]`)?.focus({preventScroll:true})}}
     return chip;
@@ -93,12 +93,12 @@ export function renderChart(host,league,players,opts={}){
   const xs=new Set([0,n-1]),cnt=Math.min(n,wide?6:fs>13?3:4);for(let k=1;k<cnt-1;k++)xs.add(Math.round(k/(cnt-1)*(n-1)));
   for(const i of [...xs].sort((a,b)=>a-b)){const lab=svgEl('text',{x:x(i).toFixed(1),y:H-12,'text-anchor':i===0?'start':i===n-1?'end':'middle',fill:'#9fb0ca','font-family':'Plus Jakarta Sans, sans-serif','font-size':fs,'font-weight':600});lab.textContent=date(m.dates[i],'short');grid.append(lab)}
   svg.append(grid);
-  const order=[...m.series].sort((a,b)=>{const sc=s=>isolated&&s.key===isolated?4:s.bench?3:isolated?1:2;return sc(a)-sc(b)}),lines=svgEl('g');
+  const order=[...m.series].sort((a,b)=>{const sc=s=>s.forte||isolated&&s.key===isolated?4:s.bench?3:isolated?1:2;return sc(a)-sc(b)}),lines=svgEl('g');
   for(const s of order){
    const isIso=isolated===s.key,dim=!!(isolated&&!isIso&&!s.bench);let d='',started=false;
    s.points.forEach((pt,i)=>{if(!pt){started=false;return}d+=(started?'L':'M')+x(i).toFixed(1)+','+y(pt.pct).toFixed(1)+' ';started=true});
    if(isIso){const first=s.points.findIndex(Boolean),base=y(Math.max(low,Math.min(high,0))).toFixed(1);lines.append(svgEl('path',{d:d+`L${x(n-1).toFixed(1)},${base} L${x(first).toFixed(1)},${base} Z`,fill:`url(#grad-${memory.replace(/\W/g,'')}-iso)`}))}
-   const width=(isIso?3.8:s.bench?3.4:dim?1.5:2.6)+(hc&&!dim?.8:0);
+   const width=(isIso||s.forte?3.8:s.bench?3.4:dim?1.5:2.6)+(hc&&!dim?.8:0);
    lines.append(svgEl('path',{d,fill:'none',stroke:s.stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round',opacity:dim?.14:.96,...(s.bench?{'stroke-dasharray':'9 6'}:{})}));
    const lp=last(s);if(lp&&!dim)lines.append(svgEl('circle',{cx:x(n-1).toFixed(1),cy:y(lp.pct).toFixed(1),r:isIso?5:s.bench?4.2:3.8,fill:s.stroke,stroke:'#080e1a','stroke-width':1.6}));
   }

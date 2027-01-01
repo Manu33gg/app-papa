@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#faf8ef"><title>Scrivi a papà</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lettere.css">
+<!-- La pagina di chi scrive le lettere. Papà non la vede: nessuna pagina della sua app porta qui. Quello che si scrive resta su questo telefono e nel collegamento che si manda. -->
+<style>
+.scrittura{width:min(1040px,calc(100% - 32px));margin:26px auto 60px}.scrittura h1{font-size:clamp(1.9rem,8vw,2.9rem);margin-bottom:12px}.scrittura>p{margin:0 0 22px;max-width:44rem}
+.scriviColonne{display:grid;gap:26px 40px}@media(min-width:900px){.scriviColonne{grid-template-columns:minmax(0,1fr) 410px;align-items:start}.scriviVista{position:sticky;top:18px}}
+.scrittura textarea{display:block;width:100%;margin-top:8px;resize:vertical;font:inherit;color:var(--ink);background:var(--panel);border:1px solid #b8c0b3;border-radius:8px;padding:12px 14px}.scrittura textarea:focus-visible{outline:3px solid #a34a24;outline-offset:2px}.scrittura ::placeholder{color:#6f7b72;opacity:1;font-style:italic}
+#resta{margin:6px 0 0;font-size:.9rem;color:var(--muted)}#resta.poco{color:var(--accent);font-weight:650}
+.scriviFigure{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(4rem,calc((100% - 24px)/4)),1fr));gap:8px}.scriviFigure label{position:relative;display:grid;justify-items:center;gap:4px;margin:0;padding:8px 4px 7px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:.82rem;font-weight:600;cursor:pointer;text-align:center;overflow-wrap:anywhere}
+.scriviFigure input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.scriviFigure svg{width:min(58px,86%);height:auto}.scriviFigure label:has(input:checked){border-color:var(--green);box-shadow:inset 0 0 0 2px var(--green);background:#f0f3e8}.scriviFigure label:has(input:focus-visible){outline:3px solid #a34a24;outline-offset:2px}
+.scriviQuando .check{min-height:52px;margin:0}.scriviQuando .check input{accent-color:var(--green)}.scriviQuando input[type=date]{max-width:16rem;margin:0 0 4px 36px;width:calc(100% - 36px)}
+.scriviVista h2{font-size:1.35rem;margin:0 0 12px}.scriviVista .foglio{width:100%}#vista{filter:drop-shadow(0 5px 12px #3b2a1b47)}.scrittura input{font-weight:400}.scriviVista .foglio.esempio :is(.foglioTesto,.foglioFirma){opacity:.62}.scriviVista button{width:100%;margin-top:14px}
+.scriviPacco{margin:30px 0 0}.scriviPacco h2,#mandati h2{font-size:1.5rem;margin-bottom:8px}.scriviPacco>p{margin:0 0 12px;color:var(--muted)}.scriviPacco article,#mandati article{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;margin:0 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.scriviPacco article.qui{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.scriviPacco article svg,#mandati article svg{width:42px;flex:none}.scriviPacco article>div,#mandati article>div{flex:1 1 9rem;min-width:0;overflow-wrap:anywhere}.scriviPacco article small,#mandati article small{display:block;color:var(--muted)}.scriviPacco article button,#mandati article button{min-height:48px;padding:8px 14px;font-size:.92rem}.scriviTasti{display:flex;gap:8px;margin-left:auto}
+.scriviManda{display:grid;gap:10px;margin:24px 0 0}.scriviManda p{margin:0;min-height:1.5em}#mandati{margin-top:26px}#mandati p{margin:6px 0 12px}
+</style>
+<script type="module" src="scrivi.js"></script></head>
+<body><script>if(/Android/i.test(navigator.userAgent)){var m=document.createElement('meta');m.name='text-scale';m.content='scale';document.head.appendChild(m)}</script>
+<header><div class="bar"><a class="brand" href="scrivi.html"><img src="icon.svg" alt="" width="44" height="44">Una lettera <i>a papà</i></a></div></header>
+<main class="scrittura"><h1>Scrivi a papà</h1>
+<p>La lettera gliela porta un trenino, dentro la sua app. Le tue parole viaggiano solo nel collegamento che mandi: non passano da nessun sito.</p>
+<div class="scriviColonne"><form id="modulo">
+<div><label for="testo">Che cosa vuoi dirgli?</label><textarea id="testo" rows="4" maxlength="220" placeholder="Es. Domenica passo col caffè" aria-describedby="resta"></textarea><p id="resta"></p></div>
+<fieldset><legend>Un piccolo disegno</legend><div class="scriviFigure" id="figure"></div></fieldset>
+<label>La firma<input id="firma" maxlength="24" autocomplete="off"></label>
+<fieldset class="scriviQuando"><legend>Quando si apre?</legend><label class="check"><input type="radio" name="quando" value="subito">Si apre subito</label><label class="check"><input type="radio" name="quando" value="giorno">Si apre il giorno che scelgo io</label><input type="date" id="giorno" aria-label="Il giorno in cui si apre"></fieldset>
+</form>
+<section class="scriviVista" aria-labelledby="titoloVista"><h2 id="titoloVista">Come la vede papà</h2><div id="vista"></div><button type="button" id="prova">Guarda come arriva</button></section></div>
+<section class="scriviPacco" aria-labelledby="titoloPacco"><h2 id="titoloPacco">Vuoi mandarne più di una?</h2><p id="spiega"></p><div id="pacco"></div><button type="button" id="altro">Aggiungi un’altra lettera</button></section>
+<div class="scriviManda"><button type="button" id="manda" class="primary">Manda su WhatsApp</button><button type="button" id="copia">Copia il messaggio</button><p id="esito" role="status"></p></div>
+<details id="mandati" class="subcard" hidden><summary>Già mandate</summary><p>Restano solo su questo telefono. Se ne riprendi una, la correggi e la rimandi, papà trova la versione nuova, finché non l’ha ancora aperta.</p><div id="storia"></div></details>
+</main></body></html>

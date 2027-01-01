@@ -1,0 +1,95 @@
+/* «La Voce dell'Arena»: l'aspetto della carta, uguale dappertutto. Stampa a due colori: inchiostro nero e oro, su bianco. L'oro ha un significato solo: chi ha vinto.
+   Questo file e a4.css devono bastare da soli: l'immagine da mandare si fa con questi due e basta, senza gli stili dell'app. */
+@font-face{font-family:'Lora';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/lora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url(../../fonts/lora-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;font-display:swap;src:url(../../fonts/lora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(../../fonts/outfit-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(../../fonts/outfit-latin-700-normal.woff2) format('woff2')}
+.gz-foglio {
+  --carta: #fdfdfb; --inchiostro: #14120f; --grigio: #57534b; --filo: #c9c5bb; --oro: #eab02c; --oro-scuro: #7d5608;
+  --testo: 'Lora', Georgia, 'Times New Roman', serif; --titoletti: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--carta); color: var(--inchiostro); font-family: var(--testo); word-spacing: normal; text-align: left; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+html[data-contrast="high"] .gz-foglio { --carta: #ffffff; --inchiostro: #000000; --grigio: #26231e; --filo: #6d685e; --oro-scuro: #573b00; }
+.gz-foglio, .gz-foglio *, .gz-foglio *::before { box-sizing: border-box; }
+.gz-foglio :is(h1, h2, h3, h4, p, figure, blockquote, dl, dd, table) { margin: 0; padding: 0; }
+.gz-foglio :is(p, dd, h2, figcaption) { text-wrap: pretty; }
+.gz-foglio :is(h1, h2):focus { outline: none; }
+.gz-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gz-testata { position: relative; }
+.gz-disegno { display: block; width: 100%; height: auto; }
+.gz-riga { display: flex; justify-content: space-between; border-block: 1px solid var(--inchiostro); font-family: var(--titoletti); font-weight: 600; }
+.gz-occhiello { font-family: var(--titoletti); font-weight: 600; color: var(--oro-scuro); }
+.gz-titolo { font-weight: 700; letter-spacing: -.018em; line-height: 1.04; text-wrap: balance !important; }
+.gz-sommario { font-style: italic; }
+.gz-nome { font-family: var(--titoletti); font-weight: 700; letter-spacing: -.005em; border-top: 3px solid var(--inchiostro); }
+.gz-articolo p:first-child::first-letter { float: left; font-weight: 700; }
+/* tabelle */
+.gz-foglio table { width: 100%; border-collapse: collapse; font-family: var(--titoletti); font-variant-numeric: tabular-nums; }
+.gz-foglio :is(th, td) { font-weight: 600; text-align: right; white-space: nowrap; }
+.gz-foglio th:first-child { text-align: left; }
+.gz-foglio :is(caption, .gz-sfida) { font-family: var(--testo); font-variant-numeric: normal; font-weight: 700; text-align: left; caption-side: top; }
+.gz-foglio thead th { font-weight: 600; color: var(--grigio); border-bottom: 1px solid var(--inchiostro); }
+.gz-tabella tbody tr { border-bottom: 1px solid var(--filo); }
+.gz-tabella tbody tr:last-child { border-bottom: 0; }
+.gz-tabella .is-fuori :is(th, td) { color: var(--grigio); font-weight: 600; }
+.gz-tabella .is-vince :is(th, .gz-mese) { font-weight: 700; }
+
+.gz-stella { display: inline-block; width: .95em; height: .95em; margin-right: .22em; vertical-align: -.1em; }
+.gz-stella svg { display: block; fill: var(--oro); stroke: var(--inchiostro); stroke-width: 1.6; stroke-linejoin: round; }
+.gz-nota { font-style: italic; color: var(--grigio); }
+/* il colpo, la cantonata, le parole delle AI */
+.gz-fatto { font-family: var(--testo); font-weight: 700; line-height: 1.12; }
+.gz-cifra { white-space: nowrap; }
+/* la passata d'oro sotto la cifra di chi ha vinto */
+.gz-tabella .is-vince .gz-mese, .gz-colpo .gz-cifra, .gz-pagella-tavola .is-alto .gz-cifra { background: linear-gradient(transparent 70%, var(--oro) 70%, var(--oro) 96%, transparent 96%); padding-inline: .14em; margin-inline: -.14em; }
+.gz-nome > .gz-cifra { font-family: var(--testo); font-size: 1.22em; line-height: 1; }
+.gz-colpo > .gz-nome, .gz-cantonata > .gz-nome { display: flex; justify-content: space-between; align-items: baseline; }
+.gz-parole { font-style: italic; }
+.gz-parole footer { font-family: var(--titoletti); font-style: normal; font-weight: 600; color: var(--grigio); }
+/* la pagella */
+.gz-foglio abbr { text-decoration: none; }
+.gz-pagella-tavola .gz-voto { font-family: var(--testo); font-weight: 700; }
+
+.gz-pagella-tavola .gz-giudizio td { text-align: left; white-space: normal; font-family: var(--testo); font-variant-numeric: normal; font-weight: 400; border-bottom: 1px solid var(--filo); }
+.gz-pagella-tavola tr:last-child td { border-bottom: 0; }
+/* il tempo e le date */
+.gz-cieli > div, .gz-date > div { display: flex; border-bottom: 1px solid var(--filo); }
+.gz-cieli > div:last-child, .gz-date > div:last-child { border-bottom: 0; }
+.gz-cieli :is(dt, b), .gz-date dt { font-family: var(--titoletti); font-weight: 700; }
+.gz-cieli dd { flex: 1; display: flex; justify-content: space-between; }
+.gz-cieli b { font-variant-numeric: tabular-nums; }
+.gz-periodo { font-style: italic; color: var(--grigio); }
+.gz-date small { font-weight: 600; font-size: .86em; color: var(--grigio); white-space: nowrap; }
+/* il grafico: il campo è un disegno che si stira, le scritte no */
+.gz-grafico-area { display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr) .9em auto; font-family: var(--titoletti); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.gz-scala, .gz-nomi { display: grid; grid-template-rows: minmax(0, 1fr); }
+.gz-scala > span, .gz-capo { grid-area: 1 / 1; align-self: start; position: relative; transform: translateY(-50%); white-space: nowrap; }        /* una sopra l'altra: la colonna è larga quanto la più lunga */
+.gz-scala > span { padding-right: .5em; text-align: right; font-size: .92em; color: var(--grigio); }
+.gz-campo { position: relative; border-bottom: 1px solid var(--inchiostro); min-height: 0; }
+.gz-linee { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gz-fili { width: 100%; height: 100%; min-height: 0; overflow: visible; }
+.gz-filo { fill: none; stroke: var(--grigio); stroke-width: .8px; }
+.gz-tacca { position: absolute; left: 0; right: 0; border-top: 1px solid var(--filo); }
+.gz-tacca.is-zero { border-top-color: var(--grigio); }
+.gz-tratto { fill: none; stroke: var(--inchiostro); stroke-width: 1.9px; stroke-linejoin: round; stroke-linecap: round; }
+.gz-tratto.is-sotto { stroke-width: 5.2px; }
+.gz-tratto.is-prima { stroke: var(--oro); stroke-width: 3px; }
+.gz-tratto.is-altra-2 { stroke: #8d887d; stroke-width: 2.1px; }
+.gz-tratto.is-altra-3 { stroke-width: .9px; }
+.gz-tratto.is-indice { stroke-width: 1.5px; stroke-dasharray: 5 4; stroke-linecap: butt; }
+.gz-tratto.is-scimmia { stroke: #6e695f; stroke-width: 2.2px; stroke-dasharray: .1 4.4; }
+.gz-capo { display: flex; align-items: center; gap: .3em; }
+.gz-capo b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.gz-capo.is-prima { font-weight: 700; }
+.gz-chiave { width: 1.1em; height: 0; border-top: 2px solid var(--inchiostro); }
+.gz-chiave.is-prima { height: 5px; border: 1px solid var(--inchiostro); background: var(--oro); }
+.gz-chiave.is-altra-2 { border-color: #8d887d; }
+.gz-chiave.is-altra-3 { border-top-width: 1px; }
+.gz-chiave.is-indice { border: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--inchiostro) 0 4px, transparent 4px 7px); }
+.gz-chiave.is-scimmia { border-top: 2px dotted #6e695f; }
+.gz-asse { grid-column: 2; container-type: inline-size; position: relative; color: var(--grigio); height: 1.5em; font-size: .92em; }
+.gz-asse span { position: absolute; top: .3em; transform: translateX(-50%); white-space: nowrap; }
+.gz-asse .is-fine { transform: translateX(-100%); }
+@container (max-width: 10.5em) { .gz-asse span:not(:first-child, .is-fine) { display: none; } }          /* se non ci stanno tre date restano la prima e l'ultima */
+.gz-grafico figcaption { font-style: italic; color: var(--grigio); }

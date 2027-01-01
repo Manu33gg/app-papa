@@ -1,12 +1,13 @@
 // La pagina «Giri»: il diario della gara, giro per giro. Chi ha giocato, chi è rimasto fermo, chi mancava e perché;
 // toccando un giro si apre il suo verbale con la strategia e gli ordini di ogni AI.
-import {records,list,str,date,format,num,money,perSoldi} from './dati.js';
-import {h,link,panel,pageTitle,empty,who,swatch,tag,facts,details,actionTag,trustMeter,shortSymbol,accountHref} from './ui.js';
+import {records,list,str,date,format,num,nice,perSoldi} from './dati.js';
+import {h,link,panel,pageTitle,empty,who,swatch,facts,details,actionTag,trustMeter,shortSymbol,accountHref,misura} from './ui.js';
 import {countdown} from './pagine.js';
 import {source,fixture} from './sorgente.js';
 import {mesiPrima,nomeMese} from './archivio.js';
 import {prossimiMesi} from './appuntamenti.js';
 import {regola,tenuti,tiene} from './promesse.js';
+import {segno} from './bar/riquadro.js';
 
 const ESITI={ordini:'ha giocato',ferma:'ferma',assente:'assente',violazione:'violazione'};
 const verbali=new Map();
@@ -19,14 +20,10 @@ async function verbale(id){
  })();
  verbali.set(id,p);p.catch(()=>verbali.delete(id));return p;
 }
-function misura(o,ccy){
- if(o.modo==='tutto')return 'tutto';
- if(o.modo==='importo'&&num(o.valore)!==null)return money(o.valore,ccy);
- if(num(o.valore)!==null)return format(o.valore,3)+(num(o.valore)===1?' titolo':' titoli');
- return '';
-}
 /** La sfida era già cominciata a quel giro? («Chi fa più soldi» è nata il 30 dicembre 2026, le altre due l'8.) */
 export const giaInGara=(g,l)=>records(g.giocatori).some(x=>x.ordini&&typeof x.ordini==='object'&&l.id in x.ordini);
+/** La battuta detta «Al bar» in quel giro della sera (bar.py): solo quelle buone, quindi non tutte ce l'hanno. */
+const alBar=(g,id)=>{const b=str(g.battute?.[id],'');return b?[h('p','bar-detta',segno('tazza'),h('span',null,'Al bar: «'+b+'»'))]:[]};
 function detailBody(box,g,v,l,players,data){
  box.replaceChildren();
  const leghe=v?.verbale?.leghe||{},per=leghe[l.id]||{},nomi=Object.fromEntries(players.map(p=>[p.id,p]));
@@ -35,13 +32,14 @@ function detailBody(box,g,v,l,players,data){
   const x=per[id],p=nomi[id],sintesi=records(g.giocatori).find(y=>y.giocatore===id);
   const card=h('article','round-player');
   card.append(h('div','round-player-head',p?link(accountHref(p),'who-link',who(p)):h('b',null,str(sintesi?.nome,id)),trustMeter(x?.fiducia,x?.probabilita)));
-  if(!x){card.append(h('p','muted',sintesi?.esito==='assente'?'Assente'+(sintesi.motivo?': '+sintesi.motivo:'.'):'Nessuna risposta per questa sfida.'));box.append(card);continue}
+  if(!x){card.append(h('p','muted',sintesi?.esito==='assente'?'Assente'+(sintesi.motivo?': '+sintesi.motivo:'.'):'Nessuna risposta per questa sfida.'),...alBar(g,id));box.append(card);continue}
   if(str(x.strategia,''))card.append(h('p','story',x.strategia));
   const ordini=records(x.ordini);
-  if(ordini.length){const ul=h('ul','round-orders');for(const o of ordini)ul.append(h('li',null,h('div','round-order-top',actionTag(o.azione),h('b',null,shortSymbol(o.simbolo)),h('span','muted',str(o.nome,'')),h('span','num',misura(o,l.valuta))),str(o.motivo,'')?h('p','order-motivo',o.motivo):null,regola(o.esco_se)?h('p','order-motivo',regola(o.esco_se)+'.'):null));card.append(ul)}
+  if(ordini.length){const ul=h('ul','round-orders');for(const o of ordini)ul.append(h('li',null,h('div','round-order-top',actionTag(o.azione),h('b',null,nice(o.simbolo,data,o.nome)),h('span','muted',shortSymbol(o.simbolo)),h('span','num',misura(o,l.valuta))),str(o.motivo,'')?h('p','order-motivo',o.motivo):null,regola(o.esco_se)?h('p','order-motivo',regola(o.esco_se)+'.'):null));card.append(ul)}
   else if(x.ferma)card.append(h('p','muted',perSoldi(l)?'Resta ferma: nessuna mossa la convinceva.':'Resta ferma: nessuna mossa le sembrava migliore dell’indice.'));
-  for(const s of tenuti(x.tengo))card.append(h('p','order-motivo',tiene(s,shortSymbol(s.simbolo))));
+  for(const s of tenuti(x.tengo))card.append(h('p','order-motivo',tiene(s,nice(s.simbolo,data,s.simbolo))));
   for(const s of records(x.scartati))card.append(h('p','note is-warn','Ordine scartato dal programma: '+str(s.motivo,'motivo non indicato')+'.'));
+  card.append(...alBar(g,id));
   box.append(card);
  }
  if(!ids.length)box.append(empty('Nessuna decisione registrata per questa sfida.'));
@@ -52,17 +50,11 @@ function detailBody(box,g,v,l,players,data){
 
 /** Chi c'entra con questa sfida: chi ha un conto qui, e le AI non ancora iscritte. La Squadra, per esempio, in «Chi fa più soldi» non c'è. */
 const inSfida=(x,players,data)=>players.some(y=>y.id===x.giocatore)||!records(data.leghe).some(s=>records(s.giocatori).some(y=>y.id===x.giocatore&&y.tipo!=='ai'));
-/** La cronaca di un giro in una frase: «Gemini manda 3 ordini; Claude, GPT e Grok restano ferme; GPT era assente.» */
-function story(g,l,players,data){
- if(!giaInGara(g,l))return 'Questa sfida non era ancora cominciata.';
- const name=x=>players.find(y=>y.id===x.giocatore)?._label||str(x.nome,x.giocatore),ais=records(g.giocatori).filter(x=>{const p=players.find(y=>y.id===x.giocatore);return p?p.tipo==='ai':inSfida(x,players,data)});
- const played=ais.filter(x=>x.esito==='ordini'&&num(x.ordini?.[l.id])>0),still=ais.filter(x=>(x.esito==='ferma'||(x.esito==='ordini'&&!num(x.ordini?.[l.id])))),away=ais.filter(x=>x.esito==='assente');
- const join=xs=>xs.map(name).join(', ').replace(/, ([^,]*)$/,' e $1');
- const bits=[];
- for(const x of played){const n=num(x.ordini[l.id]);bits.push(name(x)+' manda '+n+(n===1?' ordine':' ordini'))}
- if(still.length)bits.push(join(still)+(still.length===1?' resta ferma':' restano ferme'));
- if(away.length)bits.push(join(away)+(away.length===1?' era assente':' erano assenti'));
- const t=bits.join('; ');return t?t.charAt(0).toUpperCase()+t.slice(1)+'.':'';
+/** «10, mai un giorno intero»: i giri saltati in giorni in cui altri si sono fatti e, se è successo, i giorni di borsa rimasti senza nessun giro.
+ *  Sono le stesse parole della pagina «Regole» (arena/pubblica.py). */
+export function saltati(giri,giorni){
+ const interi=giorni===1?'un giorno intero':format(giorni,0)+' giorni interi';
+ return !giri?(giorni?interi:'nessuno'):format(giri,0)+(giorni?', più '+interi:', mai un giorno intero');
 }
 
 export function rounds(view,l,players,data){
@@ -73,7 +65,7 @@ export function rounds(view,l,players,data){
  // l'app riceve solo gli ultimi giri (gli altri un mese alla volta, qui sotto): i conteggi sono di tutta la gara, il diario comincia dal giro più vecchio che c'è
  const svolti=num(cal.giri)??giri.length,primo=svolti>giri.length&&giri.length?giri.map(g=>str(g.data,g.id.slice(0,10))).sort()[0]:'';
  const tutti=records(cal.giri_saltati),giornate=records(cal.saltati),skipped=tutti.filter(s=>str(s.data,'')>=primo),days=giornate.filter(s=>str(s.data,'')>=primo);
- next.append(facts([['Giri svolti',format(svolti,0)],['Dal',date(cal.dal,'day')],['Giri saltati',format((num(cal.giri_saltati_totali)??tutti.length)+(num(cal.senza_giro)??giornate.length),0)]],'facts compact'));
+ next.append(facts([['Giri svolti',format(svolti,0)],['Il primo',date(cal.dal,'day')],['Giri saltati',saltati(num(cal.giri_saltati_totali)??tutti.length,num(cal.senza_giro)??giornate.length)]],'facts compact'));
  view.append(next);
  if(!giri.length&&!skipped.length){view.append(empty('Il diario comincia con il primo giro.'));return}
  // tutto per giorno, dal più recente: giri fatti e giri saltati
@@ -92,7 +84,7 @@ export function rounds(view,l,players,data){
    const text=x.esito==='ordini'?(n?n+(n===1?' ordine':' ordini'):altrove?'solo nelle altre sfide':'ferma'):ESITI[x.esito]||x.esito;
    chips.append(h('span','round-chip is-'+(x.esito==='ordini'&&!n?'ferma':x.esito),p?swatch(p):null,h('span',null,(p?p._label:str(x.nome,x.giocatore))+' · '+text)));
   }
-  const summary=h('span','round-summary',h('span','round-time',str(g.orario,'sera')),h('span','round-title','Giro '+format(g.numero,0)+(g.fascia==='giorno'?' · a borsa aperta':' · della sera')),h('span','round-story',story(g,l,players,data)),chips);
+  const summary=h('span','round-summary',h('span','round-time',str(g.orario,'sera')),h('span','round-title','Giro '+format(g.numero,0)+(g.fascia==='giorno'?' · a borsa aperta':' · della sera')),giaInGara(g,l)?null:h('span','round-story','Questa sfida non era ancora cominciata.'),chips);
   const det=details('giro-'+g.id,summary),body=h('div','round-body',h('p','muted','Apro il verbale…'));det.append(body);
   det.addEventListener('toggle',()=>{if(!det.open||det.dataset.caricato)return;det.dataset.caricato='1';
    verbale(g.id).then(v=>detailBody(body,g,v,l,players,data)).catch(()=>{delete det.dataset.caricato;body.replaceChildren(h('p','muted',fixture?'Nell’esempio i verbali non ci sono.':'Verbale non disponibile adesso: riprova con la rete.'))})});

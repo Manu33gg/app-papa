@@ -1,4 +1,4 @@
-// «Condividi»: la classifica della sfida diventa un'immagine 1080×1350 (il formato delle foto di WhatsApp).
+// «Manda»: la classifica della sfida diventa un'immagine 1080×1350 (il formato delle foto di WhatsApp).
 // Parte solo quando papà tocca il tasto: niente invii automatici.
 import {num,str,money,pct,format,date,perSoldi} from './dati.js';
 

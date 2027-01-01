@@ -24,7 +24,7 @@ function collegamento() {
     '<p>Con il collegamento arrivano da soli, senza reinstallare l’app, le rime e le foto nuove. ' +
     'Senza collegamento l’app funziona lo stesso con quello che ha dentro.</p>' +
     '<p id="statoDati" role="status"></p>' +
-    '<form id="datiForm"><label>Indirizzo delle app (GitHub Pages)<input name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://nome.github.io/app-papa/"></label>' +
+    '<form id="datiForm"><label>Indirizzo delle app<input name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://nome.github.io/app-papa/"></label>' +
     '<div class="tools"><button class="primary" type="submit">Collega</button><button type="button" id="scollega">Scollega</button></div></form>');
   if (!det) return;
   const f = det.querySelector('#datiForm');
@@ -39,7 +39,7 @@ function collegamento() {
       const r = await fetch((/\/data\/buongiorno$/.test(base) ? base : base + '/data/buongiorno') + '/oggi.json', { cache: 'no-store' });
       if (!r.ok) throw Error();
       localStorage.setItem('buongiorno-dati', url);
-      avviso('Collegata. Riapro la carta.');
+      avviso('Collegata. Riapro la cartolina.');
       setTimeout(() => location.reload(), 900);
     } catch { avviso('Non trovo i dati a quell’indirizzo. Controlla e riprova.'); }
   };
@@ -64,7 +64,7 @@ function promemoria() {
   if (!inApp || typeof Android.setReminders !== 'function') return;
   const v = orariSalvati();
   const det = sezione('Promemoria sul telefono',
-    '<p>All’ora scelta arriva una notifica: la tocchi e la carta è pronta da mandare.</p>' +
+    '<p>All’ora scelta arriva una notifica: la tocchi e la cartolina è pronta da mandare.</p>' +
     '<form id="promForm"><label class="check"><input name="attivo" type="checkbox">Promemoria attivi</label>' +
     '<label>Buongiorno alle<input name="mattina" type="time"></label><label>Buonanotte alle<input name="sera" type="time"></label>' +
     '<button class="primary" type="submit">Salva promemoria</button></form>');

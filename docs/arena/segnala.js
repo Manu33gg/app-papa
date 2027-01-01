@@ -1,12 +1,12 @@
 // «Qualcosa non va?»: papà tocca «Dillo a Manu», si apre la condivisione del telefono con un messaggio già scritto e sceglie lui a chi mandarlo.
 // L'app da sola non manda niente. Qui non ci sono numeri né indirizzi, e non ci devono andare.
-import {str,date} from './dati.js';
+import {str,date,articolo} from './dati.js';
 import {h,button,titolo} from './ui.js';
 import {localGet,localSet} from './sorgente.js';
 
 const CHI='Manu',PAGINE={oggi:'Oggi',previsioni:'Previsioni',mercato:'Mercato',giri:'Giri',mesi:'Mesi',regole:'Regole'};
 let prima='',versione='';
-const nomePagina=hash=>{let p='';try{p=decodeURIComponent(hash.slice(1))}catch{}return PAGINE[p||'oggi']||(p.startsWith('conto/')?'conto di '+p.slice(6):p)};
+const nomePagina=hash=>{let p='';try{p=decodeURIComponent(hash.slice(1))}catch{}const mio=/^tuo-conto(\/[a-z]+)?/.exec(p);return PAGINE[p||'oggi']||(mio?'Il tuo conto'+(mio[1]||'').replace('/',', '):p.startsWith('conto/')?'conto di '+p.slice(6):p)};      // del conto di papà si dice la pagina, non che cosa compra
 
 // ---- l'ultimo errore, se c'è: quelli del programma e quelli che papà ha visto scritti in basso
 const segna=t=>localSet('arena-errore',JSON.stringify({t:Date.now(),testo:String(t).replace(/\s+/g,' ').slice(0,160)}));
@@ -22,7 +22,7 @@ async function leggiVersione(){
 }
 
 export function messaggio(data,lega){
- return 'Ciao '+CHI+', nell’app Arena AI c’è qualcosa che non va.\n('+['versione '+(versione||'sconosciuta'),'pagina '+(prima||'Regole')+(lega?', '+str(lega.nome,''):''),'dati del '+date(data?.aggiornato,'time'),navigator.onLine===false?'senza rete':'',ultimoErrore()||'nessun errore segnato'].filter(Boolean).join(' · ')+')\n\nChe cosa ho visto: ';
+ return 'Ciao '+CHI+', nell’app Arena AI c’è qualcosa che non va.\n('+['versione '+(versione||'sconosciuta'),'pagina '+(prima||'Regole')+(lega?', '+str(lega.nome,''):''),'dati '+articolo('del',date(data?.aggiornato,'time')),navigator.onLine===false?'senza rete':'',ultimoErrore()||'nessun errore segnato'].filter(Boolean).join(' · ')+')\n\nChe cosa ho visto: ';
 }
 /** Condivide il testo; dove la condivisione non c'è (PC, APK) lo copia, e se non si può nemmeno copiare lo mostra. */
 async function manda(testo,box,dico){
